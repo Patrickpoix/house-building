@@ -295,6 +295,14 @@ $assets = 237..249 | ForEach-Object { "A$_" }
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1200 --samples 36 bathroom-personal-scale kitchen-knife-sharpener entry-umbrella-stand
 ```
 
+A250–A252 从 `small-daily-fixtures` 接续，生成炖锅、封口夹和笔记本电脑的 BLEND、GLB、搪瓷贴图及阶段工程。
+
+```powershell
+& $blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/build_s003_pantry_and_window_desk.py -- --build-only
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house stages/S003/pantry-and-window-desk/house.blend A250 A251 A252
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1400 --samples 32 kitchen-enamel-braiser kitchen-food-bag-clip dining-window-laptop
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

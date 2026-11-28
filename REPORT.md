@@ -1,10 +1,16 @@
 # 进度与验收报告
 
+## 2026-11-29 · 炖煮、封口与窗边办公
+
+- 新入库 A250 双耳搪瓷炖锅、A251 食品袋封口夹和 A252 笔记本电脑。正式索引为 163 条。三款均在 Blender 5.2.3 复开根工程核对相对路径，再分别追加 BLEND、回导 GLB。两种格式包围边界差均小于 0.001 毫米。A250 的 2048² 颜色、粗糙度、金属度和法线原图与 Blender 模型归档，GLB 将粗糙度和金属度保存在同一图的不同通道。[正式索引](assets/README.md)
+- 从实际 GLB 检查了 [揭盖后的炖锅内胆](renders/library/A250-open.png)、[封口夹背面和销轴](renders/library/A251-rear.png)、[笔记本后壳](renders/library/A252-rear.png)及[闭合屏幕](renders/library/A252-closed.png)。从住宅检查了[水槽旁炖锅](renders/S003/kitchen-enamel-braiser.png)、[备料台封口夹](renders/S003/kitchen-food-bag-clip.png)和[北窗电脑](renders/S003/dining-window-laptop.png)的比例、接触与光照。
+- 更新了[厨房](renders/S003/review-kitchen-in-use.png)、[餐区](renders/S003/review-dining-window-counter.png)和[平面](renders/S003/review-house-plan.png)尺度复核图。其余六幅尺度图取自紧邻的 A237–A249 工程。窗外背景偏亮，视频模块完整映射及整屋终验继续待办。
+
 ## 2026-11-29 · 常见物品首款 A237–A249
 
-- 补齐翻盖洗发瓶、随身梳、指甲剪、削皮器、开罐器、落地扇、分体空调内机、储水热水器、落地灯、除湿机、体重秤、磨刀器和接水伞架。当前 [正式索引](assets/README.md) 有 160 条。13 件均有同名 BLEND 集合和 GLB，根工程引用为相对路径。Blender 5.2.3 在干净场景追加及回导，验证 UV、材质、贴图自包含与本地原点，包围盒最大差 0.001 毫米。指甲剪、削皮器、开罐器及磨刀器使用自制拉丝钢 2K，落地灯罩用织物 2K，其余均匀材质用明确的 PBR 常数。
+- 补齐翻盖洗发瓶、随身梳、指甲剪、削皮器、开罐器、落地扇、分体空调内机、储水热水器、落地灯、除湿机、体重秤、磨刀器和接水伞架。这批完成时[正式索引](assets/README.md)有 160 条。13 件均有同名 BLEND 集合和 GLB，根工程引用为相对路径。Blender 5.2.3 在干净场景追加及回导，验证 UV、材质、贴图自包含与本地原点，包围盒最大差 0.001 毫米。指甲剪、削皮器、开罐器及磨刀器使用自制拉丝钢 2K，落地灯罩用织物 2K，其余均匀材质用明确的 PBR 常数。
 - 实景复核了[梳洗台](renders/S003/bathroom-nail-clipper.png)、[淋浴架](renders/S003/bathroom-shampoo-bottle.png)、[主卧风扇](renders/S003/bedroom-pedestal-fan.png)、[空调](renders/S003/bedroom-wall-ac.png)、[热水器](renders/S003/bathroom-water-heater.png)、[落地灯](renders/S003/living-floor-lamp.png)、[体重秤](renders/S003/bathroom-personal-scale.png)与[玄关伞架](renders/S003/entry-umbrella-stand.png)。[除湿机](renders/S003/utility-dehumidifier.png)移至家政高柜北侧，与地布和高柜的包围盒间距分别为 45、25 毫米。[磨刀器](renders/S003/kitchen-knife-sharpener.png)移离隔热手套，两者包围盒间距 69.9 毫米，底面与备餐台标高均为 940 毫米。
-- 从当前正式索引按 ID 排序，以 Python `random.Random(20261129).sample(ids, 5)` 抽取 A105、A209、A176、A140、A111。已查看各件 GLB 回导近景的灶圈、拉链与提手、叉齿间隙、漏勺网及布帘吊挂。[抽样原图](renders/library/audit-20261129/)
+- 从该批次正式索引按 ID 排序，以 Python `random.Random(20261129).sample(ids, 5)` 抽取 A105、A209、A176、A140、A111。已查看各件 GLB 回导近景的灶圈、拉链与提手、叉齿间隙、漏勺网及布帘吊挂。[抽样原图](renders/library/audit-20261129/)
 - [本地原视频](references/source-video/original-reference.mp4)的 2,595 帧可读取。按帧复看总览及场景，补记电器与设施、餐厨、收纳布艺三个分组的可见格位与部分映射。原编号和其余模块仍待复核。当前聊天无法连接 Tripo 内置浏览器，本批新增实扣 0。[视频观察](assets/视频资产观察.md)
 
 ## 2026-11-29 · 常见物品首款 A210–A236
