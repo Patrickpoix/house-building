@@ -271,6 +271,18 @@ $assets = 198..209 | ForEach-Object { "A$_" }
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA
 ```
 
+A210–A236 从双肩包阶段接续，依次生成厨房收纳、卫浴日用品、玄关与家政工具、家用设备、收纳护理及备餐清洁资产。对应阶段工程保存在 `stages/S003/`，相机名可在阶段脚本的落位表中查到。`--prefix ''` 会使用入库实景的文件名。
+
+```powershell
+foreach ($step in 'kitchen_storage', 'bathroom_daily', 'entry_utility_items', 'home_essentials', 'storage_and_care', 'preparation_and_maintenance') {
+    & $blender -b -t 8 --factory-startup --python-exit-code 1 --python "scripts/build_s003_$step.py" -- --build-only
+    if ($LASTEXITCODE -ne 0) { throw "生成 $step 失败" }
+}
+$assets = 210..236 | ForEach-Object { "A$_" }
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend $assets
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1200 --samples 36 kitchen-balloon-whisk kitchen-box-grater utility-trigger-spray bathroom-plunger living-television
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

@@ -2,7 +2,7 @@
 
 复杂资产采用 Images 2.6 → H3.5 Standard + 2K PBR → Blender；[生产流程](tripo/PRODUCTION_WORKFLOW.md)。
 
-约100㎡原创超写实住宅工程。最终目标是完成建筑、家具家电、软装、真实PBR、房间布景及整屋渲染，不把白模或试验资产当作交付。现行执行规范见 [AGENTS.md](AGENTS.md)，进度与约束见 [HANDOFF.md](HANDOFF.md)，验收见 [goal.md](goal.md)。
+约 100㎡ 原创住宅与可复用 PBR 资产库。当前按常见物品类别各制作一款，交付真实米制尺寸的独立 BLEND 和 GLB，并在住宅实景中验收。类别齐备后再扩充变体并完成整屋交付。见 [正式资产索引](assets/README.md)、[执行规范](AGENTS.md)、[生产交接](HANDOFF.md)及[验收目标](goal.md)。
 
 ## Blender：5.2.3 LTS（本地及云端版本基准）
 

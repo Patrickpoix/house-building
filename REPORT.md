@@ -1,5 +1,13 @@
 # 进度与验收报告
 
+## 2026-11-29 · 常见物品首款 A210–A236
+
+- 餐厨、卫浴、玄关、家政、起居补齐 27 款，按用途逐类入库。Blender 5.2.3 在干净场景逐个追加 BLEND 并回导 GLB，核对模型、UV、材质、嵌入贴图、轴心和本地米制包围尺寸。尺寸、用途及放置位置见[资产索引](assets/README.md)。
+- 已查看[厨房剪](renders/S003/kitchen-scissors.png)、[玻璃保鲜盒](renders/S003/kitchen-food-container.png)、[淋浴搁架](renders/S003/bathroom-shower-rack.png)、[折叠伞](renders/S003/entry-folded-umbrella.png)及[隔热手套](renders/S003/kitchen-oven-mitt.png)的房间近景，并用各自 GLB 复查关键结构。伞为闭合摆放，四向参考用于伞布折片和束带。隔热手套的拇指凹口由裁片几何控制。
+- [浇水壶](renders/S003/dining-watering-can.png)壶嘴与主体内腔贯通。[插排](renders/S003/living-power-strip.png)增加独立三脚插头与约 1.2 m 收拢电源线。[手电](renders/S003/entry-flashlight.png)用中空压圈、透明护片和独立反光杯复查正面；[回导图](renders/library/A224-inspection.png)可见灯头结构。设备采用静态装配状态。
+- 已查看[踏凳](renders/S003/bedroom-step-stool.png)、[充电器](renders/S003/entry-usb-charger.png)、[粘毛器](renders/S003/utility-lint-roller.png)等收纳护理实景。打蛋器从灶台位置移至北备料台，擦丝器避开油瓶，清洁喷瓶从狭窄柜格移到家政台面。[备料台](renders/S003/kitchen-balloon-whisk.png)、[擦丝器](renders/S003/kitchen-box-grater.png)、[家政台面](renders/S003/utility-trigger-spray.png)、[皮搋](renders/S003/bathroom-plunger.png)和[电视](renders/S003/living-television.png)实图用于确认落位。[电视背侧回导](renders/library/A236-rear.png)补查导轨和接口。
+- 复看原视频 00:41–00:48 的模块分区、01:04 的局部照明和 01:22 的台面物件关系。以独立材质和包围尺寸组织首款，在实际房间分别复核接触和暗部。借鉴 Tripo 案例的独立物件尺度清单和分层装配。GLB 材质按 Blender 官方 glTF 流程与回导核对。[Tripo 室内建模案例](https://developers.tripo3d.com/en/cookbook/codex-blender-interior-scene) · [Blender glTF 手册](https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html)
+
 ## 2026-11-29 · 家用设备、日用配件与备餐工具
 
 - [无绳吸尘器](renders/S003/utility-stick-vacuum.png)的滚轮落在 Z = 0.002 m 地板，充电座贴家政门外墙。晾衣架与卫浴排风口安装在 Z = 3.000 m 吊顶，晾杆最低 Z = 2.105 m。已查看 [晾衣架](renders/S003/utility-drying-rack.png)、[排风口](renders/S003/bathroom-exhaust-grille.png)及 [门铃](renders/S003/entry-doorbell.png)的安装实景。

@@ -49,6 +49,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("views", nargs="*", default=DEFAULT_VIEWS)
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "renders/S003")
+    parser.add_argument("--prefix", default="review-", help="输出图像文件名的前缀")
     parser.add_argument("--device", choices=("CPU", "CUDA"), default="CPU")
     parser.add_argument("--width", type=int, default=1600)
     parser.add_argument("--samples", type=int, default=48)
@@ -67,12 +68,12 @@ def main():
             continue
         scene.camera = scene.objects[view]
         scene.render.resolution_x, scene.render.resolution_y = args.width, round(args.width * 0.72)
-        scene.render.filepath = str(output / f"review-{view}.png")
+        scene.render.filepath = str(output / f"{args.prefix}{view}.png")
         bpy.ops.render.render(write_still=True)
     if "house-plan" in args.views:
         scene.camera = plan_view(scene)
         scene.render.resolution_x = scene.render.resolution_y = args.width
-        scene.render.filepath = str(output / "review-house-plan.png")
+        scene.render.filepath = str(output / f"{args.prefix}house-plan.png")
         bpy.ops.render.render(write_still=True)
 
 
