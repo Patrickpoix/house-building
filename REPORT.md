@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-29 · 常见物品首款 A237–A249
+
+- 补齐翻盖洗发瓶、随身梳、指甲剪、削皮器、开罐器、落地扇、分体空调内机、储水热水器、落地灯、除湿机、体重秤、磨刀器和接水伞架。当前 [正式索引](assets/README.md) 有 160 条。13 件均有同名 BLEND 集合和 GLB，根工程引用为相对路径。Blender 5.2.3 在干净场景追加及回导，验证 UV、材质、贴图自包含与本地原点，包围盒最大差 0.001 毫米。指甲剪、削皮器、开罐器及磨刀器使用自制拉丝钢 2K，落地灯罩用织物 2K，其余均匀材质用明确的 PBR 常数。
+- 实景复核了[梳洗台](renders/S003/bathroom-nail-clipper.png)、[淋浴架](renders/S003/bathroom-shampoo-bottle.png)、[主卧风扇](renders/S003/bedroom-pedestal-fan.png)、[空调](renders/S003/bedroom-wall-ac.png)、[热水器](renders/S003/bathroom-water-heater.png)、[落地灯](renders/S003/living-floor-lamp.png)、[体重秤](renders/S003/bathroom-personal-scale.png)与[玄关伞架](renders/S003/entry-umbrella-stand.png)。[除湿机](renders/S003/utility-dehumidifier.png)移至家政高柜北侧，与地布和高柜的包围盒间距分别为 45、25 毫米。[磨刀器](renders/S003/kitchen-knife-sharpener.png)移离隔热手套，两者包围盒间距 69.9 毫米，底面与备餐台标高均为 940 毫米。
+- 从当前正式索引按 ID 排序，以 Python `random.Random(20261129).sample(ids, 5)` 抽取 A105、A209、A176、A140、A111。已查看各件 GLB 回导近景的灶圈、拉链与提手、叉齿间隙、漏勺网及布帘吊挂。[抽样原图](renders/library/audit-20261129/)
+- [本地原视频](references/source-video/original-reference.mp4)的 2,595 帧可读取。按帧复看总览及场景，补记电器与设施、餐厨、收纳布艺三个分组的可见格位与部分映射。原编号和其余模块仍待复核。当前聊天无法连接 Tripo 内置浏览器，本批新增实扣 0。[视频观察](assets/视频资产观察.md)
+
 ## 2026-11-29 · 常见物品首款 A210–A236
 
 - 餐厨、卫浴、玄关、家政、起居补齐 27 款，按用途逐类入库。Blender 5.2.3 在干净场景逐个追加 BLEND 并回导 GLB，核对模型、UV、材质、嵌入贴图、轴心和本地米制包围尺寸。尺寸、用途及放置位置见[资产索引](assets/README.md)。

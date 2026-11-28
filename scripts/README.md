@@ -283,6 +283,18 @@ $assets = 210..236 | ForEach-Object { "A$_" }
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1200 --samples 36 kitchen-balloon-whisk kitchen-box-grater utility-trigger-spray bathroom-plunger living-television
 ```
 
+A237–A249 从备餐与清洁阶段接续，制作梳洗、便捷备料、送风与温控、称重、磨刀及玄关收伞的首款。阶段输出分别在 `stages/S003/grooming-and-ventilation/`、`stages/S003/household-climate/` 和 `stages/S003/small-daily-fixtures/`。
+
+```powershell
+foreach ($step in 'grooming_and_ventilation', 'household_climate', 'small_daily_fixtures') {
+    & $blender -b -t 8 --factory-startup --python-exit-code 1 --python "scripts/build_s003_$step.py" -- --build-only
+    if ($LASTEXITCODE -ne 0) { throw "生成 $step 失败" }
+}
+$assets = 237..249 | ForEach-Object { "A$_" }
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend $assets
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1200 --samples 36 bathroom-personal-scale kitchen-knife-sharpener entry-umbrella-stand
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

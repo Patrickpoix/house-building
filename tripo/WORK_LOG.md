@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-29 · A237–A249 梳洗、家电和日用器具
+
+- 13 件按结构和真实接触位置直接使用 Blender 分件，追加与 GLB 回导及实景记录见 [验收报告](../REPORT.md)。当前聊天的内置浏览器连接不可用，Tripo A104 原候选、实时余额和到期仍待复核。本批新增实扣 0。
+
 ## 2026-11-29 · 日用品首款与 PBR 入库
 
 - A216 用 [Codex 内置四向参考](../references/A216/)约束闭伞轮廓，按独立结构在 Blender 制作。其余规则件用 Blender 建模，依据几何结构选用自制 2K 或常量 PBR。回导和房间复核见[验收报告](../REPORT.md)。
