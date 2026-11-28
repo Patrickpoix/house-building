@@ -319,6 +319,14 @@ A255–A256 在 `laundry-and-desk` 基础上制作圆珠笔和长柄簸箕。
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1350 --samples 32 dining-window-ballpoint utility-long-handled-dustpan
 ```
 
+A257 从 `writing-and-floor-care` 接续，制作合盖并收拢拉杆的硬壳登机箱。
+
+```powershell
+& $blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/build_s003_travel_storage.py
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house stages/S003/travel-storage/house.blend A257
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1350 --samples 32 bedroom-carry-on
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：
