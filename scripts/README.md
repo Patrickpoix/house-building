@@ -311,6 +311,14 @@ A253–A254 在 `pantry-and-window-desk` 基础上制作扭簧晾衣夹及无线
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1250 --samples 32 utility-clothespin dining-window-mouse
 ```
 
+A255–A256 在 `laundry-and-desk` 基础上制作圆珠笔和长柄簸箕。
+
+```powershell
+& $blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/build_s003_writing_and_floor_care.py
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house stages/S003/writing-and-floor-care/house.blend A255 A256
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1350 --samples 32 dining-window-ballpoint utility-long-handled-dustpan
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：
