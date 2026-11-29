@@ -414,6 +414,18 @@ $project = 'stages/S003/household-tools/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A286/A286.glb renders/library/A286-tip.png --preserve-materials --view front --focus 0.099 0 0.003 --ortho-scale 0.035
 ```
 
+A288–A289 依次从 `household-tools` 接续。眼罩平放于床头柜开放层，挂历钉在玄关侧墙。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_sleep_mask.py
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_wall_calendar.py
+$project = 'stages/S003/entry-wall-calendar/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A288 A289
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 0.22 0.51 1.08 1.60 bedroom-ink-sleep-mask
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 42 --focus-zone 6.85 1.46 8.75 3.80 entry-wall-calendar
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A289/A289.glb renders/library/A289-binding.png --preserve-materials --view front --focus 0 -0.009 0.308 --ortho-scale 0.088
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

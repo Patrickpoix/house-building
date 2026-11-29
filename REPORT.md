@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-29 · 主卧眼罩与玄关挂历 A288–A289
+
+- A288 根据四视参考制作双层夹棉罩片、连续滚边和右侧回穿调节结构。GLB 的粗糙度与法线随资产打包。层板实测标高 0.1500 m，罩片最低点同高，弹力带离层板至少 0.60 mm，带体未穿入层板。[主卧实景](renders/S003/bedroom-ink-sleep-mask.png) · [回导正面](renders/library/A288-top.png) · [回导里衬](renders/library/A288-bottom.png)
+- A289 的首页按 2027 年 1 月的真实星期排版，后 11 张保留纸页几何。19 个钢丝环穿过纸孔，缩短背卡后，逐环对 12 张纸和背卡检查，未检出网格表面相交。挂钉与挂耳接触，钉尾贴合玄关墙的 x=7.060 m 面。[玄关实景](renders/S003/entry-wall-calendar.png) · [GLB 装订近景](renders/library/A289-binding.png)
+- A104 的 Tripo 候选已取回，GLB 内嵌三张 2048 × 2048 贴图，回导确认可见壶腔与握孔。住宅采用既有 Blender 正式款。[原件与回导结论](tripo/outputs/A104/QUALITY_REVIEW.md)
+- 对照原视频第 1320、1440、2280 帧，将总览中的双提带挂袋和颈带围裙映射到 A030、A031。已对应 52 格，91 格待复核。本批新增 Tripo 实扣 0。[逐格观察](assets/视频资产观察.md)
+
 ## 2026-11-29 · 家政测量、紧固及门挡首款 A285–A287
 
 - 卷尺、PH2 十字螺丝批及楔形橡胶门挡各有独立 BLEND 与 GLB。均匀表面采用 PBR 常数，卷尺公制刻度按尺钩零位的距离制作，螺丝批端头有四条收窄沟槽。卷尺以短伸状态交付。[资产索引](assets/README.md) · [构建脚本](scripts/build_s003_household_tools.py) · [卷尺刻度](renders/library/A285-markings.png) · [螺丝批端头](renders/library/A286-tip.png) · [门挡回导](renders/library/A287-profile.png)

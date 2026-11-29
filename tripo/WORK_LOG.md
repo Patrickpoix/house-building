@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-29 · A288–A289 入库与 A104 归档
+
+- A288 按 Codex 内置生成四视参考在 Blender 制作，A289 按墙挂线圈和实际纸张结构直接建模。A104 从原任务重取 2K GLB 后归档。新增实扣 0，总余额 4,300，其中 100 积分标注 2026-12-06 到期。[资产与实景验收](../REPORT.md) · [A104 原件](outputs/A104/QUALITY_REVIEW.md)
+
 ## 2026-11-29 · A285–A287 家政维护工具
 
 - 三米卷尺、PH2 十字螺丝批和橡胶门挡以 Blender 按真实尺寸分件，检查 GLB 回导和家政装配，新增 Tripo 实扣 0。[验收报告](../REPORT.md)
