@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_a019_study import rounded_box
+from build_s001_openings import GLAZING_ROUGHNESS
 from build_s001_whitebox import HEIGHT, WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
@@ -262,7 +263,9 @@ def main():
     parser.add_argument("--plant-source", type=Path)
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
-    parser.add_argument("--repair-gable", action="store_true", help="修复已建工程中的共面山墙，另存工程")
+    repair = parser.add_mutually_exclusive_group()
+    repair.add_argument("--repair-gable", action="store_true", help="修复已建工程中的共面山墙，另存工程")
+    repair.add_argument("--clear-glazing", action="store_true", help="恢复已建住宅普通窗玻璃的清晰透射")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -270,11 +273,15 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    if args.repair_gable:
-        gable = scene.objects.get(GABLE_MESH)
-        if not gable or gable.type != "MESH":
-            raise RuntimeError(f"输入工程缺少 {GABLE_MESH}")
-        separate_gable_inner_faces(gable)
+    if args.repair_gable or args.clear_glazing:
+        if args.repair_gable:
+            gable = scene.objects.get(GABLE_MESH)
+            if not gable or gable.type != "MESH":
+                raise RuntimeError(f"输入工程缺少 {GABLE_MESH}")
+            separate_gable_inner_faces(gable)
+        else:
+            glass = bpy.data.materials["opening_glass"].node_tree.nodes["Principled BSDF"]
+            glass.inputs["Roughness"].default_value = GLAZING_ROUGHNESS
         output.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
         return

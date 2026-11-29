@@ -80,7 +80,7 @@ def hinged_door(width, height):
 
     anchor = bpy.data.objects.new("内门开启_门扇铰轴", None)
     bpy.context.scene.collection.objects.link(anchor)
-    axis_x, axis_y = -outer + jamb + reveal, -0.027
+    axis_x, axis_y = -outer + jamb + reveal, -0.032
     anchor.location = (axis_x, axis_y, 0)
     leaf_w = 2 * (outer - jamb - reveal)
     leaf_h = height - jamb - edge - 0.012

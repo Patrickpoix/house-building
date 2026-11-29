@@ -6,7 +6,7 @@
 
 | ID 与用途 | 状态 | 本地尺寸（m） | 参考、来源与使用位置 |
 |---|---|---|---|
-| [living-bookshelf](living-bookshelf/) 白橡书架 | 已正式验收 | 0.330 × 1.150 × 2.100 | [结构研究](../stages/S003/bookshelf-geometry/)的分板、底座和托销，使用 [Poly Haven 白橡木皮 2K](materials/white_oak_veneer/README.md)。起居西北角。 |
+| [living-bookshelf](living-bookshelf/) 白橡书架 | 升级通过 | 0.330 × 1.150 × 2.100 | 起居西北角。保留分板和层板标高，增加实木承重前缘、可调承托、沉孔横梁及尼龙垫，背板采用匹配白橡色相的大幅木皮。[独立对照](../renders/library/living-bookshelf-comparison.jpg) · [层板承托](../renders/library/living-bookshelf-support.png) · [起居实景](../renders/S003/living-bookshelf-fitted.png) |
 | [living-side-table](living-side-table/) 木边几 | 已正式验收 | 0.480 × 0.480 × 0.540 | [九件木结构研究](../stages/S003/side-table-study/)与白橡木皮 2K。沙发和书架之间支撑台灯。 |
 | [living-table-lamp](living-table-lamp/) 布罩陶瓷台灯 | 升级通过 | 0.301 × 0.301 × 0.520 | 起居沙发边几。保留纵棱陶瓷灯身，重作两端开口亚麻罩、内衬、承托骨架和灯座。[独立对照](../renders/library/living-table-lamp-comparison.jpg) · [装配俯视](../renders/library/living-table-lamp-top.png) · [住宅开灯](../renders/S003/living-table-lamp-lit.png) |
 | [reading-chair](reading-chair/) 阅读椅 | 升级通过 | 0.751 × 0.752 × 0.781 | 起居北窗前。延续原先外形和轴心，分件重作弯木承架、背板、交错织带及可拆软垫。[厂商构造参考](../references/reading-chair/说明.md) · [独立对照](../renders/library/reading-chair-comparison.jpg) · [起居实景](../renders/S003/living-reading-chair.png) |

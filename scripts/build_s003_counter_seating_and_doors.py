@@ -16,8 +16,8 @@ from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_props import rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material
-from build_s003_reusable_openings import parent_parts, rectangle, selected_opening, wood_board
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
+from build_s003_reusable_openings import DOOR, hinged_door, parent_parts, rectangle, selected_opening, wood_board
 
 STOOL, TABLE, ENTRY, WET = "A182", "A183", "A184", "A185"
 TABLE_POS = (5.94, 9.565, 0.002)
@@ -136,15 +136,15 @@ def lever_set(prefix, x, center_y, half_thickness, z, material):
     return parts
 
 
-def door_frame(prefix, width, height, depth, bottom, finish, seal):
+def door_frame(prefix, width, height, depth, bottom, finish, seal, stop_y=0.011, stop_depth=0.015):
     fit = width - 0.008
     frame = rectangle(prefix + "_三维主框", (0, 0, height / 2), fit, height - 0.009, depth, 0.033, finish)
     bottom_rail = frame[-2]
     bottom_rail.scale.z = bottom / 0.033
     bottom_rail.location.z = bottom / 2
     stop_w, stop_h = fit - 0.058, height - 0.033 - bottom
-    stops = rectangle(prefix + "_连续弹性止口", (0, 0.011, bottom + stop_h / 2),
-                      stop_w, stop_h, 0.015, 0.009, seal)
+    stops = rectangle(prefix + "_连续弹性止口", (0, stop_y, bottom + stop_h / 2),
+                      stop_w, stop_h, stop_depth, 0.009, seal)
     stops[-2].location.z += 0.002
     return [*frame, *stops]
 
@@ -154,10 +154,11 @@ def entrance_door(width, height):
     coating = room_material("入户门_灰绿喷涂框及实心背板", (0.12, 0.178, 0.155), 0.37, 0.15)
     gasket = room_material("入户门_碳灰EPDM止风密封", (0.036, 0.039, 0.036), 0.82)
     metal = room_material("入户门_深暖灰不锈锁具", (0.227, 0.191, 0.139), 0.33, 0.72)
-    parts = door_frame("入户门", width, height, 0.183, 0.014, coating, gasket)
+    parts = door_frame("入户门", width, height, 0.183, 0.014, coating, gasket, stop_y=-0.0335, stop_depth=0.009)
     core_w, core_h, center_z = width - 0.083, height - 0.063, (height - 0.063) / 2 + 0.018
     left = -core_w / 2
-    pivot = hinge("入户门_内开铰轴", (left - 0.003, 0.045, 0))
+    axis_y = 0.052
+    pivot = hinge("入户门_内开铰轴", (left - 0.003, axis_y, 0))
     moving = [rounded_box("入户门_保温压合门扇", (0, 0.014, center_z),
                           (core_w, 0.051, core_h), 0.003, coating)]
     # 户外侧窄槽由独立板件保留，能看见门扇侧缘和板缝深度。
@@ -175,8 +176,9 @@ def entrance_door(width, height):
         lock.rotation_euler.x = pi / 2
         moving.append(lock)
     for z in (0.28, 1.09, 1.90):
-        parts.append(cylinder("入户门_室内三点重载铰管", (left - 0.003, 0.045, z), 0.009, 0.091, metal, vertices=32))
-        moving.append(rounded_box("入户门_铰链门扇页", (left + 0.023, 0.040, z), (0.043, 0.006, 0.072), 0.0018, metal))
+        parts.append(cylinder("入户门_室内三点重载铰管", (left - 0.003, axis_y, z), 0.009, 0.091, metal, vertices=32))
+        moving.append(rounded_box("入户门_铰链门扇页", (left + 0.023, 0.0425, z),
+                                   (0.043, 0.011, 0.072), 0.0018, metal))
     moving.append(rounded_box("入户门_锁舌边板", (core_w / 2, 0.009, 1.03), (0.003, 0.035, 0.214), 0.001, metal))
     return [*parts, parent_parts(pivot, moving), *moving]
 
@@ -229,7 +231,23 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "table-and-cleaning/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "counter-seating-and-doors/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--door-candidates", type=Path, help="独立输出卧室门与入户门候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.door_candidates:
+        output = args.door_candidates.resolve()
+        if output == LIBRARY:
+            parser.error("请在正式资产库之外输出候选")
+        for asset, builder, wall, opening in (
+            (DOOR, hinged_door, "bedroom_north", 0),
+            (ENTRY, entrance_door, "south", 2),
+        ):
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            _, width, height = selected_opening(wall, opening)
+            parts = builder(width, height)
+            bpy.context.view_layer.update()
+            collection = own_collection(asset, parts, (0, 0, 0))
+            write_asset_package(collection, output / asset)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

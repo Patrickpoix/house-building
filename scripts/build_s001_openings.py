@@ -12,6 +12,8 @@ OUTPUT = ROOT / "stages" / "S001"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s001_whitebox import WALLS, box, material, aim
 
+GLAZING_ROUGHNESS = 0.015
+
 
 def place(name, axis, fixed, along, depth, z, width, thickness, height, mat):
     center = (along, fixed + depth, z) if axis == "x" else (fixed + depth, along, z)
@@ -39,7 +41,7 @@ def main():
     panel = material("opening_door_panel", (0.60, 0.49, 0.34), 0.50)
     metal = material("opening_hardware", (0.17, 0.16, 0.13), 0.28)
     metal.node_tree.nodes.get("Principled BSDF").inputs["Metallic"].default_value = 0.85
-    glass = material("opening_glass", (0.77, 0.86, 0.83), 0.08)
+    glass = material("opening_glass", (0.77, 0.86, 0.83), GLAZING_ROUGHNESS)
     shader = glass.node_tree.nodes.get("Principled BSDF")
     shader.inputs["Transmission Weight"].default_value = 0.95
     doors = 0

@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-29 · 白橡书架、窗玻璃及四门扫掠
+
+- 白橡书架沿用 330 × 1150 × 2100 mm 外形、原轴心与七块板的标高。借鉴市售书架的可调层板及防倾固定。四个活动层各有四组承托翼和插销，沿实际盲孔调位。五块中段层板新增 28 mm 高实木前缘，中层、顶板和底板固定。8 mm 背板使用大幅橡木扫描，经降反差和白橡色相匹配，保留独立的粗糙度和法线。[IKEA BILLY 实物与安装说明](https://www.ikea.com/gb/en/p/billy-bookcase-oak-effect-10508932/) · [前侧对照](renders/library/living-bookshelf-comparison.jpg) · [背面](renders/library/living-bookshelf-rear.png) · [承托特写](renders/library/living-bookshelf-support.png)
+- Blender 5.2.3 追加 BLEND 与回导 GLB 各有 54 件网格，包围一致，六张内嵌 2K 贴图。住宅内书架与原书籍、手记、路由器和音箱随地板标高上移 2 mm，四个墙侧固定点实测间距 20 mm，用对应垫块和独立螺钉跨越。装配为数字模型，固定件承载未验证。累计 6 款通过商品级复核，本批 Tripo 实扣 0。[起居实景](renders/S003/living-bookshelf-fitted.png)
+- 固定起居相机、光照和构图，仅将原普通清玻璃粗糙度从 0.08 降至 0.015，树枝和叶片轮廓清晰。两种植物布局分别暴露了格栅遮挡、外部机位遮住宅和远景地平线问题，均留在试验阶段。远景地形及外墙日光仍待复核。[同机位玻璃对照](renders/S003/living-glazing-comparison.jpg)
+- 扫掠脚本原先漏掉了正式链接门。修正后在 A174 卧室门、A184 入户门检出 17 对相交网格，累积 153 个角度记录。将卧室铰轴向开启侧外移 5 mm，将入户铰轴外移 7 mm，入户止口移到闭合门扇外侧。在根工程重跑，四扇门在 0°–90° 每 5° 采样时，与墙体、门框和五件指定资产的网格表面未检出相交。两款已重开并回导，商品级视觉状态仍待复核。连续扫掠、全部家具与完整行走路线待终验。
+
 ## 2026-11-29 · 布罩陶瓷台灯
 
 - 延续原高 520 mm 和纵棱陶瓷底座，保留原 2K 颜色及法线，改用半哑光釉面。原网格的灯罩上下封死，新版采用开口亚麻罩、内衬、包边、三组支撑杆、E27 灯座、乳白灯泡和出线护套。以 Chesil 的近似台灯高度、陶瓷与亚麻搭配及 E27 灯座规格作为实物参照。[厂商产品页](https://www.laura-james.co.uk/products/chesil-51cm-table-lamp-off-white-with-alabaster-white-linen-shade) · [回导前后对照](renders/library/living-table-lamp-comparison.jpg) · [罩内和支撑俯视](renders/library/living-table-lamp-top.png)

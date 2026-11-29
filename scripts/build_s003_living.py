@@ -49,13 +49,11 @@ def own_collection(asset, objects, origin, angle=0):
     return collection
 
 
-def publish_asset(asset, objects, origin, angle=0, placement=None):
-    if not objects:
-        raise RuntimeError(f"{asset} 缺少来源对象")
-    folder = LIBRARY / asset
+def write_asset_package(collection, folder):
+    asset = collection.name
     folder.mkdir(parents=True, exist_ok=True)
-    collection = own_collection(asset, objects, origin, angle)
     collection.asset_mark()
+    objects = list(collection.all_objects)
     bpy.ops.file.pack_all()
     blend_path = folder / f"{asset}.blend"
     bpy.data.libraries.write(str(blend_path), {collection}, fake_user=True, compress=True)
@@ -68,6 +66,14 @@ def publish_asset(asset, objects, origin, angle=0, placement=None):
         filepath=str(folder / f"{asset}.glb"), export_format="GLB",
         use_selection=True, export_apply=True,
     )
+    return blend_path
+
+
+def publish_asset(asset, objects, origin, angle=0, placement=None):
+    if not objects:
+        raise RuntimeError(f"{asset} 缺少来源对象")
+    collection = own_collection(asset, objects, origin, angle)
+    blend_path = write_asset_package(collection, LIBRARY / asset)
     for obj in objects:
         bpy.data.objects.remove(obj, do_unlink=True)
     bpy.data.collections.remove(collection)

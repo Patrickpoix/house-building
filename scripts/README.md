@@ -18,12 +18,22 @@ $reviewDir = Join-Path $env:TEMP 'house-living-realism'
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_reading_chair.py -- --seat-in-house house.blend "$reviewDir/house-chair-fit.blend"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_table_lamp.py -- --output "$reviewDir/living-table-lamp"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_table_lamp.py -- --fit-light-in-house house.blend "$reviewDir/house-lamp-fit.blend"
-& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend living-sofa living-rug living-coffee-table reading-chair living-table-lamp
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend living-sofa living-rug living-coffee-table reading-chair living-table-lamp living-bookshelf A174 A184
 & $blender -b house.blend --factory-startup --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --width 1560 --samples 52 living
 & $blender -b house.blend --factory-startup --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --width 1320 --samples 42 living-table-lamp-review
 ```
 
 台灯隔离开灯图沿用 `living-table-lamp-review`，待渲染副本中将世界 `Background` 强度设为 0.018，并只打开 `台灯_2700K`。正式工程保留原日光与其他灯具设置。
+
+书架升级取 `30a31e5` 的未加工书架和住宅作为源。候选住宅应在工程根目录暂存，以保留各链接库的相对路径。门窗脚本可独立输出 A174、A184，不依赖历史房间阶段。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_bookshelf.py -- --source "$reviewDir/previous/living-bookshelf.blend" --output "$reviewDir/living-bookshelf"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_garden.py -- --source house.blend --output house-window-candidate.blend --clear-glazing
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_bookshelf.py -- --fit-house house-window-candidate.blend house-bookshelf-candidate.blend
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_counter_seating_and_doors.py -- --door-candidates "$reviewDir/doors"
+& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/check_s001_door_sweep.py -- --assets A116 A117 A118 A119 entry-bench
+```
 
 已建住宅可单独修复山墙内面与西、东外墙的共面交叠，另存候选并重新打开检查相对资产链接。
 
