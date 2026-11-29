@@ -370,6 +370,18 @@ $project = 'stages/S003/measuring-and-fastening/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A271/A271.glb renders/library/A271-lifted.png --preserve-materials --translate-z '榨汁器_滤盘总成' 0.033
 ```
 
+A272–A276 从 `measuring-and-fastening` 接续，先制作咖啡器具、洗衣网袋与充电线，再从 `brewing-and-care` 制作工作照明和便签。住宅的工作灯另有矩形光源，独立模型的扩散罩保留 PBR 发光参数。
+
+```powershell
+foreach ($build in 'brewing_and_care', 'task_light_and_notes') {
+    & $blender -b -t 4 --factory-startup --python-exit-code 1 --python "scripts/build_s003_$build.py"
+    if ($LASTEXITCODE -ne 0) { throw "生成 $build 失败" }
+}
+$project = 'stages/S003/task-light-and-notes/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A272 A273 A274 A275 A276
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 38 --focus-zone 5.35 8.55 9.82 9.82 kitchen-shelf-task-light dining-window-memo-pad
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

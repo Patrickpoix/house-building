@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-11-29 · 冲煮、洗护和工作台 A272–A276
+
+- 新入库一款 350 mL 法压壶、拉链洗衣网袋、一米双头 USB-C 编织线、600 mm 层板工作灯及可揭式便签本。Blender 5.2.3 从[根工程](house.blend)验证相对链接，独立追加 BLEND 和回导 GLB 各五件，均有 UV、PBR 材质和自包含资源。包围边界差均小于 0.001 mm。[资产索引](assets/README.md)
+- 查看了法压壶的玻璃杯、可提盖和滤网，网袋双层交织、压边与拉链，编织线的独立插头与 1.0001 m 线芯路径，层板灯的扩散罩及后出线，便签的胶边和独立翘角。实景抽点验证法压壶接触 0.947 m 托盘底，网袋接触 0.9375 m 家政台，线接触 0.494 m 床头柜，便签接触 0.906 m 窗桌。工作灯安装面与层板底部同为 2.062 m。[法压壶回导](renders/library/A272-lifted.png) · [洗衣网袋](renders/S003/utility-washing-mesh.png) · [床头充电线](renders/S003/bedroom-braided-cable.png) · [层板灯投光](renders/S003/kitchen-shelf-task-light.png) · [便签回导](renders/library/A276-peel.png)
+- 从原视频 74.33 和 79.63 秒取层板贴底照明、桌面方纸作结构及用途参考，其他三件依真实产品的使用结构设定尺度。新增 Tripo 实扣 0。[视频观察](assets/视频资产观察.md)
+
 ## 2026-11-29 · 计量、装订与柑橘备料 A269–A271
 
 - 新增 500 mL 硼硅玻璃量杯、桌面订书机、手动柑橘榨汁器各一款。采用可精确分件的 Blender 工艺。独立 BLEND、GLB、PBR 及结构参考见[正式索引](assets/README.md)；[构建脚本](scripts/build_s003_measuring_and_fastening.py)可重跑。

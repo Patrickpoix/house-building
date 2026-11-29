@@ -90,6 +90,11 @@
       "file": "frame_2100.png"
     },
     {
+      "frame": 2230,
+      "seconds": 74.33333333333333,
+      "file": "frame_2230.png"
+    },
+    {
       "frame": 2280,
       "seconds": 76.0,
       "file": "frame_2280.png"
@@ -98,6 +103,11 @@
       "frame": 2340,
       "seconds": 78.0,
       "file": "frame_2340.png"
+    },
+    {
+      "frame": 2389,
+      "seconds": 79.63333333333334,
+      "file": "frame_2389.png"
     },
     {
       "frame": 2460,
