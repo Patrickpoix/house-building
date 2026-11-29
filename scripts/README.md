@@ -14,7 +14,9 @@ $reviewDir = Join-Path $env:TEMP 'house-living-realism'
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_sofa_upholstery.py -- --output "$reviewDir/living-sofa"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_rug_weave.py -- --output "$reviewDir/living-rug"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_coffee_table.py -- --output "$reviewDir/living-coffee-table"
-& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend living-sofa living-rug living-coffee-table
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_reading_chair.py -- --output "$reviewDir/reading-chair"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_reading_chair.py -- --seat-in-house house.blend "$reviewDir/house-chair-fit.blend"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend living-sofa living-rug living-coffee-table reading-chair
 & $blender -b house.blend --factory-startup --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --width 1560 --samples 52 living
 ```
 

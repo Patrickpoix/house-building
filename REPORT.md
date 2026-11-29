@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-29 · 起居阅读椅
+
+- 保留连续扶手、四脚原轴心与暖灰软垫布局，参考 CH290 背部横板承托构造。原资产的木布表面合在单一网格，椅底也连成整面。新版分出弯木扶手和后柱、四根背板、10 条相间穿织的承托带、四只尼龙脚垫及独立座背裁片和滚边。木纹随弯木方向展开，织面复用实拍 2K 数据贴图。[实物构造](references/reading-chair/说明.md) · [独立前后对照](renders/library/reading-chair-comparison.jpg) · [回导背面](renders/library/reading-chair-rear.png) · [座底](renders/library/reading-chair-bottom.png) · [织面与滚边](renders/library/reading-chair-weave.png)
+- Blender 5.2.3 追加和回导均有 30 件网格，尺寸约 751 × 752 × 781 mm，坐高 416 mm。横板嵌入两侧背柱，中心承托面与靠垫约有 0.9 mm 接触压量，织带最高点和座垫底均为本地 246 mm。原平面位置保留，安装高度由 0 调整为木地板面的 2 mm。重开[根工程](house.blend)核对相对引用和起居同机位。现累计 4 款通过本阶段复核，Tripo 实扣 0。[起居实景](renders/S003/living-reading-chair.png)
+
 ## 2026-11-29 · 三足茶几与起居墙顶交界
 
 - 参考 HAY Bella 的矮桌比例和斜边，以及 Artek 90D 的独立实木封边构造。原创款保留 Ø732 × 393.5 mm、原轴心和桌面高度。重做双面白橡木皮台芯、环向实木包边、三个 17 mm 入深的盲榫、外展车削木腿和软木脚垫。[HAY 官方规格](https://www.hay.com/hay/furniture/tables/coffee-table/bella-coffee-o60-x-h39-oiled-solid-oak-solid-tabletop-and-veneer-legs) · [Artek 构造](https://www.artek.fi/en/products/table-90d) · [独立前后对照](renders/library/living-coffee-table-comparison.jpg) · [独立 GLB](renders/library/living-coffee-table.png) · [底面](renders/library/living-coffee-table-bottom.png)

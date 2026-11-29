@@ -23,9 +23,8 @@ STRAIGHTS = 18
 DECK_HEIGHT = 0.327
 
 
-def upholstery(output):
-    color = (0.153, 0.177, 0.112)
-    fabric = room_material("橄榄灰双股织面", color, 0.65)
+def woven_upholstery(output, name, color, thread_color):
+    fabric = room_material(name + "双股织面", color, 0.65)
     nodes, links = fabric.node_tree.nodes, fabric.node_tree.links
     shader = nodes["Principled BSDF"]
     shader.inputs["Sheen Weight"].default_value = 0.17
@@ -41,10 +40,10 @@ def upholstery(output):
     yarn = np.clip((luminance / np.median(luminance) - 1) * 0.92 + 1, 0.77, 1.23)
     pixels[:, :3] = yarn[:, None] * color
     pixels[:, 3] = 1.0
-    image = bpy.data.images.new("Terlenka_橄榄灰_2K", width, height, alpha=False, float_buffer=True)
+    image = bpy.data.images.new(f"Terlenka_{name}_2K", width, height, alpha=False, float_buffer=True)
     image.pixels.foreach_set(pixels.ravel())
     image.file_format = "PNG"
-    image.filepath_raw = str(output / "olive-weave-basecolor.png")
+    image.filepath_raw = str(output / "woven-basecolor.png")
     image.save()
     base = bpy.data.images.load(image.filepath_raw)
     bpy.data.images.remove(image)
@@ -63,7 +62,7 @@ def upholstery(output):
             links.new(socket, normal.inputs["Color"])
             socket = normal.outputs["Normal"]
         links.new(socket, shader.inputs[socket_name])
-    return fabric, room_material("橄榄灰包边棉线", (0.105, 0.122, 0.077), 0.8)
+    return fabric, room_material(name + "包边棉线", thread_color, 0.8)
 
 
 def outline(width, depth, radius, z):
@@ -205,7 +204,7 @@ def main():
     for obj in list(collection.objects):
         if obj.name.startswith(existing_shapes):
             bpy.data.objects.remove(obj, do_unlink=True)
-    fabric, thread = upholstery(output)
+    fabric, thread = woven_upholstery(output, "橄榄灰", (0.153, 0.177, 0.112), (0.105, 0.122, 0.077))
     for obj in collection.objects:
         if obj.name.startswith(("软包底座", "连续背框")):
             refinish_fixed_cover(obj, fabric)
