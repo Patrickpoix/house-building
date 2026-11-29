@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-29 · A296 织面鼠标垫
+
+- Blender 直接制作织面、底层和车线，复用 Terlenka 实拍 2K 数据贴图，新增实扣 0。[验收](../REPORT.md)
+
 ## 2026-11-29 · A295 硅胶烘焙刷
 
 - Blender 直接制作独立握柄、刷头盲孔和三排刷毛，使用现有白橡木皮 2K，新增实扣 0。[验收](../REPORT.md)

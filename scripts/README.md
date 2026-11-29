@@ -480,6 +480,16 @@ $project = 'stages/S003/kitchen-pastry-brush/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A295/A295.glb renders/library/A295-bottom.png --preserve-materials --view bottom --focus 0 -0.010 0.010 --ortho-scale 0.24
 ```
 
+A296 从 `kitchen-pastry-brush` 接续，定位到 A183 窗桌，并把已装配的 A254 鼠标移到织面。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_mouse_mat.py
+$project = 'stages/S003/dining-mouse-mat/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A254 A296
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 5.48 8.80 6.79 9.86 dining-window-mouse-mat
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A296/A296.glb renders/library/A296-edge.png --preserve-materials --view front --focus 0.087 -0.105 0.002 --ortho-scale 0.077
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

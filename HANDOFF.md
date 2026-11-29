@@ -1,5 +1,11 @@
 # 住宅项目生产交接
 
+## 2026-11-29 · 窗桌鼠标垫 A296
+
+- [根工程](house.blend)接续[窗桌鼠标垫阶段](stages/S003/dining-mouse-mat/house.blend)。A296 已按真实垫面、鼠标和桌面接触验收，A295 已核对 GitHub `main` 的 `7c0cd8c`。[验收](REPORT.md)
+- 原视频逐格已有 65/143 格对应，剩余 78 格待复核。优先复查画面里的独立用途，颜色与姿态变体留待首轮类别齐备。整屋终验仍待完成。
+- [五款资产抽样](renders/library/audit-dining-mouse-mat/)与 A295 阶段的俯视及厨房尺度图已复看。窗外曝光与全屋通行终验仍待复核。抽样种子与当前证据见 [REPORT.md](REPORT.md)。
+
 ## 2026-11-29 · 白橡柄硅胶烘焙刷 A295
 
 - [根工程](house.blend)接续[烘焙刷阶段](stages/S003/kitchen-pastry-brush/house.blend)。烘焙刷以独立类别首款入库，在砧板与隔热手套之间验收。A294 已同步并核对远端 `fc280f9`。[烘焙刷验收](REPORT.md)
