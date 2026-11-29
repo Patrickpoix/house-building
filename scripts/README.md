@@ -469,6 +469,17 @@ $project = 'stages/S003/kitchen-wall-cabinet/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A294/A294.glb renders/library/A294-open.png --preserve-materials --view front --rotate-z '厨用吊柜_柜门垂直转轴' -93 --focus 0 -0.405 0.325 --ortho-scale 1.03
 ```
 
+A295 从 `kitchen-wall-cabinet` 接续，用台面射线命中点确定两处支承标高。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_pastry_brush.py
+$project = 'stages/S003/kitchen-pastry-brush/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A295
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 8.85 8.27 9.92 9.53 kitchen-pastry-brush
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A295/A295.glb renders/library/A295.png --preserve-materials --view rear --focus 0 -0.010 0.010 --ortho-scale 0.23
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A295/A295.glb renders/library/A295-bottom.png --preserve-materials --view bottom --focus 0 -0.010 0.010 --ortho-scale 0.24
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：
