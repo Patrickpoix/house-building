@@ -429,6 +429,16 @@ $project = 'stages/S003/quilt-hot-water-bottle/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A290/A290.glb renders/library/A290-cuff.png --preserve-materials --view rear --focus 0 0.114 0.026 --ortho-scale 0.080
 ```
 
+A291 从 `quilt-hot-water-bottle` 接续，冲孔篮坐在翻面的接滴盖上，整组落在餐桌裸露木面。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_tea_infuser.py
+$project = 'stages/S003/dining-tea-infuser/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A291
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 40 --focus-zone 4.70 5.55 7.92 8.85 dining-tea-infuser
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A291/A291.glb renders/library/A291-perforations.png --preserve-materials --view rear --focus 0 0.005 0.039 --ortho-scale 0.136
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

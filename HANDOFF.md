@@ -1,5 +1,10 @@
 # 住宅项目生产交接
 
+## 2026-11-29 · 餐桌滤茶篮 A291
+
+- [根工程](house.blend)接续[滤茶篮阶段](stages/S003/dining-tea-infuser/house.blend)。餐桌摆放为取出冲泡篮后的接滴状态。模型、可重跑命令和杯内净距分别见[资产索引](assets/README.md)、[脚本索引](scripts/README.md)和[验收报告](REPORT.md)。
+- A290 已同步到 GitHub `main` 的 `2dacf11`。当前继续以原视频场景近景复核总览中的用途，优先补独立功能缺口。整屋俯视图更新到 A290 阶段，终验及窗外曝光仍待解决。内置浏览器能发现 Tripo 标签页，本次附着超时。
+
 ## 2026-11-29 · 眼罩、挂历、热水袋及 A104 原件
 
 - [根工程](house.blend)接续 [主卧热水袋阶段](stages/S003/quilt-hot-water-bottle/house.blend)。A288 主卧遮光眼罩、A289 玄关月历及 A290 针织热水袋均已入库，每类先做一款。[资产索引](assets/README.md) · [验收报告](REPORT.md)

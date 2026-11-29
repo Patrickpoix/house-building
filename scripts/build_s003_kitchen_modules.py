@@ -97,11 +97,8 @@ def wall_shelf():
     return parts
 
 
-def perforated_shell(steel):
-    radius_z = [(0.038, 0.014), (0.057, 0.018), (0.075, 0.025), (0.091, 0.037),
-                (0.103, 0.052), (0.112, 0.070), (0.118, 0.090), (0.120, 0.104)]
+def perforated_shell(steel, radius_z, *, name, sectors, hole_radius, thickness, bevel_width, stagger=0.28):
     vertices, faces, uv_points = [], [], []
-    sectors = 30
     # 每区块的四边中点和四角共用顶点，开孔后整体加厚。
     border = ((0, 0), (0.5, 0), (1, 0), (1, 0.5), (1, 1), (0.5, 1), (0, 1), (0, 0.5))
     edge_vertices = {}
@@ -111,7 +108,7 @@ def perforated_shell(steel):
         a, b = radius_z[row:row + 2]
         k = j - row
         radius, z = a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1])
-        angle = (i + 0.28 * sin(j * pi / 2)) * tau / sectors
+        angle = (i + stagger * sin(j * pi / 2)) * tau / sectors
         vertices.append((radius * cos(angle), radius * sin(angle), z))
         uv_points.append((i / sectors, j / (len(radius_z) - 1)))
         return len(vertices) - 1
@@ -124,15 +121,15 @@ def perforated_shell(steel):
                 if key not in edge_vertices:
                     edge_vertices[key] = vertex(*key)
                 edge.append(edge_vertices[key])
-            hole = [vertex(i + 0.5 + (u - 0.5) * 0.37 / sqrt((u - 0.5) ** 2 + (v - 0.5) ** 2),
-                           j + 0.5 + (v - 0.5) * 0.21 / sqrt((u - 0.5) ** 2 + (v - 0.5) ** 2))
+            hole = [vertex(i + 0.5 + (u - 0.5) * hole_radius[0] / sqrt((u - 0.5) ** 2 + (v - 0.5) ** 2),
+                           j + 0.5 + (v - 0.5) * hole_radius[1] / sqrt((u - 0.5) ** 2 + (v - 0.5) ** 2))
                     for u, v in border]
             for k in range(len(edge)):
                 nxt = (k + 1) % len(edge)
                 faces.append((edge[k], edge[nxt], hole[nxt], hole[k]))
     bottom = [edge_vertices[(i * 0.5, 0)] for i in range(2 * sectors)]
     faces.append(tuple(reversed(bottom)))
-    shell = mesh_object("洗滤篮_连续冲孔不锈钢碗身", vertices, faces, [steel])
+    shell = mesh_object(name, vertices, faces, [steel])
     uv = shell.data.uv_layers.new(name="拉丝方向UV")
     for face in shell.data.polygons:
         face.use_smooth = len(face.vertices) == 4
@@ -145,15 +142,18 @@ def perforated_shell(steel):
                 x, y, _ = vertices[shell.data.loops[index].vertex_index]
                 uv.data[index].uv = (x * 5 + 0.5, y * 5 + 0.5)
     solid = shell.modifiers.new("冲孔贯穿钢板", "SOLIDIFY")
-    solid.thickness = 0.0015
+    solid.thickness = thickness
     bevel = shell.modifiers.new("冲口软化边缘", "BEVEL")
-    bevel.width, bevel.segments = 0.0004, 2
+    bevel.width, bevel.segments = bevel_width, 2
     return shell
 
 
 def colander():
     steel = satin_steel(COLANDER)
-    parts = [perforated_shell(steel)]
+    profile = [(0.038, 0.014), (0.057, 0.018), (0.075, 0.025), (0.091, 0.037),
+               (0.103, 0.052), (0.112, 0.070), (0.118, 0.090), (0.120, 0.104)]
+    parts = [perforated_shell(steel, profile, name="洗滤篮_连续冲孔不锈钢碗身", sectors=30,
+                             hole_radius=(0.37, 0.21), thickness=0.0015, bevel_width=0.0004)]
     bpy.ops.mesh.primitive_torus_add(major_segments=96, minor_segments=12, location=(0, 0, 0.105),
                                     major_radius=0.120, minor_radius=0.0035)
     rim = bpy.context.object
