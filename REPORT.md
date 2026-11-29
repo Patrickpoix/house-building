@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-29 · 三足茶几与起居墙顶交界
+
+- 参考 HAY Bella 的矮桌比例和斜边，以及 Artek 90D 的独立实木封边构造。原创款保留 Ø732 × 393.5 mm、原轴心和桌面高度。重做双面白橡木皮台芯、环向实木包边、三个 17 mm 入深的盲榫、外展车削木腿和软木脚垫。[HAY 官方规格](https://www.hay.com/hay/furniture/tables/coffee-table/bella-coffee-o60-x-h39-oiled-solid-oak-solid-tabletop-and-veneer-legs) · [Artek 构造](https://www.artek.fi/en/products/table-90d) · [独立前后对照](renders/library/living-coffee-table-comparison.jpg) · [独立 GLB](renders/library/living-coffee-table.png) · [底面](renders/library/living-coffee-table-bottom.png)
+- Blender 5.2.3 追加 BLEND、回导 GLB，两者均为 9 件网格，包围一致，三张白橡 2K 贴图内嵌。重开[根工程](house.blend)核对相对库引用。三个软木脚垫与地毯面同为 20 mm 标高，五件桌上物品继续沿用 413.5 mm 台面标高。[起居实景](renders/S003/living-coffee-table.png)
+- 两侧山墙封口内面各退入同侧墙体 5 mm，保留 25 mm 搭接。正式工程重开后从原机位复验，西墙顶的黑线消失。[同机位局部对照](renders/S003/living-ceiling-junction.png)
+- 本批 Tripo 实扣 0。现有资产累计 3 款通过本阶段复核，窗外层次、全屋通行及其余资产仍待复核。
+
 ## 2026-11-29 · 现有资产写实升级，起居软装
 
 - 已按全新洁净的商品级写实目标冻结新增类别。现有 207 款仍沿用各自编号，旧 B 级技术记录保留，商品级状态见[资产索引](assets/README.md)。

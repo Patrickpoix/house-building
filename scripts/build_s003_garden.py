@@ -23,6 +23,8 @@ TREE, SHRUB, PAVER, SCREEN = "A131", "A132", "A133", "A134"
 GRADE = -0.20
 PAVER_WIDTH, PAVER_LENGTH = 0.72, 0.57
 SCREEN_WIDTH, SCREEN_HEIGHT = 1.80, 1.62
+GABLE_MESH = "屋盖_封闭两侧山墙"
+GABLE_INSIDE_SETBACK = 0.005
 VIEWS = {
     "garden-arrival": ((15.1, -11.9, 3.14), (5.88, 3.25, 1.30), 33),
     "garden-northwest": ((-10.8, 16.7, 3.55), (3.95, 7.00, 1.49), 31),
@@ -87,6 +89,20 @@ def ground(site):
         rectangle_ground("庭院_" + name, x, y, GRADE + 0.004, gravel, 1.80)
 
 
+def gable_inside_faces():
+    west, east = (wall for wall in WALLS if wall[0] in {"west", "east"})
+    return west[2] + west[5] / 2, east[2] - east[5] / 2
+
+
+def separate_gable_inner_faces(gable):
+    west, east = gable_inside_faces()
+    # 山墙封口向下进入外墙，内面退入墙身以消除共面阴影。
+    offsets = {round(west, 5): -GABLE_INSIDE_SETBACK, round(east, 5): GABLE_INSIDE_SETBACK}
+    for vertex in gable.data.vertices:
+        vertex.co.x += offsets.get(round(vertex.co.x, 5), 0)
+    gable.data.update()
+
+
 def roof():
     dark = room_material("屋盖_炭灰立边金属", (0.079, 0.092, 0.090), 0.44, 0.52)
     rib = room_material("屋盖_扣缝细边", (0.062, 0.071, 0.069), 0.38, 0.56)
@@ -122,14 +138,15 @@ def roof():
     profile = [(0, HEIGHT - 0.025), (10, HEIGHT - 0.025),
                (10, eaves + (ridge - eaves) * 0.47 / (10.47 - ridge_y)),
                (ridge_y, ridge - 0.017), (0, eaves + (ridge - eaves) * 0.54 / (ridge_y + 0.54))]
-    vertices = [(x, y, z) for x in (-0.002, 0.20, 9.80, 10.002) for y, z in profile]
+    west, east = gable_inside_faces()
+    vertices = [(x, y, z) for x in (-0.002, west, east, 10.002) for y, z in profile]
     faces = []
     for start in (0, 10):
         faces.extend((tuple(reversed(range(start, start + 5))), tuple(range(start + 5, start + 10))))
         for index in range(5):
             a, b = start + index, start + (index + 1) % 5
             faces.append((a, b, b + 5, a + 5))
-    mesh_object("屋盖_封闭两侧山墙", vertices, faces, [wall])
+    separate_gable_inner_faces(mesh_object(GABLE_MESH, vertices, faces, [wall]))
     for x in (-0.014, 10.014):
         board("屋盖_山墙滴水线", (x, 5, HEIGHT + 0.004), (0.032, 10.006, 0.040), rib, 1, 0)
 
@@ -245,6 +262,7 @@ def main():
     parser.add_argument("--plant-source", type=Path)
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
+    parser.add_argument("--repair-gable", action="store_true", help="修复已建工程中的共面山墙，另存工程")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -252,6 +270,14 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
+    if args.repair_gable:
+        gable = scene.objects.get(GABLE_MESH)
+        if not gable or gable.type != "MESH":
+            raise RuntimeError(f"输入工程缺少 {GABLE_MESH}")
+        separate_gable_inner_faces(gable)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+        return
     if any(scene.objects.get(asset) for asset in (TREE, SHRUB, PAVER, SCREEN)):
         raise RuntimeError("输入工程已布置庭院")
     ground(scene)

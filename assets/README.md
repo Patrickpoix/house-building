@@ -11,7 +11,7 @@
 | [living-table-lamp](living-table-lamp/) 布罩陶瓷台灯 | 已正式验收 | 0.302 × 0.300 × 0.520 | [生成参考](../references/living-table-lamp/)与 [Tripo 原始 2K PBR](../tripo/outputs/living-table-lamp/QUALITY_REVIEW.md)。沿用封顶灯罩，电线、插座与灯光在房间中配置。 |
 | [reading-chair](reading-chair/) 阅读椅 | 已正式验收 | 0.757 × 0.763 × 0.780 | [原创参考与构造参考](../references/reading-chair/说明.md)，使用 [Tripo 网格及第二版布料候选](../tripo/outputs/reading-chair/)，把木布混合转换成 GLB 可表达的 2K 图。起居北窗前。 |
 | [living-sofa](living-sofa/) 双人沙发 | 升级通过 | 2.200 × 0.913 × 0.865 | 起居西窗前。保留白橡木脚与连续背架，重做可拆坐垫、靠垫、扶手包套和滚边，复用 Terlenka 2K。[实物参考](../references/living-sofa/README.md) · [独立对照](../renders/library/living-sofa-comparison.jpg) · [起居同机位](../renders/S003/living-sofa-comparison.jpg) |
-| [living-coffee-table](living-coffee-table/) 三足茶几 | 已正式验收 | 0.732 × 0.732 × 0.394 | [起居平面](../平面方案.md)内原创圆桌，使用白橡木皮 2K。起居地毯中央。 |
+| [living-coffee-table](living-coffee-table/) 三足茶几 | 升级通过 | 0.732 × 0.732 × 0.394 | 起居地毯中央。白橡木皮台芯、环向实木包边、盲榫承重盘、车削外展腿和软木脚垫。[独立对照](../renders/library/living-coffee-table-comparison.jpg) · [底面](../renders/library/living-coffee-table-bottom.png) · [起居实景](../renders/S003/living-coffee-table.png) |
 | [living-rug](living-rug/) 燕麦色平织地毯 | 升级通过 | 2.110 × 2.630 × 0.020 | 客厅茶几下。羊毛篮织面、连续翻包和独立防滑毡垫，保留原台脚接触高度。[参考及 2K PBR](materials/carpet014/README.md) · [回导近景](../renders/library/living-rug-binding.png) |
 | [A103](A103/) 釉面陶碗 | 已正式验收 | 0.228 × 0.228 × 0.090 | [试验参考](../references/experiments/A101-A103-说明.md)，采用 [S002 碗体及 2K PBR](../stages/S002/A103-study/)。起居茶几。 |
 | [entry-bench](entry-bench/) 换鞋凳 | 已正式验收 | 0.410 × 1.080 × 0.470 | 按玄关通道尺寸制作双板脚和撑板，使用白橡木皮 2K。玄关与储物区之间。 |
