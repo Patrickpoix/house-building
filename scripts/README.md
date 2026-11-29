@@ -327,6 +327,37 @@ A257 从 `writing-and-floor-care` 接续，制作合盖并收拢拉杆的硬壳�
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1350 --samples 32 bedroom-carry-on
 ```
 
+A258–A265 从 `travel-storage` 接续，依次重跑下列四个阶段。各阶段保存住宅副本，并写出独立的 BLEND、GLB 及适用的 2K 贴图。
+
+```powershell
+$builds = 'daily_carry_and_table', 'woven_basket', 'desk_and_tabletop', 'reading_and_hydration'
+foreach ($build in $builds) {
+    & $blender -b -t 8 --factory-startup --python-exit-code 1 --python "scripts/build_s003_$build.py"
+    if ($LASTEXITCODE -ne 0) { throw "生成 $build 失败" }
+}
+$project = 'stages/S003/reading-and-hydration/house.blend'
+$assets = 258..265 | ForEach-Object { "A$_" }
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project $assets
+& $blender -b --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 4.6 8.2 6.99 9.8 dining-window-clipboard dining-watering-can dining-reading-glasses
+& $blender -b --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 0 4.6 4.1 9.8 living-stoneware-vase
+& $blender -b --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 6.7 7.5 9.82 9.82 kitchen-oak-trivet kitchen-enamel-braiser
+& $blender -b --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 7.02 1.25 9.8 3.7 entry-insulated-bottle
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A265/A265.glb renders/library/A265-open.png --preserve-materials --view rear --translate-z '水瓶_旋盖装配轴心' 0.048
+```
+
+住宅渲染在内存中共用内容、色彩空间及 Alpha 解释相同的贴图引用。`--focus-zone` 适用于单件实景验收，在指定世界坐标矩形内保留房间、材质、光照及相交的资产实例。平面和整屋渲染使用完整场景。
+
+A266–A268 从 `reading-and-hydration` 接续，制作防粘饭勺、台式厨房擦手纸卷架和胶带座。
+
+```powershell
+& $blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/build_s003_serving_and_stationery.py
+$project = 'stages/S003/serving-and-stationery/house.blend'
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A266 A267 A268
+& $blender -b --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 8.75 6.28 9.82 7.5 kitchen-rice-paddle
+& $blender -b --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 6.7 7.5 9.82 9.82 kitchen-paper-towel
+& $blender -b --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 5.6 8.2 6.99 9.82 dining-tape-dispenser
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

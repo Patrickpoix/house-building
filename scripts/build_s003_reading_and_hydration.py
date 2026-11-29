@@ -1,0 +1,170 @@
+"""制作可单独使用的矫正眼镜及随身保温水瓶。"""
+
+import argparse
+from math import copysign, cos, sin, tau
+from pathlib import Path
+import sys
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from build_a019_study import rounded_box
+from build_s003_bedroom import STAGES
+from build_s003_cooktop import scene_camera
+from build_s003_home_essentials import top_of
+from build_s003_kitchen_everyday import tube
+from build_s003_kitchen_props import lathe, rod
+from build_s003_lived_in import ring_surface
+from build_s003_living import LIBRARY, cylinder, place_new, room_material
+from build_s003_reusable_openings import parent_parts
+import texture_a019_study as textures
+
+
+GLASSES, BOTTLE = 'A264', 'A265'
+
+
+def eyeglasses():
+    acetate = room_material('眼镜_暖烟褐抛光板材', (0.115, 0.061, 0.036), 0.27)
+    temple_tips = room_material('眼镜_内侧柔触脚套', (0.078, 0.043, 0.027), 0.52)
+    steel = room_material('眼镜_铰链拉丝钢', (0.47, 0.43, 0.36), 0.33, 0.86)
+    lenses = room_material('眼镜_薄型带减反光膜光学树脂', (0.955, 0.979, 0.980), 0.083)
+    shader = lenses.node_tree.nodes['Principled BSDF']
+    shader.inputs['Transmission Weight'].default_value = 1
+    shader.inputs['IOR'].default_value = 1.47
+    angles = tuple(tau * i / 96 for i in range(96))
+
+    def frame_section(side, rx, rz, depth):
+        points = []
+        for a in angles:
+            c, s = cos(a), sin(a)
+            x = side * 0.0345 + rx * copysign(abs(c) ** 0.80, c)
+            z = 0.023 - rz * copysign(abs(s) ** 0.86, s) + side * (x - side * 0.0345) * 0.10
+            points.append((x, depth + 0.007 * (x / 0.065) ** 2, z))
+        return points
+
+    parts = []
+    for side in (-1, 1):
+        rim = ((0.0267, 0.0181, -0.0032), (0.0296, 0.0212, -0.0032), (0.0306, 0.0222, -0.0021),
+               (0.0307, 0.02225, 0.0003), (0.0301, 0.0217, 0.0024), (0.0288, 0.0203, 0.0030),
+               (0.0264, 0.0180, 0.0027), (0.0260, 0.0175, 0.0017), (0.0260, 0.0175, -0.0021))
+        lens = ((0.005, 0.0035, -0.0052), (0.015, 0.0100, -0.0045), (0.025, 0.0168, -0.0021),
+                (0.02625, 0.0178, -0.0011), (0.02625, 0.0178, 0.0015), (0.023, 0.0155, 0.0011),
+                (0.013, 0.0089, -0.00075), (0.004, 0.0029, -0.00145))
+        parts.extend((ring_surface('眼镜_带镜片槽的连续框圈', [frame_section(side, *row) for row in rim],
+                                   [acetate], closed_rows=True),
+                      ring_surface('眼镜_前凸后凹独立镜片', [frame_section(side, *row) for row in lens],
+                                   [lenses], caps=(True, True)),
+                      rounded_box('眼镜_框角板材铰座', (side * 0.064, 0.0087, 0.0318),
+                                  (0.0092, 0.011, 0.0080), 0.0018, acetate),
+                      rounded_box('眼镜_内侧鼻托', (side * 0.008, 0.0052, 0.0244),
+                                  (0.006, 0.0047, 0.0100), 0.0022, acetate)))
+        pivot_x, pivot_y = side * 0.066, 0.014
+        parts.extend((cylinder('眼镜_铰座中节', (pivot_x, pivot_y, 0.032), 0.0021, 0.0020, steel, vertices=36),
+                      rounded_box('眼镜_沉入框角的固定铰片', (pivot_x, 0.010, 0.032),
+                                  (0.0030, 0.007, 0.0040), 0.0008, steel)))
+        path = ((0.066, 0.015, 0.032, 0.0032, 0.0035), (0.068, 0.023, 0.033, 0.0031, 0.0034),
+                (0.070, 0.040, 0.033, 0.0026, 0.0026), (0.071, 0.064, 0.032, 0.0022, 0.0022),
+                (0.072, 0.084, 0.031, 0.0021, 0.0021), (0.0718, 0.097, 0.029, 0.0023, 0.0023),
+                (0.071, 0.108, 0.025, 0.0027, 0.0024), (0.0700, 0.120, 0.019, 0.0029, 0.0026),
+                (0.0680, 0.132, 0.010, 0.0028, 0.0027), (0.066, 0.140, 0.004, 0.0024, 0.0026),
+                (0.0648, 0.142, 0.0031, 0.00145, 0.0018))
+        temple = ring_surface('眼镜_弯脚镜腿与软脚套',
+                              [[(side * x + rx * cos(a), y, z - rz * sin(a)) for a in angles]
+                               for x, y, z, rx, rz in path], [acetate, temple_tips], caps=(True, True))
+        for face in temple.data.polygons[6 * len(angles):]:
+            face.material_index = 1
+        moving = [temple]
+        for z in (0.0303, 0.0337):
+            moving.append(cylinder('眼镜_活动铰耳', (pivot_x, pivot_y, z), 0.0021, 0.0014,
+                                   steel, vertices=36))
+        moving.append(cylinder('眼镜_露顶铰链销', (pivot_x, pivot_y, 0.03465), 0.0010, 0.00065,
+                               steel, vertices=36))
+        hinge = bpy.data.objects.new('眼镜_左腿轴心' if side < 0 else '眼镜_右腿轴心', None)
+        bpy.context.scene.collection.objects.link(hinge)
+        hinge.location = (pivot_x, pivot_y, 0.032)
+        parts.extend((parent_parts(hinge, moving), *moving))
+    bridge = [(-0.010, 0.0004, 0.031), (-0.0075, -0.0010, 0.034), (-0.0045, -0.0013, 0.036),
+              (0, -0.0015, 0.0367), (0.0045, -0.0013, 0.036), (0.0075, -0.0010, 0.034),
+              (0.010, 0.0004, 0.031)]
+    parts.append(tube('眼镜_拱形鼻梁连桥', bridge, 0.00225, acetate, 20))
+    return parts
+
+
+def insulated_bottle():
+    textures.OUTPUT = LIBRARY / BOTTLE
+    coat = room_material('水瓶_烟绿耐磨涂层', (0.127, 0.238, 0.218), 0.52)
+    maps = textures.create_maps('powder-coat', (0.127, 0.238, 0.218), 0, 0.52, 0.07, 265)
+    for image in maps.values():
+        image.filepath = str(textures.OUTPUT / 'textures' / bpy.path.basename(image.filepath))
+        image.pack()
+    textures.connect_maps(coat, maps)
+    stainless = room_material('水瓶_口沿及内胆不锈钢', (0.54, 0.535, 0.51), 0.27, 0.83)
+    cap = room_material('水瓶_碳灰注塑盖', (0.054, 0.059, 0.054), 0.49)
+    gasket = room_material('水瓶_柔软密封硅胶', (0.082, 0.096, 0.087), 0.69)
+    profile = ((0.025, 0.005), (0.032, 0.005), (0.034, 0.006), (0.0354, 0.009), (0.036, 0.014),
+               (0.036, 0.181), (0.0358, 0.192), (0.0345, 0.198), (0.0305, 0.204), (0.0267, 0.208),
+               (0.0257, 0.212), (0.0257, 0.225), (0.0250, 0.228), (0.0231, 0.228),
+               (0.0226, 0.225), (0.0226, 0.212), (0.0255, 0.204), (0.0306, 0.195),
+               (0.0322, 0.180), (0.0322, 0.030), (0.031, 0.021), (0.027, 0.017), (0.016, 0.016))
+    vessel = lathe('水瓶_保温外胆与连续内胆', coat, profile, 0.005, 0.016)
+    vessel.data.materials.append(stainless)
+    columns = (len(vessel.data.vertices) - 2) // len(profile)
+    for face in vessel.data.polygons[11 * columns:]:
+        face.material_index = 2
+    foot = lathe('水瓶_加厚凹面缓冲底圈', gasket,
+                 ((0.026, 0.002), (0.0305, 0.001), (0.034, 0), (0.036, 0.0015),
+                  (0.0364, 0.004), (0.0364, 0.012), (0.0347, 0.015), (0.030, 0.012)), 0.002, 0.006)
+    neck_thread = [(0.0254 * cos(tau * i / 64), 0.0254 * sin(tau * i / 64),
+                    0.214 + 0.0040 * i / 64) for i in range(161)]
+    parts = [vessel, foot, tube('水瓶_绕颈的真实旋扣螺纹', neck_thread, 0.0009, stainless, 12)]
+    lid_sections = ((0.025, 0.213, 0), (0.028, 0.213, 0), (0.0305, 0.215, 0.0008),
+                    (0.031, 0.219, 0.0010), (0.031, 0.235, 0.0010), (0.030, 0.239, 0.0008),
+                    (0.027, 0.242, 0), (0.021, 0.242, 0), (0.010, 0.242, 0))
+    angles = tuple(tau * i / 144 for i in range(144))
+    rings = [[((r + groove * cos(24 * a)) * cos(a), (r + groove * cos(24 * a)) * sin(a), z)
+              for a in angles] for r, z, groove in lid_sections]
+    rings.extend([[(0.010 * cos(a), 0.010 * sin(a), 0.230) for a in angles],
+                  [(0.0235 * cos(a), 0.0235 * sin(a), 0.230) for a in angles],
+                  [(0.0265 * cos(a), 0.0265 * sin(a), 0.218) for a in angles]])
+    lid = ring_surface('水瓶_有内腔的防滑旋盖', rings, [cap], closed_rows=True)
+    center = cylinder('水瓶_嵌入旋盖的顶部圆面', (0, 0, 0.2395), 0.01035, 0.005, cap, vertices=64)
+    seal = lathe('水瓶_旋盖下方密封圈', gasket,
+                 ((0.019, 0.228), (0.0215, 0.2277), (0.0231, 0.228),
+                  (0.0234, 0.232), (0.020, 0.232)), 0.229, 0.2315)
+    grip = tube('水瓶_扁桥式提握环',
+                [(-0.021, 0, 0.241), (-0.019, 0, 0.253), (-0.015, 0, 0.260), (-0.008, 0, 0.263),
+                 (0.008, 0, 0.263), (0.015, 0, 0.260), (0.019, 0, 0.253), (0.021, 0, 0.241)],
+                0.0035, cap, 18)
+    moving = [lid, center, seal, grip]
+    closing = bpy.data.objects.new('水瓶_旋盖装配轴心', None)
+    bpy.context.scene.collection.objects.link(closing)
+    closing.location.z = 0.217
+    parts.extend((parent_parts(closing, moving), *moving))
+    return parts
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--source', type=Path, default=STAGES / 'desk-and-tabletop/house.blend')
+    parser.add_argument('--output', type=Path, default=STAGES / 'reading-and-hydration/house.blend')
+    args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    source, output = args.source.resolve(), args.output.resolve()
+    if source == output:
+        parser.error('输出工程需与输入工程分开')
+    bpy.ops.wm.open_mainfile(filepath=str(source))
+    bpy.context.preferences.filepaths.save_version = 0
+    scene = bpy.context.scene
+    desk, bench = (scene.objects[name] for name in ('A183', 'entry-bench'))
+    desk_z, bench_z = (max(top_of(item, part) for part in item.instance_collection.all_objects
+                          if part.type == 'MESH') for item in (desk, bench))
+    place_new(GLASSES, eyeglasses(), (5.648, 9.401, desk_z), 0.15)
+    scene_camera(scene, 'dining-reading-glasses', (5.65, 9.10, 1.08), (5.66, 9.46, desk_z + 0.022), 64)
+    place_new(BOTTLE, insulated_bottle(), (7.325, 2.645, bench_z), 0.24)
+    scene_camera(scene, 'entry-insulated-bottle', (7.94, 2.61, 0.90), (7.325, 2.645, bench_z + 0.12), 50)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+
+
+if __name__ == '__main__':
+    main()

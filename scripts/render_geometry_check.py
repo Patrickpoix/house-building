@@ -14,6 +14,7 @@ VIEWS = {
     "rear": (-2, 4, 2.4),
     "side": (4, -0.4, 0.7),
     "top": (0, -0.01, 4),
+    "bottom": (1, -2, -4),
 }
 
 
@@ -28,6 +29,7 @@ def main():
     parser.add_argument("--rotate-x", metavar=("对象", "角度"), nargs=2, action="append", default=[])
     parser.add_argument("--rotate-z", metavar=("对象", "角度"), nargs=2, action="append", default=[])
     parser.add_argument("--translate-y", metavar=("对象", "米"), nargs=2, action="append", default=[])
+    parser.add_argument("--translate-z", metavar=("对象", "米"), nargs=2, action="append", default=[])
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     source, destination = args.source, args.destination
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -38,11 +40,13 @@ def main():
         if target is None:
             raise ValueError(f"回导场景缺少指定轴心 {name}")
         target.matrix_basis @= Matrix.Rotation(radians(float(angle)), 4, axis)
-    for name, distance in args.translate_y:
+    translations = [*((name, (0, float(distance), 0)) for name, distance in args.translate_y),
+                    *((name, (0, 0, float(distance))) for name, distance in args.translate_z)]
+    for name, offset in translations:
         target = bpy.context.scene.objects.get(name)
         if target is None:
             raise ValueError(f"回导场景缺少指定移动轴 {name}")
-        target.matrix_basis @= Matrix.Translation((0, float(distance), 0))
+        target.matrix_basis @= Matrix.Translation(offset)
     bpy.context.view_layer.update()
     meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
     if not meshes:

@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-11-29 · 随身日用、餐厨与窗桌首款 A258–A268
+
+- 手机、圆头西餐刀、藤篮、弹簧夹板、窄口花瓶、隔热锅垫、阅读眼镜、保温水瓶、防粘饭勺、擦手纸卷架及胶带座各收录一款。Blender 5.2.3 从[阶段工程](stages/S003/serving-and-stationery/house.blend)对正式索引 179 项核对相对路径与真实装配，再逐件在干净场景追加 BLEND、回导 GLB，检查 UV、材质、打包贴图和包围尺寸。
+- 逐件查看实景与 GLB 回导图，分别核对接触和结构。代表近景为[玄关凳下藤篮](renders/S003/entry-woven-basket.png)、[花瓶卷口与内壁](renders/library/A262-neck.png)、[保温水瓶开盖](renders/library/A265-open.png)、[擦手纸卷芯](renders/library/A267-roll-core.png)及[胶带座钢轴](renders/library/A268-spindle.png)。
+- 核对[全屋平面](renders/S003/review-house-plan.png)、[入户视线](renders/S003/review-entry-arrival-interior.png)及[餐桌](renders/S003/dining-table-setting.png)尺度图，并复看原视频六组 143 格的[逐格观察](assets/视频资产观察.md)。窗外在部分验收图中仍偏亮，不能作为整屋终验。Tripo 新增实扣 0。
+
 ## 2026-11-29 · 旅行收纳
 
 - A257 硬壳登机箱采用分体壳面和逐齿拉链，四组双轮落在卧室木地板。检查了[住宅中的正面与接地](renders/S003/bedroom-carry-on.png)、[回导后的背面和拉杆](renders/library/A257-rear.png)及[底部双轮](renders/library/A257-bottom.png)。交付状态为合盖、拉杆收拢。
@@ -213,7 +219,7 @@
 使用两张原图生成台灯：H3.1、2K、PBR、去光，实扣 30 积分，余额 4440；Studio 显示 195520 三角面。侧面为 AI 推断，内部与电线未核对。导出时浏览器控制超时，GLB 尚未确认落盘；几何、UV/PBR、局部、房间照明均未验收，不能计正式资产或声称首次合格率提高。该资产预算余 10 积分。
 
 
-状态：进行中，尚未交付住宅或资产。以下是已核实的事实，未标记的验收项均未完成。
+2026-11-08 当时尚未交付正式住宅或资产。
 
 ## 2026-11-08 书架局部精修对照
 
