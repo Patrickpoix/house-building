@@ -459,6 +459,16 @@ $project = 'stages/S003/refrigerator-memo-clip/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A293/A293.glb renders/library/A293-hinge.png --preserve-materials --view side --focus 0 -0.011 0.000 --ortho-scale 0.061
 ```
 
+A294 从 `refrigerator-memo-clip` 接续，原点在背面安装平面与柜底交接处。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_kitchen_wall_cabinet.py
+$project = 'stages/S003/kitchen-wall-cabinet/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A294
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1440 --samples 40 --focus-zone 7.50 7.55 9.92 9.89 kitchen-wall-cabinet
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A294/A294.glb renders/library/A294-open.png --preserve-materials --view front --rotate-z '厨用吊柜_柜门垂直转轴' -93 --focus 0 -0.405 0.325 --ortho-scale 1.03
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

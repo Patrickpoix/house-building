@@ -90,6 +90,11 @@
       "file": "frame_1440.png"
     },
     {
+      "frame": 1650,
+      "seconds": 55.0,
+      "file": "frame_1650.png"
+    },
+    {
       "frame": 2100,
       "seconds": 70.0,
       "file": "frame_2100.png"
