@@ -201,6 +201,9 @@
 | [A282](A282/) 不锈钢灌装漏斗 | 已正式验收 | 0.1511 × 0.1222 × 0.112 | 水槽左侧倒扣。原创贯通薄壁、抛光卷口、钢丝挂耳及两条瓶口排气筋，尺寸含挂耳。[RÖSLE 12 cm 漏斗](https://www.roesle.com/en/hotel-funnel-oe-12-cm-47-in/) |
 | [A283](A283/) 公制切面刮板 | 已正式验收 | 0.152 × 0.1138 × 0.0262 | 厨房秤旁。原创薄钢片、椭圆包胶柄和 0–13 cm 刻度，最小分度 5 mm。[OXO 刮板构造](https://www.oxo.com/shop/kitchenware/utensils/multi-purpose-scraper-chopper.html) |
 | [A284](A284/) 台式厨房倒计时器 | 已正式验收 | 0.074 × 0.058 × 0.0358 | 东侧台面。原创楔壳、反射式 LCD、硅胶按键及滑动电池盖，静态显示 12:45。[ThermoWorks 台面计时器参考](https://www.thermoworks.com/products/timestack) |
+| [A285](A285/) 三米公制钢卷尺 | 已正式验收 | 0.0392 × 0.1531 × 0.0650 | 家政折叠台，尺带短伸状态。原创包胶壳、13 mm 弧形尺带、毫米刻线、零位尺钩和钢制腰夹。[Stanley 三米卷尺的结构和尺宽](https://www.stanleyoutillage.fr/fr-fr/produit/1-33-218/mesure-powerlock-classic-metal-stanley-3-m-x-127-mm) |
+| [A286](A286/) PH2 十字螺丝批 | 已正式验收 | 0.205 × 0.0366 × 0.0401 | 家政折叠台。原创双色防滚握柄、约 100 mm 钢杆、四槽十字端头和端盖规格印记，包围尺寸为平放姿态。[Wera PH2 × 100 mm 资料](https://hybris-media.wera.de/download/pdfgenerator-datasheets/en/05008720001.pdf) |
+| [A287](A287/) 橡胶楔形门挡 | 已正式验收 | 0.036 × 0.120 × 0.0285 | 家政门下。原创连续斜楔、八道止滑筋、双背部抓槽，尺寸按家政门底实际净空选定。[Trio 橡胶楔形门挡参考](https://www.trioaustralia.com.au/product/door-stop-rubber-wedge/) |
 
 原 Tripo 沙发的几何在正反两面重复布置坐垫，场景改用同一设计的 Blender 重建。A030 原 Tripo 候选侧视呈现断续提带和局部织纹失真，采用连续袋体。A031 原 Tripo 候选有双层袋状空腔，采用单层重建。台灯顶部内构与隐蔽侧、阅读椅轻微布纹不均、挂袋与围裙较规整的布面按 B 级接受。各原件和阶段稿保留原位置。
 

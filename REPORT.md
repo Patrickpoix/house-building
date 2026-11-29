@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-11-29 · 家政测量、紧固及门挡首款 A285–A287
+
+- 卷尺、PH2 十字螺丝批及楔形橡胶门挡各有独立 BLEND 与 GLB。均匀表面采用 PBR 常数，卷尺公制刻度按尺钩零位的距离制作，螺丝批端头有四条收窄沟槽。卷尺以短伸状态交付。[资产索引](assets/README.md) · [构建脚本](scripts/build_s003_household_tools.py) · [卷尺刻度](renders/library/A285-markings.png) · [螺丝批端头](renders/library/A286-tip.png) · [门挡回导](renders/library/A287-profile.png)
+- 在 0.9375 m 家政折叠台实测卷尺壳底、尺钩、螺丝批握柄和批头接触。门挡底面贴合木地板，门底净空约 17 mm，楔顶在门外侧倒角处最小采样间隙约 0.33 mm，未检出表面相交。[卷尺实景](renders/S003/utility-tape-measure.png) · [螺丝批实景](renders/S003/utility-phillips-screwdriver.png) · [门挡实景](renders/S003/utility-rubber-doorstop.png)
+- Blender 5.2.3 从[根工程](house.blend)验证 198 款相对链接，并逐件独立追加 BLEND、回导 GLB，核对 UV、材质、贴图与尺寸。198 款全部通过，最大轴向包围边界差 0.001 mm。新增 Tripo 实扣 0。
+
 ## 2026-11-29 · 灌装、切面与计时首款 A282–A284
 
 - 三件各交付可追加的 BLEND 和独立 GLB。漏斗与刮板归档 2K 拉丝钢 PBR，计时器的均匀表面采用 PBR 常数，独立几何保留屏幕、电极、按键和底部电池盖。计时器交付为静态摆件，显示 12:45。[资产索引](assets/README.md) · [构建脚本](scripts/build_s003_kitchen_prep_tools.py)

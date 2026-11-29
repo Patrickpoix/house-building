@@ -26,11 +26,16 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--preserve-materials", action="store_true")
     parser.add_argument("--view", choices=VIEWS, default="front")
+    parser.add_argument("--focus", type=float, nargs=3, metavar=("X", "Y", "Z"),
+                        help="近景取景中心，使用资产本地米制坐标")
+    parser.add_argument("--ortho-scale", type=float, help="近景取景宽度，单位为米")
     parser.add_argument("--rotate-x", metavar=("对象", "角度"), nargs=2, action="append", default=[])
     parser.add_argument("--rotate-z", metavar=("对象", "角度"), nargs=2, action="append", default=[])
     parser.add_argument("--translate-y", metavar=("对象", "米"), nargs=2, action="append", default=[])
     parser.add_argument("--translate-z", metavar=("对象", "米"), nargs=2, action="append", default=[])
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    if args.ortho_scale is not None and args.ortho_scale <= 0:
+        parser.error("--ortho-scale 必须大于零")
     source, destination = args.source, args.destination
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
@@ -73,11 +78,12 @@ def main():
         light.data.energy = power * extent * extent
         light.data.size = size * extent
         light.rotation_euler = (center - light.location).to_track_quat("-Z", "Y").to_euler()
-    bpy.ops.object.camera_add(location=center + extent * Vector(VIEWS[args.view]))
+    focus = Vector(args.focus) if args.focus is not None else center
+    bpy.ops.object.camera_add(location=focus + extent * Vector(VIEWS[args.view]))
     camera = bpy.context.object
-    camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
+    camera.rotation_euler = (focus - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
-    camera.data.ortho_scale = extent * 1.8
+    camera.data.ortho_scale = args.ortho_scale if args.ortho_scale is not None else extent * 1.8
     scene = bpy.context.scene
     scene.camera = camera
     scene.world = bpy.data.worlds.new("geometry_preview_world")

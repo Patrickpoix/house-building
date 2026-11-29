@@ -402,6 +402,18 @@ $project = 'stages/S003/kitchen-prep-tools/house.blend'
 & $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 8.85 5.58 9.80 7.84 kitchen-bench-scraper kitchen-counter-timer
 ```
 
+A285–A287 从 `kitchen-prep-tools` 接续。卷尺与螺丝批落在折叠台上，门挡按实际家政门底和走廊地板确定位置。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_household_tools.py
+$project = 'stages/S003/household-tools/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A285 A286 A287
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 4.58 2.45 6.14 4.05 utility-tape-measure utility-phillips-screwdriver
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 4.96 3.53 6.88 5.4 utility-rubber-doorstop
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A285/A285.glb renders/library/A285-markings.png --preserve-materials --view top --focus 0 -0.071 0.010 --ortho-scale 0.105
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A286/A286.glb renders/library/A286-tip.png --preserve-materials --view front --focus 0.099 0 0.003 --ortho-scale 0.035
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：
