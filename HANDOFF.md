@@ -1,5 +1,11 @@
 # 住宅项目生产交接
 
+## 2026-11-29 · 玄关敞口分隔盒 A292
+
+- [根工程](house.blend)接续[玄关分隔盒阶段](stages/S003/entry-open-organizer/house.blend)。新增可换三挡的分隔盒，按独立用途交付一款。现有 [资产索引](assets/README.md)、[验收报告](REPORT.md)和[脚本索引](scripts/README.md)对应此阶段。
+- [视频总览](assets/视频资产观察.md)56/143 格已有用途对应，87 格待复核。新增横窗和三格敞口收纳的映射；沿原视频的不同镜头核实剩余用途，再补首款。整屋终验仍待完成，整屋俯视尺度图来自 A290 阶段。
+- A291 已同步核对至远端 `0d4239f`。额度沿用原生产流程核对，当前会话读到 Tripo 标签但附着超时，本轮新增实扣 0。
+
 ## 2026-11-29 · 餐桌滤茶篮 A291
 
 - [根工程](house.blend)接续[滤茶篮阶段](stages/S003/dining-tea-infuser/house.blend)。餐桌摆放为取出冲泡篮后的接滴状态。模型、可重跑命令和杯内净距分别见[资产索引](assets/README.md)、[脚本索引](scripts/README.md)和[验收报告](REPORT.md)。

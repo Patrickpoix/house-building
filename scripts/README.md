@@ -439,6 +439,16 @@ $project = 'stages/S003/dining-tea-infuser/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A291/A291.glb renders/library/A291-perforations.png --preserve-materials --view rear --focus 0 0.005 0.039 --ortho-scale 0.136
 ```
 
+A292 从 `dining-tea-infuser` 接续，落在玄关衣帽柜开放层板。隔片是独立件，可沿前后导筋换挡。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_open_organizer.py
+$project = 'stages/S003/entry-open-organizer/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A292
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 40 --focus-zone 6.85 1.46 9.78 4.10 entry-open-organizer
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A292/A292.glb renders/library/A292-interior.png --preserve-materials --view front --focus 0 0 0.052 --ortho-scale 0.380
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：
