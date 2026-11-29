@@ -1,8 +1,8 @@
 # 住宅项目生产交接
 
-## 2026-11-29 · 眼罩、挂历及 A104 原件
+## 2026-11-29 · 眼罩、挂历、热水袋及 A104 原件
 
-- [根工程](house.blend)接续 [玄关挂历阶段](stages/S003/entry-wall-calendar/house.blend)。A288 主卧遮光眼罩及 A289 玄关月历已经入库，每类先做一款。[资产索引](assets/README.md) · [验收报告](REPORT.md)
+- [根工程](house.blend)接续 [主卧热水袋阶段](stages/S003/quilt-hot-water-bottle/house.blend)。A288 主卧遮光眼罩、A289 玄关月历及 A290 针织热水袋均已入库，每类先做一款。[资产索引](assets/README.md) · [验收报告](REPORT.md)
 - [原视频总览](assets/视频资产观察.md)的 143 格已数齐，52 格列出用途对应，91 格待复核。A149 分食碟和凳背围裙留待变体阶段。庭院 HDRI 仍是本地研究稿，整屋终验待做。
 - 内置浏览器已经重新连接。A104 的 [Tripo 原始 GLB](tripo/outputs/A104/tripo-original.glb)已落盘并回导，正式工程采用已验收的 Blender 款。Tripo 余额 4,300，其中 100 积分标注 2026-12-06 到期。
 

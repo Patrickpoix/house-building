@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-29 · A290 针织套热水袋
+
+- Codex 内置生图完成四视参考。侧视偏厚，实际采用尺寸剖面、2K 针织材质和薄被接触采样在 Blender 完成，新增实扣 0。[参考原图](../references/A290/) · [验收](../REPORT.md)
+
 ## 2026-11-29 · A288–A289 入库与 A104 归档
 
 - A288 按 Codex 内置生成四视参考在 Blender 制作，A289 按墙挂线圈和实际纸张结构直接建模。A104 从原任务重取 2K GLB 后归档。新增实扣 0，总余额 4,300，其中 100 积分标注 2026-12-06 到期。[资产与实景验收](../REPORT.md) · [A104 原件](outputs/A104/QUALITY_REVIEW.md)
