@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-11-29 · 计量、装订与柑橘备料 A269–A271
+
+- 新增 500 mL 硼硅玻璃量杯、桌面订书机、手动柑橘榨汁器各一款。采用可精确分件的 Blender 工艺。独立 BLEND、GLB、PBR 及结构参考见[正式索引](assets/README.md)；[构建脚本](scripts/build_s003_measuring_and_fastening.py)可重跑。
+- 在 Blender 5.2.3 追加 BLEND、回导 GLB，三件均含 UV、PBR 材质、适用的 2K 自包含贴图和本地支撑轴心。检查了[量杯读数及熔接把手](renders/S003/kitchen-measuring-jug.png)、[打开的压柄与弹匣](renders/library/A270-open.png)和[滤盘提起后露出的碗腔](renders/library/A271-lifted.png)。按实图复查了量杯把手连接、订书机出针槽对位和滤盘托口。
+- 从[装配工程](stages/S003/measuring-and-fastening/house.blend)在每件底部抽点向下投射，量杯和榨汁器接触 0.940 m 台面，订书机止滑脚接触 0.906 m 窗桌，与夹板和胶带座轴向净距约 39.8 和 47.4 mm。[订书机实景](renders/S003/dining-window-stapler.png) · [榨汁器实景](renders/S003/kitchen-citrus-juicer.png)
+
 ## 2026-11-29 · 随身日用、餐厨与窗桌首款 A258–A268
 
 - 手机、圆头西餐刀、藤篮、弹簧夹板、窄口花瓶、隔热锅垫、阅读眼镜、保温水瓶、防粘饭勺、擦手纸卷架及胶带座各收录一款。Blender 5.2.3 从[阶段工程](stages/S003/serving-and-stationery/house.blend)对正式索引 179 项核对相对路径与真实装配，再逐件在干净场景追加 BLEND、回导 GLB，检查 UV、材质、打包贴图和包围尺寸。
