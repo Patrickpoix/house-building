@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-29 · 灌装、切面与计时首款 A282–A284
+
+- 三件各交付可追加的 BLEND 和独立 GLB。漏斗与刮板归档 2K 拉丝钢 PBR，计时器的均匀表面采用 PBR 常数，独立几何保留屏幕、电极、按键和底部电池盖。计时器交付为静态摆件，显示 12:45。[资产索引](assets/README.md) · [构建脚本](scripts/build_s003_kitchen_prep_tools.py)
+- 漏斗移离水槽法兰后，卷口接触 0.940 m 台面，盆体与挂耳同水槽未检出网格表面相交。沿漏斗轴线射线复核通径。刮板工作边与握柄、计时器四脚均落在同一标高。刮板距厨房秤约 59 mm，计时器距洗滤篮约 90 mm，按水平轴向包围盒间距计。[漏斗实景](renders/S003/kitchen-filling-funnel.png) · [刮板实景](renders/S003/kitchen-bench-scraper.png) · [计时器实景](renders/S003/kitchen-counter-timer.png)
+- 已查看 [漏斗内壁](renders/library/A282-interior.png)、[贯通管口](renders/library/A282-outlet.png)、[刮板刻度](renders/library/A283-scale.png)、[刮板侧面](renders/library/A283-profile.png)、[LCD 和按键](renders/library/A284-display.png)及[电池盖与脚垫](renders/library/A284-battery.png)的 GLB 回导图。本批 Tripo 实扣 0，内置浏览器再次附着超时，实时余额和到期日待核对。
+- 在 Blender 5.2.3 重开[根工程](house.blend)，复验正式索引 195 款的相对链接，逐件独立追加 BLEND、回导 GLB 并检查 UV、材质和贴图自包含。195 款全部通过，最大轴向包围边界差为 0.001 mm。
+
 ## 2026-11-29 · 烘焙、研磨与开瓶首款 A277–A281
 
 - 新入库五款，依次为白橡双柄擀面杖、花岗岩研钵与杵、双翼开瓶器、卷边铝烤盘和不锈钢冷却架。按真实参考确定尺度与支撑，滚筒用通轴和衬套，石钵保留实际腔体，开瓶器保留螺旋和合翼分件，烤盘与网架各有独立 BLEND 集合和 GLB。[资产索引](assets/README.md) · [构建脚本](scripts/build_s003_baking_and_serving.py)

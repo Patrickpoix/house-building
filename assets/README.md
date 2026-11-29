@@ -198,6 +198,9 @@
 | [A279](A279/) 双翼软木塞开瓶器 | 已正式验收 | 0.0800 × 0.1800 × 0.0495 | 厨房转角台面。参考 [OXO 双翼、定心螺旋和旋柄](https://www.oxo.com/oxo-steel-winged-corkscrew-with-removable-foil-cutter.html)，原创合翼静置姿态、通透螺旋、啮合齿和软质保护圈。 |
 | [A280](A280/) 卷边铝烤盘 | 已正式验收 | 0.329 × 0.249 × 0.029 | 厨房小家电之间。参考 [Nordic Ware 四分之一烤盘外形尺寸](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/)，原创连续拉深、圆角、回卷边和 2K 轧铝表面。 |
 | [A281](A281/) 不锈钢网格冷却架 | 已正式验收 | 0.2902 × 0.2092 × 0.0207 | 独立链接在 A280 盘内。参考 [Nordic Ware 冷却网架及入盘方式](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/)，原创连续边框、两层焊丝及压弯底脚。 |
+| [A282](A282/) 不锈钢灌装漏斗 | 已正式验收 | 0.1511 × 0.1222 × 0.112 | 水槽左侧倒扣。原创贯通薄壁、抛光卷口、钢丝挂耳及两条瓶口排气筋，尺寸含挂耳。[RÖSLE 12 cm 漏斗](https://www.roesle.com/en/hotel-funnel-oe-12-cm-47-in/) |
+| [A283](A283/) 公制切面刮板 | 已正式验收 | 0.152 × 0.1138 × 0.0262 | 厨房秤旁。原创薄钢片、椭圆包胶柄和 0–13 cm 刻度，最小分度 5 mm。[OXO 刮板构造](https://www.oxo.com/shop/kitchenware/utensils/multi-purpose-scraper-chopper.html) |
+| [A284](A284/) 台式厨房倒计时器 | 已正式验收 | 0.074 × 0.058 × 0.0358 | 东侧台面。原创楔壳、反射式 LCD、硅胶按键及滑动电池盖，静态显示 12:45。[ThermoWorks 台面计时器参考](https://www.thermoworks.com/products/timestack) |
 
 原 Tripo 沙发的几何在正反两面重复布置坐垫，场景改用同一设计的 Blender 重建。A030 原 Tripo 候选侧视呈现断续提带和局部织纹失真，采用连续袋体。A031 原 Tripo 候选有双层袋状空腔，采用单层重建。台灯顶部内构与隐蔽侧、阅读椅轻微布纹不均、挂袋与围裙较规整的布面按 B 级接受。各原件和阶段稿保留原位置。
 

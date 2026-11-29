@@ -392,6 +392,16 @@ $project = 'stages/S003/baking-and-serving/house.blend'
 & $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 9.05 4.73 9.80 5.91 kitchen-baking-sheet-and-rack
 ```
 
+A282–A284 从 `baking-and-serving` 接续。漏斗在住宅内倒扣，独立模型保留注液方向。刮板和计时器各有独立的工作面与承托结构。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_kitchen_prep_tools.py
+$project = 'stages/S003/kitchen-prep-tools/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A282 A283 A284
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 7.15 8.74 8.45 9.80 kitchen-filling-funnel
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 8.85 5.58 9.80 7.84 kitchen-bench-scraper kitchen-counter-timer
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：
