@@ -1,5 +1,10 @@
 # 住宅项目生产交接
 
+## 2026-11-29 · 冷藏门磁吸票据夹 A293
+
+- [根工程](house.blend)接续[冰箱票据夹阶段](stages/S003/refrigerator-memo-clip/house.blend)。资产含可替换纸页和独立磁座、铰销、夹臂，按冷藏门静态夹纸姿态交付。[索引](assets/README.md) · [近景与验收](REPORT.md)
+- [原视频](assets/视频资产观察.md)已有 60/143 格按可见用途对应，83 格待复核。新增纸品组四格对应，并归档第 210 帧冰箱近景。待辨认的平板、细杆和挂件需与场景交叉确认；已覆盖用途的配色和姿态等首轮齐备再扩充。整屋终验仍待完成。
+
 ## 2026-11-29 · 玄关敞口分隔盒 A292
 
 - [根工程](house.blend)接续[玄关分隔盒阶段](stages/S003/entry-open-organizer/house.blend)。新增可换三挡的分隔盒，按独立用途交付一款。现有 [资产索引](assets/README.md)、[验收报告](REPORT.md)和[脚本索引](scripts/README.md)对应此阶段。

@@ -449,6 +449,16 @@ $project = 'stages/S003/entry-open-organizer/house.blend'
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A292/A292.glb renders/library/A292-interior.png --preserve-materials --view front --focus 0 0 0.052 --ortho-scale 0.380
 ```
 
+A293 从 `entry-open-organizer` 接续，按实际冷藏门表面定位，安装原点在磁座背面。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_magnetic_memo_clip.py
+$project = 'stages/S003/refrigerator-memo-clip/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A293
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 40 --focus-zone 2.92 7.15 6.24 9.89 kitchen-magnetic-memo-clip
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A293/A293.glb renders/library/A293-hinge.png --preserve-materials --view side --focus 0 -0.011 0.000 --ortho-scale 0.061
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

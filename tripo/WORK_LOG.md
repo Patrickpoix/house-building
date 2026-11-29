@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-29 · A293 磁吸弹簧票据夹
+
+- 冷藏门近景确认夹挂用途。以 Blender 按实厚制作磁座、夹臂、铰销、扭簧与采购单，新增 Tripo 实扣 0。[验收](../REPORT.md)
+
 ## 2026-11-29 · A292 可换挡敞口分隔盒
 
 - Blender 直接制作连续薄壁、实切握孔和三挡隔片。修复握孔长边面法线与隔片底缘配合后复核，新增 Tripo 实扣 0。[验收](../REPORT.md)
