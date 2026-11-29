@@ -4,6 +4,19 @@
 
 ## Blender 阶段
 
+### 起居资产写实升级
+
+在独立候选目录构建，目视验收后用同名包更新正式资产。原住宅使用相对集合库引用。历史起居构建入口会另行导出旧造型，复跑历史阶段时先用独立工作目录。
+
+```powershell
+$blender = '.tools/blender-5.2.3-windows-x64/blender.exe'
+$reviewDir = Join-Path $env:TEMP 'house-living-realism'
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_sofa_upholstery.py -- --output "$reviewDir/living-sofa"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_rug_weave.py -- --output "$reviewDir/living-rug"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend living-sofa living-rug
+& $blender -b house.blend --factory-startup --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --width 1560 --samples 52 living
+```
+
 S003 起居装配及玄关、餐厨扩展。读取现有 S002/S003 研究文件，重建 `assets/README.md` 所列 12 个 BLEND/GLB 包、根目录 `house.blend` 和 `renders/S003/` 实景。房间需要保持与 `assets/` 的相对目录。
 
 ```powershell

@@ -26,6 +26,8 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--preserve-materials", action="store_true")
     parser.add_argument("--view", choices=VIEWS, default="front")
+    parser.add_argument("--size", type=int, default=768, help="方形图像的边长，单位为像素")
+    parser.add_argument("--samples", type=int, default=24, help="Cycles 采样数")
     parser.add_argument("--focus", type=float, nargs=3, metavar=("X", "Y", "Z"),
                         help="近景取景中心，使用资产本地米制坐标")
     parser.add_argument("--ortho-scale", type=float, help="近景取景宽度，单位为米")
@@ -36,6 +38,8 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if args.ortho_scale is not None and args.ortho_scale <= 0:
         parser.error("--ortho-scale 必须大于零")
+    if args.size <= 0 or args.samples <= 0:
+        parser.error("像素尺寸和采样数必须大于零")
     source, destination = args.source, args.destination
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
@@ -89,10 +93,9 @@ def main():
     scene.world = bpy.data.worlds.new("geometry_preview_world")
     scene.world.color = (0.3, 0.3, 0.3)
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 24
+    scene.cycles.samples = args.samples
     scene.cycles.use_denoising = True
-    scene.render.resolution_x = 768
-    scene.render.resolution_y = 768
+    scene.render.resolution_x = scene.render.resolution_y = args.size
     scene.render.resolution_percentage = 100
     destination.parent.mkdir(parents=True, exist_ok=True)
     scene.render.image_settings.file_format = "PNG"

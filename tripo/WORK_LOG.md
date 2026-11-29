@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-29 · 现有资产写实升级
+
+- 暂停新品生成。复用现有沙发、地毯尺度和住宅链接，在 Blender 重作包套与平织结构，Tripo 实扣 0。[实景验收](../REPORT.md)
+
 ## 2026-11-29 · A296 织面鼠标垫
 
 - Blender 直接制作织面、底层和车线，复用 Terlenka 实拍 2K 数据贴图，新增实扣 0。[验收](../REPORT.md)

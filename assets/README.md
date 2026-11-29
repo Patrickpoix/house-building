@@ -1,8 +1,8 @@
 # 正式资产与生产状态
 
-验收采用 [B 级实用标准](资产质量基准.md)。下表的正式件位于 `assets/<ID>/`，目录内的同名 BLEND 是可追加、可链接的 Blender 集合库，GLB 可单独导入。PBR 贴图随两种文件打包，可在 Blender 解包使用。以米记录本地 XYZ 包围尺寸，挂放和旋转后的空间位置见 [house.blend](../house.blend)。
+资产按[商品级写实标准](资产质量基准.md)逐件升级。下表的「已正式验收」记载此前 B 级技术验收。各正式件位于 `assets/<ID>/`，目录内的同名 BLEND 是可追加、可链接的 Blender 集合库，GLB 可单独导入。PBR 贴图随两种文件打包，可在 Blender 解包使用。以米记录本地 XYZ 包围尺寸，挂放和旋转后的空间位置见 [house.blend](../house.blend)。
 
-首轮按独立用途逐类补齐，每类一款。同一物品的配色、尺寸或姿态变化留待变体阶段。住宅工程用于验证使用位置、比例、接触、开合及光照。废纸篓与脚踏桶均承担垃圾收纳，首轮采用 A161。
+本阶段冻结新增类别与变体。各行如未登记「保留通过」「升级通过」或「待修」及对应证据，商品级写实状态为待复核。
 
 | ID 与用途 | 状态 | 本地尺寸（m） | 参考、来源与使用位置 |
 |---|---|---|---|
@@ -10,9 +10,9 @@
 | [living-side-table](living-side-table/) 木边几 | 已正式验收 | 0.480 × 0.480 × 0.540 | [九件木结构研究](../stages/S003/side-table-study/)与白橡木皮 2K。沙发和书架之间支撑台灯。 |
 | [living-table-lamp](living-table-lamp/) 布罩陶瓷台灯 | 已正式验收 | 0.302 × 0.300 × 0.520 | [生成参考](../references/living-table-lamp/)与 [Tripo 原始 2K PBR](../tripo/outputs/living-table-lamp/QUALITY_REVIEW.md)。沿用封顶灯罩，电线、插座与灯光在房间中配置。 |
 | [reading-chair](reading-chair/) 阅读椅 | 已正式验收 | 0.757 × 0.763 × 0.780 | [原创参考与构造参考](../references/reading-chair/说明.md)，使用 [Tripo 网格及第二版布料候选](../tripo/outputs/reading-chair/)，把木布混合转换成 GLB 可表达的 2K 图。起居北窗前。 |
-| [living-sofa](living-sofa/) 双人沙发 | 已正式验收 | 2.200 × 0.926 × 0.866 | 按[原创参考](../references/living-sofa/README.md)在 Blender 重建独立座垫、单面靠垫、连续背框和四木脚，使用 [Terlenka 2K](materials/terlenka/README.md)及白橡木皮。起居西窗前。 |
+| [living-sofa](living-sofa/) 双人沙发 | 升级通过 | 2.200 × 0.913 × 0.865 | 起居西窗前。保留白橡木脚与连续背架，重做可拆坐垫、靠垫、扶手包套和滚边，复用 Terlenka 2K。[实物参考](../references/living-sofa/README.md) · [独立对照](../renders/library/living-sofa-comparison.jpg) · [起居同机位](../renders/S003/living-sofa-comparison.jpg) |
 | [living-coffee-table](living-coffee-table/) 三足茶几 | 已正式验收 | 0.732 × 0.732 × 0.394 | [起居平面](../平面方案.md)内原创圆桌，使用白橡木皮 2K。起居地毯中央。 |
-| [living-rug](living-rug/) 燕麦色地毯 | 已正式验收 | 2.110 × 2.630 × 0.020 | 起居坐席范围内的原创低绒织物，使用 Terlenka 2K 粗糙度、法线及统一染色。 |
+| [living-rug](living-rug/) 燕麦色平织地毯 | 升级通过 | 2.110 × 2.630 × 0.020 | 客厅茶几下。羊毛篮织面、连续翻包和独立防滑毡垫，保留原台脚接触高度。[参考及 2K PBR](materials/carpet014/README.md) · [回导近景](../renders/library/living-rug-binding.png) |
 | [A103](A103/) 釉面陶碗 | 已正式验收 | 0.228 × 0.228 × 0.090 | [试验参考](../references/experiments/A101-A103-说明.md)，采用 [S002 碗体及 2K PBR](../stages/S002/A103-study/)。起居茶几。 |
 | [entry-bench](entry-bench/) 换鞋凳 | 已正式验收 | 0.410 × 1.080 × 0.470 | 按玄关通道尺寸制作双板脚和撑板，使用白橡木皮 2K。玄关与储物区之间。 |
 | [A030](A030/) 帆布挂袋 | 已正式验收 | 0.354 × 0.125 × 0.605 | [设计参考](../references/experiments/A030-说明.md)，采用 [S002 连续袋体和提带](../stages/S002/A030-study/)及原有 2K PBR。玄关换鞋凳。 |

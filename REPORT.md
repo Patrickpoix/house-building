@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-29 · 现有资产写实升级，起居软装
+
+- 已按全新洁净的商品级写实目标冻结新增类别。现有 207 款仍沿用各自编号，旧 B 级技术记录保留，商品级状态见[资产索引](assets/README.md)。
+- 双人沙发保留连续背架、四个木脚和房间轴心，重做两块 123 mm 厚可拆坐垫、两块靠垫、成型扶手包套及同色滚边。两座垫底与承托面均为 327 mm，坐高 450 mm。旧版的圆角相接造成坐垫融入前围；同机位复看新版能区分裁片、支撑与接缝。[实物结构依据](references/living-sofa/README.md) · [独立对照](renders/library/living-sofa-comparison.jpg) · [背侧](renders/library/living-sofa-rear.png) · [滚边及织纹](renders/library/living-sofa-piping.png) · [起居同机位](renders/S003/living-sofa-comparison.jpg)
+- 平织地毯保留 2110 × 2630 × 20 mm 总尺寸，重做平织面、翻包边、棉线收口和独立防滑毡垫。回导近景可区分束纱、包边和翻底。木地板标高 2 mm，原安装的毡底进入地板面 2 mm，茶几仍落在 20 mm 地毯面。[参考及材质](assets/materials/carpet014/README.md) · [独立回导](renders/library/living-rug.png) · [包边](renders/library/living-rug-binding.png) · [底面](renders/library/living-rug-bottom.png)
+- Blender 5.2.3 从[根工程](house.blend)核对两款相对装配链接，并分别独立追加 BLEND、回导 GLB。18 个沙发网格和 3 个地毯网格均带 UV，2K PBR 随两种格式打包，尺寸一致。两件通过本批实图复核。其余 205 款与整屋光照、窗外、通行仍待逐项验收。本批 Tripo 实扣 0。
+
 ## 2026-11-29 · 松针绿织面鼠标垫 A296
 
 - 205 × 238 × 3.65 mm，尺寸含车线。独立圆角织面、橡胶底和短针车线在 BLEND 与 GLB 均通过核对，内嵌 Terlenka 2K 法线、粗糙度。实测垫底贴合标高 0.906 m 的窗桌，鼠标脚贴合织面，鼠标当前姿态到最近垫边的轴向净距约 49.6 mm。桌面投影与笔记本电脑、便签、笔及夹板均有净距。[窗桌实景](renders/S003/dining-window-mouse-mat.png) · [GLB 圆角与车线](renders/library/A296-edge.png)

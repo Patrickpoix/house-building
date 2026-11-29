@@ -19,3 +19,11 @@
 左视修订（参考正视和初稿）：
 
 > Input image 1 is the exact front design reference; input image 2 is a side-view candidate. Produce a clean true LEFT SIDE orthographic elevation of the same single sofa in image 1. Camera exactly perpendicular to its left side at mid-height: the far arm and far legs are completely hidden behind the near arm and near legs; no view of the opposite side or seat top. Match the front image olive-sage fabric, two tapered light oak legs visible from the near side, gently rounded upholstered arm and base, back cushion height, overall proportions (90cm depth, 78cm height). Seat cushion remains within the arm front/back footprint, no projecting seat. Even soft studio illumination, whole object on plain white background, no text, no other objects. Internal structure and back not visible are design assumptions.
+
+
+## 现有资产写实升级
+
+- HAY Mags Soft 产品照片可见低扶手、圆润棉包和沿分片边缘的缝线。项目采用同色窄滚边和独立包套，保留原来的木脚、背架及窄扶手比例。[HAY 官方产品](https://www.hay.com/hay/furniture/seating/sofa/mags-soft-25-seater-low-armrest-combination-1)
+- IKEA KIVIK 公开剖面、织物与安装细节，标注坐高约 451 mm、总深约 949 mm。项目现款坐面 450 mm、总深约 913 mm，座垫从整块承托面起算，包套在交界处使用符合薄棉包覆的曲率。[IKEA 官方结构资料](https://www.ikea.com/us/en/p/kivik-sofa-gunnared-blue-s69499704/)
+- Muuto In Situ 的公开制造资料区分泡棉芯、软棉包覆和外层面料。本款沿用这种构造依据确定圆冠和收边，内部填料未做拆解展示。[Muuto 官方资料](https://www.muuto.com/product/In-Situ-Modular-Sofa-2-Seater-Configurations?configure=true)
+- 色彩贴图由 [Terlenka 扫描](../../assets/materials/terlenka/README.md)提取纱线明暗并重新配色，按来源幅宽 0.30 m 对面片和侧带分别展开。粗糙度及法线复用原图。
