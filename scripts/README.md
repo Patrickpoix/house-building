@@ -382,6 +382,16 @@ $project = 'stages/S003/task-light-and-notes/house.blend'
 & $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 38 --focus-zone 5.35 8.55 9.82 9.82 kitchen-shelf-task-light dining-window-memo-pad
 ```
 
+A277–A281 从 `task-light-and-notes` 接续。烤盘和冷却架分别导出，住宅用两个独立链接复核套放和承托。
+
+```powershell
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/build_s003_baking_and_serving.py
+$project = 'stages/S003/baking-and-serving/house.blend'
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house $project A277 A278 A279 A280 A281
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 8.05 9.00 9.69 9.80 kitchen-rolling-pin kitchen-stone-mortar kitchen-winged-corkscrew
+& $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 36 --focus-zone 9.05 4.73 9.80 5.91 kitchen-baking-sheet-and-rack
+```
+
 ## 多视角渲染预览（可选，不影响正式画质）
 
 已有 Tripo GLB 的材质对照可使用：

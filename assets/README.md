@@ -193,6 +193,11 @@
 | [A274](A274/) 一米双头 USB-C 编织线 | 已正式验收 | 0.1331 × 0.1025 × 0.0064 | 主卧床头柜，松卷。参考 [Apple 一米双头线的卷放与编织护套](https://www.apple.com/uk-business/shop/product/mw493zm/a/60w-usb-c-charge-cable-1m)，原创双头空腔、绝缘舌片、应力尾和编织 2K 法线。 |
 | [A275](A275/) 600 mm 层板工作灯 | 已正式验收 | 0.613 × 0.170 × 0.016 | 厨房悬挂层板下，尺寸含后引电线。参考[原视频连续工作灯](video-evidence/frame_2230.png)，原创铝壳、定位夹、扩散罩与接线头，轴心在安装面。 |
 | [A276](A276/) 可揭式方形便签本 | 已正式验收 | 0.0763 × 0.0764 × 0.0145 | 餐区窗桌，高度含翘角。参考[原视频桌面方纸](video-evidence/frame_2389.png)，原创独立叠纸、胶边、翘角和 2K 纸面。 |
+| [A277](A277/) 白橡双柄擀面杖 | 已正式验收 | 0.430 × 0.060 × 0.060 | 水槽东侧台面。参考 [IKEA 43 cm 双柄通轴结构](https://www.ikea.com/jo/en/p/magasin-rolling-pin-76485605/)，原创白橡滚筒、钢通轴、两只曲面握柄和隔粉衬套。 |
+| [A278](A278/) 花岗岩研钵与研杵 | 已正式验收 | 0.1440 × 0.1400 × 0.1267 | 北窗下沥水架后。参考 [IKEA 14 cm 研钵](https://www.ikea.com/de/en/p/aedelsten-pestle-and-mortar-marble-black-60201251/)尺寸，原创花岗岩薄口厚底钵和独立研杵，包围尺寸含斜置研杵。 |
+| [A279](A279/) 双翼软木塞开瓶器 | 已正式验收 | 0.0800 × 0.1800 × 0.0495 | 厨房转角台面。参考 [OXO 双翼、定心螺旋和旋柄](https://www.oxo.com/oxo-steel-winged-corkscrew-with-removable-foil-cutter.html)，原创合翼静置姿态、通透螺旋、啮合齿和软质保护圈。 |
+| [A280](A280/) 卷边铝烤盘 | 已正式验收 | 0.329 × 0.249 × 0.029 | 厨房小家电之间。参考 [Nordic Ware 四分之一烤盘外形尺寸](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/)，原创连续拉深、圆角、回卷边和 2K 轧铝表面。 |
+| [A281](A281/) 不锈钢网格冷却架 | 已正式验收 | 0.2902 × 0.2092 × 0.0207 | 独立链接在 A280 盘内。参考 [Nordic Ware 冷却网架及入盘方式](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/)，原创连续边框、两层焊丝及压弯底脚。 |
 
 原 Tripo 沙发的几何在正反两面重复布置坐垫，场景改用同一设计的 Blender 重建。A030 原 Tripo 候选侧视呈现断续提带和局部织纹失真，采用连续袋体。A031 原 Tripo 候选有双层袋状空腔，采用单层重建。台灯顶部内构与隐蔽侧、阅读椅轻微布纹不均、挂袋与围裙较规整的布面按 B 级接受。各原件和阶段稿保留原位置。
 

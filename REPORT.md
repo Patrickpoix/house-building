@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-29 · 烘焙、研磨与开瓶首款 A277–A281
+
+- 新入库五款，依次为白橡双柄擀面杖、花岗岩研钵与杵、双翼开瓶器、卷边铝烤盘和不锈钢冷却架。按真实参考确定尺度与支撑，滚筒用通轴和衬套，石钵保留实际腔体，开瓶器保留螺旋和合翼分件，烤盘与网架各有独立 BLEND 集合和 GLB。[资产索引](assets/README.md) · [构建脚本](scripts/build_s003_baking_and_serving.py)
+- 复核 0.940 m 台面上滚筒、钵底、开瓶器定心圈与旋柄、烤盘底的支撑。开瓶器从台面接口移到连续台面，避免主体沉入拼接边。按研杵完整剖面调整斜置姿态，两件表面未检出相交，杵头与钵口最近距离约 0.14 mm 和 0.09 mm。冷却架支脚离盘内底约 0.10 mm。石钵口沿按剖面弧长重展 UV，杵头端面另作平面投影。[擀面杖](renders/S003/kitchen-rolling-pin.png) · [研钵](renders/S003/kitchen-stone-mortar.png) · [开瓶器](renders/S003/kitchen-winged-corkscrew.png) · [烤盘与冷却架](renders/S003/kitchen-baking-sheet-and-rack.png)
+- Blender 5.2.3 从[根工程](house.blend)逐项确认正式索引 192 个装配引用，然后在干净场景分别追加 BLEND 和回导 GLB。192 件均通过 UV、材质、贴图打包和包围边界核对。两种格式的最大轴向包围边界差为约 0.001 mm。
+- 从按 ID 排序的 192 款中以 `random.Random(202611291214).sample(ids, 5)` 抽取 A031、A174、living-coffee-table、A138、A262，查看 GLB 回导原图的围裙提带、门框与五金、茶几底架、汤勺挂环和花瓶内口。围裙布面较规整，沿用既有 B 级结论。视频 143 格中已有 50 格列出对应模型，仍有 93 格待复核。新增 Tripo 实扣 0。[五件抽查原图](renders/library/audit-20261129-192/) · [视频观察](assets/视频资产观察.md)
+
 ## 2026-11-29 · 冲煮、洗护和工作台 A272–A276
 
 - 新入库一款 350 mL 法压壶、拉链洗衣网袋、一米双头 USB-C 编织线、600 mm 层板工作灯及可揭式便签本。Blender 5.2.3 从[根工程](house.blend)验证相对链接，独立追加 BLEND 和回导 GLB 各五件，均有 UV、PBR 材质和自包含资源。包围边界差均小于 0.001 mm。[资产索引](assets/README.md)
