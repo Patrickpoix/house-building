@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-29 · 布罩陶瓷台灯
+
+- 延续原高 520 mm 和纵棱陶瓷底座，保留原 2K 颜色及法线，改用半哑光釉面。原网格的灯罩上下封死，新版采用开口亚麻罩、内衬、包边、三组支撑杆、E27 灯座、乳白灯泡和出线护套。以 Chesil 的近似台灯高度、陶瓷与亚麻搭配及 E27 灯座规格作为实物参照。[厂商产品页](https://www.laura-james.co.uk/products/chesil-51cm-table-lamp-off-white-with-alabaster-white-linen-shade) · [回导前后对照](renders/library/living-table-lamp-comparison.jpg) · [罩内和支撑俯视](renders/library/living-table-lamp-top.png)
+- 独立 BLEND、GLB 各有 18 件网格，尺度约 301 × 301 × 520 mm，含 5 张内嵌 2K 贴图。原桌面位置保留，住宅点光移到灯泡中心，标高 964 mm。重开[根工程](house.blend)核对引用和灯位。关低环境光并关闭其他灯时，复看灯罩透光、陶瓷肩部及桌面光池。现累计 5 款通过本阶段复核，Tripo 实扣 0。[日光实景](renders/S003/living-table-lamp-day.png) · [独立开灯实景](renders/S003/living-table-lamp-lit.png)
+
 ## 2026-11-29 · 起居阅读椅
 
 - 保留连续扶手、四脚原轴心与暖灰软垫布局，参考 CH290 背部横板承托构造。原资产的木布表面合在单一网格，椅底也连成整面。新版分出弯木扶手和后柱、四根背板、10 条相间穿织的承托带、四只尼龙脚垫及独立座背裁片和滚边。木纹随弯木方向展开，织面复用实拍 2K 数据贴图。[实物构造](references/reading-chair/说明.md) · [独立前后对照](renders/library/reading-chair-comparison.jpg) · [回导背面](renders/library/reading-chair-rear.png) · [座底](renders/library/reading-chair-bottom.png) · [织面与滚边](renders/library/reading-chair-weave.png)

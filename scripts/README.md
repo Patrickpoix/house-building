@@ -16,9 +16,14 @@ $reviewDir = Join-Path $env:TEMP 'house-living-realism'
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_coffee_table.py -- --output "$reviewDir/living-coffee-table"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_reading_chair.py -- --output "$reviewDir/reading-chair"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_reading_chair.py -- --seat-in-house house.blend "$reviewDir/house-chair-fit.blend"
-& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend living-sofa living-rug living-coffee-table reading-chair
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_table_lamp.py -- --output "$reviewDir/living-table-lamp"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_table_lamp.py -- --fit-light-in-house house.blend "$reviewDir/house-lamp-fit.blend"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend living-sofa living-rug living-coffee-table reading-chair living-table-lamp
 & $blender -b house.blend --factory-startup --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --width 1560 --samples 52 living
+& $blender -b house.blend --factory-startup --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --width 1320 --samples 42 living-table-lamp-review
 ```
+
+台灯隔离开灯图沿用 `living-table-lamp-review`，待渲染副本中将世界 `Background` 强度设为 0.018，并只打开 `台灯_2700K`。正式工程保留原日光与其他灯具设置。
 
 已建住宅可单独修复山墙内面与西、东外墙的共面交叠，另存候选并重新打开检查相对资产链接。
 

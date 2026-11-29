@@ -8,7 +8,7 @@
 |---|---|---|---|
 | [living-bookshelf](living-bookshelf/) 白橡书架 | 已正式验收 | 0.330 × 1.150 × 2.100 | [结构研究](../stages/S003/bookshelf-geometry/)的分板、底座和托销，使用 [Poly Haven 白橡木皮 2K](materials/white_oak_veneer/README.md)。起居西北角。 |
 | [living-side-table](living-side-table/) 木边几 | 已正式验收 | 0.480 × 0.480 × 0.540 | [九件木结构研究](../stages/S003/side-table-study/)与白橡木皮 2K。沙发和书架之间支撑台灯。 |
-| [living-table-lamp](living-table-lamp/) 布罩陶瓷台灯 | 已正式验收 | 0.302 × 0.300 × 0.520 | [生成参考](../references/living-table-lamp/)与 [Tripo 原始 2K PBR](../tripo/outputs/living-table-lamp/QUALITY_REVIEW.md)。沿用封顶灯罩，电线、插座与灯光在房间中配置。 |
+| [living-table-lamp](living-table-lamp/) 布罩陶瓷台灯 | 升级通过 | 0.301 × 0.301 × 0.520 | 起居沙发边几。保留纵棱陶瓷灯身，重作两端开口亚麻罩、内衬、承托骨架和灯座。[独立对照](../renders/library/living-table-lamp-comparison.jpg) · [装配俯视](../renders/library/living-table-lamp-top.png) · [住宅开灯](../renders/S003/living-table-lamp-lit.png) |
 | [reading-chair](reading-chair/) 阅读椅 | 升级通过 | 0.751 × 0.752 × 0.781 | 起居北窗前。延续原先外形和轴心，分件重作弯木承架、背板、交错织带及可拆软垫。[厂商构造参考](../references/reading-chair/说明.md) · [独立对照](../renders/library/reading-chair-comparison.jpg) · [起居实景](../renders/S003/living-reading-chair.png) |
 | [living-sofa](living-sofa/) 双人沙发 | 升级通过 | 2.200 × 0.913 × 0.865 | 起居西窗前。保留白橡木脚与连续背架，重做可拆坐垫、靠垫、扶手包套和滚边，复用 Terlenka 2K。[实物参考](../references/living-sofa/README.md) · [独立对照](../renders/library/living-sofa-comparison.jpg) · [起居同机位](../renders/S003/living-sofa-comparison.jpg) |
 | [living-coffee-table](living-coffee-table/) 三足茶几 | 升级通过 | 0.732 × 0.732 × 0.394 | 起居地毯中央。白橡木皮台芯、环向实木包边、盲榫承重盘、车削外展腿和软木脚垫。[独立对照](../renders/library/living-coffee-table-comparison.jpg) · [底面](../renders/library/living-coffee-table-bottom.png) · [起居实景](../renders/S003/living-coffee-table.png) |
