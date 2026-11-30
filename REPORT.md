@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A143 蜂巢棉清洁布
+
+- 用 300 × 300 mm 单张棉裁片制作折脊、错位自由边和四边包缝，采用 3.15 mm 蜂巢单元及三张 2K 贴图。原地面落位移至家政间折叠台，呈现洁净的待用状态。[商品编织参考](https://rawganique.com/products/everdale-organic-cotton-honeycomb-woven-dish-towel-11x11) · [独立对照](renders/library/A143-comparison.jpg) · [棉线近景](renders/library/A143-weave.png)
+- 正式 BLEND、GLB 各两件网格，折放包围约 300.3 × 162.8 × 6.2 mm。九处回导测得单层厚 1.65 mm，层间间隙 0.23–0.98 mm。重开住宅确认台面九点承托最大间隙 0.15 mm，七件邻近网格无交叉，A117 三抽与三门全行程复验通过。累计 41/207 款，Tripo 实扣 0。[家政台实景](renders/S003/utility-cleaning-cloth-fitted.png)
+
 ## 2026-11-30 · A142 亚麻棉台沿搭布
 
 - 保留 235 mm 幅宽、333 mm 裁片与厨房北台原轴心。台沿转折改为 2.9 mm 半径，悬垂从台沿处逐渐放松。以 0.70 mm 纱距生成 2K 经纬交织色图、法线和粗糙度，蓝灰纱条随裁片贯穿折弯，四边双折并用独立棉线锁合。[染纱棉麻参考](https://fermliving.com/products/hale-tea-towel-sandblack) · [独立对照](renders/library/A142-comparison.jpg) · [织纹与锁线](renders/library/A142-weave.png)

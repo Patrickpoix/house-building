@@ -1,5 +1,6 @@
 """制作沿石英台边悬垂的亚麻棉台布与双折锁线。"""
 
+from functools import partial
 from math import cos, exp, pi, sin, sqrt, tau
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -163,13 +164,7 @@ def linen_seam(material):
 
 
 def woven_materials(output):
-    def pack(name, data, noncolor):
-        image = save_image(name, data, noncolor, output=output)
-        relative = image.filepath
-        image.filepath = str(output / "textures" / f"{name}.png")
-        image.pack()
-        image.filepath = relative
-        return image
+    pack = partial(save_image, output=output, pack=True)
 
     coordinate = np.arange(RESOLUTION, dtype=np.float32) * THREADS / RESOLUTION
     yarn = np.floor(coordinate + .5).astype(np.int32)

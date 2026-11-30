@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-30 · A143 蜂巢棉清洁布
+
+- 以 Blender 制作一体折放裁片和包缝，改放家政台。正式回导、双层厚度和抽屉及柜门行程已复验，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-11-30 · A142 亚麻棉台沿搭布
 
 - 用 Blender 重作裁片、双折锁线和 2K 经纬材质。正式回导及厨房原位实图已复验，Tripo 实扣 0。[复核](../REPORT.md)

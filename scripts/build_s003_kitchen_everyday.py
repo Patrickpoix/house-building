@@ -1,7 +1,7 @@
 """餐厨墙挂炊具、备料器物以及两种实际使用状态的布巾。"""
 
 import argparse
-from math import atan, cos, pi, radians, sin, tau
+from math import atan, cos, radians, sin, tau
 from pathlib import Path
 import sys
 
@@ -17,15 +17,13 @@ from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_props import lathe
 from build_s003_living import (LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new,
-                              room_material, textile, write_asset_package)
-from build_s003_utility import FLOOR_TOP
+                              room_material, write_asset_package)
 
 RAIL, LADLE, TURNER, STRAINER, KNIFE, TOWEL, RAG, JAR, PRESS = (f"A{i}" for i in range(137, 146))
 VIEWS = {
     "kitchen-utensil-rail": ((8.36, 8.63, 1.60), (9.22, 9.73, 1.50), 42),
     "kitchen-counter-linen": ((6.79, 8.82, 1.35), (7.39, 9.22, 0.90), 45),
     "kitchen-everyday": ((6.64, 7.13, 1.62), (8.75, 9.38, 1.34), 25),
-    "utility-cleaning-cloth": ((5.09, 3.73, 0.82), (5.86, 3.40, 0.09), 36),
 }
 
 
@@ -221,21 +219,6 @@ def sewn_sheet(name, cloth, binding, width, length, point):
     return obj
 
 
-def floor_rag():
-    cloth = textile("家政抹布_褪色青灰旧棉", (0.24, 0.31, 0.30))
-    binding = textile("家政抹布_双折边深线", (0.13, 0.20, 0.20))
-    width, length = 0.294, 0.246
-
-    def point(u, v):
-        x = width * (u - 0.5) + 0.027 * sin(pi * v) * (0.45 - u)
-        y = length * (v - 0.5) + 0.042 * sin(tau * u) * (0.1 + 0.9 * v)
-        ridge = max(0, cos(tau * (u * 1.78 + 0.52 * v + 0.16 * sin(pi * v)))) ** 3
-        z = 0.0008 + 0.028 * ridge * sin(pi * u) ** 1.4 * sin(pi * v) ** 0.7
-        return x, y, z
-
-    return sewn_sheet("家政抹布_落地折皱与窄边", cloth, binding, width, length, point)
-
-
 def spice_jar(metal):
     glaze = room_material("调味罐_温灰釉", (0.53, 0.50, 0.38), 0.34)
     wood, _ = white_oak_material("调味罐_白橡防潮盖", "WoodUV")
@@ -264,6 +247,7 @@ def grinder(metal):
 
 
 def main():
+    from build_s003_cleaning_cloth import CLEANING_VIEW, cleaning_cloth, cleaning_view, worktop_pose
     from build_s003_kitchen_ladle import ladle
     from build_s003_kitchen_linen import TOP_OFFSET, countertop_towel
     from build_s003_kitchen_strainer import strainer
@@ -274,7 +258,8 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "dining-lighting/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "kitchen-everyday/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
-    parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
+    views = (*VIEWS, CLEANING_VIEW)
+    parser.add_argument("--views", nargs="+", choices=views, default=views)
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--knife-candidate", type=Path, help="在正式库以外输出白橡柄厨刀候选")
     candidates.add_argument("--rail-candidate", type=Path, help="在正式库以外输出墙装厨具杆候选")
@@ -282,10 +267,12 @@ def main():
     candidates.add_argument("--turner-candidate", type=Path, help="在正式库以外输出漏槽锅铲候选")
     candidates.add_argument("--strainer-candidate", type=Path, help="在正式库以外输出金属网漏勺候选")
     candidates.add_argument("--linen-candidate", type=Path, help="在正式库以外输出亚麻棉台沿布候选")
+    candidates.add_argument("--cleaning-cloth-candidate", type=Path, help="在正式库以外输出家政清洁布候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((KNIFE, kitchen_knife, args.knife_candidate), (RAIL, utensil_rail, args.rail_candidate),
                (LADLE, ladle, args.ladle_candidate), (TURNER, turner, args.turner_candidate),
-               (STRAINER, strainer, args.strainer_candidate), (TOWEL, countertop_towel, args.linen_candidate))
+               (STRAINER, strainer, args.strainer_candidate), (TOWEL, countertop_towel, args.linen_candidate),
+               (RAG, cleaning_cloth, args.cleaning_cloth_candidate))
     selected = next((choice for choice in choices if choice[2] is not None), None)
     if selected:
         asset, model, directory = selected
@@ -293,7 +280,7 @@ def main():
         if target.name != asset or target.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = model() if asset == TOWEL else model(satin_steel(RAIL, keep_existing=True))
+        parts = model() if asset in (RAG, TOWEL) else model(satin_steel(RAIL, keep_existing=True))
         write_asset_package(own_collection(asset, parts, (0, 0, 0)), target)
         return
     source, output = args.source.resolve(), args.output.resolve()
@@ -318,11 +305,13 @@ def main():
     front = min((counter.matrix_world @ Vector(point)).y for point in counter.bound_box)
     top = max((counter.matrix_world @ Vector(point)).z for point in counter.bound_box)
     place_new(TOWEL, countertop_towel(), (7.280, front, top - TOP_OFFSET))
-    place_new(RAG, [floor_rag()], (5.89, 3.41, FLOOR_TOP), radians(-28))
+    _, _, cloth_pose = worktop_pose(scene)
+    place_new(RAG, cleaning_cloth(), cloth_pose.translation, cloth_pose.to_euler().z)
     place_new(JAR, spice_jar(metal), (9.66, 8.55, top))
     place_new(PRESS, grinder(metal), (9.67, 8.69, top))
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)
+    cleaning_view(scene, cloth_pose.translation)
     scene.camera = scene.objects["kitchen-everyday"]
     output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)

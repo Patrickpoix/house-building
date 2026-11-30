@@ -368,6 +368,8 @@ A140 用 `scripts/build_s003_kitchen_everyday.py -- --strainer-candidate <库外
 
 A142 用 `scripts/build_s003_kitchen_everyday.py -- --linen-candidate <库外的 A142 目录>` 重跑裁片和经纬贴图。用 `scripts/check_s003_counter_linen.py -- --glb assets/A142/A142.glb` 核对回导厚度及缝线。以 `-b house.blend` 打开正式工程再运行该脚本，检查厨房承托，并可用 `-- --render <目录>` 输出实景。
 
+A143 用 `scripts/build_s003_kitchen_everyday.py -- --cleaning-cloth-candidate <库外的 A143 目录>` 重跑。用 `scripts/check_s003_cleaning_cloth.py -- --glb assets/A143/A143.glb` 核对两层厚度和包缝。打开正式住宅后运行同一检查脚本，可附加 `-- --fit-output <住宅文件>` 更新家政台摆位，或附加 `-- --render <目录>` 输出实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

@@ -59,7 +59,7 @@
 | [A140](A140/) 金属网漏勺 | 升级通过 | 0.110 × 0.025 × 0.305 | 交织经纬丝浅筐、闭合卷压边和一体双杆柄。真实网孔及右钩承托通过。[网面特写](../renders/library/A140-weave.png) · [厨房实景](../renders/S003/kitchen-strainer-fitted.png) |
 | [A141](A141/) 白橡柄厨刀 | 升级通过 | 0.303 × 0.043 × 0.012 | 一体钢刃与全长柄芯、2K 实木柄片、贯通三铆，落于 A126 砧板。[独立对照](../renders/library/A141-comparison.jpg) · [住宅实景](../renders/S003/kitchen-board-knife-fitted.png) |
 | [A142](A142/) 亚麻棉台沿搭布 | 升级通过 | 0.235 × 0.197 × 0.155 | 厨房北台左端。原尺寸裁片、2K 经纬、蓝灰染纱条与双折锁线。[独立对照](../renders/library/A142-comparison.jpg) · [织纹特写](../renders/library/A142-weave.png) · [台沿承托](../renders/S003/kitchen-counter-linen-fitted.png) |
-| [A143](A143/) 清洁抹布 | 已正式验收 | 0.294 × 0.293 × 0.025 | 参考 [落地布巾](video-evidence/frame_1440.png)，从裁片塑出接地折痕和织边，家政间地砖。 |
+| [A143](A143/) 蜂巢棉清洁布 | 升级通过 | 0.300 × 0.163 × 0.006 | 家政台折放。300 mm 方裁片、2K 蜂巢棉与几何包缝。[独立对照](../renders/library/A143-comparison.jpg) · [折边近景](../renders/library/A143-weave.png) · [家政实景](../renders/S003/utility-cleaning-cloth-fitted.png) |
 | [A144](A144/) 带盖陶调味罐 | 已正式验收 | 0.099 × 0.099 × 0.112 | 参考 [V021](video-evidence/frame_0300.png)，连续陶胎、木盖、盖钮，东侧台面。 |
 | [A145](A145/) 手转胡椒研磨器 | 已正式验收 | 0.057 × 0.057 × 0.167 | 参考 [V020](video-evidence/frame_0300.png)，车削木身、旋帽与底磨芯，东侧台面。 |
 | [A104](A104/) 暖白釉面水壶 | 已正式验收 | 0.192 × 0.133 × 0.180 | 基于 [三向生成原图](../references/A104/)用 Blender 制作捏嘴、壶腔及 D 形握把，内嵌自制 2K 釉面。餐桌中央。 |

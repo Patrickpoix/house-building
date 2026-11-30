@@ -16,7 +16,7 @@ MATERIALS = {
 }
 
 
-def save_image(name, data, noncolor, *, output=None):
+def save_image(name, data, noncolor, *, output=None, pack=False):
     target = (OUTPUT if output is None else output) / "textures" / f"{name}.png"
     target.parent.mkdir(parents=True, exist_ok=True)
     image = bpy.data.images.new(name, width=RESOLUTION, height=RESOLUTION, alpha=True)
@@ -30,6 +30,8 @@ def save_image(name, data, noncolor, *, output=None):
     image.filepath_raw = str(target)
     image.file_format = "PNG"
     image.save()
+    if pack:
+        image.pack()
     image.filepath = f"//textures/{name}.png"
     return image
 
