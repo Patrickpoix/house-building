@@ -21,9 +21,10 @@ from build_s003_living import RENDERS, cylinder, place_new, room_material
 from build_s003_reusable_openings import parent_parts
 
 VACUUM, RACK, BELL = "A198", "A199", "A200"
+RACK_LOCATION = (4.77, 3.748, 3.0)
 VIEWS = {
     "utility-stick-vacuum": ((5.22, 5.25, 0.96), (4.43, 4.18, 0.58), 32),
-    "utility-drying-rack": ((5.98, 3.68, 1.46), (4.75, 3.35, 2.54), 25),
+    "utility-drying-rack": ((5.98, 3.68, 1.46), (*RACK_LOCATION[:2], 2.54), 25),
     "entry-doorbell": ((9.07, -0.60, 1.44), (9.34, -0.067, 1.33), 55),
 }
 
@@ -179,15 +180,26 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "utility-ironing/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "home-devices/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--reposition-rack", action="store_true", help="更新已装配住宅的晾衣架落位")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
-    if source == output:
+    if source == output and not args.reposition_rack:
         parser.error("输出工程需与输入工程分开")
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
+    if args.reposition_rack:
+        scene.objects[RACK].location = RACK_LOCATION
+        camera = scene.objects["utility-drying-rack"]
+        eye, aim, lens = VIEWS[camera.name]
+        camera.location = eye
+        camera.rotation_euler = (Vector(aim) - camera.location).to_track_quat("-Z", "Y").to_euler()
+        camera.data.lens = lens
+        output.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+        return
     place_new(VACUUM, stick_vacuum(), (4.43, 4.197, 0.002), pi)
-    place_new(RACK, drying_rack(), (4.77, 3.36, 3.0))
+    place_new(RACK, drying_rack(), RACK_LOCATION)
     place_new(BELL, doorbell(), cladding_mount(scene, 9.37, 1.33))
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)

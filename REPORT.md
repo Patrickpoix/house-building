@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A117 家政折叠台与吊柜
+
+- 保留原台柜外形 1774 × 631.5 × 2366 mm、上翻物件的台面标高和 2K 白橡木皮。补齐独立木抽箱与下托轨、六组箱门合页、吊柜层板承托销和背部挂轨。BLEND 追加与 GLB 回导均为 169 件网格。[下托轨装配参考](https://www.blum.com/us/en/products/runnersystems/movento/assembly/) · [挂轨参考](https://www.ikea.com/jp/en/assembly_instructions/metod-high-cabinet-white__AA-2238510-3-2.pdf) · [独立闭合](renders/library/A117.png) · [独立开抽](renders/library/A117-drawer.png) · [独立开门](renders/library/A117-wall.png)
+- 重开正式住宅检查四块承重侧板落在 10 mm 地砖顶面、台面标高 937.5 mm。晾衣架向北移 388 mm 后，三抽各沿本地 +Y 行进 390 mm，每 10 mm 检查一次。三门各从 0° 转至 −88°，每 2° 检查一次。其余同类部件闭合，六组行程均未检出网格相交。住宅四樘门每 1° 复验通过。累计 23/207 款通过，Tripo 实扣 0。[闭合实景](renders/S003/review-utility-folding.png) · [抽箱实景](renders/S003/utility-folding-drawer-open.png) · [吊柜实景](renders/S003/utility-folding-wall-cabinet-open.png)
+
 ## 2026-11-30 · A116 滚筒洗衣机
 
 - 保留 598 × 642 × 848 mm 外形和 2K 搪瓷。将原圆片孔纹改成有 0.75 mm 钢壁、倒圆冲压孔、前卷边和独立外桶的三层结构，增加模压提升筋和面板丝印。前移并外移门铰，重做铰页、双轴座和独立门锁口。BLEND 追加与 GLB 回导各 66 件网格。原供排水接头用于布置校验。[Bosch WGG254A0SG 规格及安装图](https://media3.bosch-home.com/Documents/specsheet/en-SG/WGG254A0SG.pdf) · [独立闭合](renders/library/A116.png) · [独立开启](renders/S003/utility-washer-glb-open.png) · [独立背面](renders/library/A116-back.png)

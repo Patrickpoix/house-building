@@ -40,6 +40,10 @@ DRUM_FRONT, DRUM_BACK = -0.221, 0.157
 DRUM_COLUMNS, DRUM_ROWS = 60, 12
 DRUM_SIDES = DRUM_COLUMNS * 4
 DRUM_SHELL = "洗衣机_贯穿冲孔不锈钢滚筒"
+FOLDING_DRAWER_PREFIX = "家政柜_抽屉滑动轴"
+FOLDING_DOOR_PREFIX = "家政柜_吊柜门铰轴"
+FOLDING_DRAWER_TRAVEL = .390
+FOLDING_DOOR_ANGLE = -88 * pi / 180
 VIEWS = {
     "utility-folding": ((5.24, 3.88, 1.53), (4.97, 2.82, 1.20), 18),
     "utility-washer-detail": ((5.18, 3.83, 0.91), (4.43, 3.20, 0.51), 29),
@@ -337,11 +341,99 @@ def washer_door(bezel, steel, rubber, glass):
     return parts
 
 
+def folding_drawer(index, front_z, oak, paint, metal, steel, liner):
+    from build_s003_counter_seating_and_doors import sill_section
+    from build_s003_reusable_openings import parent_parts
+
+    x, base = 1.482, front_z - .103
+    axis = bpy.data.objects.new(f"{FOLDING_DRAWER_PREFIX}_{index:02}", None)
+    bpy.context.scene.collection.objects.link(axis)
+    axis.location = x, .607, front_z
+    axis.empty_display_size = .035
+    moving = [
+        board("家政柜_齐平抽面", (x, .607, front_z), (.522, .020, .254 if index == 3 else .260), paint, 0, 0),
+        board("家政柜_槽装抽底", (x, .344, base + .013), (.463, .468, .012), oak, 1, base),
+        rounded_box("家政柜_深锡拉手", (x, .627, front_z + .081), (.156, .009, .013), .0020, metal),
+    ]
+    fixed = []
+    for y, name in ((.107, "抽背"), (.581, "内前板")):
+        moving.append(board("家政柜_" + name, (x, y, base + .074), (.458, .014, .142), oak, 0, base))
+    for sign in (-1, 1):
+        moving.append(board("家政柜_抽箱榫接侧板", (x + sign * .2355, .344, base + .078),
+                            (.015, .490, .156), oak, 1, base))
+        moving.append(rounded_box("家政柜_拉手短脚", (x + sign * .060, .620, front_z + .081),
+                                  (.013, .014, .010), .0012, metal))
+        moving.append(rounded_box("家政柜_抽面连接座", (x + sign * .154, .5925, front_z),
+                                  (.036, .012, .046), .0014, steel))
+        moving.append(rounded_box("家政柜_下托轨释放锁", (x + sign * .222, .558, base - .007),
+                                  (.015, .025, .016), .0016, liner))
+        for label, target, length, cross in (
+            ("柜侧冲压轨", fixed, .500,
+             ((.233, -.024), (.262, -.024), (.262, -.007), (.234, -.007),
+              (.234, -.009), (.260, -.009), (.260, -.022), (.233, -.022))),
+            ("底托滑芯", moving, .480,
+             ((.217, -.017), (.258, -.017), (.258, -.012), (.251, -.012),
+              (.251, -.014), (.217, -.014))),
+        ):
+            section = [(sign * u, base + z) for u, z in cross]
+            if sign < 0:
+                section.reverse()
+            rail = sill_section("家政柜_" + label, length, section, steel)
+            rail.rotation_euler.z = -pi / 2
+            rail.location = (x, .339, 0)
+            rail.modifiers[0].width = .00032
+            target.append(rail)
+        fixed.append(board("家政柜_下托轨承座", (x + sign * .263, .339, base - .0155),
+                           (.004, .488, .018), oak, 1, base))
+    return [*fixed, parent_parts(axis, moving), *moving]
+
+
+def folding_wall_door(index, center, paint, metal, steel):
+    from build_s003_reusable_openings import hinge_knuckle, parent_parts
+
+    # 三门统一朝远离西墙熨衣板的方向开启。
+    hinge_x, hinge_y = center + .291, .349
+    grip_x = center - .223
+    axis = bpy.data.objects.new(f"{FOLDING_DOOR_PREFIX}_{index:02}", None)
+    bpy.context.scene.collection.objects.link(axis)
+    axis.location = hinge_x, hinge_y, 1.955
+    axis.empty_display_size = .035
+    moving = [
+        board("家政柜_吊柜门板", (center, hinge_y - .013, 1.957), (.569, .023, .783), paint, 2, 0),
+        rounded_box("家政柜_吊柜细拉手", (grip_x, hinge_y + .008, 1.668),
+                    (.014, .010, .098), .0020, metal),
+    ]
+    for z in (1.632, 1.704):
+        moving.append(rounded_box("家政柜_吊柜拉手短脚", (grip_x, hinge_y + .001, z),
+                                  (.010, .012, .010), .0011, metal))
+    fixed = []
+    for z in (1.685, 2.226):
+        moving.append(rounded_box("家政柜_吊柜门侧铰叶", (hinge_x - .010, hinge_y - .015, z),
+                                  (.024, .013, .014), .0012, steel))
+        moving.append(rounded_box("家政柜_吊柜门侧折臂", (hinge_x - .0075, hinge_y - .006, z),
+                                  (.009, .016, .013), .0012, steel))
+        moving.append(hinge_knuckle("家政柜_活动铰节", hinge_x, hinge_y, z - .007, z + .007, .0042, steel))
+        fixed.append(cylinder("家政柜_铰轴芯", (hinge_x, hinge_y, z), .00275, .040, steel, vertices=32))
+        for sign in (-1, 1):
+            bottom, top = sorted((z + sign * .008, z + sign * .018))
+            flange_z = (bottom + top) / 2
+            fixed.append(hinge_knuckle("家政柜_固定铰节", hinge_x, hinge_y, bottom, top, .0042, steel))
+            fixed.append(rounded_box("家政柜_固定回弯铰叶", (hinge_x + .006, hinge_y - .037, flange_z),
+                                     (.012, .024, .009), .0012, steel))
+            fixed.append(rounded_box("家政柜_固定铰节短臂", (hinge_x + .001, hinge_y - .013, flange_z),
+                                     (.004, .028, .009), .0009, steel))
+    return [*fixed, parent_parts(axis, moving), *moving]
+
+
 def folding_cabinet():
+    # 历史厨房脚本会从本文件读取家政间完成面，五金依赖在制作时加载。
+    from build_s003_kitchen_props import rod
+
     oak, _ = white_oak_material("家政柜_白橡木皮", "WoodUV")
-    paint = room_material("家政柜_苔灰防潮漆", (0.225, 0.258, 0.220), 0.48)
+    paint = room_material("家政柜_苔灰防潮漆", (0.225, 0.258, 0.220), 0.37)
     shadow = room_material("家政柜_踢脚板", (0.101, 0.116, 0.098), 0.61)
     metal = room_material("家政柜_深锡拉手", (0.184, 0.187, 0.162), 0.33, 0.73)
+    steel = room_material("家政柜_镀锌五金", (0.51, 0.52, 0.51), 0.29, 1.0)
     stone = room_material("家政柜_暖白耐污台面", (0.68, 0.65, 0.57), 0.40)
     parts = []
 
@@ -357,19 +449,22 @@ def folding_cabinet():
         panel("家政柜_底板", (x, 0.317, 0.102), (width, 0.558, 0.019), oak)
         panel("家政柜_退进式踢脚", (x, 0.535, 0.049), (width, 0.022, 0.098), shadow)
     panel("家政柜_开放分隔层板", (0.957, 0.305, 0.522), (0.478, 0.551, 0.021), oak, 0)
-    for z in (0.236, 0.502, 0.767):
-        panel("家政柜_齐平抽面", (1.482, 0.607, z), (0.522, 0.020, 0.260), paint)
-        panel("家政柜_抽身背口", (1.482, 0.546, z + 0.030), (0.456, 0.062, 0.172), oak, 0)
-        panel("家政柜_抽屉拉手", (1.482, 0.623, z + 0.081), (0.156, 0.017, 0.013), metal)
+    for index, z in enumerate((.236, .502, .767), 1):
+        parts.extend(folding_drawer(index, z, oak, paint, metal, steel, shadow))
     panel("家政柜_吊柜底板", (0.886, 0.162, 1.555), (1.751, 0.322, 0.022), oak, 0)
     panel("家政柜_吊柜顶板", (0.886, 0.162, 2.355), (1.751, 0.322, 0.022), oak, 0)
     for x in (0.016, 0.599, 1.181, 1.756):
         panel("家政柜_吊柜立板", (x, 0.166, 1.955), (0.021, 0.312, 0.784), oak)
-    for x in (0.307, 0.889, 1.470):
+    for index, x in enumerate((.307, .889, 1.470), 1):
         panel("家政柜_吊柜背板", (x, 0.018, 1.955), (0.551, 0.018, 0.784), oak)
         panel("家政柜_吊柜搁板", (x, 0.152, 1.960), (0.551, 0.261, 0.020), oak, 0)
-        panel("家政柜_吊柜门板", (x, 0.330, 1.957), (0.577, 0.023, 0.783), paint)
-        panel("家政柜_吊柜拉手", (x + 0.223, 0.347, 1.668), (0.014, 0.017, 0.098), metal)
+        for sign in (-1, 1):
+            for y in (.055, .248):
+                parts.append(rod("家政柜_镀锌层板销", (x + sign * .282, y, 1.947),
+                                 (x + sign * .267, y, 1.947), .003, steel))
+        parts.extend(folding_wall_door(index, x, paint, metal, steel))
+    for x in (.307, .889, 1.470):
+        panel("家政柜_后挂钢轨", (x, .006, 2.272), (.558, .012, .035), steel, 0)
     return parts
 
 
@@ -472,16 +567,17 @@ def main():
     parser.add_argument("--output", type=Path, default=STAGES / "utility-folding/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--no-render", action="store_true")
-    parser.add_argument("--candidate", type=Path, help="在正式库之外独立输出 A116")
+    parser.add_argument("--candidate", type=Path, help="在正式库之外独立输出 A116 或 A117")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.candidate:
         output = args.candidate.resolve()
-        if output.name != WASHER or output.is_relative_to(LIBRARY):
-            parser.error("请在正式资产库之外指定 A116 候选目录")
+        builders = {WASHER: washer_parts, CABINET: folding_cabinet}
+        if output.name not in builders or output.is_relative_to(LIBRARY):
+            parser.error("请在正式资产库之外指定 A116 或 A117 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = washer_parts()
+        parts = builders[output.name]()
         bpy.context.view_layer.update()
-        write_asset_package(own_collection(WASHER, parts, (0, 0, 0)), output)
+        write_asset_package(own_collection(output.name, parts, (0, 0, 0)), output)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
