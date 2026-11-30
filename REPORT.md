@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A112 白橡床头柜
+
+- 保留 394 × 376.3 × 492 mm 闭合外形、原柜身、青铜拉手和白橡贴图。将实心抽屉占位改为木侧板、内前板、后板和嵌入底板，侧板铣出实际导轨槽，装入独立 C 轨、滑轨和滚珠。抽面两侧留缝，台缘手感边略加宽，四只收分木脚下增加毡垫。[市售白橡床头柜](https://www.ikea.com/us/en/p/tonstad-nightstand-oak-veneer-80489322/) · [Hettich 槽装滚珠导轨](https://shop.hettich.com/tr_EN/-/KA-1730-partial-extension-runner%2C-load-class-10-kg%2C-17-mm-slot/bp/variant9396452118507) · [独立闭合](renders/library/A112.png) · [独立打开](renders/library/A112-open.png)
+- BLEND 追加和 GLB 回导均为 50 件网格，三张 2K 白橡贴图内嵌，外包围一致。抽屉沿本地 −Y 方向位移 205 mm，在正式根工程复验 22 个位置，未检出非预期相交。四只脚垫与 2 mm 木地板标高一致，台面四件物品及开放层的眼罩均贴合原承托面。封闭和打开姿态均已目视复看。累计 16/207 款通过，Tripo 实扣 0。[主卧实景](renders/S003/nightstand-detail.png) · [抽屉开启实景](renders/S003/bedroom-nightstand-open.png)
+
 ## 2026-11-30 · A110 白橡双轨移门衣柜
 
 - 保留 1730 × 684 × 2245 mm 外形、主卧轴心、叠放层板与挂衣区。每扇门的两只尼龙承重轮嵌入门底，与铝轨冠接触。上部改为开口铝槽和独立防摆轮，两端有缓冲块。新增下轨支撑裙板，拉手改为连续曲面。门板用匹配原色的大幅顺拼木皮及哑光清漆，消除原 0.5 m 图块在通高板面的重复和候选版的亮斑。[Hettich 下承重移门构造](https://hta.hettich.com/en-de/sliding-door-systems/slideline-m) · [Poly Haven 橡木皮扫描](https://polyhaven.com/a/oak_veneer_01) · [闭门回导](renders/library/A110.png) · [承重轮](renders/library/A110-runner.png) · [上导向轮](renders/library/A110-guide.png)

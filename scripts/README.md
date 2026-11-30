@@ -158,6 +158,14 @@ S003 餐厨阶段从含餐桌和托盘的根目录工程接续。先安装 A105 
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python scripts/build_s003_bedroom_furnishings.py --
 ```
 
+A112 精修以 `69d3f5c` 的未加工床头柜为输入。采用后原住宅继续通过同名相对集合引用读取。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_bedroom_nightstand.py -- --source "$reviewDir/previous/A112.blend" --output "$reviewDir/A112"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- "$reviewDir/A112/A112.glb" "$reviewDir/A112-open.png" --preserve-materials --translate-y '床头柜_抽屉滑动轴' -0.205 --focus 0 -0.11 0.35 --ortho-scale 0.74 --size 1400 --samples 36
+& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/check_s003_nightstand.py -- --open-render "$reviewDir/nightstand"
+```
+
 从主卧陈设阶段重跑 A113 盥洗组、地砖、西墙釉砖和照明，另存[卫浴盥洗阶段](../stages/S003/bathroom-vanity/house.blend)及实景、近景、回导图。
 
 ```powershell
