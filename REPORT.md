@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A113 壁挂陶瓷台盆与白橡柜
+
+- 维持 880 × 532 × 858.8 mm 外形、陶瓷台面标高及白橡木皮。原抽面后方改为独立上下抽屉和下托导轨，上抽保留 U 形管道空位。盆底增加开放式排水、密封圈、贴背弯管和短瓶式存水弯，柜后增加钢轨与可调挂件。釉面在原色上调整粗糙度，保持釉面高光连续。[Duravit 壁挂柜安装](https://csassets.duravit.com/7/0/Duravit_MI_70068.pdf) · [Geberit 紧凑下水](https://catalog.international.geberit.com/en-XD/product/PRO_1987665) · [独立闭合](renders/library/A113.png) · [存水弯](renders/library/A113-trap.png)
+- BLEND 追加与 GLB 回导均为 73 件网格、三张内嵌 2K 白橡贴图。正式相对链接重开后，上下抽各从 0 到 225 mm 扫掠 24 个位置，另一抽屉分别关闭与全开，检查范围内无网格表面相交。钢挂轨背面嵌入砖面约 1 mm，六件台面物品仍贴合 878 mm 完成面。已目视闭合实景、打开姿态和排水特写。累计 19/207 款通过，Tripo 实扣 0。[台盆实景](renders/S003/bathroom-vanity-fitted.png) · [上抽实景](renders/S003/bathroom-vanity-upper-open.png) · [下抽回导](renders/library/A113-lower-open.png)
+
 ## 2026-11-30 · 庭院远景与窗外层次
 
 - 正式工程保留原日光和普通清玻璃。在相机与穿过玻璃后未发生漫反射的光路上接入 Meadow 2 远景，原日光继续承担照明。近处草地降低掠射反光，沿距住宅中心 12–21 m 的地表渐变接入照片。西、北及南窗外共增加 23 处既有 A131/A132 的链接实例。[HDRI 来源与授权](assets/environments/meadow_2/README.md)

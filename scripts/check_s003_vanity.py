@@ -1,0 +1,129 @@
+"""从住宅链接实例复验上下抽屉行程、柜体贴墙及台面物件。"""
+
+import argparse
+from math import ceil
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_s003_bathroom_vanity import ASSET, DRAWER_TRAVEL, LOWER_DRAWER, TOP, UPPER_DRAWER
+from check_s001_door_sweep import geometry, tree
+from check_s003_wardrobe import bounds, overlap
+
+
+DRAWERS = (UPPER_DRAWER, LOWER_DRAWER)
+STEP = .010
+
+
+def shifted(box, travel):
+    return box[0], (box[1][0] + travel, box[1][1] + travel), box[2]
+
+
+def placed_geometry(root):
+    inverse = root.matrix_world.inverted()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    moving = {name: [] for name in DRAWERS}
+    cabinet = []
+    nearby = []
+    for instance in depsgraph.object_instances:
+        item = instance.object
+        if item.type != "MESH":
+            continue
+        parent = instance.parent.original if instance.parent else None
+        local = inverse @ instance.matrix_world
+        name = item.original.name
+        if parent == root:
+            raw = geometry(item)
+            box = bounds([local @ point for point in raw[0]])
+            controller = item.original.parent
+            if controller and controller.name in moving:
+                moving[controller.name].append((name, raw, local, box))
+            else:
+                cabinet.append((name, box, tree(raw, local)))
+        else:
+            name = parent.name if parent else name
+            nearby.append((name, bounds([local @ Vector(point) for point in item.bound_box])))
+    if any(not parts for parts in moving.values()):
+        raise ValueError("正式浴室柜缺少抽屉滑动轴或分件")
+    moving_boxes = [shifted(box, offset) for parts in moving.values() for _, _, _, box in parts
+                    for offset in (0, -DRAWER_TRAVEL)]
+    scan = tuple((min(box[i][0] for box in moving_boxes), max(box[i][1] for box in moving_boxes))
+                 for i in range(3))
+
+    # 实例遍历结束后再进行几何筛查时重新取得求值网格。
+    obstacles = []
+    for instance in depsgraph.object_instances:
+        item = instance.object
+        parent = instance.parent.original if instance.parent else None
+        if item.type != "MESH" or parent == root:
+            continue
+        local = inverse @ instance.matrix_world
+        box = bounds([local @ Vector(point) for point in item.bound_box])
+        if overlap(scan, box):
+            raw = geometry(item)
+            name = f"{parent.name}/{item.original.name}" if parent else item.original.name
+            obstacles.append((name, bounds([local @ point for point in raw[0]]), tree(raw, local)))
+    return moving, cabinet, obstacles, nearby
+
+
+def verify_drawers(moving, fixed):
+    steps = ceil(DRAWER_TRAVEL / STEP)
+    for name, parts in moving.items():
+        other, = (group for axis, group in moving.items() if axis != name)
+        for other_travel in (0, -DRAWER_TRAVEL):
+            other_move = Matrix.Translation((0, other_travel, 0))
+            rest = fixed + [(label, shifted(box, other_travel), tree(raw, other_move @ local))
+                            for label, raw, local, box in other]
+            for sample in range(steps + 1):
+                travel = -DRAWER_TRAVEL * sample / steps
+                pose = Matrix.Translation((0, travel, 0))
+                for part, raw, local, box in parts:
+                    limits = shifted(box, travel)
+                    near = [(label, mesh) for label, other_box, mesh in rest if overlap(limits, other_box)]
+                    if near:
+                        current = tree(raw, pose @ local)
+                        for label, mesh in near:
+                            if current.overlap(mesh):
+                                raise ValueError(f"{name} 行程 {travel * 1000:.1f} mm：{part} 与 {label} 相交")
+    return steps + 1
+
+
+def verify(scene):
+    root = scene.objects[ASSET]
+    collection = root.instance_collection
+    if not collection or not collection.library or not collection.library.filepath.startswith("//"):
+        raise ValueError("浴室柜应使用正式相对链接")
+    moving, cabinet, obstacles, nearby = placed_geometry(root)
+    samples = verify_drawers(moving, cabinet + obstacles)
+
+    basin, = (box for name, box, _ in cabinet if name == "浴室柜_一体陶瓷台盆")
+    hanger, = (box for name, box, _ in cabinet if name == "浴室柜_挂件墙侧钢轨")
+    tile_faces = [box[1][0] for name, box in nearby if name.startswith("卫浴_西墙薄釉砖")
+                  and all(box[i][0] < hanger[i][1] and box[i][1] > hanger[i][0] for i in (0, 2))]
+    if not tile_faces or max(abs(hanger[1][1] - face) for face in tile_faces) > .00105:
+        raise ValueError("浴室柜挂轨未贴合现有西墙砖面")
+    table_items = {}
+    for name, box in nearby:
+        if (name.startswith("A") and name[1:].isdigit() and TOP - .002 < box[2][0] < TOP + .020
+                and all(box[i][0] >= basin[i][0] and box[i][1] <= basin[i][1] for i in (0, 1))):
+            table_items[name] = min(box[2][0], table_items.get(name, float("inf")))
+    if not table_items or any(abs(top - TOP) > .0001 for top in table_items.values()):
+        raise ValueError(f"台面物件接触异常：{table_items}")
+    print(f"A113：上下抽各 {samples} 个位置，另一抽屉分别关闭与全开。"
+          f"核对 {len(obstacles)} 个近邻网格，台面物件 {', '.join(sorted(table_items))}，挂轨贴墙。")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--house", type=Path)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.house:
+        bpy.ops.wm.open_mainfile(filepath=str(args.house.resolve()))
+    verify(bpy.context.scene)
+
+
+if __name__ == "__main__":
+    main()

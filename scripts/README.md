@@ -172,6 +172,16 @@ A112 精修以 `69d3f5c` 的未加工床头柜为输入。采用后原住宅继�
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python scripts/build_s003_bathroom_vanity.py --
 ```
 
+单独输出 A113 候选、核对独立文件，再从正式住宅检查上下抽屉行程与接触。
+
+```powershell
+$blender = '.tools/blender-5.2.3-windows-x64/blender.exe'
+$reviewDir = Join-Path $env:TEMP 'house-vanity-review'
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_bathroom_vanity.py -- --candidate "$reviewDir/A113"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --library $reviewDir A113
+& $blender -b house.blend --python-exit-code 1 --python scripts/check_s003_vanity.py
+```
+
 从盥洗组继续构建 [A114 淋浴](../stages/S003/bathroom-shower/house.blend) 和 [A115 坐便区](../stages/S003/bathroom-toilet/house.blend)。脚本另存阶段工程及实景、GLB 回导视图。
 
 ```powershell

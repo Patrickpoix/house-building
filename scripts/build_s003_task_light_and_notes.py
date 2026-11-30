@@ -11,12 +11,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
-from build_s003_bathroom_vanity import area_light
 from build_s003_bedroom import STAGES
 from build_s003_brewing_and_care import countertop_z
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
-from build_s003_living import LIBRARY, cylinder, mesh_object, place_new, room_material
+from build_s003_living import LIBRARY, area_light, cylinder, mesh_object, place_new, room_material
 import texture_a019_study as pbr
 
 

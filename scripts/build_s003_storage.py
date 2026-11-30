@@ -12,11 +12,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_s001_whitebox import WALLS
-from build_s003_bathroom_vanity import area_light
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
-from build_s003_living import LIBRARY, RENDERS, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, area_light, cylinder, place_new, room_material
 from build_s003_utility import FLOOR_TOP
 
 

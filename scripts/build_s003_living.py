@@ -429,6 +429,15 @@ def lamp_cord(lamp):
     fixture.location = (x, y, z + 0.29)
 
 
+def area_light(name, loc, target, energy, size, color):
+    data = bpy.data.lights.new(name, "AREA")
+    data.energy, data.size, data.color = energy, size, color
+    light = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(light)
+    light.location = loc
+    light.rotation_euler = (Vector(target) - light.location).to_track_quat("-Z", "Y").to_euler()
+
+
 def lighting(scene):
     data = bpy.data.lights.new("起居半吸顶灯", "AREA")
     data.energy = 42
