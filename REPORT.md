@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A114 一字玻璃屏与雨淋组
+
+- 保留原底盘足印、玻璃位置及 2K 防滑树脂。增加由外圈逐级过渡到地漏的连续曲面，原实景中明显的四向折线消失。地漏为独立倒圆栅格、承托和开放式排水接套。固定屏改为两组底座及独立金属颊板、弹性衬垫和顶夹，维持清玻璃 8 mm 厚度。淋浴更换为双端调节阀、双进水法兰、连续弯管及卷边薄顶喷。[Matki 玻璃与撑杆](https://www.matki.co.uk/products/wet-rooms/matki-one-wet-room-panel-with-wall-brace-bar/downloads/) · [hansgrohe 装配图](https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh2882_pdf.pdf) · [底盘实景](renders/S003/bathroom-shower-tray-fitted.png) · [恒温阀实景](renders/S003/bathroom-shower-valve-fitted.png)
+- BLEND 追加与 GLB 回导均为 124 件网格，含原 2K 底盘贴图。正式根工程重开确认底盘落在 10 mm 砖面，三组夹垫接触玻璃，横撑贴西侧砖面。北侧净入口约 953 mm，底盘与盥洗柜最近轴向间距约 277 mm。排水模型到接套为止。累计 20/207 款通过，Tripo 实扣 0。[独立回导](renders/library/A114.png) · [顶夹](renders/library/A114-glass-clamp.png) · [喷嘴](renders/library/A114-spray.png) · [卫浴实景](renders/S003/bathroom-shower-fitted.png)
+
 ## 2026-11-30 · A113 壁挂陶瓷台盆与白橡柜
 
 - 维持 880 × 532 × 858.8 mm 外形、陶瓷台面标高及白橡木皮。原抽面后方改为独立上下抽屉和下托导轨，上抽保留 U 形管道空位。盆底增加开放式排水、密封圈、贴背弯管和短瓶式存水弯，柜后增加钢轨与可调挂件。釉面在原色上调整粗糙度，保持釉面高光连续。[Duravit 壁挂柜安装](https://csassets.duravit.com/7/0/Duravit_MI_70068.pdf) · [Geberit 紧凑下水](https://catalog.international.geberit.com/en-XD/product/PRO_1987665) · [独立闭合](renders/library/A113.png) · [存水弯](renders/library/A113-trap.png)

@@ -189,6 +189,8 @@ $reviewDir = Join-Path $env:TEMP 'house-vanity-review'
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python scripts/build_s003_bathroom_toilet.py --
 ```
 
+独立重跑 A114 时传入 `-- --candidate "$env:TEMP/house-shower-quality/A114"`，复用正式底盘 2K 贴图。用 `render_s003_review.py` 打开正式住宅，复看 `bathroom-shower` 与 `shower-base-detail`。
+
 沙发背部剖切负面试验（依赖原 GLB；覆盖独立试验目录，当前结果未采用）：
 
 ```powershell
