@@ -143,10 +143,13 @@ S003 餐厨阶段从含餐桌和托盘的根目录工程接续。先安装 A105 
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python scripts/build_s003_bedroom.py --
 ```
 
-从主卧床架阶段重跑 A110 双轨移门衣柜、[衣柜阶段工程](../stages/S003/bedroom-wardrobe/house.blend)以及关门实景和回导后的两个开启视图。
+从主卧床架阶段重跑 [衣柜阶段工程](../stages/S003/bedroom-wardrobe/house.blend)。以下候选入口单独导出 A110，正式包沿用根工程现有相对集合引用。
 
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python scripts/build_s003_wardrobe.py --
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_wardrobe.py -- --wardrobe-candidate "$reviewDir/A110" --review-glb "$reviewDir/A110/A110.glb" --device CUDA --renders "$reviewDir/wardrobe"
+& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/check_s003_wardrobe.py
+& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- bedroom-wardrobe wardrobe-detail --device CUDA --width 1480 --samples 40 --focus-zone -3 -4 4.6 4.6
 ```
 
 从衣柜阶段重跑 A111 双幅帘、A112 床头柜、[主卧陈设工程](../stages/S003/bedroom-furnishings/house.blend)及两件资产的实景和 GLB 正反面检查图。

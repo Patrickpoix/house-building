@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A110 白橡双轨移门衣柜
+
+- 保留 1730 × 684 × 2245 mm 外形、主卧轴心、叠放层板与挂衣区。每扇门的两只尼龙承重轮嵌入门底，与铝轨冠接触。上部改为开口铝槽和独立防摆轮，两端有缓冲块。新增下轨支撑裙板，拉手改为连续曲面。门板用匹配原色的大幅顺拼木皮及哑光清漆，消除原 0.5 m 图块在通高板面的重复和候选版的亮斑。[Hettich 下承重移门构造](https://hta.hettich.com/en-de/sliding-door-systems/slideline-m) · [Poly Haven 橡木皮扫描](https://polyhaven.com/a/oak_veneer_01) · [闭门回导](renders/library/A110.png) · [承重轮](renders/library/A110-runner.png) · [上导向轮](renders/library/A110-guide.png)
+- BLEND 追加与 GLB 回导均为 72 件网格，六张 2K 贴图随包内嵌，原外包围不变。两扇独立控制轴各位移 807 mm，测试每门 82 个位置。门板距轨冠 5.5 mm，防摆轮侧隙 1.0 mm，两门深度投影留有 5.3 mm。复开根工程确认正式相对库引用，柜底和木地板同为 2 mm，柜前至床品的轴向投影净距约 712 mm。闭门、两种开门状态和主卧同机位均已复看。累计 15/207 款通过，Tripo 实扣 0。[叠放区](renders/S003/wardrobe-shelves-glb.png) · [挂衣区](renders/S003/wardrobe-hanging-glb.png) · [主卧实景](renders/S003/bedroom-wardrobe.png) · [拉手实景](renders/S003/wardrobe-detail.png)
+
 ## 2026-11-30 · A174 白橡内门与 A184 保温入户门
 
 - A174 沿用 1000 × 2150 mm 洞口及 90° 出厂预览姿态。铰链分为三段铰节和独立通销，门框开铰座避让槽，承口有实际凹槽，回头执手为连续曲面。BLEND 追加和 GLB 回导均为 64 件网格，三张 2K 白橡木皮贴图均内嵌。重开根工程后复核主卧开门姿态、铰节和门框贴合。[SIMONSWERK 木门铰链](https://selector.simonswerk.com/en/products/detail/butt-hinge-q-1-80) · [独立回导](renders/library/A174.png) · [铰节](renders/library/A174-hinge.png) · [执手](renders/library/A174-lever.png) · [主卧实景](renders/S003/bedroom-door-fitted.png)

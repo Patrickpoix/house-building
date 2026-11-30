@@ -34,7 +34,7 @@ def finish(material):
     return material
 
 
-def back_veneer(wood, output):
+def matched_veneer(wood, color_path, material_name, image_name):
     scans = LIBRARY / "materials/oak_veneer_01"
     scan = bpy.data.images.load(str(scans / "oak_veneer_01_diff_4k.jpg"))
     scan.scale(2048, 2048)
@@ -42,7 +42,7 @@ def back_veneer(wood, output):
     scan.pixels.foreach_get(pixels.ravel())
 
     material = finish(wood.copy())
-    material.name = "书架_连续径切白橡背皮"
+    material.name = material_name
     for channel, filename in (("Base Color", ""), ("Roughness", "rough"), ("Normal", "nor_gl")):
         link = material.node_tree.nodes["Principled BSDF"].inputs[channel].links[0]
         node = link.from_node if channel != "Normal" else link.from_node.inputs["Color"].links[0].from_node
@@ -56,10 +56,10 @@ def back_veneer(wood, output):
         match = sample.reshape(-1, 4)[::19, :3].mean(axis=0)
         # 大幅木皮延续原白橡色相，压低厚重的早晚材反差。
         pixels[:, :3] = np.clip(match + (pixels[:, :3] - pixels[::19, :3].mean(axis=0)) * 0.57, 0, 1)
-        image = bpy.data.images.new("书架背板白橡 2K", 2048, 2048, alpha=False)
+        image = bpy.data.images.new(image_name, 2048, 2048, alpha=False)
         image.pixels.foreach_set(pixels.ravel())
         image.file_format = "PNG"
-        image.filepath_raw = str(output / "matched-back-color.png")
+        image.filepath_raw = str(color_path)
         image.save()
         node.image = bpy.data.images.load(image.filepath_raw)
         bpy.data.images.remove(image)
@@ -106,7 +106,8 @@ def assemble(collection, output):
     oak = finish(original["书架侧板_0"].active_material)
     oak.name = "书架_缎面白橡木皮"
     back = original["书架背板"]
-    back.data.materials[0] = back_veneer(oak, output)
+    back.data.materials[0] = matched_veneer(oak, output / "matched-back-color.png",
+                                           "书架_连续径切白橡背皮", "书架背板白橡 2K")
     # 背板嵌在上下固定横梁之间，保留原来朝向书本的一面。
     back.scale.x = 2 / 3
     back.location.x = BACK_FACE - 0.004
