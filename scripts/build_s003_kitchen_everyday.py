@@ -64,33 +64,6 @@ def tube(name, points, radius, material, sides=12):
     return part
 
 
-def handle(metal, name, joint):
-    eye = tube(f"{name}_挂眼", [(0.011 * cos(tau * i / 32) + 0.013, 0,
-                               -0.011 * sin(tau * i / 32)) for i in range(33)], 0.0028, metal)
-    shank = tube(f"{name}_长柄", [(0.013, 0, -0.011), (0.013, 0, joint + 0.025),
-                                (0.013, 0.009, joint)], 0.0040, metal)
-    return [eye, shank]
-
-
-def strainer(metal):
-    radius = 0.052
-    ring = tube("漏勺_压合边圈", [(0.013 + radius * cos(tau * i / 96), 0.010,
-                                  -0.236 + radius * sin(tau * i / 96)) for i in range(97)], 0.003, metal)
-    wires = []
-    for step in range(-9, 10):
-        offset = step * 0.0054
-        half = (radius ** 2 - offset ** 2) ** 0.5
-        for axis in range(2):
-            points = []
-            for i in range(13):
-                distance = half * (2 * i / 12 - 1)
-                depth = 0.011 * (1 - (distance ** 2 + offset ** 2) / radius ** 2)
-                x, z = (distance, offset) if axis == 0 else (offset, distance)
-                points.append((0.013 + x, 0.010 + depth + axis * 0.0007, -0.236 + z))
-            wires.append(tube("漏勺_经纬金属丝", points, 0.00042, metal, 6))
-    return [*handle(metal, "漏勺", -0.185), ring, *wires]
-
-
 KNIFE_GRIP = "厨刀_橡木柄片"
 KNIFE_CORE = "厨刀_连续钢刃与全长通芯"
 KNIFE_PINS = ((-.115, .004), (-.085, .004), (-.055, .004))
@@ -312,6 +285,7 @@ def grinder(metal):
 
 def main():
     from build_s003_kitchen_ladle import ladle
+    from build_s003_kitchen_strainer import strainer
     from build_s003_kitchen_turner import turner
     from build_s003_kitchen_utensil_rail import HOOK_X, HOOK_Y, hang_utensils, utensil_rail
 
@@ -325,9 +299,11 @@ def main():
     candidates.add_argument("--rail-candidate", type=Path, help="在正式库以外输出墙装厨具杆候选")
     candidates.add_argument("--ladle-candidate", type=Path, help="在正式库以外输出深拉汤勺候选")
     candidates.add_argument("--turner-candidate", type=Path, help="在正式库以外输出漏槽锅铲候选")
+    candidates.add_argument("--strainer-candidate", type=Path, help="在正式库以外输出金属网漏勺候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((KNIFE, kitchen_knife, args.knife_candidate), (RAIL, utensil_rail, args.rail_candidate),
-               (LADLE, ladle, args.ladle_candidate), (TURNER, turner, args.turner_candidate))
+               (LADLE, ladle, args.ladle_candidate), (TURNER, turner, args.turner_candidate),
+               (STRAINER, strainer, args.strainer_candidate))
     selected = next((choice for choice in choices if choice[2] is not None), None)
     if selected:
         asset, model, directory = selected

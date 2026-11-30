@@ -11,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import LADLE, RAIL, STRAINER, TURNER
 from build_s003_kitchen_ladle import BOWL_Z, CENTER_X, LADLE_BOWL, LADLE_HANDLE
+from build_s003_kitchen_strainer import (BASKET_Z, CENTER_X as STRAINER_X, PITCH, STRAINER_HANDLE,
+                                        STRAINER_RIM, WEAVE_PARTS, WIRE_RADIUS, WIRE_ROWS)
 from build_s003_kitchen_turner import (CENTER_X as TURNER_X, PIN_HEIGHTS, TURNER_CORE, TURNER_GRIP,
                                       TURNER_PIN, TURNER_SLOTS)
 from build_s003_kitchen_utensil_rail import (ARM, BAR, BASE, COLLAR, COVER, EYE_CENTER_SUFFIX, HOOK,
@@ -159,21 +161,72 @@ def turner_structure(objects, depsgraph):
     print("三条排液槽贯通，两只贯穿铆钉与白橡柄片齐平。", flush=True)
 
 
+def strainer_structure(objects, depsgraph):
+    rim = objects[STRAINER_RIM]
+    rim_surface = tree(geometry(rim.evaluated_get(depsgraph)), rim.matrix_world)
+    center = Vector((STRAINER_X, 0, BASKET_Z))
+    surfaces = []
+    for axis, name in enumerate(WEAVE_PARTS):
+        wires = objects[name]
+        shape = geometry(wires.evaluated_get(depsgraph))
+        surface = tree(shape, wires.matrix_world)
+        ends = set()
+        for face, _ in surface.overlap(rim_surface):
+            vertices = [wires.matrix_world @ shape[0][i] for i in shape[1][face]]
+            spot = sum(vertices, Vector()) / len(vertices) - center
+            along, station = (spot.x, spot.z) if axis == 0 else (spot.z, spot.x)
+            ends.add((round(station / PITCH), along > 0))
+        if ends != {(row, side) for row in WIRE_ROWS for side in (False, True)}:
+            raise ValueError(f"{name} 的端头未全部锁入卷边")
+        surfaces.append(surface)
+    crossings = 0
+    for x in WIRE_ROWS:
+        for z in WIRE_ROWS:
+            if x*x + z*z > 16**2:
+                continue
+            # 略离开剖分边，避免回导浮点舍入使反向射线漏过共边。
+            start = center + Vector((x * PITCH + .000013, 0, z * PITCH + .000019))
+            intervals = []
+            for surface in surfaces:
+                first = surface.ray_cast(start, BACK, .040)[0]
+                last = surface.ray_cast(start + .040 * BACK, -BACK, .040)[0]
+                if first is None or last is None:
+                    raise ValueError(f"网丝交点 ({x}, {z}) 缺丝")
+                intervals.append((first.y, last.y))
+            a, b = intervals
+            separation = (sum(a) - sum(b)) / 2 * (-1 if (x + z) % 2 else 1)
+            contact = min(a[1], b[1]) - max(a[0], b[0])
+            if not .00043 < separation < 2 * WIRE_RADIUS or contact < -.000035:
+                raise ValueError(f"网丝交点 ({x}, {z}) 未扣合，轴距 {separation*1000:.3f} mm，"
+                                 f"截面接触量 {contact*1000:.3f} mm")
+            crossings += 1
+    handle = objects[STRAINER_HANDLE]
+    shape = geometry(handle.evaluated_get(depsgraph))
+    handle_surface = tree(shape, handle.matrix_world)
+    sides = {sum((handle.matrix_world @ shape[0][i]).x for i in shape[1][face])
+             / len(shape[1][face]) > STRAINER_X for face, _ in handle_surface.overlap(rim_surface)}
+    if sides != {False, True}:
+        raise ValueError("双杆柄缺少左右接合")
+    print(f"两组各 {len(WIRE_ROWS)} 根网丝全部锁边，{crossings} 个交点交替扣合，双杆接合通过。", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--glb", type=Path)
     sources.add_argument("--ladle-glb", type=Path)
     sources.add_argument("--turner-glb", type=Path)
+    sources.add_argument("--strainer-glb", type=Path)
     sources.add_argument("--candidate", type=Path)
     sources.add_argument("--ladle-candidate", type=Path)
     sources.add_argument("--turner-candidate", type=Path)
+    sources.add_argument("--strainer-candidate", type=Path)
     parser.add_argument("--seat-utensils", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--render", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     glb_checks = ((args.glb, rail_structure), (args.ladle_glb, ladle_structure),
-                  (args.turner_glb, turner_structure))
+                  (args.turner_glb, turner_structure), (args.strainer_glb, strainer_structure))
     glb = next((item for item in glb_checks if item[0]), None)
     if glb:
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -181,14 +234,16 @@ def main():
         bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
         check(bpy.context.scene.objects, bpy.context.evaluated_depsgraph_get())
         return
-    candidate = args.candidate or args.ladle_candidate or args.turner_candidate
+    candidates = ((RAIL, args.candidate), (LADLE, args.ladle_candidate),
+                  (TURNER, args.turner_candidate), (STRAINER, args.strainer_candidate))
+    target, candidate = next(((asset, path) for asset, path in candidates if path), (None, None))
     if args.output and (candidate or not args.seat_utensils):
         parser.error("只有重新落位的正式挂杆才可保存住宅工程")
     scene = bpy.context.scene
     rail = scene.objects[RAIL]
     utensils = [scene.objects[name] for name in (LADLE, TURNER, STRAINER)]
     if candidate:
-        root = rail if args.candidate else scene.objects[LADLE if args.ladle_candidate else TURNER]
+        root = scene.objects[target]
         with bpy.data.libraries.load(str(candidate.resolve()), link=True) as (_, loaded):
             loaded.collections = [root.name]
         root.instance_collection = loaded.collections[0]
@@ -199,10 +254,12 @@ def main():
         hang_utensils(rail, utensils)
     depsgraph = bpy.context.evaluated_depsgraph_get()
     rail_structure(rail.instance_collection.all_objects, depsgraph)
-    if LADLE_BOWL in utensils[0].instance_collection.all_objects:
-        ladle_structure(utensils[0].instance_collection.all_objects, depsgraph)
-    if TURNER_CORE in utensils[1].instance_collection.all_objects:
-        turner_structure(utensils[1].instance_collection.all_objects, depsgraph)
+    utensil_checks = ((LADLE_BOWL, ladle_structure), (TURNER_CORE, turner_structure),
+                      (STRAINER_RIM, strainer_structure))
+    for root, (part, check) in zip(utensils, utensil_checks, strict=True):
+        objects = root.instance_collection.all_objects
+        if part in objects:
+            check(objects, depsgraph)
     wall_contacts(scene, rail, depsgraph)
     utensil_contacts(rail, utensils, depsgraph)
     if args.output:

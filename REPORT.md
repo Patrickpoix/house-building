@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A140 金属网漏勺
+
+- 保留 110 mm 外径、305 mm 总长和右侧悬挂位置。用两组各 35 根直径 0.58 mm 的钢丝交替压弯成浅筐，全部端头锁入闭合卷边。双杆连续弯柄两处接合，缎面沿杆向展开。[钢网实物参考](https://www.williams-sonoma.com/products/williams-sonoma-spider-skimmer/pip-print.html) · [双杆参考](https://www.oxo.com/6-in-strainer.html) · [前后对照](renders/library/A140-comparison.jpg) · [网面与卷边](renders/library/A140-weave.png)
+- 正式 BLEND、GLB 各四件网格。回导检查全部 140 个网丝端头、网面 797 个交点及双杆接合。重开住宅确认右钩承托偏差 0.10 mm，三件厨具无穿插。累计 39/207 款通过，Tripo 实扣 0。[厨房厨具组实景](renders/S003/kitchen-strainer-fitted.png)
+
 ## 2026-11-30 · A139 白橡柄漏槽锅铲
 
 - 保留 77 mm 铲宽、298 mm 总长与 2K 白橡和钢材。将悬孔、全长钢芯、弯颈与薄铲面制成连续件，白橡柄片用两只齐平铆钉贯穿固定。工作面拉丝沿长度一致，三槽周围平整，前缘做精磨过渡。[实物构造参考](https://www.vollrathfoodservice.com/downloads/103313/CAT2024SmallwaresCountertopEquipmentCatalogen-pdf) · [独立对照](renders/library/A139-comparison.jpg) · [铲片特写](renders/library/A139-blade.png)
