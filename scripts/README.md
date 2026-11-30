@@ -332,6 +332,8 @@ A119 独立重跑使用 `scripts/build_s003_storage.py -- --candidate "$env:TEMP
 
 从储物阶段重跑烟罩、烤箱和东侧分舱柜，输出房间实景及三件 GLB 的诊断视角。
 
+A120 独立重跑使用 `scripts/build_s003_cooking_station.py -- --hood-candidate "$env:TEMP/house-extractor-hood-quality/A120"`。用 `scripts/check_s003_extractor_hood.py -- --glb assets/A120/A120.glb` 核对独立回导的两只滤盒；打开 `house.blend` 后运行同脚本，核对附近障碍和工作光，可用 `-- --render <输出目录>` 生成住宅实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_cooking_station.py
 ```

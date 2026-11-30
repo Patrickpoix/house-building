@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A120 壁装排烟罩
+
+- 保留灶上轴心和原 2K 拉丝贴图，重做连续折边外壳、双层套筒和 Ø150 mm 法兰。原平排装饰条改为两只独立不锈钢滤盒，错层折流叶片由冲压框承托，后插片卡入卷边插座，前缘使用可转旋扣。层间开口、吸气腔和乳白导光条可在独立回导图中看到。正式 BLEND 和 GLB 各 81 件网格，成品 704 × 514.85 × 1294.8 mm。[薄壁烟罩结构](https://media3.bsh-group.com/Documents/specsheet/en-NZ/DWB65BC50A.pdf) · [可拆折流滤网](https://broan-nutone.com/en-us/product/rangehoods/e6030ssm) · [同机位底视对照](renders/library/A120-comparison.jpg) · [拆除滤盒特写](renders/library/A120-intake.png)
+- GLB 回导和正式住宅相对链接都核对两只滤盒，旋扣依次转过 90°、滤盒下翻 12°、退出后插片 20 mm、下移 60 mm，各检查 71 个姿态。导光条中心在 1677.4 mm 高处，住宅工作光与其水平对齐，低 13.4 mm。已目视灶台工作灯及吸气腔。累计 26/207 款通过，Tripo 实扣 0。[灶台实景](renders/S003/kitchen-extractor-fitted.png) · [住宅拆滤盒](renders/S003/kitchen-extractor-underside.png)
+
 ## 2026-11-30 · A119 玄关衣帽柜
 
 - 原通高单门改为双扇顺拼白橡门，配上下偏置刀铰和嵌入式轴衬。挂杆增加两端承插件，鞋格增加三只可取出的冲压搪瓷托盘。保留原安装位置和随手格标高，成品 1724 × 583.5 × 2290 mm。正式 BLEND 追加及 GLB 回导各 70 件网格，六张 2K 贴图打包，局部包围盒一致。[刀铰实物](https://brusso.com/products/offset-pivot-hinges?variant=42585431244878) · [闭合对照](renders/library/A119-comparison.jpg) · [独立开启](renders/library/A119-open.png) · [上刀铰特写](renders/library/A119-pivot.png)
