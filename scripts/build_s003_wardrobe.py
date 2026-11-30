@@ -47,7 +47,7 @@ VIEWS = {
 }
 
 
-def tracks(width, y, metal):
+def tracks(width, y, metal, *, prefix="衣柜", top=DOOR_TOP):
     # 承重凸轨在轮面下方，上轨开口朝下并捕捉竖轴导向轮。
     lower = ((-.010, LOWER_SUPPORT_TOP), (.010, LOWER_SUPPORT_TOP), (.010, .093),
              (.004, .093), (.003, .0975), (.002, RUNNING_SURFACE),
@@ -56,19 +56,19 @@ def tracks(width, y, metal):
              (-.008, UPPER_SUPPORT_BOTTOM), (-.008, UPPER_GUIDE_BOTTOM),
              (-.006, UPPER_GUIDE_BOTTOM), (-.006, 2.196), (.006, 2.196), (.006, UPPER_GUIDE_BOTTOM))
     result = []
-    for label, section in (("下轨_承重凸轨", lower), ("上轨_开口导槽", upper)):
-        profile = [(y + dy, z) for dy, z in section]
-        rail = sill_section(f"衣柜_{label}", width, profile, metal)
+    for label, section, shift in (("下轨_承重凸轨", lower, 0), ("上轨_开口导槽", upper, top - DOOR_TOP)):
+        profile = [(y + dy, z + shift) for dy, z in section]
+        rail = sill_section(f"{prefix}_{label}", width, profile, metal)
         rail.modifiers[0].width = .00025
         result.append(rail)
     return result
 
 
-def door_carriages(prefix, x, y, leaf, steel, nylon):
+def door_carriages(prefix, x, y, leaf, steel, nylon, *, offset=CARRIAGE_OFFSET, top=DOOR_TOP):
     result = []
     wheel_z = RUNNING_SURFACE + WHEEL_RADIUS
-    for offset in (-CARRIAGE_OFFSET, CARRIAGE_OFFSET):
-        center = x + offset
+    for sign in (-1, 1):
+        center = x + sign * offset
         bpy.ops.mesh.primitive_cube_add(size=1, location=(center, y, .113))
         cutter = bpy.context.object
         cutter.dimensions = (.034, .015, .030)
@@ -88,10 +88,10 @@ def door_carriages(prefix, x, y, leaf, steel, nylon):
                                       (.019, .0017, .0184), .00055, steel))
 
         result.extend((
-            rounded_box(prefix + "_上导向轮底座", (center, y, DOOR_TOP + .0006),
+            rounded_box(prefix + "_上导向轮底座", (center, y, top + .0006),
                         (.025, .010, .0016), .00035, steel),
-            cylinder(prefix + "_上导向轴", (center, y, 2.188), .0020, .0095, steel),
-            cylinder(prefix + "_尼龙防摆轮", (center, y, 2.18975), GUIDE_RADIUS, .0065, nylon),
+            cylinder(prefix + "_上导向轴", (center, y, top + .005), .0020, .0095, steel),
+            cylinder(prefix + "_尼龙防摆轮", (center, y, top + .00675), GUIDE_RADIUS, .0065, nylon),
         ))
     return result
 

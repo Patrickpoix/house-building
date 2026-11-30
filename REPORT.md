@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A118 家政高柜
+
+- 原摆门在住宅中与折叠台、衣物篓、除湿机的布置冲突。正式改为双轨重叠移门，保留原轴心、1180 mm 柜宽、2320 mm 柜高及 2K 白橡木皮，成品深 631.1 mm。将门底尼龙轮嵌装到门板，增设上导轮、齐平金属扣手和限位缓冲。柜内设 32 mm 排孔、独立层板销、防倾木梁及带弹性衬垫的双位长柄夹。[双轨结构参考](https://www.cinetto.it/en/product/ps48-sliding-system-for-overlapping-doors/) · [层板销参考](https://shop.hettich.com/us_EN/Further-products/Shelf-supports-rails/Shelf-supports/Push-in-shelf-supports-%C3%B8-5-mm%2C-steel-galvanised/p/1005432) · [闭合对照](renders/library/A118-comparison.jpg) · [板边排孔](renders/library/A118-shelves.png) · [夹爪](renders/library/A118-grips.png)
+- 正式 BLEND 和 GLB 各 108 件网格，尺寸与原点回导一致。根工程重新打开正式相对链接，侧板贴 10 mm 地砖，两个装配区沿本地 X 各行进 554 mm，按不超过 10 mm 的间隔各查 57 点。承重轮贴轨，导轮最小侧隙 1.0 mm，两门深度方向最小净距 23.0 mm。衣物篓和除湿机保留原位，两个分舱的开启和闭合实景均复核。累计 24/207 款通过，Tripo 实扣 0。[住宅闭合](renders/S003/utility-tall-cabinet-fitted.png) · [层板区](renders/S003/utility-tall-cabinet-shelves-fitted.png) · [长柄区](renders/S003/utility-tall-cabinet-grips-fitted.png)
+
 ## 2026-11-30 · A117 家政折叠台与吊柜
 
 - 保留原台柜外形 1774 × 631.5 × 2366 mm、上翻物件的台面标高和 2K 白橡木皮。补齐独立木抽箱与下托轨、六组箱门合页、吊柜层板承托销和背部挂轨。BLEND 追加与 GLB 回导均为 169 件网格。[下托轨装配参考](https://www.blum.com/us/en/products/runnersystems/movento/assembly/) · [挂轨参考](https://www.ikea.com/jp/en/assembly_instructions/metod-high-cabinet-white__AA-2238510-3-2.pdf) · [独立闭合](renders/library/A117.png) · [独立开抽](renders/library/A117-drawer.png) · [独立开门](renders/library/A117-wall.png)

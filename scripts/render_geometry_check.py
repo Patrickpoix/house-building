@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--ortho-scale", type=float, help="近景取景宽度，单位为米")
     parser.add_argument("--rotate-x", metavar=("对象", "角度"), nargs=2, action="append", default=[])
     parser.add_argument("--rotate-z", metavar=("对象", "角度"), nargs=2, action="append", default=[])
+    parser.add_argument("--translate-x", metavar=("对象", "米"), nargs=2, action="append", default=[])
     parser.add_argument("--translate-y", metavar=("对象", "米"), nargs=2, action="append", default=[])
     parser.add_argument("--translate-z", metavar=("对象", "米"), nargs=2, action="append", default=[])
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
@@ -50,7 +51,8 @@ def main():
         if target is None:
             raise ValueError(f"回导场景缺少指定轴心 {name}")
         target.matrix_basis @= Matrix.Rotation(radians(float(angle)), 4, axis)
-    translations = [*((name, (0, float(distance), 0)) for name, distance in args.translate_y),
+    translations = [*((name, (float(distance), 0, 0)) for name, distance in args.translate_x),
+                    *((name, (0, float(distance), 0)) for name, distance in args.translate_y),
                     *((name, (0, 0, float(distance))) for name, distance in args.translate_z)]
     for name, offset in translations:
         target = bpy.context.scene.objects.get(name)

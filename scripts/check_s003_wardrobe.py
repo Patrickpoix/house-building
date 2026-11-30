@@ -56,7 +56,7 @@ def nearby_rail(fixed, token, y):
                 if token in name and box[1][0] < y < box[1][1])
 
 
-def check_travel(label, x, y, meshes, group, fixed):
+def check_travel(label, x, y, meshes, group, fixed, *, travel=DOOR_TRAVEL):
     leaf, = part_names(group, "_面板", 1)
     lower, _, track = nearby_rail(fixed, "_承重凸轨", y)
     _, upper, _ = nearby_rail(fixed, "_开口导槽", y)
@@ -76,9 +76,9 @@ def check_travel(label, x, y, meshes, group, fixed):
     if min(guide_gaps) <= CONTACT_TOLERANCE:
         raise ValueError(f"{label} 门的防摆轮未留侧隙：{guide_gaps}")
 
-    steps = ceil(DOOR_TRAVEL / SAMPLE_SPACING)
+    steps = ceil(travel / SAMPLE_SPACING)
     for sample in range(steps + 1):
-        shift = (1 if x < 0 else -1) * DOOR_TRAVEL * sample / steps
+        shift = (1 if x < 0 else -1) * travel * sample / steps
         motion = Matrix.Translation((shift, 0, 0))
         for name in group:
             raw, local, box = meshes[name]

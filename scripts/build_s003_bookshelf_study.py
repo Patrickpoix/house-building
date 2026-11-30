@@ -35,6 +35,28 @@ def board(name, center, dimensions, material, grain_axis, offset):
     return obj
 
 
+def drill(obj, holes, rotation, material):
+    cutters = []
+    for center, radius, depth in holes:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=radius, depth=depth,
+                                            location=center, rotation=rotation)
+        cutter = bpy.context.object
+        cutter.data.materials.append(material)
+        cutters.append(cutter)
+    bpy.ops.object.select_all(action="DESELECT")
+    for cutter in cutters:
+        cutter.select_set(True)
+    bpy.context.view_layer.objects.active = cutters[0]
+    bpy.ops.object.join()
+    cutter = bpy.context.object
+    bore = obj.modifiers.new("装配盲孔与沉孔", "BOOLEAN")
+    bore.operation, bore.object = "DIFFERENCE", cutter
+    obj.modifiers.move(len(obj.modifiers) - 1, 0)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.modifier_apply(modifier=bore.name)
+    bpy.data.objects.remove(cutter, do_unlink=True)
+
+
 def white_oak_material(name, uv_name=""):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True

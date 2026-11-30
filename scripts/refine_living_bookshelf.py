@@ -11,7 +11,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_s003_bookshelf_study import board
+from build_s003_bookshelf_study import board, drill
 from build_s003_kitchen_props import rod
 from build_s003_living import room_material, write_asset_package
 
@@ -77,28 +77,6 @@ def grain(obj, axis, offset, tile=BOARD_TILE, length_tile=None):
         for index in polygon.loop_indices:
             point = obj.data.vertices[obj.data.loops[index].vertex_index].co + obj.location
             uv.data[index].uv = (point[across] / tile + offset, point[along] / (length_tile or tile))
-
-
-def drill(obj, holes, rotation, material):
-    cutters = []
-    for center, radius, depth in holes:
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=radius, depth=depth,
-                                            location=center, rotation=rotation)
-        cutter = bpy.context.object
-        cutter.data.materials.append(material)
-        cutters.append(cutter)
-    bpy.ops.object.select_all(action="DESELECT")
-    for cutter in cutters:
-        cutter.select_set(True)
-    bpy.context.view_layer.objects.active = cutters[0]
-    bpy.ops.object.join()
-    cutter = bpy.context.object
-    bore = obj.modifiers.new("装配盲孔与沉孔", "BOOLEAN")
-    bore.operation, bore.object = "DIFFERENCE", cutter
-    obj.modifiers.move(len(obj.modifiers) - 1, 0)
-    bpy.context.view_layer.objects.active = obj
-    bpy.ops.object.modifier_apply(modifier=bore.name)
-    bpy.data.objects.remove(cutter, do_unlink=True)
 
 
 def assemble(collection, output):
