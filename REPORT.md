@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A109 主卧床垫与床品
+
+- 保留 A108 配套轴心和原床垫芯体尺寸 1536 × 1957 × 192 mm，增加上下两道车边。暖白枕套在共缝处收薄，底面按床垫挤压 0.5 mm。薄被采用连续棉面、棉里、折包边及双向线迹，罩面回折与垂坠沿实际床沿建立。对照首版后减薄格内填充。[West Elm 绗格薄被](https://www.westelm.com/products/cp-jersey-grid-quilt-shams-d510/) · [Quince 轻量棉面薄被](https://www.quince.com/home/organic-cotton-channel-quilt?color=green) · [独立对照](renders/library/A109-comparison.jpg) · [针线特写](renders/library/A109-stitch.png)
+- Blender 5.2.3 追加 BLEND 和回导 GLB 各 10 件网格，含两张内嵌织物 PBR 数据图。包围约 1772.1 × 2074.1 × 366.0 mm，含床侧和床尾下垂。滚条、枕边和薄被线迹随对应面料部件编辑。重开根工程确认床垫底贴排骨条上面，标高 325 mm。薄被与床垫及床架网格表面未检出相交，按新被面重算 A290 的落位。累计 10/207 款通过本阶段复核，Tripo 实扣 0。[主卧整床](renders/S003/bedroom-bedding-fitted.png) · [床品近景](renders/S003/bedroom-bedding-detail.png) · [热水袋接触](renders/S003/bedroom-bedding-bottle-contact.png)
+
 ## 2026-11-30 · A191 乳白吸顶灯
 
 - 保留 Ø281.4 × 49 mm 尺寸和贴顶轴心。精修冲压背盘、三处安装孔、进线护圈、双列 36 颗 LED、独立驱动器及可拆旋扣扩散罩。两种透光设置在同机位对照，采用开灯更接近暖白的一版。BLEND 追加及 GLB 回导各为 60 件网格，尺寸一致。均匀表面采用可编辑的 PBR 参数。[IKEA STOFTMOLN 安装图](https://www.ikea.com/gb/en/assembly_instructions/stoftmoln-led-ceiling-wall-lamp-smart-wireless-dimmable-warm-white-white__AA-2268866-4-100.pdf) · [独立对照](renders/library/A191-comparison.jpg) · [拆罩](renders/library/A191-open.png) · [背面](renders/library/A191-rear.png)

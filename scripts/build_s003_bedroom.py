@@ -18,6 +18,11 @@ from build_s003_living import mesh_object, place_new, textile, upholstered
 
 BED = "A108"
 BEDDING = "A109"
+MATTRESS_SIZE = (1.536, 1.957, 0.192)
+MATTRESS_CENTER = (0, 1.071, 0.419)
+MATTRESS_RADIUS = 0.059
+PILLOW_PLACEMENTS = ((-0.366, 0.392, -0.035), (0.366, 0.385, 0.026))
+QUILT_MESH = "薄被_沿床侧与床尾下垂"
 STAGES = ROOT / "stages/S003"
 OPEN_AREA_FLOOR = "STUDY_起居餐厨木地板"
 BEDROOM_FLOOR = "卧室_木地板"
@@ -122,7 +127,7 @@ def quilt(cloth):
         for i in range(xs):
             a = (xs + 1) * j + i
             faces.append((a, a + 1, a + xs + 2, a + xs + 1))
-    obj = mesh_object("薄被_沿床侧与床尾下垂", vertices, faces, [cloth])
+    obj = mesh_object(QUILT_MESH, vertices, faces, [cloth])
     uv = obj.data.uv_layers.new(name="FabricUV")
     for face in obj.data.polygons:
         face.use_smooth = True
@@ -140,11 +145,11 @@ def quilt(cloth):
 def bedding():
     ivory = textile("床品_暖白棉布", (0.72, 0.67, 0.57))
     moss = textile("床品_苔绿薄被", (0.25, 0.32, 0.23))
-    mattress = upholstered("床垫_圆边与床笠", (0, 1.071, 0.419),
-                           (1.536, 1.957, 0.192), ivory, 0.059, repeats=(4, 5))
+    mattress = upholstered("床垫_圆边与床笠", MATTRESS_CENTER, MATTRESS_SIZE, ivory,
+                           MATTRESS_RADIUS, repeats=(4, 5))
     pillow_z = mattress.location.z + mattress.dimensions.z / 2 + 0.030
-    return [mattress, pillow(ivory, (-0.366, 0.392, pillow_z), -0.035),
-            pillow(ivory, (0.366, 0.385, pillow_z), 0.026), quilt(moss)]
+    pillows = [pillow(ivory, (x, y, pillow_z), angle) for x, y, angle in PILLOW_PLACEMENTS]
+    return [mattress, *pillows, quilt(moss)]
 
 
 def main():

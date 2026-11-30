@@ -72,6 +72,19 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_garden.py -- --source house.blend --output "$reviewDir/house-gable.blend" --repair-gable
 ```
 
+### A109 主卧床品
+
+以 `4bea752` 的正式住宅为装配输入。先在临时目录导出，候选工程采用 `--candidate` 引用。采用后安装正式包并省略该选项，保留根工程正式相对链接，同时按被面重新计算 A290 的位置。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_bedroom_bedding.py -- --output "$reviewDir/A109"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_bedroom_bedding.py -- --fit-house house.blend house-bedding-candidate.blend --candidate "$reviewDir/A109/A109.blend"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend A109
+& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- bedroom-bed bedroom-bedding-detail bedroom-knit-hot-water-bottle --device CUDA --width 1440 --samples 40 --focus-zone -3 -4 4.6 4.6
+```
+
+### S003 房间组装
+
 S003 起居装配及玄关、餐厨扩展。读取现有 S002/S003 研究文件，重建 `assets/README.md` 所列 12 个 BLEND/GLB 包、根目录 `house.blend` 和 `renders/S003/` 实景。房间需要保持与 `assets/` 的相对目录。
 
 ```powershell

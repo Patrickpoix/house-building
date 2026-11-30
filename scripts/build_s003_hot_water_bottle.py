@@ -13,7 +13,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_s003_baking_and_serving import align, turned
-from build_s003_bedroom import STAGES
+from build_s003_bedroom import BEDDING, QUILT_MESH, STAGES
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_lived_in import ring_surface
@@ -155,7 +155,7 @@ def bottle_parts():
 
 
 def quilt_placement(anchor, parts, position, angle):
-    quilt = anchor.instance_collection.all_objects['薄被_沿床侧与床尾下垂']
+    quilt = anchor.instance_collection.all_objects[QUILT_MESH]
     graph = bpy.context.evaluated_depsgraph_get()
     blanket = quilt.evaluated_get(graph)
     mesh = blanket.to_mesh()
@@ -191,7 +191,7 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    bedding = scene.objects['A109']
+    bedding = scene.objects[BEDDING]
     position = (bedding.matrix_world @ Vector((-0.39, 1.43, 0))).xy
     parts = bottle_parts()
     angle = bedding.rotation_euler.z + 0.39
