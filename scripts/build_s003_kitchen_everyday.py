@@ -221,26 +221,6 @@ def sewn_sheet(name, cloth, binding, width, length, point):
     return obj
 
 
-def countertop_towel():
-    width, upper, hang = 0.235, 0.181, 0.152
-    cloth = textile("搭布_斜纹麦灰亚麻", (0.53, 0.41, 0.25))
-    binding = textile("搭布_深色窄包边", (0.27, 0.18, 0.10))
-
-    def point(u, v):
-        distance = v * (upper + hang)
-        wave = sin(tau * (2.47 * u + 0.13 * v)) + 0.36 * sin(tau * (4.8 * u - 0.57 * v))
-        x = width * (u - 0.5) + 0.007 * sin(pi * v) * sin(tau * u)
-        radius = 0.011
-        if distance < upper - radius:
-            return x, upper - radius - distance + 0.005 * sin(pi * u) * (1 - v), radius + 0.0017
-        arc = distance - upper + radius
-        angle = min(arc / radius, pi / 2)
-        drop = max(0, arc - radius * pi / 2)
-        return x, -(radius + 0.010 * v**3 * wave) * sin(angle), 0.0017 + radius * cos(angle) - drop
-
-    return sewn_sheet("亚麻搭布_越过圆边的垂片", cloth, binding, width, upper + hang, point)
-
-
 def floor_rag():
     cloth = textile("家政抹布_褪色青灰旧棉", (0.24, 0.31, 0.30))
     binding = textile("家政抹布_双折边深线", (0.13, 0.20, 0.20))
@@ -285,6 +265,7 @@ def grinder(metal):
 
 def main():
     from build_s003_kitchen_ladle import ladle
+    from build_s003_kitchen_linen import TOP_OFFSET, countertop_towel
     from build_s003_kitchen_strainer import strainer
     from build_s003_kitchen_turner import turner
     from build_s003_kitchen_utensil_rail import HOOK_X, HOOK_Y, hang_utensils, utensil_rail
@@ -300,10 +281,11 @@ def main():
     candidates.add_argument("--ladle-candidate", type=Path, help="在正式库以外输出深拉汤勺候选")
     candidates.add_argument("--turner-candidate", type=Path, help="在正式库以外输出漏槽锅铲候选")
     candidates.add_argument("--strainer-candidate", type=Path, help="在正式库以外输出金属网漏勺候选")
+    candidates.add_argument("--linen-candidate", type=Path, help="在正式库以外输出亚麻棉台沿布候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((KNIFE, kitchen_knife, args.knife_candidate), (RAIL, utensil_rail, args.rail_candidate),
                (LADLE, ladle, args.ladle_candidate), (TURNER, turner, args.turner_candidate),
-               (STRAINER, strainer, args.strainer_candidate))
+               (STRAINER, strainer, args.strainer_candidate), (TOWEL, countertop_towel, args.linen_candidate))
     selected = next((choice for choice in choices if choice[2] is not None), None)
     if selected:
         asset, model, directory = selected
@@ -311,8 +293,8 @@ def main():
         if target.name != asset or target.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        metal = satin_steel(RAIL, keep_existing=True)
-        write_asset_package(own_collection(asset, model(metal), (0, 0, 0)), target)
+        parts = model() if asset == TOWEL else model(satin_steel(RAIL, keep_existing=True))
+        write_asset_package(own_collection(asset, parts, (0, 0, 0)), target)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -335,7 +317,7 @@ def main():
     counter = scene.objects["餐厨_北侧一体开孔台面"]
     front = min((counter.matrix_world @ Vector(point)).y for point in counter.bound_box)
     top = max((counter.matrix_world @ Vector(point)).z for point in counter.bound_box)
-    place_new(TOWEL, [countertop_towel()], (7.280, front, top - 0.0119))
+    place_new(TOWEL, countertop_towel(), (7.280, front, top - TOP_OFFSET))
     place_new(RAG, [floor_rag()], (5.89, 3.41, FLOOR_TOP), radians(-28))
     place_new(JAR, spice_jar(metal), (9.66, 8.55, top))
     place_new(PRESS, grinder(metal), (9.67, 8.69, top))

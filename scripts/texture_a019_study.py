@@ -16,8 +16,8 @@ MATERIALS = {
 }
 
 
-def save_image(name, data, noncolor):
-    target = OUTPUT / "textures" / f"{name}.png"
+def save_image(name, data, noncolor, *, output=None):
+    target = (OUTPUT if output is None else output) / "textures" / f"{name}.png"
     target.parent.mkdir(parents=True, exist_ok=True)
     image = bpy.data.images.new(name, width=RESOLUTION, height=RESOLUTION, alpha=True)
     image.colorspace_settings.name = "Non-Color" if noncolor else "sRGB"

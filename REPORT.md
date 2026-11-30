@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A142 亚麻棉台沿搭布
+
+- 保留 235 mm 幅宽、333 mm 裁片与厨房北台原轴心。台沿转折改为 2.9 mm 半径，悬垂从台沿处逐渐放松。以 0.70 mm 纱距生成 2K 经纬交织色图、法线和粗糙度，蓝灰纱条随裁片贯穿折弯，四边双折并用独立棉线锁合。[染纱棉麻参考](https://fermliving.com/products/hale-tea-towel-sandblack) · [独立对照](renders/library/A142-comparison.jpg) · [织纹与锁线](renders/library/A142-weave.png)
+- 正式 BLEND 和 GLB 各两件网格，均含四张内嵌 2K 图，包围尺寸一致。回导测得布身厚 0.72 mm，双折边各厚 1.64 mm。重开住宅核对九点台面承托，最大间隙 0.11 mm，三处折转无穿插。累计 40/207 款通过，Tripo 实扣 0。[厨房实景](renders/S003/kitchen-counter-linen-fitted.png)
+
 ## 2026-11-30 · A140 金属网漏勺
 
 - 保留 110 mm 外径、305 mm 总长和右侧悬挂位置。用两组各 35 根直径 0.58 mm 的钢丝交替压弯成浅筐，全部端头锁入闭合卷边。双杆连续弯柄两处接合，缎面沿杆向展开。[钢网实物参考](https://www.williams-sonoma.com/products/williams-sonoma-spider-skimmer/pip-print.html) · [双杆参考](https://www.oxo.com/6-in-strainer.html) · [前后对照](renders/library/A140-comparison.jpg) · [网面与卷边](renders/library/A140-weave.png)

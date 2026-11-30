@@ -366,6 +366,8 @@ A139 用 `scripts/build_s003_kitchen_everyday.py -- --turner-candidate <库外�
 
 A140 用 `scripts/build_s003_kitchen_everyday.py -- --strainer-candidate <库外的 A140 目录>` 重跑。用 `scripts/check_s003_kitchen_utensil_rail.py -- --strainer-glb assets/A140/A140.glb` 核对网丝交织、两端压入和双杆接合。同一脚本打开住宅后附加 `-- --strainer-candidate <候选 BLEND>` 可检查悬挂关系。
 
+A142 用 `scripts/build_s003_kitchen_everyday.py -- --linen-candidate <库外的 A142 目录>` 重跑裁片和经纬贴图。用 `scripts/check_s003_counter_linen.py -- --glb assets/A142/A142.glb` 核对回导厚度及缝线。以 `-b house.blend` 打开正式工程再运行该脚本，检查厨房承托，并可用 `-- --render <目录>` 输出实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```
