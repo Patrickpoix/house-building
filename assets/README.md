@@ -44,7 +44,7 @@
 | [A125](A125/) 带盖长柄奶锅 | 升级通过 | 0.315 × 0.180 × 0.148 | 2K 拉丝钢、外翻锅口、导磁复合底、双铆酚醛握柄及可独立提起的 3.4 mm 钢化玻璃盖。左灶原位。[独立对照](../renders/library/A125-comparison.jpg) · [内侧铆钉](../renders/library/A125-rivets.png) · [住宅实景](../renders/S003/kitchen-pot-fitted.png) |
 | [A126](A126/) 白橡砧板 | 升级通过 | 0.322 × 0.218 × 0.026 | 七根长纹木条、贯穿深色拼条、2K 洁净木端纹、双端铣削握槽。东侧备料台。[独立对照](../renders/library/A126-comparison.jpg) · [住宅实景](../renders/S003/kitchen-board-fitted.png) |
 | [A127](A127/) 插碟沥水架 | 升级通过 | 0.306 × 0.238 × 0.114 | 2K 拉丝不锈钢、连续弯丝、四点缓冲落座及一体斜底接水盘。水槽右侧。[独立对照](../renders/library/A127-comparison.jpg) · [住宅实景](../renders/S003/kitchen-rack-fitted.png) · [取篮试验](../renders/S003/kitchen-rack-lifted.png) |
-| [A128](A128/) 灰绿釉泵头瓶 | 已正式验收 | 0.078 × 0.078 × 0.170 | 参考 [V025](video-evidence/frame_2460.png)的压泵结构，原创带旋口的陶瓷瓶，泵芯分件。自制拉丝金属 2K，水槽左侧。 |
+| [A128](A128/) 灰绿釉泵头瓶 | 升级通过 | 0.078 × 0.078 × 0.170 | 圆肩中空炻器、未上釉圈足、2K 拉丝钢按压头和可旋取的补充泵及吸管。水槽左侧。[独立对照](../renders/library/A128-comparison.jpg) · [住宅实景](../renders/S003/kitchen-soap-fitted.png) |
 | [A129](A129/) 双臂床头阅读灯 | 升级通过 | 0.178 × 0.388 × 0.1715 | 主卧西墙。可拆烟青罩壳、贴墙绝缘垫和暗装进线，双转轴、内白反光罩及低眩光扩散片。[独立回导](../renders/library/A129.png) · [进线背板](../renders/library/A129-mount.png) · [开灯实景](../renders/S003/bedroom-reading-light-lit.png) |
 | [A130](A130/) 亚麻罗马帘 | 升级通过 | 1.680 × 0.1032 × 0.694 | 主卧西窗半升安装。开槽铝头轨、三列卷绳与导环、撑杆袋、底边配重及带棉衬的亚麻裁片。[正面](../renders/library/A130.png) · [背面导环](../renders/library/A130-rings.png) · [主卧实景](../renders/S003/bedroom-roman-shade.png) |
 | [A131](A131/) 小乔木 | 已正式验收 | 2.917 × 4.293 × 4.557 | [Poly Haven 树木模型](https://polyhaven.com/a/tree_small_02)，CC0，按施工面校正根部轴心，分布在庭院外缘。 |

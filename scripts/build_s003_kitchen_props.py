@@ -13,7 +13,6 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_a019_study import rounded_box
 from build_a103_bowl_study import ceramic_vessel
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import drill, white_oak_material
@@ -22,7 +21,7 @@ from build_s003_cooktop import GLASS_Z, ZONE_CENTER_Y, ZONE_CENTERS, scene_camer
 from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 
 
-POT, BOARD, SOAP = "A125", "A126", "A128"
+POT, BOARD = "A125", "A126"
 POT_LID = "奶锅_可提起玻璃盖总成"
 POT_VENT = (-.041, .026)
 VIEWS = {
@@ -227,27 +226,9 @@ def cutting_board():
     return [slab]
 
 
-def soap_dispenser():
-    steel = satin_steel(SOAP)
-    glaze = room_material("洗涤剂瓶_灰绿釉", (0.20, 0.26, 0.18), 0.33)
-    polymer = room_material("洗涤剂瓶_压泵密封芯", (0.055, 0.064, 0.051), 0.5)
-    contour = (
-        (0.026, 0.002), (0.030, 0.000), (0.035, 0.000), (0.038, 0.003),
-        (0.039, 0.009), (0.039, 0.104), (0.037, 0.115), (0.028, 0.125),
-        (0.018, 0.131), (0.016, 0.139), (0.013, 0.139), (0.012, 0.131),
-        (0.014, 0.119), (0.031, 0.106), (0.034, 0.020), (0.027, 0.010),
-    )
-    return [
-        lathe("洗涤剂瓶_连续陶瓷瓶体", glaze, contour, 0.002, 0.010),
-        cylinder("洗涤剂瓶_旋口金属盖", (0, 0, 0.138), 0.018, 0.016, steel),
-        cylinder("洗涤剂瓶_按压柱", (0, 0, 0.153), 0.0055, 0.020, steel),
-        rounded_box("洗涤剂瓶_手按泵嘴", (0.013, 0, 0.165), (0.052, 0.019, 0.010), 0.004, steel),
-        cylinder("洗涤剂瓶_出液孔芯", (0.034, 0, 0.159), 0.0032, 0.003, polymer),
-    ]
-
-
 def main():
     from build_s003_kitchen_drain_rack import RACK, draining_rack
+    from build_s003_kitchen_soap import SOAP, dispenser
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=STAGES / "washing-station/house.blend")
@@ -257,11 +238,13 @@ def main():
     candidates.add_argument("--pot-candidate", type=Path, help="在正式库之外输出奶锅候选")
     candidates.add_argument("--board-candidate", type=Path, help="在正式库之外输出砧板候选")
     candidates.add_argument("--rack-candidate", type=Path, help="在正式库之外输出沥水架候选")
+    candidates.add_argument("--soap-candidate", type=Path, help="在正式库之外输出洗涤剂瓶候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     for candidate, asset, build in (
         (args.pot_candidate, POT, saucepan),
         (args.board_candidate, BOARD, cutting_board),
         (args.rack_candidate, RACK, draining_rack),
+        (args.soap_candidate, SOAP, dispenser),
     ):
         if candidate is None:
             continue
@@ -283,7 +266,7 @@ def main():
     north_top = scene.objects["A123"].location.z
     place_new(BOARD, cutting_board(), Vector((9.40, 8.65, north_top)), radians(9))
     place_new(RACK, draining_rack(), Vector((8.54, 9.52, north_top)), radians(-2))
-    place_new(SOAP, soap_dispenser(), Vector((7.48, 9.69, north_top)), radians(-58))
+    place_new(SOAP, dispenser(), Vector((7.48, 9.69, north_top)), radians(-58))
     tray = scene.objects["dining-serving-tray"]
     tray.location.x = 8.89
     tray.location.y = 9.49

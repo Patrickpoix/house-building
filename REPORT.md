@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-01 · A128 灰绿釉泵头瓶
+
+- 保留 78 × 78 × 170 mm、水槽左侧位置和 2K 拉丝钢。圆肩炻器瓶加入中空内壁和未上釉圈足。成形钢按压头带独立聚合物出液芯，旋盖内分出封圈、配合螺纹、泵筒及斜切中空吸管。按压头和整套泵分别可编辑。[炻器外观参考](https://www.blomus.com/en/article/67198.01/soap-dispenser-sarja-colour-moonbeam) · [泵结构参考](https://bodypak.com/products/28-410-type-4-lotion-pump/) · [独立前后对照](renders/library/A128-comparison.jpg) · [出液口](renders/library/A128-outlet.png) · [补充拆件](renders/library/A128-refill.png)
+- 正式 BLEND、GLB 各 11 件网格。正式住宅复开后，瓶底圈足四点贴合 Z=0.940 m 石英台。模型复验包括出液通孔、8 mm 按压、540° 旋开和 140 mm 取出。累计 34/207 款通过，Tripo 实扣 0。[住宅实景](renders/S003/kitchen-soap-fitted.png)
+
 ## 2026-11-30 · A126 白橡砧板与 A127 插碟沥水架
 
 - A126 保留 322 × 218 × 26 mm 和东侧备料台位置。改用七根长纹木条胶合、贯穿板厚的深色拼条及双端铣削握槽。端纹使用 CC0 横截面原图的无树皮、无裂纹区域，像素取区为 `(530, 290, 1460, 575)`，调为深浅木色并打包为 2K 色图。正式 BLEND、GLB 各一件网格。住宅复开后两端握深各 18 mm，板底四点贴台，原木柄厨刀在 Z=0.966 m 接触工作面。厨刀柄片之间的可见缝隙归入 A141 复核。[实物构造参考](https://www.johnboos.com/products/maple-cutting-board-1-thick-4-series?Size=12%22+x+8%22+x+1%22) · [CC0 端纹来源](https://cc0materials.com/materials/wood-end-grain-slice) · [独立前后对照](renders/library/A126-comparison.jpg) · [握槽特写](renders/library/A126-grip.png) · [住宅实景](renders/S003/kitchen-board-fitted.png)

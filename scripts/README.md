@@ -354,6 +354,8 @@ A125 用 `scripts/build_s003_kitchen_props.py -- --pot-candidate <库外的 A125
 
 A126 和 A127 用 `scripts/build_s003_kitchen_props.py` 的 `--board-candidate <库外的 A126 目录>`、`--rack-candidate <库外的 A127 目录>` 分别重跑。复开 `house.blend` 执行 `scripts/check_s003_kitchen_board.py` 或 `scripts/check_s003_kitchen_rack.py`，附加 `-- --render <输出目录>` 可生成住宅实景。架体脚座、斜底接水与可提钢篮另可直接用 `scripts/check_s003_kitchen_rack.py -- --glb assets/A127/A127.glb` 检查回导。
 
+A128 用 `scripts/build_s003_kitchen_props.py -- --soap-candidate <库外的 A128 目录>` 重跑。用 `scripts/check_s003_kitchen_soap.py -- --glb assets/A128/A128.glb` 复验出液孔和泵轴行程。复开 `house.blend` 运行同一脚本可核对北台接触及邻件，附加 `-- --render <输出目录>` 可生成住宅实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```
