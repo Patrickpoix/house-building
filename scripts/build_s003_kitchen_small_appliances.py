@@ -22,6 +22,9 @@ from build_s003_reusable_openings import parent_parts, rectangle
 from build_s003_table_setting import place_repeated
 
 MICROWAVE, TOASTER, CEILING_LIGHT = "A189", "A190", "A191"
+CEILING_LIGHT_SOURCES = ("卫浴_吸顶灯", "家政间_吸顶灯", "玄关_暖白吸顶灯")
+CEILING_LIGHT_PLACEHOLDERS = ("卫浴_吸顶灯边圈", "卫浴_吸顶灯罩", "家政间_吸顶灯灯座",
+                              "家政间_吸顶灯灯罩", "玄关_吸顶灯安装座", "玄关_吸顶灯乳白罩")
 VIEWS = {
     "kitchen-small-appliances": ((8.24, 5.66, 1.54), (9.33, 5.37, 1.04), 36),
     "bathroom-ceiling-light": ((6.58, 1.31, 1.67), (5.58, 1.40, 2.98), 33),
@@ -149,6 +152,12 @@ def ceiling_light():
     return [back, bezel, cover]
 
 
+def remove_ceiling_light_placeholders(scene):
+    for obj in list(scene.objects):
+        if obj.type == "MESH" and obj.name.startswith(CEILING_LIGHT_PLACEHOLDERS):
+            bpy.data.objects.remove(obj, do_unlink=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=STAGES / "kitchen-modules/house.blend")
@@ -164,11 +173,11 @@ def main():
     top = scene.objects["A123"].location.z
     place_new(MICROWAVE, microwave(), (9.46, 5.05, top), -pi / 2)
     place_new(TOASTER, toaster(), (9.55, 5.69, top), pi)
-    lights = [obj for obj in scene.objects if obj.type == "LIGHT" and obj.name.startswith(
-        ("卫浴_吸顶灯", "家政间_吸顶灯", "玄关_暖白吸顶灯"))]
+    lights = [obj for obj in scene.objects if obj.type == "LIGHT" and obj.name.startswith(CEILING_LIGHT_SOURCES)]
     if not lights:
         raise ValueError("未找到现有吸顶灯的光源位置")
     placements = [(Vector((light.location.x, light.location.y, HEIGHT)), 0) for light in lights]
+    remove_ceiling_light_placeholders(scene)
     place_repeated(CEILING_LIGHT, ceiling_light(), placements)
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)

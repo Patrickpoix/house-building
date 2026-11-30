@@ -43,6 +43,19 @@ A245 以 `59cb55c` 中的原资产和住宅为输入。用 `--candidate` 可把�
 
 A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落地灯_2700K`，预览世界强度设为 0.025。
 
+### A191 乳白吸顶灯
+
+从 `45cb1c0` 的住宅接续，以现有灯位为基准生成候选。采用后将候选文件安装到正式目录，装配命令省略 `--candidate`，生成含正式相对库引用的住宅副本。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_flush_ceiling_light.py -- --output "$reviewDir/A191"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_flush_ceiling_light.py -- --fit-house house.blend house-ceiling-light-candidate.blend --candidate "$reviewDir/A191/A191.blend"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend A191
+& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- entry-flush-light-review bathroom-flush-light-review --device CUDA --width 1320 --samples 40 --focus-zone 3.9 0.2 9.6 4.65
+```
+
+### 起居书架、门与建筑接缝
+
 书架升级取 `30a31e5` 的未加工书架和住宅作为源。候选住宅应在工程根目录暂存，以保留各链接库的相对路径。门窗脚本可独立输出 A174、A184，不依赖历史房间阶段。
 
 ```powershell

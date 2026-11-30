@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A191 乳白吸顶灯
+
+- 保留 Ø281.4 × 49 mm 尺寸和贴顶轴心。精修冲压背盘、三处安装孔、进线护圈、双列 36 颗 LED、独立驱动器及可拆旋扣扩散罩。两种透光设置在同机位对照，采用开灯更接近暖白的一版。BLEND 追加及 GLB 回导各为 60 件网格，尺寸一致。均匀表面采用可编辑的 PBR 参数。[IKEA STOFTMOLN 安装图](https://www.ikea.com/gb/en/assembly_instructions/stoftmoln-led-ceiling-wall-lamp-smart-wireless-dimmable-warm-white-white__AA-2268866-4-100.pdf) · [独立对照](renders/library/A191-comparison.jpg) · [拆罩](renders/library/A191-open.png) · [背面](renders/library/A191-rear.png)
+- 六处灯位沿用正式相对库引用，均接触标高 3.000 m 的吊顶。圆盘光源位于罩内的 2.987 m，罩底标高 2.951 m。拆除 12 件重复旧壳，消除玄关灯外缘的多边形亮线。复开根工程核对六处安装，并从正式工程重新渲染玄关和卫浴。累计 9/207 款通过本阶段复核，Tripo 实扣 0。[玄关亮灯](renders/S003/entry-flush-light-review.png) · [卫浴亮灯](renders/S003/bathroom-flush-light-review.png)
+
 ## 2026-11-30 · A245 阅读落地灯
 
 - 保留釉石底座、亚麻锥罩比例与本地轴心。改为两段相切弯管、可见套管接头、灯罩卷边与背缝、三根支撑辐条、E27 灯座及可换 A60 乳白灯泡。以市售弯臂灯的分段套接、灯头紧固和可拆罩构造为参照。[IKEA SKAFTET 安装](https://www.ikea.com/us/en/assembly_instructions/skaftet-floor-lamp-base-arched-black__AA-2168975-5-100.pdf) · [West Elm 亚麻罩灯安装](https://assets.weimgs.com/weimgs/ab/images/i/202036/0024/images/pdf/assembly-instructions/english/overarching_linen_shade_floor_lamp.pdf) · [独立对照](renders/library/A245-comparison.jpg) · [罩内构造](renders/library/A245-bulb.png)
