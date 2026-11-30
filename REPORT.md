@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · 庭院远景与窗外层次
+
+- 正式工程保留原日光和普通清玻璃。在相机与穿过玻璃后未发生漫反射的光路上接入 Meadow 2 远景，原日光继续承担照明。近处草地降低掠射反光，沿距住宅中心 12–21 m 的地表渐变接入照片。西、北及南窗外共增加 23 处既有 A131/A132 的链接实例。[HDRI 来源与授权](assets/environments/meadow_2/README.md)
+- 从保存后的候选渲染起居、主卧、南入口及西北庭院，目视复看窗外远树、花灌木与建筑剪影。重开正式根工程确认 4K 远景已打包，林缘和室内资产继续使用正式相对路径。南入口近地草坪的立体层次和全屋最终环境光仍待终验。[起居](renders/S003/garden-meadow-living.png) · [主卧](renders/S003/garden-meadow-bedroom.png) · [南入口](renders/S003/garden-meadow-arrival.png) · [西北庭院](renders/S003/garden-meadow-northwest.png)
+
 ## 2026-11-30 · A129 壁装阅读灯与 A130 西窗罗马帘
 
 - 阅读灯保留主卧安装面、灯头与光源位置。烟青粉末涂层灯身加入可拆背罩、环形绝缘垫和暗装进线，两转轴使用独立叉耳、贯通销及摩擦垫圈。灯头为外烟青、内暖白的卷边罩，扩散片装入阶梯压圈。[Louis Poulsen 可转臂与罩内涂层](https://www.louispoulsen.com/en-us/products/indoor-lighting/wall-lamps/njp-wall-lamp) · [独立回导](renders/library/A129.png) · [灯罩底面](renders/library/A129-underside.png) · [转轴姿态](renders/library/A129-yaw.png)

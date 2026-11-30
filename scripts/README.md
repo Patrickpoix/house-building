@@ -350,6 +350,12 @@ $reviewDir = Join-Path $env:TEMP 'house-bedroom-light-and-shade'
 & .tools/blender-5.2.3-windows-x64/blender.exe -b -t 10 --factory-startup --python-exit-code 1 --python scripts/build_s003_dining_lighting.py
 ```
 
+在已有庭院及原日光的工程上重跑照片远景时，将候选保存在输入工程的同目录，以延续相对资产路径。此命令适用于升级前的工程，正式 `house.blend` 已包含远景。
+
+```powershell
+& .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python scripts/build_s003_garden.py -- --source house-before-meadow.blend --output house-meadow-candidate.blend --meadow-backdrop
+& .tools/blender-5.2.3-windows-x64/blender.exe -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- garden-arrival garden-northwest --device CUDA --texture-limit 1024 --width 1520 --samples 42
+```
 地面使用 Poly Haven 的 CC0 2K 材质，三组目录名与资源名一致。颜色图使用 sRGB，粗糙度与 OpenGL 法线图使用非颜色数据。[草地](https://polyhaven.com/a/grass_ground)、[落叶碎石](https://polyhaven.com/a/leaf_scattered_gravel)、[磨面混凝土](https://polyhaven.com/a/concrete_floor_worn_001)。
 
 从餐区照明阶段接续制作墙挂厨具、布巾及餐桌器皿。正式资产验收脚本追加同名 BLEND 集合并在另一干净场景回导 GLB，输出实际尺寸、UV、打包图和两种格式的边界差。可选 `--house` 检查同批资产在住宅里实际链接，外观与使用仍按 [B 级标准](../assets/资产质量基准.md)查看渲染实图。

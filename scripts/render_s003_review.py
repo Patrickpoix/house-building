@@ -40,7 +40,7 @@ def focus_asset_instances(scene, zone):
     excluded = 0
     for obj in scene.objects:
         collection = obj.instance_collection
-        if obj.hide_render or not collection or not collection.library:
+        if obj.hide_render or obj.get("garden_backdrop") or not collection or not collection.library:
             continue
         points = [obj.matrix_world @ (part.matrix_world @ Vector(corner) - collection.instance_offset)
                   for part in collection.all_objects if part.type in {"MESH", "CURVE"}

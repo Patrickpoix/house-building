@@ -30,6 +30,8 @@ GABLE_INSIDE_SETBACK = 0.005
 CEILING = "ceiling_hidden_for_inspection"
 CEILING_EDGE_SETBACK = 0.010
 SOFFIT = "屋盖_檐底木饰面"
+GRASS = "庭院_草地"
+MEADOW = LIBRARY / "environments/meadow_2/meadow_2_4k.hdr"
 ROOF_WIDTH = 10.84
 EAVES_Z = HEIGHT + 0.19
 EAVES_Y = {"south": -0.54, "north": 10.47}
@@ -88,7 +90,7 @@ def ground(site):
     tint.inputs[2].default_value = (0.55, 0.70, 0.39, 1)
     grass.node_tree.links.new(color, tint.inputs[1])
     grass.node_tree.links.new(tint.outputs["Color"], shader.inputs["Base Color"])
-    rectangle_ground("庭院_草地", (-150, 150), (-150, 150), GRADE, grass, 1.76)
+    rectangle_ground(GRASS, (-150, 150), (-150, 150), GRADE, grass, 1.76)
     for name, x, y in (
         ("南入口", (6.84, 10.21), (-5.95, 0.01)),
         ("西侧碎石温庭", (-2.17, 0.01), (3.70, 9.96)),
@@ -236,6 +238,102 @@ def link_copy(asset, location, angle=0, scale=1):
     return obj
 
 
+def meadow_view(world):
+    nodes, links = world.node_tree.nodes, world.node_tree.links
+    output = nodes["World Output"].inputs["Surface"]
+    daylight = output.links[0].from_socket
+    photo = nodes.new("ShaderNodeTexEnvironment")
+    photo.label = "庭院远景 · Meadow 2"
+    photo.image = bpy.data.images.load(str(MEADOW), check_existing=True)
+    photo.image.pack()
+    sky_direction = nodes.new("ShaderNodeVectorRotate")
+    sky_direction.rotation_type = "Z_AXIS"
+    sky_direction.inputs["Angle"].default_value = radians(177)
+    links.new(nodes.new("ShaderNodeTexCoord").outputs["Generated"], sky_direction.inputs["Vector"])
+    links.new(sky_direction.outputs["Vector"], photo.inputs["Vector"])
+    visible = nodes.new("ShaderNodeBackground")
+    visible.inputs["Strength"].default_value = 1.25
+    links.new(photo.outputs["Color"], visible.inputs["Color"])
+
+    # 相机和穿过玻璃的直视光线读取庭院远景，原日光继续负责室内外照明。
+    ray = nodes.new("ShaderNodeLightPath")
+    primary = nodes.new("ShaderNodeMath")
+    primary.operation = "LESS_THAN"
+    primary.inputs[1].default_value = .5
+    links.new(ray.outputs["Diffuse Depth"], primary.inputs[0])
+    through_glass = nodes.new("ShaderNodeMath")
+    through_glass.operation = "MULTIPLY"
+    links.new(primary.outputs[0], through_glass.inputs[0])
+    links.new(ray.outputs["Is Transmission Ray"], through_glass.inputs[1])
+    photo_factor = nodes.new("ShaderNodeMath")
+    photo_factor.operation = "MAXIMUM"
+    links.new(ray.outputs["Is Camera Ray"], photo_factor.inputs[0])
+    links.new(through_glass.outputs[0], photo_factor.inputs[1])
+    view_mix = nodes.new("ShaderNodeMixShader")
+    view_mix.label = "庭院远景与住宅日光"
+    links.new(photo_factor.outputs[0], view_mix.inputs[0])
+    links.new(daylight, view_mix.inputs[1])
+    links.new(visible.outputs[0], view_mix.inputs[2])
+    links.new(view_mix.outputs[0], output)
+
+
+def grade_to_meadow(ground):
+    nodes, links = ground.active_material.node_tree.nodes, ground.active_material.node_tree.links
+    grass = nodes["Principled BSDF"]
+    grass.inputs["Specular IOR Level"].default_value = .12
+    tint = grass.inputs["Base Color"].links[0].from_node
+    tint.inputs[2].default_value = (.20, .46, .31, 1)
+    output = nodes["Material Output"].inputs["Surface"]
+    near_grade = output.links[0].from_socket
+    point = nodes.new("ShaderNodeNewGeometry")
+    distance = nodes.new("ShaderNodeVectorMath")
+    distance.operation = "DISTANCE"
+    distance.inputs[1].default_value = (5, 5, GRADE)
+    links.new(point.outputs["Position"], distance.inputs[0])
+    falloff = nodes.new("ShaderNodeMapRange")
+    falloff.interpolation_type = "SMOOTHERSTEP"
+    falloff.inputs["From Min"].default_value = 12
+    falloff.inputs["From Max"].default_value = 21
+    links.new(distance.outputs["Value"], falloff.inputs["Value"])
+    mix = nodes.new("ShaderNodeMixShader")
+    mix.label = "草地接入远景"
+    links.new(falloff.outputs["Result"], mix.inputs[0])
+    links.new(near_grade, mix.inputs[1])
+    links.new(nodes.new("ShaderNodeBsdfTransparent").outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], output)
+
+
+def garden_backdrop(scene):
+    if scene.objects.get("庭院_西侧林缘_01"):
+        raise RuntimeError("输入工程已布置庭院远景")
+    meadow_view(scene.world)
+    grade_to_meadow(scene.objects[GRASS])
+    for direction, positions in (
+        ("西侧林缘", (
+            (SHRUB, -7.0, -1.10, 23, 1.41), (SHRUB, -6.3, .40, 61, .94),
+            (TREE, -9.3, 1.9, 110, .92), (SHRUB, -7.0, 2.6, 11, 1.27),
+            (SHRUB, -7.75, 4.27, 107, 1.31), (SHRUB, -6.31, 5.37, 51, .75),
+            (SHRUB, -8.2, 7.40, 84, 1.72), (SHRUB, -7.14, 8.92, 130, 1.46),
+            (SHRUB, -8.4, 10.70, 78, 1.25),
+        )),
+        ("北侧林缘", (
+            (SHRUB, -2.7, 14.2, 44, 1.65), (SHRUB, -.82, 14.66, 88, 1.08),
+            (SHRUB, 1.55, 15.2, 68, 1.66), (TREE, 1.05, 16.6, 34, .90),
+            (SHRUB, 3.07, 16.0, -20, 1.43), (SHRUB, 4.4, 15.6, 48, 1.13),
+            (SHRUB, 7.70, 15.9, 65, 1.57), (SHRUB, 9.18, 15.25, 22, 1.21),
+        )),
+        ("南窗外", (
+            (SHRUB, -1.97, -5.33, 149, 1.06), (SHRUB, -.7, -6.14, 59, 1.35),
+            (SHRUB, 1.04, -5.72, 29, 1.64), (SHRUB, 2.78, -6.84, 74, 1.27),
+            (SHRUB, 4.58, -7.68, 54, 1.48), (SHRUB, 5.8, -7.00, 74, .83),
+        )),
+    ):
+        for index, (asset, x, y, angle, scale) in enumerate(positions, 1):
+            plant = link_copy(scene.objects[asset], (x, y, GRADE), radians(angle), scale)
+            plant.name = f"庭院_{direction}_{index:02}"
+            plant["garden_backdrop"] = True
+
+
 def plants(asset, source, slug, positions):
     if source:
         path = source / slug / f"{slug}_2k.gltf"
@@ -319,6 +417,7 @@ def main():
     repair.add_argument("--repair-gable", action="store_true", help="修复已建工程中的共面山墙，另存工程")
     repair.add_argument("--clear-glazing", action="store_true", help="恢复已建住宅普通窗玻璃的清晰透射")
     repair.add_argument("--close-soffits", action="store_true", help="补齐檐底搭接并修复吊顶外沿共面")
+    repair.add_argument("--meadow-backdrop", action="store_true", help="在已建工程中装配庭院林缘与照片远景")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -326,7 +425,7 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    if args.repair_gable or args.clear_glazing or args.close_soffits:
+    if args.repair_gable or args.clear_glazing or args.close_soffits or args.meadow_backdrop:
         if args.repair_gable:
             gable = scene.objects.get(GABLE_MESH)
             if not gable or gable.type != "MESH":
@@ -335,8 +434,10 @@ def main():
         elif args.clear_glazing:
             glass = bpy.data.materials["opening_glass"].node_tree.nodes["Principled BSDF"]
             glass.inputs["Roughness"].default_value = GLAZING_ROUGHNESS
-        else:
+        elif args.close_soffits:
             close_soffits(scene)
+        else:
+            garden_backdrop(scene)
         output.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
         return
@@ -359,6 +460,7 @@ def main():
         ((-1.04, -1.13, GRADE), -0.12, 0.74), ((6.62, -1.11, GRADE), 2.13, 0.56),
         ((9.99, -0.98, GRADE + 0.006), -0.89, 0.52),
     ))
+    garden_backdrop(scene)
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)
     scene.camera = scene.objects["garden-from-reading-chair"]
