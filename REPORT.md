@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A121 嵌入式烤箱
+
+- 保留 590.5 × 606 × 568 mm 外形与原 2K 拉丝钢贴图。重做一体深拉搪瓷内胆、五档可卸侧架、焊接钢丝烤架和开放对流罩。门改为整面钢化玻璃、背印黑釉、中间隔热玻璃与可拆内片，轴销穿过固定衬套和活动轴耳。正式 BLEND 与 GLB 各 98 件网格，包围盒一致。[厂家结构参考](https://media3.bosch-home.com/Documents/specsheet/en-GB/HBG7741B1B.pdf) · [同机位闭合对照](renders/library/A121-comparison.jpg) · [独立开门](renders/library/A121-open.png)
+- 原安装偏离柜舱中心，门玻璃在 84° 至 88° 碰右侧板。正式住宅沿 Y 校正 −8 mm，两侧各余 3 mm，承重轨仍贴合 250 mm 高的托板。正式 GLB 与根工程均逐度通过 0° 至 88°，闭合和开启实景已目视。烤箱上方的柜舱收口归属 A122，通风格栅候选待验收。累计 27/207 款通过，Tripo 实扣 0。[闭合实景](renders/S003/kitchen-oven-closed-fitted.png) · [开启实景](renders/S003/kitchen-oven-open-fitted.png)
+
 ## 2026-11-30 · A120 壁装排烟罩
 
 - 保留灶上轴心和原 2K 拉丝贴图，重做连续折边外壳、双层套筒和 Ø150 mm 法兰。原平排装饰条改为两只独立不锈钢滤盒，错层折流叶片由冲压框承托，后插片卡入卷边插座，前缘使用可转旋扣。层间开口、吸气腔和乳白导光条可在独立回导图中看到。正式 BLEND 和 GLB 各 81 件网格，成品 704 × 514.85 × 1294.8 mm。[薄壁烟罩结构](https://media3.bsh-group.com/Documents/specsheet/en-NZ/DWB65BC50A.pdf) · [可拆折流滤网](https://broan-nutone.com/en-us/product/rangehoods/e6030ssm) · [同机位底视对照](renders/library/A120-comparison.jpg) · [拆除滤盒特写](renders/library/A120-intake.png)

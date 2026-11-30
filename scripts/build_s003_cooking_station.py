@@ -17,6 +17,7 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
+from build_s003_oven import OVEN_WIDTH, oven, oven_bay
 from build_s003_living import (
     LIBRARY, RENDERS, area_light, cylinder, own_collection, place_new, publish_asset, room_material, write_asset_package,
 )
@@ -235,78 +236,6 @@ def hood(width, depth, duct_height):
     return parts
 
 
-def oven(width):
-    steel = satin_steel(OVEN)
-    dark = room_material("烤箱_亚光深碳钢", (0.071, 0.074, 0.069), 0.37, 0.44)
-    vitreous = room_material("烤箱_内胆深灰搪瓷", (0.099, 0.103, 0.101), 0.35)
-    window = room_material("烤箱_双面耐热观察窗", (0.49, 0.51, 0.51), 0.14)
-    shader = window.node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Transmission Weight"].default_value = 0.68
-    shader.inputs["IOR"].default_value = 1.47
-    joint = room_material("烤箱_密封垫和后部缝", (0.037, 0.039, 0.037), 0.61)
-    parts = []
-
-    def panel(name, location, size, mat, radius=0.004):
-        part = rounded_box(f"烤箱_{name}", location, size, radius, mat)
-        parts.append(part)
-        return part
-
-    depth = 0.541
-    inner_w = width - 0.102
-    for side in (-1, 1):
-        panel("侧壳", (side * (width - 0.041) / 2, 0.043, 0.289), (0.036, depth - 0.047, 0.537), dark)
-        panel("搪瓷腔侧板", (side * inner_w / 2, 0.007, 0.259), (0.014, 0.414, 0.392), vitreous)
-    panel("底壳", (0, 0.040, 0.021), (width - 0.015, depth - 0.048, 0.036), dark)
-    panel("内胆烘烤底板", (0, 0.007, 0.065), (inner_w, 0.415, 0.017), vitreous)
-    panel("内胆上壁", (0, 0.007, 0.452), (inner_w, 0.415, 0.020), vitreous)
-    panel("内胆后壁", (0, 0.214, 0.256), (inner_w, 0.018, 0.392), vitreous)
-    panel("隔热后罩", (0, 0.269, 0.287), (width - 0.022, 0.027, 0.529), dark)
-    panel("上隔热盖", (0, 0.037, 0.539), (width - 0.018, depth - 0.038, 0.022), dark)
-    panel("底部通风饰条", (0, -0.249, 0.025), (width, 0.024, 0.031), steel)
-    panel("控制饰板", (0, -0.246, 0.519), (width, 0.029, 0.104), dark, 0.009)
-    panel("时钟显示玻璃", (0, -0.263, 0.522), (0.141, 0.007, 0.038), window, 0.002)
-    for x in (-0.183, 0.183):
-        knob = cylinder("烤箱_控温旋钮", (x, -0.271, 0.520), 0.025, 0.024, steel)
-        knob.rotation_euler.x = pi / 2
-        parts.append(knob)
-        panel("旋钮指示线", (x, -0.284, 0.537), (0.0022, 0.002, 0.008), dark, 0.0005)
-    for side in (-1, 1):
-        for z in (0.146, 0.246, 0.348):
-            panel("烤架滑道", (side * (inner_w / 2 - 0.015), 0.003, z), (0.022, 0.385, 0.014), vitreous)
-    for i in range(12):
-        panel("搁架金属条", ((i - 5.5) * (inner_w - 0.067) / 11, 0.017, 0.253),
-              (0.005, 0.402, 0.006), steel, 0.002)
-    for y in (-0.184, 0.218):
-        panel("搁架边框", (0, y, 0.253), (inner_w - 0.051, 0.009, 0.009), steel, 0.003)
-    fan = cylinder("烤箱_可见风机后罩", (0, 0.194, 0.268), 0.118, 0.019, dark, vertices=64)
-    fan.rotation_euler.x = pi / 2
-    parts.append(fan)
-    for item in range(7):
-        panel("风机罩导流槽", (0, 0.183, 0.224 + item * 0.014), (0.123, 0.004, 0.003), joint, 0.001)
-
-    # 玻璃嵌在独立框的实际开口中，视线可进入烘烤腔。
-    door_parts = []
-    start_door = len(parts)
-    panel("上门框", (0, -0.255, 0.422), (width, 0.031, 0.086), dark, 0.007)
-    panel("下门框", (0, -0.255, 0.086), (width, 0.031, 0.085), dark, 0.007)
-    for side in (-1, 1):
-        panel("门框立边", (side * (width - 0.052) / 2, -0.255, 0.252), (0.052, 0.031, 0.258), dark)
-        panel("把手端座", (side * (width / 2 - 0.103), -0.274, 0.417), (0.036, 0.055, 0.028), steel)
-    panel("防烫横拉手", (0, -0.303, 0.417), (width - 0.096, 0.026, 0.024), steel, 0.006)
-    panel("内外中空玻璃", (0, -0.252, 0.253), (width - 0.099, 0.007, 0.261), window)
-    door_parts.extend(parts[start_door:])
-    bpy.ops.object.empty_add(type="PLAIN_AXES", location=(0, -0.258, 0.054))
-    hinge = bpy.context.object
-    hinge.name = "烤箱_门下铰"
-    bpy.context.view_layer.update()
-    for part in door_parts:
-        world = part.matrix_world.copy()
-        part.parent = hinge
-        part.matrix_world = world
-    parts.append(hinge)
-    return parts
-
-
 def cabinet_bays(scene, east_doors, oven_door, top_z, wall_face):
     old_case = scene.objects["餐厨_东侧柜箱"]
     back_x = min(old_case.location.x + old_case.dimensions.x / 2, wall_face - 0.004)
@@ -367,6 +296,14 @@ def cabinet_bays(scene, east_doors, oven_door, top_z, wall_face):
     publish_asset(CASE, parts, origin)
 
 
+def center_installed_oven(scene):
+    oven_root = scene.objects[OVEN]
+    left, right = oven_bay(scene.objects[CASE], oven_root.location.y)
+    center = (left + right) / 2
+    print(f"A121 对齐至两块柜侧板中点，沿 Y 调整 {(center - oven_root.location.y) * 1000:.1f} mm")
+    oven_root.location.y = center
+
+
 def build(source, output):
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
@@ -389,7 +326,8 @@ def build(source, output):
     apron_move = 9.02 - apron.location.y
     apron.location.y += apron_move
     scene.objects["东墙_围裙挂钩"].location.y += apron_move
-    place_new(OVEN, oven(oven_width), Vector((oven_x, y, OVEN_SHELF_Z - 0.003)), -pi / 2)
+    place_new(OVEN, oven(oven_width, satin_steel(OVEN, keep_existing=True)), Vector((oven_x, y, OVEN_SHELF_Z - 0.003)), -pi / 2)
+    center_installed_oven(scene)
     hood_z, hood_depth, hood_width = HOOD_INSTALLATION_Z, HOOD_DEPTH, HOOD_WIDTH
     hood_x = wall_face - hood_depth / 2 - 0.004
     place_new(HOOD, hood(hood_width, hood_depth, HOOD_TOP_Z - hood_z - .105),
@@ -443,17 +381,30 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "utility-and-entry-storage/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "cooking-station/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
-    parser.add_argument("--hood-candidate", type=Path, help="独立输出正式库之外的排烟罩候选")
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--hood-candidate", type=Path, help="独立输出正式库之外的排烟罩候选")
+    candidates.add_argument("--oven-candidate", type=Path, help="独立输出正式库之外的烤箱候选")
+    candidates.add_argument("--center-installed-oven", action="store_true", help="重新对齐现有厨房的烤箱柜舱")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.hood_candidate:
-        target = args.hood_candidate.resolve()
-        if target.name != HOOD or target.is_relative_to(LIBRARY):
-            parser.error("请在正式资产库之外指定 A120 候选目录")
+    candidate = args.hood_candidate or args.oven_candidate
+    if candidate:
+        asset = HOOD if args.hood_candidate else OVEN
+        target = candidate.resolve()
+        if target.name != asset or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = hood(HOOD_WIDTH, HOOD_DEPTH, HOOD_TOP_Z - HOOD_INSTALLATION_Z - .105)
-        write_asset_package(own_collection(HOOD, parts, (0, 0, 0)), target)
+        parts = (hood(HOOD_WIDTH, HOOD_DEPTH, HOOD_TOP_Z - HOOD_INSTALLATION_Z - .105)
+                 if asset == HOOD else oven(OVEN_WIDTH, satin_steel(OVEN, keep_existing=True)))
+        write_asset_package(own_collection(asset, parts, (0, 0, 0)), target)
         return
     source, output = args.source.resolve(), args.output.resolve()
+    if args.center_installed_oven:
+        bpy.ops.wm.open_mainfile(filepath=str(source))
+        bpy.context.preferences.filepaths.save_version = 0
+        center_installed_oven(bpy.context.scene)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+        return
     if source == output:
         parser.error("输出工程需与输入工程分开")
     build(source, output)
