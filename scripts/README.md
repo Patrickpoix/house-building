@@ -191,6 +191,13 @@ $reviewDir = Join-Path $env:TEMP 'house-vanity-review'
 
 独立重跑 A114 时传入 `-- --candidate "$env:TEMP/house-shower-quality/A114"`，复用正式底盘 2K 贴图。用 `render_s003_review.py` 打开正式住宅，复看 `bathroom-shower` 与 `shower-base-detail`。
 
+独立重跑 A115 时传入 `-- --candidate "$env:TEMP/house-toilet-quality/A115"`。用下列命令复验正式回导件的座盖行程与住宅落位。给第二条命令追加 `-- --render "$env:TEMP/house-toilet-quality/reopened"` 可同时生成闭盖和开盖实景。
+
+```powershell
+& .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup --python-exit-code 1 --python scripts/check_s003_toilet.py -- --glb assets/A115/A115.glb
+& .tools/blender-5.2.3-windows-x64/blender.exe -b house.blend --python-exit-code 1 --python scripts/check_s003_toilet.py
+```
+
 沙发背部剖切负面试验（依赖原 GLB；覆盖独立试验目录，当前结果未采用）：
 
 ```powershell

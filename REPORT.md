@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A115 连体坐便器
+
+- 保留 391 × 663 × 748 mm 外形、安装轴心与 2K 釉面贴图。合并前盆与后裙为连续陶瓷壳，后裙侧面保留轮廓转折。重作独立检修盖、双量按钮、虹吸通道和清水面，并为座圈和盖板分设独立转轴。[TOTO 连体裙座规格与剖面](https://www.totousa.com/filemanager_uploads/product_assets/SpecSheet/SS-00523_MS914114_DISC.pdf) · [独立侧面对照](renders/library/A115-comparison.jpg) · [独立开启](renders/library/A115-open.png)
+- BLEND 追加和 GLB 回导均为 25 件网格。重开住宅确认底边贴合 10 mm 砖面，后间隙 18 mm，连体陶瓷壳为流形。正式 GLB 的盖板从 −1° 到 −96°、座圈从 −1° 到 −91°，每 1° 检查其与陶瓷及另一运动组的表面相交，座圈测试时盖板固定在 −96°，检查范围内未检出相交。累计 21/207 款通过，Tripo 实扣 0。[闭合实景](renders/S003/bathroom-toilet-detail.png) · [开启实景](renders/S003/bathroom-toilet-open-fitted.png)
+
 ## 2026-11-30 · A114 一字玻璃屏与雨淋组
 
 - 保留原底盘足印、玻璃位置及 2K 防滑树脂。增加由外圈逐级过渡到地漏的连续曲面，原实景中明显的四向折线消失。地漏为独立倒圆栅格、承托和开放式排水接套。固定屏改为两组底座及独立金属颊板、弹性衬垫和顶夹，维持清玻璃 8 mm 厚度。淋浴更换为双端调节阀、双进水法兰、连续弯管及卷边薄顶喷。[Matki 玻璃与撑杆](https://www.matki.co.uk/products/wet-rooms/matki-one-wet-room-panel-with-wall-brace-bar/downloads/) · [hansgrohe 装配图](https://assets.hansgrohe.com/mam/celum/celum_assets/16__hrgh2882_pdf.pdf) · [底盘实景](renders/S003/bathroom-shower-tray-fitted.png) · [恒温阀实景](renders/S003/bathroom-shower-valve-fitted.png)
