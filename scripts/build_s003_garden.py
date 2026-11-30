@@ -18,6 +18,7 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_living import LIBRARY, RENDERS, mesh_object, place_new, room_material
+from render_s003_review import EXTERIOR_EXPOSURE_OFFSETS
 
 
 TREE, SHRUB, PAVER, SCREEN = "A131", "A132", "A133", "A134"
@@ -26,6 +27,13 @@ PAVER_WIDTH, PAVER_LENGTH = 0.72, 0.57
 SCREEN_WIDTH, SCREEN_HEIGHT = 1.80, 1.62
 GABLE_MESH = "屋盖_封闭两侧山墙"
 GABLE_INSIDE_SETBACK = 0.005
+CEILING = "ceiling_hidden_for_inspection"
+CEILING_EDGE_SETBACK = 0.010
+SOFFIT = "屋盖_檐底木饰面"
+ROOF_WIDTH = 10.84
+EAVES_Z = HEIGHT + 0.19
+EAVES_Y = {"south": -0.54, "north": 10.47}
+FASCIA_DEPTH = 0.042
 VIEWS = {
     "garden-arrival": ((15.1, -11.9, 3.14), (5.88, 3.25, 1.30), 33),
     "garden-northwest": ((-10.8, 16.7, 3.55), (3.95, 7.00, 1.49), 31),
@@ -104,15 +112,59 @@ def separate_gable_inner_faces(gable):
     gable.data.update()
 
 
+def soffits(wood):
+    for side, edge in EAVES_Y.items():
+        wall = next(wall for wall in WALLS if wall[0] == side)
+        center, depth = wall[2], wall[5]
+        direction = 1 if center > edge else -1
+        fascia = edge + direction * (FASCIA_DEPTH / 2 - 0.010)
+        exterior_wall = center - direction * (depth / 2 - 0.010)
+        board(SOFFIT, (5, (fascia + exterior_wall) / 2, EAVES_Z - 0.072),
+              (ROOF_WIDTH, abs(exterior_wall - fascia), 0.040), wood, 0, 0.13)
+
+
+def close_soffits(scene):
+    existing = [obj for obj in scene.objects if obj.type == "MESH" and obj.name.startswith(SOFFIT)]
+    if len(existing) != len(EAVES_Y):
+        raise RuntimeError("输入工程的南北檐底板不齐")
+    wood = existing[0].active_material
+    for obj in existing:
+        bpy.data.objects.remove(obj, do_unlink=True)
+    soffits(wood)
+    inset_ceiling(scene)
+
+
+def inset_ceiling(scene):
+    ceiling = scene.objects[CEILING]
+    world = ceiling.matrix_world
+    local = world.inverted()
+    limits = {
+        limit: (axis, wall[2] + direction * (wall[5] / 2 - CEILING_EDGE_SETBACK))
+        for limit, axis, direction in (("west", 0, -1), ("east", 0, 1),
+                                        ("south", 1, -1), ("north", 1, 1))
+        for wall in WALLS if wall[0] == limit
+    }
+    # 将吊顶边藏入外墙，保留室内下表面及灯具原安装标高。
+    for vertex in ceiling.data.vertices:
+        point = world @ vertex.co
+        for low, high in (("west", "east"), ("south", "north")):
+            axis, minimum = limits[low]
+            _, maximum = limits[high]
+            point[axis] = min(max(point[axis], minimum), maximum)
+        vertex.co = local @ point
+    ceiling.data.update()
+
+
 def roof():
     dark = room_material("屋盖_炭灰立边金属", (0.079, 0.092, 0.090), 0.44, 0.52)
     rib = room_material("屋盖_扣缝细边", (0.062, 0.071, 0.069), 0.38, 0.56)
     cedar, _ = white_oak_material("檐底_浅色木板", "WoodUV")
     wall = next(obj.active_material for obj in bpy.context.scene.objects if obj.name.startswith("wall_north"))
     ridge, ridge_y = HEIGHT + 1.08, 4.78
-    eaves = HEIGHT + 0.19
-    width = 10.84
-    for edge_y, wall_y in ((-0.54, 0.10), (10.47, 9.90)):
+    eaves = EAVES_Z
+    width = ROOF_WIDTH
+    for side, edge_y in EAVES_Y.items():
+        wall_y = next(wall[2] for wall in WALLS if wall[0] == side)
         length = hypot(ridge_y - edge_y, ridge - eaves)
         slope = atan2(ridge - eaves, ridge_y - edge_y)
         mid_y = (ridge_y + edge_y) / 2
@@ -125,9 +177,7 @@ def roof():
             seam = rounded_box("屋盖_直立锁边", (x, mid_y - 0.014 * sin(slope), mid_z + 0.027),
                                (0.018, length - 0.018, 0.029), 0.004, rib)
             seam.rotation_euler.x = slope
-        board("屋盖_檐底木饰面", (5, edge_y + (0.19 if edge_y < 0 else -0.19), eaves - 0.072),
-              (width, 0.42, 0.040), cedar, 0, 0.13)
-        rounded_box("屋盖_檐口包边", (5, edge_y, eaves - 0.034), (width + 0.02, 0.042, 0.16), 0.006, rib)
+        rounded_box("屋盖_檐口包边", (5, edge_y, eaves - 0.034), (width + 0.02, FASCIA_DEPTH, 0.16), 0.006, rib)
         wall_top = eaves + (ridge - eaves) * abs((wall_y - edge_y) / (ridge_y - edge_y))
         board("屋盖_檐下墙体封口", (5, wall_y, (HEIGHT + wall_top) / 2),
               (9.60, 0.20, wall_top - HEIGHT), wall, 0, 0)
@@ -135,6 +185,8 @@ def roof():
             fascia = rounded_box("屋盖_山墙斜封檐板", (x, mid_y, mid_z - 0.053),
                                  (0.049, length + 0.02, 0.124), 0.008, dark)
             fascia.rotation_euler.x = slope
+    soffits(cedar)
+    inset_ceiling(bpy.context.scene)
     rounded_box("屋盖_屋脊扣帽", (5, ridge_y, ridge + 0.023), (width + 0.035, 0.094, 0.038), 0.010, rib)
     profile = [(0, HEIGHT - 0.025), (10, HEIGHT - 0.025),
                (10, eaves + (ridge - eaves) * 0.47 / (10.47 - ridge_y)),
@@ -266,6 +318,7 @@ def main():
     repair = parser.add_mutually_exclusive_group()
     repair.add_argument("--repair-gable", action="store_true", help="修复已建工程中的共面山墙，另存工程")
     repair.add_argument("--clear-glazing", action="store_true", help="恢复已建住宅普通窗玻璃的清晰透射")
+    repair.add_argument("--close-soffits", action="store_true", help="补齐檐底搭接并修复吊顶外沿共面")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -273,15 +326,17 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    if args.repair_gable or args.clear_glazing:
+    if args.repair_gable or args.clear_glazing or args.close_soffits:
         if args.repair_gable:
             gable = scene.objects.get(GABLE_MESH)
             if not gable or gable.type != "MESH":
                 raise RuntimeError(f"输入工程缺少 {GABLE_MESH}")
             separate_gable_inner_faces(gable)
-        else:
+        elif args.clear_glazing:
             glass = bpy.data.materials["opening_glass"].node_tree.nodes["Principled BSDF"]
             glass.inputs["Roughness"].default_value = GLAZING_ROUGHNESS
+        else:
+            close_soffits(scene)
         output.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
         return
@@ -315,7 +370,7 @@ def main():
     exposure = scene.view_settings.exposure
     for name in args.views:
         scene.camera = scene.objects[name]
-        scene.view_settings.exposure = exposure - 1.75 if name in ("garden-arrival", "garden-northwest") else exposure
+        scene.view_settings.exposure = exposure + EXTERIOR_EXPOSURE_OFFSETS.get(name, 0.0)
         scene.render.filepath = str(args.renders.resolve() / f"{name}.png")
         bpy.ops.render.render(write_still=True)
 

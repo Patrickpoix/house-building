@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · 南北檐底及吊顶外沿
+
+- 沿南入口原图黑带反查视线，确认吊顶外沿与外墙封口在同一平面，角部与侧山墙端面共面。吊顶四边退入墙体 10 mm，下表面仍为 3.000 m。补齐南北檐底木板与墙体的搭接，各进入约 10 mm。复开根工程核对接缝与库引用，南入口和西北庭院原机位均已目视确认黑带消失。[南入口](renders/S003/garden-eaves-arrival.png) · [西北庭院](renders/S003/garden-eaves-northwest.png)
+- 外景以同一日光和 −1.75 EV 渲染两处机位。保留全部装配与地景，仅在本次 Cycles 外景将单张贴图加载上限设为 1024，输出宽 1520 px。窗外远景和整屋最终灯光仍待复核。
+
 ## 2026-11-30 · A108 白橡软包床架
 
 - 保留 1640 × 2137 × 859 mm 外形、原轴心、12 根排骨条及五张白橡木皮和织物 PBR 贴图。参考市售框架加入围板角码、中心梁端部支托与独立可调底脚，四角补防响毡片，软包增加同色连续包绳。独立 BLEND 追加和 GLB 回导均为 64 件网格，包围一致。[Ethnicraft Nordic II 安装图](https://media.ethnicraft.com/sys-master/s3_product_medias/hf7/haa/8822948003870/51217_general_Nordic%20II%20Bed%20with%20slats_AI_31082020-GIR.pdf) · [独立回导](renders/library/A108.png) · [床底](renders/library/A108-underframe.png) · [托梁端部](renders/library/A108-joinery.png)

@@ -13,6 +13,7 @@ DEFAULT_VIEWS = (
     "garden-arrival", "living", "dining-window-counter", "kitchen-in-use",
     "bedroom-bed", "bathroom-complete", "utility-folding", "entry-arrival-interior", "house-plan",
 )
+EXTERIOR_EXPOSURE_OFFSETS = {"garden-arrival": -1.75, "garden-northwest": -1.75}
 
 
 def share_packed_images():
@@ -89,6 +90,8 @@ def main():
     parser.add_argument("--device", choices=("CPU", "CUDA"), default="CPU")
     parser.add_argument("--width", type=int, default=1600)
     parser.add_argument("--samples", type=int, default=48)
+    parser.add_argument("--texture-limit", choices=("512", "1024", "2048", "4096"),
+                        help="仅限制本次渲染加载的贴图尺寸，适用于整屋外景")
     parser.add_argument("--focus-zone", type=float, nargs=4, metavar=("西", "南", "东", "北"),
                         help="局部验收取景区，单位为米")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -105,6 +108,9 @@ def main():
         focus_asset_instances(scene, args.focus_zone)
     share_packed_images()
     setup_cycles(scene, args.device)
+    if args.texture_limit:
+        scene.render.use_simplify = True
+        scene.cycles.texture_limit_render = args.texture_limit
     scene.cycles.samples = args.samples
     scene.cycles.adaptive_threshold = 0.045
     scene.render.resolution_percentage = 100
@@ -112,15 +118,18 @@ def main():
     scene.render.use_persistent_data = True
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
+    baseline_exposure = scene.view_settings.exposure
     for view in args.views:
         if view == "house-plan":
             continue
         scene.camera = cameras[view]
+        scene.view_settings.exposure = baseline_exposure + EXTERIOR_EXPOSURE_OFFSETS.get(view, 0.0)
         scene.render.resolution_x, scene.render.resolution_y = args.width, round(args.width * 0.72)
         scene.render.filepath = str(output / f"{args.prefix}{view}.png")
         bpy.ops.render.render(write_still=True)
     if "house-plan" in cameras:
         scene.camera = plan_view(scene, cameras["house-plan"])
+        scene.view_settings.exposure = baseline_exposure
         scene.render.resolution_x = scene.render.resolution_y = args.width
         scene.render.filepath = str(output / f"{args.prefix}house-plan.png")
         bpy.ops.render.render(write_still=True)

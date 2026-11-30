@@ -72,6 +72,13 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_garden.py -- --source house.blend --output "$reviewDir/house-gable.blend" --repair-gable
 ```
 
+从 `342dabd` 的住宅复跑南北檐底及吊顶退边。整屋外景可将本次加载改为 1K，保留全部资产实例和源文件内的原贴图。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_garden.py -- --source house.blend --output house-roof-soffit-candidate.blend --close-soffits
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- garden-arrival garden-northwest --device CUDA --texture-limit 1024 --width 1520 --samples 36
+```
+
 ### A109 主卧床品
 
 以 `4bea752` 的正式住宅为装配输入。先在临时目录导出，候选工程采用 `--candidate` 引用。采用后安装正式包并省略该选项，保留根工程正式相对链接，同时按被面重新计算 A290 的位置。
