@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A125 带盖长柄奶锅
+
+- 保留 315 × 180 × 148 mm、灶面轴心和原 2K 拉丝钢。锅壁拉深后连续翻出圆润锅口，底下补独立的导磁复合底。酚醛握柄的椭圆截面随握位变化，鞍座沿锅壁外曲面贴合，内腔仅露出两颗铆钉头。可取盖总成为 3.4 mm 弧面无色钢化玻璃、扣合式卷压圈、贯通蒸汽孔和带隔热垫的盖钮。[复合底与锅盖参考](https://www.tramontina.com/collections/new-arrivals/products/tempo-tri-ply-base-stainless-steel-covered-saucepan) · [独立前后对照](renders/library/A125-comparison.jpg) · [盖件与锅体](renders/library/A125-lifted.png) · [锅内双铆特写](renders/library/A125-rivets.png)
+- 正式 BLEND、GLB 各 12 件网格，包围盒一致。独立回导和正式住宅均复验锅口四处贴合、玻璃厚度及蒸汽孔，盖件竖直抬升至 86 mm，每 2 mm 核对，采样范围内无相交。锅底在 Z=0.996 m 贴合微晶面板并对准左灶。累计 31/207 款通过，Tripo 实扣 0。[正式住宅实景](renders/S003/kitchen-pot-fitted.png) · [住宅取盖检查姿态](renders/S003/kitchen-pot-lifted.png)
+
 ## 2026-11-30 · A124 高弯式厨房龙头
 
 - 保留台面零点、346 mm 台上高度、192 mm 出水伸距和 2K 拉丝钢。重做一体弯制空心钢管，钢管拉丝沿弯曲路径延续。回转套、混水拨杆和可拆蜂窝起泡器分别分件。台下补中空穿台套螺纹、六角锁母、密封垫及双进水短接头。进水几何止于两个短接头。[Franke 穿台回转结构](https://www.franke.com/au/en/home-solutions/products/kitchen-taps/product-detail-page.html/115.0710.977.html) · [Neoperl 起泡器分件](https://www.neoperl.com/us/en/aftermarket/products/faucet-aerators/aerators-with-housings) · [独立回导](renders/library/A124.png) · [起泡器](renders/library/A124-aerator.png) · [台下组件](renders/library/A124-mount.png)

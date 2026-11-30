@@ -41,7 +41,7 @@
 | [A122](A122/) 东侧分舱地柜 | 升级通过 | 0.7395 × 4.900 × 0.8075 | 灰绿门面及 2K 白橡内装。六只抽箱沿本地 −X 可伸 0.410 m，四扇偏置轴门可开 94°，北端盲板后的搁板相通，烤箱上有斜叶通风格栅。[独立对照](../renders/library/A122-comparison.png) · [转角实景](../renders/S003/kitchen-east-turn-open.png) · [开抽实景](../renders/S003/kitchen-east-drawer-open.png) |
 | [A123](A123/) 台上式不锈钢水槽 | 升级通过 | 0.664 × 0.414 × 0.249 | 厨房北台面。1 mm 连续拉深钢盆沿用 2K 拉丝贴图，含卷边密封带、四只台下压爪、独立冲孔提篮和开口尾管。[独立对照](../renders/library/A123-comparison.jpg) · [底面](../renders/library/A123-underside.png) · [住宅实景](../renders/S003/kitchen-sink-fitted.png) |
 | [A124](A124/) 高弯式厨房龙头 | 升级通过 | 0.0808 × 0.2355 × 0.4345 | 台面以上高 346 mm，出水伸距 192 mm。沿用 2K 拉丝钢，独立回转弯管、混水拨杆、贯穿式蜂窝起泡器和 Ø35 mm 穿台装配。[起泡器](../renders/library/A124-aerator.png) · [台下组件](../renders/library/A124-mount.png) · [住宅实景](../renders/S003/kitchen-tap-fitted.png) |
-| [A125](A125/) 带盖长柄奶锅 | 已正式验收 | 0.315 × 0.180 × 0.148 | 参考 [V012](video-evidence/frame_0300.png)的锅盖与长柄组合，原创连续钢锅、铆钉、玻璃盖和酚醛手柄。自制拉丝金属 2K，双灶左侧。 |
+| [A125](A125/) 带盖长柄奶锅 | 升级通过 | 0.315 × 0.180 × 0.148 | 2K 拉丝钢、外翻锅口、导磁复合底、双铆酚醛握柄及可独立提起的 3.4 mm 钢化玻璃盖。左灶原位。[独立对照](../renders/library/A125-comparison.jpg) · [内侧铆钉](../renders/library/A125-rivets.png) · [住宅实景](../renders/S003/kitchen-pot-fitted.png) |
 | [A126](A126/) 白橡砧板 | 已正式验收 | 0.322 × 0.218 × 0.026 | 对照 [V014](video-evidence/frame_0300.png)板厚与备料位置，原创深浅木拼条和圆角板面。白橡木皮 2K，东侧备料台。 |
 | [A127](A127/) 插碟沥水架 | 已正式验收 | 0.306 × 0.238 × 0.114 | 参考 [V026](video-evidence/frame_2460.png)的金属支架与底托结构，原创斜杆、承碟横杆和防滑脚垫。自制拉丝金属 2K，水槽右侧。 |
 | [A128](A128/) 灰绿釉泵头瓶 | 已正式验收 | 0.078 × 0.078 × 0.170 | 参考 [V025](video-evidence/frame_2460.png)的压泵结构，原创带旋口的陶瓷瓶，泵芯分件。自制拉丝金属 2K，水槽左侧。 |

@@ -350,6 +350,8 @@ A123 可用 `scripts/build_s003_sink.py -- --basin-candidate <库外的 A123 目
 
 A124 用 `scripts/build_s003_sink.py -- --tap-candidate <库外的 A124 目录>` 重跑。若从无孔的历史工程恢复，`scripts/build_s003_kitchen_modules.py -- --source <历史工程> --tap-hole-candidate <库外的 A186 目录>` 可从住宅链接的台面独立加工穿台孔。用 `scripts/check_s003_sink_tap.py -- --glb assets/A124/A124.glb` 校验蜂窝和双轴行程，在 `house.blend` 中运行该脚本可另查落水投影、台面孔及密封垫贴合。加 `-- --render <输出目录>` 重跑两幅正式厨房实图。
 
+A125 用 `scripts/build_s003_kitchen_props.py -- --pot-candidate <库外的 A125 目录>` 重跑。`scripts/check_s003_kitchen_pot.py -- --glb assets/A125/A125.glb` 核对盖口、蒸汽通孔、鞍座和竖直取盖。由 `-b house.blend` 运行同一检查可核对左灶落位与室内障碍，附加 `-- --render <输出目录>` 生成闭合与取盖实图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

@@ -1,7 +1,7 @@
 """布置北侧洗涤台及东侧双灶的日常炊具。"""
 
 import argparse
-from math import cos, pi, radians, sin, tau
+from math import cos, dist, pi, radians, sin, sqrt, tau
 from pathlib import Path
 import sys
 
@@ -15,14 +15,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_a019_study import rounded_box
 from build_a103_bowl_study import ceramic_vessel
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import GLASS_Z, ZONE_CENTER_Y, ZONE_CENTERS, scene_camera
-from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 import texture_a019_study as pbr
 
 
 POT, BOARD, RACK, SOAP = "A125", "A126", "A127", "A128"
+POT_LID = "奶锅_可提起玻璃盖总成"
+POT_VENT = (-.041, .026)
 VIEWS = {
     "kitchen-in-use": ((7.03, 6.91, 1.60), (9.12, 8.82, 1.18), 25),
     "kitchen-pot-prep": ((8.44, 7.45, 1.56), (9.41, 8.09, 1.02), 51),
@@ -45,52 +47,113 @@ def rod(name, first, last, radius, metal):
 
 
 def saucepan():
-    steel = satin_steel(POT)
-    phenolic = room_material("奶锅_深褐耐热酚醛", (0.072, 0.052, 0.037), 0.45)
-    glass = room_material("奶锅_耐热玻璃", (0.91, 0.95, 0.96), 0.10)
-    glass.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 1
+    from build_s003_lived_in import ring_surface
+    from build_s003_reusable_openings import parent_parts
+
+    steel = satin_steel(POT, keep_existing=True)
+    for node in steel.node_tree.nodes:
+        if node.type == "NORMAL_MAP":
+            node.inputs["Strength"].default_value = .16
+    polished = room_material("奶锅_精抛卷边与铆钉", (.63, .61, .57), .20, 1)
+    phenolic = room_material("奶锅_深褐耐热酚醛", (.066, .047, .030), .33)
+    glass = room_material("奶锅_无色钢化玻璃", (.991, .996, .994), .024)
+    shader = glass.node_tree.nodes["Principled BSDF"]
+    shader.inputs["Transmission Weight"].default_value = 1
+    shader.inputs["IOR"].default_value = 1.47
+    seal = room_material("奶锅_盖钮隔热密封垫", (.069, .062, .049), .59)
+
+    angles = [tau * i / 144 for i in range(144)]
+
+    def revolve(name, profile, material, *, radial_center=(0, 0), solid=False):
+        x, y = radial_center
+        rings = [[(x + radius * cos(a), y + radius * sin(a), z) for a in angles] for radius, z in profile]
+        return ring_surface(name, rings, [material], caps=(solid, solid), closed_rows=not solid)
+
+    # 平底承接冲击焊复合底，薄壁经锅口外翻，再连续回到内底。
     contour = (
-        (0.067, 0.000), (0.073, 0.000), (0.077, 0.003), (0.080, 0.008), (0.081, 0.016),
-        (0.083, 0.045), (0.086, 0.083), (0.087, 0.096), (0.090, 0.099), (0.090, 0.101),
-        (0.088, 0.103), (0.085, 0.102), (0.083, 0.100), (0.082, 0.096), (0.080, 0.063),
-        (0.079, 0.034), (0.077, 0.021), (0.072, 0.012), (0.065, 0.009), (0.050, 0.009),
+        (.063, .005), (.069, .005), (.073, .0056), (.0766, .0078), (.0793, .0114),
+        (.0808, .017), (.0818, .029), (.0834, .053), (.0853, .081), (.0864, .094),
+        (.0870, .0967), (.0886, .0984), (.0897, .0996), (.090, .1008), (.0895, .1021),
+        (.0884, .1028), (.086, .1028), (.0848, .1024), (.0844, .1013), (.0844, .098),
+        (.0838, .094), (.0828, .081), (.0810, .053), (.0794, .030), (.0781, .022),
+        (.0762, .017), (.0734, .0136), (.0691, .0109), (.063, .0096), (.051, .0094),
     )
-    rim = [(0.081, 0.098), (0.085, 0.099), (0.089, 0.103), (0.088, 0.108),
-           (0.084, 0.109), (0.081, 0.107)]
-    lid = [(0.012, 0.116), (0.034, 0.116), (0.057, 0.113), (0.079, 0.104),
-           (0.081, 0.107), (0.080, 0.109), (0.070, 0.113),
-           (0.056, 0.117), (0.033, 0.120), (0.012, 0.120)]
-    parts = [
-        lathe("奶锅_连续多层锅身", steel, contour, 0, 0.009),
-        lathe("奶锅_弧面耐热玻璃盖", glass, lid, 0.116, 0.120),
-        cylinder("奶锅_盖钮垫", (0, 0, 0.122), 0.017, 0.005, steel),
-        cylinder("奶锅_盖钮握把", (0, 0, 0.135), 0.014, 0.025, phenolic, narrow=0.020),
-        rounded_box("奶锅_把手承重卡座", (0.091, 0, 0.071), (0.025, 0.036, 0.027), 0.007, steel),
-        rounded_box("奶锅_隔热手柄", (0.161, 0, 0.080), (0.128, 0.025, 0.019), 0.008, phenolic),
-    ]
-    # 盖圈形成真实环口，玻璃的上下表面保持透光。
-    vertices = []
-    sides = 96
-    for radius, z in rim:
-        vertices.extend((radius * cos(tau * i / sides), radius * sin(tau * i / sides), z) for i in range(sides))
-    faces = []
-    for row in range(len(rim)):
-        for i in range(sides):
-            a, b = row * sides + i, row * sides + (i + 1) % sides
-            faces.append((a, b, (b + sides) % len(vertices), (a + sides) % len(vertices)))
-    band = mesh_object("奶锅_玻璃盖包边", vertices, faces, [steel])
-    uv = band.data.uv_layers.new(name="LidUV")
-    for face in band.data.polygons:
-        face.use_smooth = True
+    body = revolve("奶锅_拉深钢锅与外翻倒液口", contour, steel, solid=True)
+    lengths = [0.0]
+    for first, second in zip(contour[:-1], contour[1:], strict=True):
+        lengths.append(lengths[-1] + dist(first, second))
+    mesh, columns = body.data, len(angles)
+    uv = mesh.uv_layers.active
+    for face in mesh.polygons:
+        planar = abs(face.normal.z) > .92 and face.center.z < .015
         for index in face.loop_indices:
-            x, y, _ = vertices[band.data.loops[index].vertex_index]
-            uv.data[index].uv = (0.5 + x / 0.18, 0.5 + y / 0.18)
-    parts.append(band)
-    for y in (-0.010, 0.010):
-        pin = cylinder("奶锅_接头内侧实心铆钉", (0.080, y, 0.071), 0.0044, 0.005, steel)
-        pin.rotation_euler.y = pi / 2
-        parts.append(pin)
-    return parts
+            vertex = mesh.loops[index].vertex_index
+            if planar:
+                x, y, _ = mesh.vertices[vertex].co
+                uv.data[index].uv = (.5 + x / .205, .5 + y / .205)
+            else:
+                uv.data[index].uv = (uv.data[index].uv.x, lengths[vertex // columns] / .16)
+    base = revolve("奶锅_冲击焊复合导磁平底", ((.065, 0), (.071, 0), (.0736, .00035),
+                   (.0752, .0017), (.0759, .0034), (.0759, .0067), (.0735, .0075),
+                   (.0705, .0062), (.064, .0062)), polished, solid=True)
+
+    # 椭圆截面随握位变宽，上表面浅降，尾端回收截面。
+    grip_profile = ((.104, .078, .0090, .0068), (.108, .079, .0105, .0073), (.119, .080, .0118, .0086),
+                    (.145, .080, .0127, .0091), (.177, .080, .0135, .0097), (.203, .082, .0140, .0100),
+                    (.214, .083, .0137, .0096), (.221, .083, .0110, .0073), (.2243, .083, .005, .0035),
+                    (.225, .083, .0012, .0010))
+    grip_rings = [[(x, width * cos(a), z + height * sin(a)) for a in angles[::3]]
+                  for x, z, width, height in grip_profile]
+    grip = ring_surface("奶锅_成型酚醛隔热握柄", grip_rings, [phenolic], caps=(True, True))
+    socket_profile = ((.087, .071, .0175, .0128), (.093, .073, .015, .0113),
+                      (.101, .076, .0108, .0086), (.108, .078, .009, .0064))
+    socket_rings = [[(x, width * cos(a), z + height * sin(a)) for a in angles[::3]]
+                    for x, z, width, height in socket_profile]
+    # 鞍座顺着外锅壁合模。内壁仅露出铆钉头，金属鞍座留在锅外。
+    contact_ring = []
+    for a in angles[::3]:
+        y, z = .017 * cos(a), .071 + .0124 * sin(a)
+        low, high = next((first, second) for first, second in zip(contour[:-1], contour[1:], strict=True)
+                         if first[1] <= z <= second[1])
+        radius = low[0] + (z - low[1]) / (high[1] - low[1]) * (high[0] - low[0])
+        contact_ring.append((sqrt(radius * radius - y * y) - .0006, y, z))
+    socket_rings.insert(0, contact_ring)
+    socket = ring_surface("奶锅_双铆承重鞍座", socket_rings, [polished], caps=(True, True))
+    rivets = []
+    for y in (-.0105, .0105):
+        stud = revolve("奶锅_双面封头实心铆钉", ((.002, -.0028), (.0037, -.0025), (.0046, -.0015),
+                       (.0046, -.0003), (.0029, .0000), (.0029, .0067), (.0035, .0072),
+                       (.0032, .0081)), polished, solid=True)
+        stud.rotation_euler.y = pi / 2
+        stud.location = (.0810, y, .071)
+        rivets.append(stud)
+
+    # 倒扣定位边在锅口内侧，水平钢圈承托带留在锅口顶面。
+    band = revolve("奶锅_扣合式卷压盖圈", ((.0799, .0975), (.0818, .0975), (.0820, .0984),
+                   (.0820, .1011), (.0859, .1028), (.0883, .1028), (.0894, .1035), (.0894, .1054),
+                   (.0880, .1072), (.0854, .1088), (.0823, .1093), (.0802, .1088),
+                   (.0800, .1072), (.0824, .1068), (.0846, .1066), (.0810, .1044)), polished)
+    dome = revolve("奶锅_3.4毫米弧面钢化玻璃", ((.0035, .1170), (.014, .1169), (.029, .1159),
+                   (.043, .1144), (.056, .1124), (.068, .1100), (.079, .1068), (.0832, .1054),
+                   (.0841, .1062), (.0837, .1078), (.0798, .1101), (.068, .1134), (.056, .1158),
+                   (.043, .1178), (.029, .1193), (.014, .1203), (.0035, .1204)), glass)
+    drill(dome, [((*POT_VENT, .115), .0026, .018)], (0, 0, 0), glass, sides=40)
+    vent = revolve("奶锅_贯通式蒸汽孔包边", ((.00135, .1118), (.00270, .1118), (.00330, .1123),
+                   (.00318, .1131), (.00254, .1134), (.00254, .1169), (.00315, .1174),
+                   (.00320, .1179), (.00269, .1183), (.00135, .1183)), polished, radial_center=POT_VENT)
+    washer = revolve("奶锅_盖钮隔热垫", ((.0036, .1204), (.0133, .1204), (.0140, .1210),
+                     (.0135, .1225), (.0036, .1225)), seal)
+    knob = revolve("奶锅_防滑腰形盖钮", ((.010, .1225), (.0125, .1231), (.0130, .1254),
+                   (.0121, .1290), (.0125, .1330), (.0163, .1394), (.0180, .1432),
+                   (.0178, .1460), (.0162, .1475), (.014, .148)), phenolic, solid=True)
+    screw = revolve("奶锅_盖钮贯穿固定件", ((.0042, .114), (.0057, .1145), (.0059, .1155),
+                    (.0057, .117), (.00315, .117), (.00315, .1302), (.0027, .131)), polished, solid=True)
+    lid = [band, dome, vent, washer, knob, screw]
+    axis = bpy.data.objects.new(POT_LID, None)
+    axis.location.z = .1028
+    axis.empty_display_size = .02
+    bpy.context.scene.collection.objects.link(axis)
+    return [body, base, socket, grip, *rivets, parent_parts(axis, lid), *lid]
 
 
 def cutting_board():
@@ -166,7 +229,15 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "washing-station/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "kitchen-in-use/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
+    parser.add_argument("--pot-candidate", type=Path, help="在正式库之外输出奶锅候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.pot_candidate:
+        target = args.pot_candidate.resolve()
+        if target.name != POT or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {POT} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(POT, saucepan(), (0, 0, 0)), target)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")
