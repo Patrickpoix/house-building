@@ -320,6 +320,8 @@ A019 和 A030 结构研究稿分别依赖 `stages/S002/experiments/A019-generate
 & .tools/blender-5.2.3-windows-x64/blender.exe -b stages/S003/utility-and-entry-storage/house.blend --python-exit-code 1 --python scripts/check_s001_door_sweep.py -- --assets A116 A117 A118 A119 entry-bench
 ```
 
+A116 独立重跑使用 `scripts/build_s003_utility.py -- --candidate "$env:TEMP/house-washer-quality/A116"`。复开正式住宅，用 `scripts/check_s003_washer.py` 核对冲孔、落位和开门行程，可用 `-- --render <输出目录>` 生成闭合及开启实景。调整现有工程的水桶落位使用 `scripts/build_s003_entry_utility_items.py -- --source house.blend --output <输出工程> --reposition-bucket`。
+
 ### S003 餐厨烹饪工位
 
 从储物阶段重跑烟罩、烤箱和东侧分舱柜，输出房间实景及三件 GLB 的诊断视角。

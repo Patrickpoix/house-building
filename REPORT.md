@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A116 滚筒洗衣机
+
+- 保留 598 × 642 × 848 mm 外形和 2K 搪瓷。将原圆片孔纹改成有 0.75 mm 钢壁、倒圆冲压孔、前卷边和独立外桶的三层结构，增加模压提升筋和面板丝印。前移并外移门铰，重做铰页、双轴座和独立门锁口。BLEND 追加与 GLB 回导各 66 件网格。原供排水接头用于布置校验。[Bosch WGG254A0SG 规格及安装图](https://media3.bosch-home.com/Documents/specsheet/en-SG/WGG254A0SG.pdf) · [独立闭合](renders/library/A116.png) · [独立开启](renders/S003/utility-washer-glb-open.png) · [独立背面](renders/library/A116-back.png)
+- 重开正式根工程核对 720 个冲孔贯通、四脚贴 10 mm 地砖，左右净距 34/38 mm，台下净距 49 mm。A217 提水桶移到西墙边。门扇从 0° 到 −105° 每 1° 复验，门封与轴销为设计接触，检查其余门件与机身、台柜及邻近物件未检出相交。累计 22/207 款通过，Tripo 实扣 0。[闭合实景](renders/S003/utility-washer-detail.png) · [开启实景](renders/S003/utility-washer-open-fitted.png)
+
 ## 2026-11-30 · A115 连体坐便器
 
 - 保留 391 × 663 × 748 mm 外形、安装轴心与 2K 釉面贴图。合并前盆与后裙为连续陶瓷壳，后裙侧面保留轮廓转折。重作独立检修盖、双量按钮、虹吸通道和清水面，并为座圈和盖板分设独立转轴。[TOTO 连体裙座规格与剖面](https://www.totousa.com/filemanager_uploads/product_assets/SpecSheet/SS-00523_MS914114_DISC.pdf) · [独立侧面对照](renders/library/A115-comparison.jpg) · [独立开启](renders/library/A115-open.png)

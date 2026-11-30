@@ -1,7 +1,7 @@
 """沿 S001 净尺寸建模并装配 S003 家政间。"""
 
 import argparse
-from math import cos, pi, sin, tau
+from math import cos, hypot, pi, sin, tau
 from pathlib import Path
 import sys
 
@@ -17,7 +17,10 @@ from build_s001_whitebox import WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
-from build_s003_living import LIBRARY, RENDERS, area_light, cylinder, mesh_object, place_new, room_material
+from build_s003_living import (
+    LIBRARY, RENDERS, area_light, cylinder, mesh_object, own_collection, place_new,
+    room_material, write_asset_package,
+)
 import texture_a019_study as textures
 
 
@@ -28,8 +31,15 @@ WASHER_WIDTH = 0.598
 WASHER_DEPTH = 0.590
 WASHER_HEIGHT = 0.848
 DOOR_CENTER = 0.449
-DOOR_PIVOT = (-0.195, -0.291, DOOR_CENTER)
+DOOR_PIVOT = (-0.221, -0.316, DOOR_CENTER)
+DOOR_HINGE = "洗衣机_门铰"
+LATCH_X = .174
 DOOR_OPEN_ANGLE = -105 * pi / 180
+DRUM_RADIUS = 0.220
+DRUM_FRONT, DRUM_BACK = -0.221, 0.157
+DRUM_COLUMNS, DRUM_ROWS = 60, 12
+DRUM_SIDES = DRUM_COLUMNS * 4
+DRUM_SHELL = "洗衣机_贯穿冲孔不锈钢滚筒"
 VIEWS = {
     "utility-folding": ((5.24, 3.88, 1.53), (4.97, 2.82, 1.20), 18),
     "utility-washer-detail": ((5.18, 3.83, 0.91), (4.43, 3.20, 0.51), 29),
@@ -75,17 +85,21 @@ def axial_cylinder(name, center, radius, thickness, material, sides=48):
 
 def washer_parts():
     enamel = room_material("洗衣机_暖白搪瓷", (0.79, 0.80, 0.77), 0.36)
-    textures.OUTPUT = LIBRARY / WASHER
-    maps = textures.create_maps("enamel", (0.79, 0.80, 0.77), 0, 0.36, 0.011, 116)
-    textures.connect_maps(enamel, maps)
-    for image in maps.values():
-        image.filepath = str(textures.OUTPUT / "textures" / Path(bpy.path.basename(image.filepath)).name)
+    maps = {}
+    for kind in ("BaseColor", "Roughness", "Metallic", "Normal"):
+        image = bpy.data.images.load(str(LIBRARY / WASHER / "textures" / f"enamel_{kind}.png"))
+        image.colorspace_settings.name = "sRGB" if kind == "BaseColor" else "Non-Color"
         image.pack()
+        maps[kind] = image
+    textures.connect_maps(enamel, maps)
     bezel = room_material("洗衣机_烟灰门圈", (0.104, 0.115, 0.114), 0.30)
     rubber = room_material("洗衣机_橡胶门封", (0.046, 0.050, 0.049), 0.68)
-    steel = room_material("洗衣机_缎面不锈钢", (0.47, 0.47, 0.45), 0.33, 0.88)
+    steel = room_material("洗衣机_缎面不锈钢", (0.55, 0.56, 0.55), 0.26, 1.0)
+    tub = room_material("洗衣机_玻纤增强外桶", (0.083, 0.092, 0.09), 0.66)
+    paddle_mat = room_material("洗衣机_提升筋工程塑料", (0.42, 0.44, 0.43), 0.34)
     lettering = room_material("洗衣机_指示刻度", (0.105, 0.135, 0.14), 0.44)
     display = room_material("洗衣机_显示窗", (0.035, 0.043, 0.041), 0.19)
+    screen_print = room_material("洗衣机_屏幕丝印", (0.42, 0.46, 0.46), 0.35)
     glass = room_material("洗衣机_浅灰观察玻璃", (0.83, 0.89, 0.88), 0.10)
     shader = glass.node_tree.nodes.get("Principled BSDF")
     shader.inputs["Transmission Weight"].default_value = 1.0
@@ -132,51 +146,151 @@ def washer_parts():
         mark.rotation_euler.y = pi / 2 - angle
         parts.append(mark)
     for x in (0.087, 0.121, 0.155, 0.189, 0.231):
-        parts.append(axial_cylinder("洗衣机_触控指示", (x, -0.302, 0.761), 0.0031, 0.0017, steel, 16))
+        parts.append(axial_cylinder("洗衣机_触控指示", (x, -0.30105, 0.761), 0.0018, 0.0002, screen_print, 24))
+    parts.append(control_print(lettering, screen_print))
 
-    for name, rings, mat, caps in (
+    for name, rings, mat, sides in (
         ("洗衣机_折叠橡胶门封", ((0.187, front), (0.189, -0.302), (0.177, -0.306),
                                 (0.164, -0.293), (0.166, -0.279), (0.175, -0.267), (0.185, -0.257),
-                                (0.187, front)), rubber, False),
-        ("洗衣机_不锈钢滚筒", ((0.180, -0.268), (0.201, -0.250), (0.220, -0.221),
-                              (0.220, 0.157), (0.208, 0.195), (0.175, 0.210)), steel, False),
+                                (0.187, front)), rubber, 96),
+        ("洗衣机_滚筒前卷边", ((0.180, -0.268), (0.184, -0.267), (0.200, -0.251),
+                              (0.218, -0.225), (DRUM_RADIUS, DRUM_FRONT), (.221, DRUM_FRONT),
+                              (.221, -.225), (.201, -.252), (.183, -.270),
+                              (.180, -.270), (.179, -.269), (.180, -.268)), steel, DRUM_SIDES),
+        ("洗衣机_滚筒后收口", ((DRUM_RADIUS, DRUM_BACK), (.2195, .163), (.209, .192),
+                              (.205, .197), (.175, .210), (.175, .212), (.207, .199),
+                              (.221, .163), (.221, DRUM_BACK), (DRUM_RADIUS, DRUM_BACK)), steel, DRUM_SIDES),
         ("洗衣机_滚筒背冲压板", ((0.175, 0.210), (0.147, 0.202), (0.122, 0.186),
-                                (0.086, 0.188), (0.071, 0.200)), steel, False),
+                                (0.086, 0.188), (0.071, 0.200)), steel, 120),
+        ("洗衣机_固定聚合物外桶", ((.245, -.245), (.247, .183), (.237, .221), (.182, .237),
+                                  (.174, .236), (.234, .212), (.243, .184), (.242, -.245),
+                                  (.245, -.245)), tub, 120),
     ):
-        part = profile(name, rings, mat, caps)
+        part = profile(name, rings, mat, sides=sides)
         part.location.z = DOOR_CENTER
         parts.append(part)
     parts.append(axial_cylinder("洗衣机_滚筒轮毂", (0, 0.197, DOOR_CENTER), 0.074, 0.023, steel, 64))
     for angle in (0, tau / 3, 2 * tau / 3):
-        paddle = rounded_box("洗衣机_滚筒提升筋",
-                             (0.197 * cos(angle), -0.034, DOOR_CENTER + 0.197 * sin(angle)),
-                             (0.023, 0.286, 0.037), 0.009, enamel)
-        paddle.rotation_euler.y = -angle
-        parts.append(paddle)
-    parts.append(drum_perforations(lettering))
+        parts.append(drum_paddle(angle, paddle_mat))
+    parts.append(perforated_drum(steel))
     for x in (-0.152, 0.138):
         parts.append(axial_cylinder("洗衣机_背部供排水接头", (x, 0.301, 0.718), 0.013, 0.021, steel, 24))
     return parts + washer_door(bezel, steel, rubber, glass)
 
 
-def drum_perforations(dark):
-    vertices, faces = [], []
-    for row in range(12):
-        center_y = -0.200 + row * 0.030
-        for column in range(60):
-            angle = tau * (column + (row % 2) / 2) / 60
-            start = len(vertices)
-            for i in range(8):
-                step = tau * i / 8
-                a = angle + 0.010 * cos(step)
-                vertices.append((0.219 * cos(a), center_y + 0.0022 * sin(step),
-                                 DOOR_CENTER + 0.219 * sin(a)))
-            faces.append(tuple(range(start, start + 8)))
-    part = mesh_object("洗衣机_滚筒孔纹", vertices, faces, [dark])
-    uv = part.data.uv_layers.new(name="冲孔UV")
-    for loop in part.data.loops:
-        i = loop.vertex_index % 8
-        uv.data[loop.index].uv = (0.5 + 0.5 * cos(tau * i / 8), 0.5 + 0.5 * sin(tau * i / 8))
+def control_print(material, screen_print):
+    graphics = []
+    for body, x, y, z, size, alignment, ink in (
+        ("DETERGENT", -.254, -.30215, .788, .008, "LEFT", material),
+        ("Cotton", -.056, -.29565, .803, .007, "RIGHT", material),
+        ("Mixed", -.056, -.29565, .785, .007, "RIGHT", material),
+        ("Wool", -.056, -.29565, .767, .007, "RIGHT", material),
+        ("Rinse / Spin", -.056, -.29565, .749, .007, "RIGHT", material),
+        *((label, x, -.30115, .752, .006, "CENTER", screen_print) for label, x in
+          zip(("Temp", "Spin", "Extra", "Delay", "Start"), (.087, .121, .155, .189, .231))),
+    ):
+        bpy.ops.object.text_add(location=(x, y, z), rotation=(pi / 2, 0, 0))
+        label = bpy.context.object
+        label.data.body, label.data.size, label.data.align_x = body, size, alignment
+        label.data.materials.append(ink)
+        bpy.ops.object.convert(target="MESH")
+        graphics.append(bpy.context.object)
+    bpy.ops.object.select_all(action="DESELECT")
+    for label in graphics:
+        label.select_set(True)
+    bpy.context.view_layer.objects.active = graphics[0]
+    bpy.ops.object.join()
+    plate = bpy.context.object
+    plate.name = "洗衣机_面板丝印"
+    world = plate.matrix_world
+    uv = plate.data.uv_layers.new(name="面板UV")
+    for loop in plate.data.loops:
+        pt = world @ plate.data.vertices[loop.vertex_index].co
+        uv.data[loop.index].uv = (pt.x / WASHER_WIDTH + .5, (pt.z - .706) / .125)
+    return plate
+
+
+def drum_paddle(angle, material):
+    # 每根提升筋的宽肩贴桶，圆钝的凸肋在两端回落。
+    section = ((-.019, .222), (-.019, .218), (-.016, .212), (-.010, .203),
+               (-.004, .198), (.004, .198), (.010, .203), (.016, .212),
+               (.019, .218), (.019, .222), (.013, .223), (-.013, .223))
+    stations = ((-.190, .62, .08), (-.175, .88, .57), (-.148, 1, 1),
+                (.104, 1, 1), (.134, .88, .57), (.149, .62, .08))
+    vertices = [(r * cos(angle) - t * sin(angle), y, DOOR_CENTER + r * sin(angle) + t * cos(angle))
+                for y, width, height in stations for tangent, radius in section
+                for t, r in [(tangent * width, .222 + (radius - .222) * height)]]
+    count = len(section)
+    faces = [(row * count + k, row * count + (k + 1) % count,
+              (row + 1) * count + (k + 1) % count, (row + 1) * count + k)
+             for row in range(len(stations) - 1) for k in range(count)]
+    faces += [tuple(reversed(range(count))), tuple(range(len(vertices) - count, len(vertices)))]
+    part = mesh_object("洗衣机_成型提升筋", vertices, faces, [material])
+    mesh = bmesh.new()
+    mesh.from_mesh(part.data)
+    bmesh.ops.recalc_face_normals(mesh, faces=list(mesh.faces))
+    mesh.to_mesh(part.data)
+    mesh.free()
+    uv = part.data.uv_layers.new(name="提升筋UV")
+    for face in part.data.polygons:
+        face.use_smooth = len(face.vertices) == 4
+        for index in face.loop_indices:
+            row, point = divmod(part.data.loops[index].vertex_index, count)
+            uv.data[index].uv = (point / count, (stations[row][0] + .190) / .339)
+    return part
+
+
+def drum_hole_center(row, column):
+    return column + (.27 if row % 2 else .73), row + .5
+
+
+def perforated_drum(material):
+    vertices, faces, sheet_uv = [], [], []
+    grid = {}
+    circumference = tau * DRUM_RADIUS
+    length = DRUM_BACK - DRUM_FRONT
+    # 网格边界共用顶点，局部压唇逐级过渡到贯穿孔。
+    perimeter = tuple((s, 0) for s in range(4)) + tuple((4, s) for s in range(4))
+    perimeter += tuple((4 - s, 4) for s in range(4)) + tuple((0, 4 - s) for s in range(4))
+
+    def vertex(u, v, radius):
+        index = len(vertices)
+        vertices.append((radius * cos(tau * u), DRUM_FRONT + v * length,
+                         DOOR_CENTER + radius * sin(tau * u)))
+        sheet_uv.append((u, v))
+        return index
+
+    for row in range(DRUM_ROWS):
+        for column in range(DRUM_COLUMNS):
+            boundary, directions = [], []
+            center_x, center_y = drum_hole_center(row, column)
+            for x, y in perimeter:
+                gu, gv = (4 * column + x) % DRUM_SIDES, 4 * row + y
+                if (gu, gv) not in grid:
+                    grid[gu, gv] = vertex(gu / DRUM_SIDES, gv / (4 * DRUM_ROWS), DRUM_RADIUS)
+                boundary.append(grid[gu, gv])
+                a = (column + x / 4 - center_x) * circumference / DRUM_COLUMNS
+                b = (row + y / 4 - center_y) * length / DRUM_ROWS
+                scale = hypot(a, b)
+                directions.append((a / scale, b / scale))
+            for radius, depth in ((.0047, 0), (.0034, 0), (.0028, .00018),
+                                  (.0020, .00078), (.00165, .00105)):
+                ring = [vertex(center_x / DRUM_COLUMNS + c * radius / circumference,
+                               center_y / DRUM_ROWS + s * radius / length, DRUM_RADIUS + depth)
+                        for c, s in directions]
+                for index in range(len(ring)):
+                    next_index = (index + 1) % len(ring)
+                    faces.append((boundary[index], boundary[next_index], ring[next_index], ring[index]))
+                boundary = ring
+    part = mesh_object(DRUM_SHELL, vertices, faces, [material])
+    uv = part.data.uv_layers.new(name="展开筒壁UV")
+    for face in part.data.polygons:
+        face.use_smooth = True
+        coords = [sheet_uv[part.data.loops[index].vertex_index] for index in face.loop_indices]
+        at_seam = max(u for u, _ in coords) - min(u for u, _ in coords) > .5
+        for index, (u, v) in zip(face.loop_indices, coords):
+            uv.data[index].uv = (u + 1 if at_seam and u < .5 else u, v)
+    part.modifiers.new("冲压不锈钢板厚", "SOLIDIFY").thickness = .00075
     return part
 
 
@@ -185,27 +299,41 @@ def washer_door(bezel, steel, rubber, glass):
                    (0.108, -0.251), (0.049, -0.247), (0.001, -0.248))
     glass_profile = (*reversed(outer_glass), *((r, y + 0.0035) for r, y in outer_glass))
     parts = [profile("洗衣机_外侧门圈", ((0.148, -0.325), (0.198, -0.325), (0.207, -0.320),
-                                      (0.209, -0.309), (0.203, -0.294), (0.192, -0.291),
-                                      (0.152, -0.297), (0.148, -0.325)), bezel),
+                                      (0.209, -0.309), (0.203, -0.300), (0.192, -0.298),
+                                      (0.152, -0.300), (0.148, -0.325)), bezel),
              profile("洗衣机_门圈内金属嵌条", ((0.148, -0.326), (0.155, -0.327), (0.158, -0.325),
                                             (0.154, -0.321), (0.148, -0.322), (0.148, -0.326)), steel),
              profile("洗衣机_曲面观察玻璃", glass_profile, glass, caps=True)]
     for part in parts:
         part.location.z = DOOR_CENTER
     parts += [rounded_box("洗衣机_门扣拉手", (0.183, -0.323, DOOR_CENTER), (0.048, 0.014, 0.061), 0.006, bezel),
-              rounded_box("洗衣机_门钩", (0.192, -0.285, DOOR_CENTER), (0.017, 0.022, 0.024), 0.003, steel)]
+              rounded_box("洗衣机_门钩座", (LATCH_X, -.301, DOOR_CENTER), (.029, .008, .025), .002, bezel),
+              rounded_box("洗衣机_门钩颈", (LATCH_X, -.291, DOOR_CENTER), (.009, .019, .012), .0014, steel),
+              rounded_box("洗衣机_门钩头", (LATCH_X - .001, -.281, DOOR_CENTER), (.012, .007, .013), .0016, steel)]
+    for z in (DOOR_CENTER - .052, DOOR_CENTER + .052):
+        parts.append(rounded_box("洗衣机_门圈铰链页", (-.207, DOOR_PIVOT[1], z),
+                                 (.041, .013, .010), .003, steel))
     bpy.ops.object.empty_add(type="PLAIN_AXES", location=DOOR_PIVOT)
     pivot = bpy.context.object
-    pivot.name = "洗衣机_门铰"
+    pivot.name = DOOR_HINGE
     bpy.context.view_layer.update()
     for part in parts:
         previous_world = part.matrix_world.copy()
         part.parent = pivot
         part.matrix_world = previous_world
     parts.append(pivot)
-    # 轴座留在机身，门圈、玻璃及门钩作为一个组件旋转。
-    for z in (DOOR_CENTER - 0.052, DOOR_CENTER + 0.052):
-        parts.append(cylinder("洗衣机_铰链轴座", (DOOR_PIVOT[0], DOOR_PIVOT[1], z), 0.012, 0.030, rubber))
+    # 固定的铰座夹住活动叶片，锁盒在门封之后承接门钩。
+    for z in (DOOR_CENTER - .052, DOOR_CENTER + .052):
+        parts.append(cylinder("洗衣机_铰链轴销", (DOOR_PIVOT[0], DOOR_PIVOT[1], z), .0045, .026, steel))
+        for offset in (-.009, .009):
+            parts.append(rounded_box("洗衣机_铰链轴座", (DOOR_PIVOT[0], -.303, z + offset),
+                                     (.018, .039, .005), .0016, bezel))
+    for z in (DOOR_CENTER - .014, DOOR_CENTER + .014):
+        parts.append(rounded_box("洗衣机_门锁口缘", (LATCH_X, -.278, z), (.028, .022, .004), .001, bezel))
+    parts.append(rounded_box("洗衣机_门锁侧壁", (LATCH_X + .014, -.278, DOOR_CENTER),
+                             (.006, .022, .031), .001, bezel))
+    parts.append(rounded_box("洗衣机_门锁后壁", (LATCH_X, -.267, DOOR_CENTER),
+                             (.028, .004, .031), .001, bezel))
     return parts
 
 
@@ -323,7 +451,7 @@ def render_glb(asset, render_dir):
     scene.cycles.use_denoising = True
     scene.render.resolution_x, scene.render.resolution_y = (1000, 1000)
     if asset == WASHER:
-        hinge = scene.objects["洗衣机_门铰"]
+        hinge = scene.objects[DOOR_HINGE]
         hinge.rotation_mode = "XYZ"
         hinge.rotation_euler.z += DOOR_OPEN_ANGLE
         camera = scene_camera(scene, "washer-open", (0.55, -1.60, 1.22), (-0.13, -0.15, 0.40), 46)
@@ -344,7 +472,17 @@ def main():
     parser.add_argument("--output", type=Path, default=STAGES / "utility-folding/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--no-render", action="store_true")
+    parser.add_argument("--candidate", type=Path, help="在正式库之外独立输出 A116")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.candidate:
+        output = args.candidate.resolve()
+        if output.name != WASHER or output.is_relative_to(LIBRARY):
+            parser.error("请在正式资产库之外指定 A116 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        parts = washer_parts()
+        bpy.context.view_layer.update()
+        write_asset_package(own_collection(WASHER, parts, (0, 0, 0)), output)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

@@ -24,6 +24,8 @@ from build_s003_utility import FLOOR_TOP
 
 
 UMBRELLA, BUCKET, DUSTER, MITT = 'A216', 'A217', 'A218', 'A219'
+BUCKET_LOCATION = (4.230, 3.700, FLOOR_TOP)
+BUCKET_VIEW = ((5.02, 3.46, .91), (*BUCKET_LOCATION[:2], .17), 50)
 
 
 def folded_umbrella():
@@ -226,21 +228,31 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'bathroom-daily/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'entry-utility-items/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--reposition-bucket', action='store_true', help='更新已装配住宅的水桶落位')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
-    if source == output:
+    if source == output and not args.reposition_bucket:
         parser.error('输出工程需与输入工程分开')
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
+    if args.reposition_bucket:
+        scene.objects[BUCKET].location = BUCKET_LOCATION
+        camera = scene.objects['utility-bucket']
+        eye, aim, lens = BUCKET_VIEW
+        camera.location = eye
+        camera.rotation_euler = (Vector(aim) - camera.location).to_track_quat("-Z", "Y").to_euler()
+        camera.data.lens = lens
+        output.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+        return
     bench = scene.objects['entry-bench']
     bench_top = max((bench.matrix_world @ obj.matrix_world @ Vector(corner)).z
                     for obj in bench.instance_collection.all_objects if obj.type == 'MESH' for corner in obj.bound_box)
     positions = (
         (UMBRELLA, folded_umbrella, (7.43, 2.746, bench_top), 0.05,
          'entry-folded-umbrella', (7.96, 2.51, 0.90), (7.36, 2.76, 0.50), 62),
-        (BUCKET, utility_bucket, (4.27, 3.48, FLOOR_TOP), -0.45,
-         'utility-bucket', (5.02, 3.46, 0.91), (4.28, 3.49, 0.17), 50),
+        (BUCKET, utility_bucket, BUCKET_LOCATION, -0.45, 'utility-bucket', *BUCKET_VIEW),
         (DUSTER, microfiber_duster, (4.83, 3.026, scene.objects['A165'].location.z), -pi / 2,
          'utility-duster', (4.93, 3.57, 1.38), (4.81, 3.03, 0.94), 49),
         (MITT, oven_mitt, (9.43, 9.00, scene.objects['A123'].location.z), -1.15,
