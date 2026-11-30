@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A141 白橡柄厨刀
+
+- 保留 303 × 43 × 12 mm、2K 白橡和拉丝钢。将刀身延伸为一体钢芯，补齐原柄尾空缝，并用三只贯通铆钉连接上下木柄片。独立对照及柄片特写确认通芯、磨削刃面与三处齐平铆接。[产品参考](https://wusthof.com/pages/ikon) · [独立对照](renders/library/A141-comparison.jpg) · [柄片特写](renders/library/A141-grip.png)
+- 正式 BLEND、GLB 各六件网格，包围范围一致。重开住宅确认刀身和下柄片均贴合 Z=0.966 m 的砧板面，砧板仍四点贴台。累计 35/207 款通过，Tripo 实扣 0。[住宅实景](renders/S003/kitchen-board-knife-fitted.png)
+
 ## 2026-12-01 · A128 灰绿釉泵头瓶
 
 - 保留 78 × 78 × 170 mm、水槽左侧位置和 2K 拉丝钢。圆肩炻器瓶加入中空内壁和未上釉圈足。成形钢按压头带独立聚合物出液芯，旋盖内分出封圈、配合螺纹、泵筒及斜切中空吸管。按压头和整套泵分别可编辑。[炻器外观参考](https://www.blomus.com/en/article/67198.01/soap-dispenser-sarja-colour-moonbeam) · [泵结构参考](https://bodypak.com/products/28-410-type-4-lotion-pump/) · [独立前后对照](renders/library/A128-comparison.jpg) · [出液口](renders/library/A128-outlet.png) · [补充拆件](renders/library/A128-refill.png)

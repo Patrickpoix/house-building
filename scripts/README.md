@@ -356,6 +356,8 @@ A126 和 A127 用 `scripts/build_s003_kitchen_props.py` 的 `--board-candidate <
 
 A128 用 `scripts/build_s003_kitchen_props.py -- --soap-candidate <库外的 A128 目录>` 重跑。用 `scripts/check_s003_kitchen_soap.py -- --glb assets/A128/A128.glb` 复验出液孔和泵轴行程。复开 `house.blend` 运行同一脚本可核对北台接触及邻件，附加 `-- --render <输出目录>` 可生成住宅实景。
 
+A141 用 `scripts/build_s003_kitchen_everyday.py -- --knife-candidate <库外的 A141 目录>` 重跑。执行 `scripts/check_s003_kitchen_board.py -- --knife-glb assets/A141/A141.glb` 核对独立通芯和铆接。打开 `house.blend` 运行同一脚本可复验砧板和厨刀接触，附加 `-- --render <输出目录>` 生成实景。更新正式厨刀后用 `-- --seat-knife --output house.blend` 重算两处支点。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

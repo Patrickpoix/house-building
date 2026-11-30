@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-30 · A141 白橡柄厨刀
+
+- 用 Blender 精修全长钢芯、木柄片和贯通三铆。独立回导、住宅贴合与实图复验通过，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · 现有资产写实升级
 
 - A128 用 Blender 精修圆肩炻器、齐平出液芯和分体旋盖压泵。正式回导、住宅接触、拆装轨迹和实图已复验，Tripo 实扣 0。[复核](../REPORT.md)

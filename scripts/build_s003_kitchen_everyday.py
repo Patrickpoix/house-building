@@ -1,23 +1,24 @@
 """餐厨墙挂炊具、备料器物以及两种实际使用状态的布巾。"""
 
 import argparse
-from math import cos, hypot, pi, radians, sin, tau
+from math import atan, cos, hypot, pi, radians, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_props import lathe, rod
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile
+from build_s003_living import (LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new,
+                              room_material, textile, write_asset_package)
 from build_s003_utility import FLOOR_TOP
 
 RAIL, LADLE, TURNER, STRAINER, KNIFE, TOWEL, RAG, JAR, PRESS = (f"A{i}" for i in range(137, 146))
@@ -145,32 +146,135 @@ def strainer(metal):
     return [*handle(metal, "漏勺", -0.185), ring, *wires]
 
 
+KNIFE_GRIP = "厨刀_橡木柄片"
+KNIFE_CORE = "厨刀_连续钢刃与全长通芯"
+KNIFE_PINS = ((-.115, .004), (-.085, .004), (-.055, .004))
+KNIFE_BOARD_SLOT = (-.008, -.022)
+
+
 def kitchen_knife(metal):
-    wood, _ = white_oak_material("厨刀_两片白橡柄", "WoodUV")
-    outline = [(-0.035, -0.016), (0.058, -0.022), (0.122, -0.009), (0.166, 0.014),
-               (0.121, 0.021), (-0.037, 0.020)]
-    vertices = [(x, y, z) for z in (0.0045, 0.0074) for x, y in outline]
-    count = len(outline)
-    blade = mesh_object("厨刀_连续钢片与刀根", vertices,
-                        [tuple(reversed(range(count))), tuple(range(count, 2 * count)),
-                         *((i, (i + 1) % count, (i + 1) % count + count, i + count) for i in range(count))],
-                        [metal])
-    uv = blade.data.uv_layers.new(name="钢片UV")
-    for loop in blade.data.loops:
-        x, y, _ = vertices[loop.vertex_index]
-        uv.data[loop.index].uv = ((x + 0.037) / 0.203, (y + 0.022) / 0.043)
-    bevel = blade.modifiers.new("薄刃和背边", "BEVEL")
-    bevel.width = 0.0012
-    bevel.segments = 4
-    blade.modifiers.new("刀面法线", "WEIGHTED_NORMAL")
-    parts = [blade]
-    for z in (0.0023, 0.0097):
-        slab = board("厨刀_橡木柄片", (-0.083, 0.003, z), (0.109, 0.024, 0.0046), wood, 0, 0.17)
-        slab.modifiers[0].width = 0.0016
-        parts.append(slab)
-    for x in (-0.119, -0.083, -0.047):
-        parts.append(cylinder("厨刀_三颗贯通铆钉", (x, 0.003, 0.006), 0.0028, 0.012, metal))
-    return parts
+    from build_s003_lived_in import ring_surface
+
+    wood, _ = white_oak_material("厨刀_油饰实木柄白橡", "WoodUV")
+    metal = metal.copy()
+    metal.name = "厨刀_缎面拉丝刀面"
+    for node in metal.node_tree.nodes:
+        if node.type == "NORMAL_MAP":
+            node.inputs["Strength"].default_value = .10
+    bright = room_material("厨刀_精抛边线与齐平铆头", (.65, .64, .61), .235, 1)
+    # 木柄贴合面沿用钢柄芯的同一条轮廓。
+    handle = (
+        (-.137, .0018, .0040), (-.1367, -.0015, .0080), (-.1357, -.0041, .0104),
+        (-.1338, -.0063, .0127), (-.1308, -.0075, .0137), (-.126, -.0080, .0143),
+        (-.119, -.0077, .0145), (-.109, -.0067, .0144), (-.097, -.0057, .0142),
+        (-.085, -.0051, .0141), (-.073, -.0052, .0143), (-.064, -.0059, .0146),
+        (-.055, -.0071, .0149), (-.047, -.0087, .0149), (-.040, -.0086, .0147),
+        (-.034, -.0077, .0146),
+    )
+    # 刃尖和弧线保持原来装配尺寸，缩窄局部削切面的反光带。
+    blade = (
+        (-.0336, -.0098, .0150, .00150), (-.0334, -.0142, .0160, .00150),
+        (-.0331, -.0187, .0171, .00150), (-.0322, -.0205, .0181, .00149),
+        (-.030, -.0211, .0192, .00148), (-.024, -.0216, .0202, .00145),
+        (-.009, -.0218, .0208, .00143), (.024, -.022, .0210, .00137),
+        (.048, -.0219, .0210, .00130), (.068, -.0211, .0210, .00124),
+        (.088, -.0188, .0209, .00113), (.105, -.0150, .0207, .00100),
+        (.120, -.0096, .0200, .00086), (.132, -.0037, .0190, .00075),
+        (.143, .0020, .0179, .00063), (.152, .0072, .0168, .00049),
+        (.159, .0111, .0157, .00033), (.164, .0130, .0147, .00019),
+        (.166, .0139, .0141, .00008),
+    )
+    sections = []
+    for x, low, high in handle:
+        inset = min(.00025, (high - low) / 4)
+        sections.append([(x, y, z) for y, z in (
+            (low, .0046), (low + inset, .0045), (high - inset, .0045), (high, .0046),
+            (high, .0074), (high - inset, .0075), (low + inset, .0075), (low, .0074),
+        )])
+    for x, low, high, half in blade:
+        breadth = high - low
+        spine, bevel = min(.00038, breadth * .15), min(.0036, breadth * .52)
+        roundover = min(.00016, half * .4)
+        minimum = min(.000066, half * .4)
+        sections.append([(x, y, .006 + dz) for y, dz in (
+            (low, -minimum), (low + bevel, -half * .76), (high - spine, -half), (high, -half + roundover),
+            (high, half - roundover), (high - spine, half), (low + bevel, half * .76), (low, minimum),
+        )])
+    core = ring_surface(KNIFE_CORE, sections, [metal, bright], caps=(True, True))
+    for face in core.data.polygons:
+        row, side = divmod(face.index, 8)
+        face.material_index = int((row < len(handle) - 1 and side in (3, 7)) or
+                                  (len(handle) < row < len(sections) - 1 and side in (0, 6, 7)))
+        face.use_smooth = side in (2, 3, 4) and row < len(sections) - 1
+    holes = [((x, y, .006), .00244, .018) for x, y in KNIFE_PINS]
+    drill(core, holes, (0, 0, 0), metal, sides=48)
+    uv = core.data.uv_layers.active
+    for loop in core.data.loops:
+        x, y, z = core.data.vertices[loop.vertex_index].co
+        uv.data[loop.index].uv = ((x + .137) / .303, (y + .022 + z * .30) / .065)
+
+    outline = [(x, low) for x, low, _ in handle] + [(x, high) for x, _, high in reversed(handle)]
+    center_x, center_y = -.086, .004
+    profile = ((0, .0045), (0, .00375), (.13, .00195), (.53, .00045), (1, 0))
+    scales = []
+    for top in (False, True):
+        rings = [[(x + (center_x - x) * .043 * inset, y + (center_y - y) * .17 * inset,
+                   .012 - z if top else z) for x, y in outline] for inset, z in profile]
+        if not top:
+            rings.reverse()
+        slab = ring_surface(KNIFE_GRIP + ("_上" if top else "_下"), rings, [wood], caps=(True, True))
+        drill(slab, holes, (0, 0, 0), wood, sides=48)
+        uv = slab.data.uv_layers.active
+        uv.name = "WoodUV"
+        for loop in slab.data.loops:
+            x, y, z = slab.data.vertices[loop.vertex_index].co
+            uv.data[loop.index].uv = (.31 + y / .14 + z * .50, .52 + x / .245)
+        scales.append(slab)
+    pins = [cylinder("厨刀_贯通齐平铆钉", (x, y, .006), .00244, .012, bright, vertices=48)
+            for x, y in KNIFE_PINS]
+    for pin in pins:
+        pin.data.name = pin.name
+        pin.modifiers["触边倒圆"].width = .00012
+    return [core, *scales, *pins]
+
+
+def seat_kitchen_knife(knife, cutting):
+    """保留平面落位，让下柄片及刀身共同接触砧板。"""
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    collection = knife.instance_collection
+    local = Matrix.Translation(-collection.instance_offset)
+    core, grip = [], []
+    for obj in collection.all_objects:
+        if obj.type != "MESH":
+            continue
+        evaluated = obj.evaluated_get(depsgraph)
+        mesh = evaluated.to_mesh()
+        try:
+            pose = local @ evaluated.matrix_world
+            target = core if obj.name == KNIFE_CORE else grip
+            target.extend((point.x, point.z) for point in (pose @ vertex.co for vertex in mesh.vertices))
+        finally:
+            evaluated.to_mesh_clear()
+    low, high = 0.0, .10
+    if not core or not grip or min(z - high * x for x, z in core) >= min(z - high * x for x, z in grip):
+        raise ValueError("厨刀缺少可与柄片共同支承的刀身")
+    for _ in range(26):
+        slope = (low + high) / 2
+        if min(z - slope * x for x, z in core) > min(z - slope * x for x, z in grip):
+            low = slope
+        else:
+            high = slope
+    pitch = atan(high)
+    bottom = min(z * cos(pitch) - x * sin(pitch) for x, z in grip)
+    board = cutting.instance_collection
+    board_space = Matrix.Translation(-board.instance_offset)
+    top = max((board_space @ obj.matrix_world @ Vector(point)).z
+              for obj in board.all_objects if obj.type == "MESH" for point in obj.bound_box)
+    origin = cutting.matrix_world @ Vector((*KNIFE_BOARD_SLOT, top - bottom))
+    knife.matrix_world = (Matrix.Translation(origin) @ Matrix.Rotation(cutting.rotation_euler.z + radians(5), 4, "Z")
+                          @ Matrix.Rotation(pitch, 4, "Y"))
+    bpy.context.view_layer.update()
 
 
 def sewn_sheet(name, cloth, binding, width, length, point):
@@ -267,7 +371,16 @@ def main():
     parser.add_argument("--output", type=Path, default=STAGES / "kitchen-everyday/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
+    parser.add_argument("--knife-candidate", type=Path, help="在正式库以外输出白橡柄厨刀候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.knife_candidate:
+        target = args.knife_candidate.resolve()
+        if target.name != KNIFE or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {KNIFE} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        metal = satin_steel(RAIL, keep_existing=True)
+        write_asset_package(own_collection(KNIFE, kitchen_knife(metal), (0, 0, 0)), target)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")
@@ -281,8 +394,8 @@ def main():
                                   (STRAINER, strainer, HOOK_X[2], 6)):
         place_new(asset, parts(metal), rail_at + Vector((x, HOOK_Y, HOOK_Z)), radians(tilt))
     cutting = scene.objects["A126"]
-    place_new(KNIFE, kitchen_knife(metal), cutting.matrix_world @ Vector((-0.008, -0.022, 0.026)),
-              cutting.rotation_euler.z + radians(5))
+    knife = place_new(KNIFE, kitchen_knife(metal), cutting.location)
+    seat_kitchen_knife(knife, cutting)
     counter = scene.objects["餐厨_北侧一体开孔台面"]
     front = min((counter.matrix_world @ Vector(point)).y for point in counter.bound_box)
     top = max((counter.matrix_world @ Vector(point)).z for point in counter.bound_box)
