@@ -346,6 +346,8 @@ A122 使用 `scripts/refine_s003_east_cabinet.py -- --source <精修前的 A122.
 
 从烹饪工位重跑北侧开孔台面、连续钢盆和高弯龙头，另存独立阶段工程及两个实景镜头。
 
+A123 可用 `scripts/build_s003_sink.py -- --basin-candidate <库外的 A123 目录>` 独立重跑正式结构。用 `scripts/check_s003_sink.py -- --glb assets/A123/A123.glb` 核对冲孔、尾管和提篮行程，重开 `house.blend` 执行同脚本可校验石英台面与四个压点，附加 `-- --render <输出目录>` 可重跑住宅实图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

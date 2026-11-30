@@ -16,89 +16,15 @@ from build_s003_bookshelf_study import board
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
+from build_s003_sink_basin import BASIN, BASIN_OUTLET_BOTTOM, OPENING_DEPTH, OPENING_RADIUS, OPENING_WIDTH, sink
 
 
-BASIN, TAP = "A123", "A124"
-DRAIN_Y = 0.076
-OPENING_WIDTH, OPENING_DEPTH, OPENING_RADIUS = 0.622, 0.376, 0.046
-BASIN_OUTLET_BOTTOM = -0.243
+TAP = "A124"
 VIEWS = {
     "kitchen-washing": ((7.19, 7.40, 1.56), (8.31, 9.48, 1.17), 31),
     "kitchen-sink-detail": ((7.31, 8.74, 1.62), (8.00, 9.48, 0.91), 38),
 }
-
-
-def rolled_basin(steel):
-    # 卷边延伸到台面，盆壁和盆底向后置排水孔收坡。
-    rings = (
-        (0.662, 0.412, 0.001, 0.070, 0),
-        (0.664, 0.414, 0.003, 0.071, 0),
-        (0.661, 0.411, 0.006, 0.070, 0),
-        (0.604, 0.358, 0.006, 0.053, 0),
-        (0.594, 0.348, 0.001, 0.049, 0),
-        (0.589, 0.344, -0.012, 0.047, 0),
-        (0.540, 0.302, -0.158, 0.054, 0.005),
-        (0.508, 0.270, -0.176, 0.058, 0.007),
-        (0.470, 0.232, -0.182, 0.056, 0.012),
-        (0.177, 0.107, -0.188, 0.052, 0.050),
-        (0.067, 0.067, -0.193, 0.0334, DRAIN_Y),
-        (0.062, 0.062, -0.205, 0.0309, DRAIN_Y),
-    )
-    steps = 18
-    size = 4 * steps
-    vertices = [(x, y + shift, z) for width, depth, z, radius, shift in rings
-                for x, y, z in rounded_rectangle(width, depth, z, radius, steps)]
-    faces = []
-    for row in range(len(rings) - 1):
-        for column in range(size):
-            a, b = row * size + column, row * size + (column + 1) % size
-            faces.append((a, b, b + size, a + size))
-    body = mesh_object("水槽_一体拉伸不锈钢盆", vertices, faces, [steel])
-    uv = body.data.uv_layers.new(name="BasinUV")
-    for face in body.data.polygons:
-        face.use_smooth = True
-        for index in face.loop_indices:
-            x, y, z = vertices[body.data.loops[index].vertex_index]
-            uv.data[index].uv = (0.5 + x / 0.66, 0.5 + (y + z * 0.26) / 0.42)
-    wall = body.modifiers.new("冲压钢板厚度", "SOLIDIFY")
-    wall.thickness = 0.0014
-    return body
-
-
-def sink():
-    steel = satin_steel(BASIN)
-    gasket = room_material("水槽_排水密封橡胶", (0.028, 0.029, 0.027), 0.68)
-    parts = [rolled_basin(steel)]
-    rings = (
-        (0.038, 0.038, -0.194), (0.036, 0.036, -0.190),
-        (0.028, 0.028, -0.191), (0.024, 0.024, -0.207),
-    )
-    sides = 64
-    points = [(w * cos(i * tau / sides), DRAIN_Y + d * sin(i * tau / sides), z)
-              for w, d, z in rings for i in range(sides)]
-    faces = []
-    for row in range(len(rings) - 1):
-        for i in range(sides):
-            a, b = row * sides + i, row * sides + (i + 1) % sides
-            faces.append((a, b, b + sides, a + sides))
-    collar = mesh_object("水槽_落水环", points, faces, [steel])
-    uv = collar.data.uv_layers.new(name="DrainUV")
-    for face in collar.data.polygons:
-        face.use_smooth = True
-        for index in face.loop_indices:
-            x, y, _ = points[collar.data.loops[index].vertex_index]
-            uv.data[index].uv = (0.5 + x / 0.076, 0.5 + (y - DRAIN_Y) / 0.076)
-    parts.append(collar)
-    parts.append(cylinder("水槽_下水接头密封", (0, DRAIN_Y, BASIN_OUTLET_BOTTOM + 0.018),
-                          0.033, 0.036, gasket))
-    parts.append(cylinder("水槽_提篮底边", (0, DRAIN_Y, -0.219), 0.025, 0.006, steel))
-    for step in range(7):
-        x = (step - 3) * 0.006
-        chord = 2 * (0.023 ** 2 - x ** 2) ** 0.5
-        parts.append(board("水槽_提篮过水钢条", (x, DRAIN_Y, -0.204),
-                           (0.0018, chord, 0.0022), steel, 0, 0))
-    return parts
 
 
 def faucet():
@@ -194,7 +120,15 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "cooking-station/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "washing-station/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
+    parser.add_argument("--basin-candidate", type=Path, help="独立输出正式库之外的台上钢盆候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.basin_candidate:
+        target = args.basin_candidate.resolve()
+        if target.name != BASIN or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {BASIN} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(BASIN, sink(), (0, 0, 0)), target)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

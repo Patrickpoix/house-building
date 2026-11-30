@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A123 台上式不锈钢水槽
+
+- 保留 664 × 414 × 249 mm、台面零点、排水位置及 2K 拉丝不锈钢贴图。用同一放射网格构造 1 mm 拉深钢盆，从卷边、盆壁圆角到排水坡面连续过渡，消除了旧版在落水口后方压出的尖锐高光。补上环形密封带和四只台下压爪。滤篮采用三圈共 36 个贯穿冲孔，落水环下有承托台阶及开口尾管。[钢盆与夹装参考](https://www.franke.com/us/en/water-solutions/products/stainless_steel_sinks/product-detail-page.html/207.0683.110.html) · [薄边参考](https://www.blanco.com/au-en/download/specsheet/210.510/) · [同机位对照](renders/library/A123-comparison.jpg) · [底面](renders/library/A123-underside.png)
+- 正式 BLEND、GLB 各 20 件网格，包围盒一致。正式房间复核原台面开孔、四压爪和密封带落位，盆体与台面无相交。十二条从冲孔至尾管的验收线贯通，提篮沿本地 +Z 可竖直提起 90 mm，每 5 mm 检查。已目视住宅闭合和提篮特写。累计 29/207 款通过，Tripo 实扣 0。[厨房实景](renders/S003/kitchen-sink-fitted.png) · [提篮与排水口](renders/S003/kitchen-sink-basket-lift.png)
+
 ## 2026-11-30 · A122 东侧分舱地柜
 
 - 沿用 4.900 m 柜列、2K 白橡木皮和灰绿门面。六只独立抽箱补齐内前板、侧装折轨和滑芯。桥式拉手留 21.5 mm 指隙，四扇门采用有安装座的偏置刀铰。烤箱上方用三叶通风格栅收口。北端原门扫入洗碗机，改为固定盲板，通过南侧相邻门使用连通搁板和底板。正式 BLEND、GLB 各 197 件网格，闭合尺寸 0.7395 × 4.900 × 0.8075 m。[折轨参考](https://www.accuride.com/media/amasty/amfile/attach/5d3275f703c9dec3898e9331b075578e.pdf) · [转角柜参考](https://www.ikea.com/us/en/assembly_instructions/sektion-base-corner-cabinet-frame-white__AA-2552239-3-100.pdf) · [独立对照](renders/library/A122-comparison.png) · [刀铰与搁板](renders/library/A122-corner-open.png) · [抽箱与导轨](renders/library/A122-drawer-slide.png)
