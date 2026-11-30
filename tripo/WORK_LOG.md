@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-30 · A137 墙装厨具挂杆
+
+- 用 Blender 精修薄壁圆管、暗装墙座和三只成形弯钩。正式回导、北墙接触和三件厨具承托复验通过，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-11-30 · A141 白橡柄厨刀
 
 - 用 Blender 精修全长钢芯、木柄片和贯通三铆。独立回导、住宅贴合与实图复验通过，Tripo 实扣 0。[复核](../REPORT.md)

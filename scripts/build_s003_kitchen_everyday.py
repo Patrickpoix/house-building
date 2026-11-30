@@ -16,7 +16,7 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
-from build_s003_kitchen_props import lathe, rod
+from build_s003_kitchen_props import lathe
 from build_s003_living import (LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new,
                               room_material, textile, write_asset_package)
 from build_s003_utility import FLOOR_TOP
@@ -28,10 +28,6 @@ VIEWS = {
     "kitchen-everyday": ((6.64, 7.13, 1.62), (8.75, 9.38, 1.34), 25),
     "utility-cleaning-cloth": ((5.09, 3.73, 0.82), (5.86, 3.40, 0.09), 36),
 }
-RAIL_Y = -0.056
-HOOK_Y = -0.088
-HOOK_Z = -0.060
-HOOK_X = (-0.217, -0.005, 0.216)
 
 
 def tube(name, points, radius, material, sides=12):
@@ -67,25 +63,6 @@ def tube(name, points, radius, material, sides=12):
                 side = sides
             uv.data[index].uv = (side / sides, row / (len(centers) - 1))
     return part
-
-
-def utensil_rail(metal):
-    brackets = []
-    for x in (-0.275, 0.275):
-        brackets.extend((
-            rounded_box("厨具挂杆_贴墙安装座", (x, -0.007, 0), (0.040, 0.014, 0.062), 0.005, metal),
-            rod("厨具挂杆_支臂", (x, -0.011, 0), (x, RAIL_Y, 0), 0.008, metal),
-        ))
-        for z in (-0.019, 0.019):
-            brackets.append(rod("厨具挂杆_安装螺钉", (x, -0.016, z), (x, -0.012, z), 0.003, metal))
-    rail = rod("厨具挂杆_圆杆", (-0.303, RAIL_Y, 0), (0.303, RAIL_Y, 0), 0.009, metal)
-    for x in HOOK_X:
-        upper = [(x, RAIL_Y + 0.013 * cos(pi * i / 12), 0.013 * sin(pi * i / 12))
-                 for i in range(13)]
-        lower = [(x, HOOK_Y + 0.018 * cos(pi * i / 18), -0.041 - 0.018 * sin(pi * i / 18))
-                 for i in range(19)]
-        brackets.append(tube("厨具挂杆_可取下挂钩", upper + lower, 0.0028, metal))
-    return [rail, *brackets]
 
 
 def handle(metal, name, joint):
@@ -366,20 +343,26 @@ def grinder(metal):
 
 
 def main():
+    from build_s003_kitchen_utensil_rail import HOOK_X, HOOK_Y, hang_utensils, utensil_rail
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=STAGES / "dining-lighting/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "kitchen-everyday/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
-    parser.add_argument("--knife-candidate", type=Path, help="在正式库以外输出白橡柄厨刀候选")
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--knife-candidate", type=Path, help="在正式库以外输出白橡柄厨刀候选")
+    candidates.add_argument("--rail-candidate", type=Path, help="在正式库以外输出墙装厨具杆候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.knife_candidate:
-        target = args.knife_candidate.resolve()
-        if target.name != KNIFE or target.is_relative_to(LIBRARY):
-            parser.error(f"请在正式资产库之外指定 {KNIFE} 候选目录")
+    if args.knife_candidate or args.rail_candidate:
+        asset, model, directory = ((KNIFE, kitchen_knife, args.knife_candidate) if args.knife_candidate
+                                   else (RAIL, utensil_rail, args.rail_candidate))
+        target = directory.resolve()
+        if target.name != asset or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
         metal = satin_steel(RAIL, keep_existing=True)
-        write_asset_package(own_collection(KNIFE, kitchen_knife(metal), (0, 0, 0)), target)
+        write_asset_package(own_collection(asset, model(metal), (0, 0, 0)), target)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -389,10 +372,13 @@ def main():
     scene = bpy.context.scene
     metal = satin_steel(RAIL)
     rail_at = Vector((9.191, 9.800, 1.693))
-    place_new(RAIL, utensil_rail(metal), rail_at)
+    rail = place_new(RAIL, utensil_rail(metal), rail_at)
+    utensils = []
     for asset, parts, x, tilt in ((LADLE, ladle, HOOK_X[0], 11), (TURNER, turner, HOOK_X[1], -8),
                                   (STRAINER, strainer, HOOK_X[2], 6)):
-        place_new(asset, parts(metal), rail_at + Vector((x, HOOK_Y, HOOK_Z)), radians(tilt))
+        utensil = place_new(asset, parts(metal), rail_at + Vector((x, HOOK_Y, 0)), radians(tilt))
+        utensils.append(utensil)
+    hang_utensils(rail, utensils)
     cutting = scene.objects["A126"]
     knife = place_new(KNIFE, kitchen_knife(metal), cutting.location)
     seat_kitchen_knife(knife, cutting)

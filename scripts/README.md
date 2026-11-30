@@ -358,6 +358,8 @@ A128 用 `scripts/build_s003_kitchen_props.py -- --soap-candidate <库外的 A12
 
 A141 用 `scripts/build_s003_kitchen_everyday.py -- --knife-candidate <库外的 A141 目录>` 重跑。执行 `scripts/check_s003_kitchen_board.py -- --knife-glb assets/A141/A141.glb` 核对独立通芯和铆接。打开 `house.blend` 运行同一脚本可复验砧板和厨刀接触，附加 `-- --render <输出目录>` 生成实景。更新正式厨刀后用 `-- --seat-knife --output house.blend` 重算两处支点。
 
+A137 用 `scripts/build_s003_kitchen_everyday.py -- --rail-candidate <库外的 A137 目录>` 重跑。执行 `scripts/check_s003_kitchen_utensil_rail.py -- --glb assets/A137/A137.glb` 核对墙座接合、管壁及钩口。打开 `house.blend` 运行同一脚本可复验墙座和厨具承托，附加 `-- --render <输出目录>` 生成实景。替换正式挂杆后用 `-- --seat-utensils --output house.blend` 重算三个挂点。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

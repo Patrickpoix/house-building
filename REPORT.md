@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A137 墙装厨具挂杆
+
+- 保留 606 mm 杆长、安装基准及 2K 拉丝钢。改为 1.1 mm 空心钢管、独立压入端塞、两套带空腔面盖的墙座、圆管夹套和三只独立弯钩。轴向展开的拉丝纹让横杆高光连贯。[钢杆参考](https://www.ikea.com/gb/en/p/kungsfors-rail-stainless-steel-40334916/) · [弯钩参考](https://www.ikea.com/us/en/p/kungsfors-s-hook-stainless-steel-20334922/) · [前后对照](renders/library/A137-comparison.jpg) · [暗装墙座](renders/library/A137-mount.png)
+- 正式 BLEND、GLB 各 18 件网格。根工程重开后确认两墙座四点贴合北墙，三只挂钩均贴合杆顶。A138 至 A140 重算挂点，与各自钩口的实测承托间隙均为 0.15 mm。累计 36/207 款通过，Tripo 实扣 0。[厨房实景](renders/S003/kitchen-utensil-rail-fitted.png)
+
 ## 2026-11-30 · A141 白橡柄厨刀
 
 - 保留 303 × 43 × 12 mm、2K 白橡和拉丝钢。将刀身延伸为一体钢芯，补齐原柄尾空缝，并用三只贯通铆钉连接上下木柄片。独立对照及柄片特写确认通芯、磨削刃面与三处齐平铆接。[产品参考](https://wusthof.com/pages/ikon) · [独立对照](renders/library/A141-comparison.jpg) · [柄片特写](renders/library/A141-grip.png)
