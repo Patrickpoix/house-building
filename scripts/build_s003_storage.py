@@ -4,6 +4,7 @@ import argparse
 from math import pi
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
 from mathutils import Vector
@@ -16,18 +17,24 @@ from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_living import (
     LIBRARY, RENDERS, area_light, cylinder, own_collection, place_new, room_material, write_asset_package,
 )
-from build_s003_reusable_openings import cut_mortise, parent_parts
+from build_s003_lived_in import ring_surface
+from build_s003_reusable_openings import cut_mortise, hinge_knuckle, parent_parts
 from build_s003_utility import FLOOR_TOP
 from build_s003_wardrobe import DOOR_BOTTOM, DOOR_TOP, LOWER_SUPPORT_TOP, UPPER_SUPPORT_BOTTOM, door_carriages, tracks
+from refine_living_bookshelf import grain, matched_veneer
 
 
 UTILITY = "A118"
 COAT = "A119"
+COAT_SIZE = 1.724, .541, 2.290
+COAT_DOORS = (("衣帽区左", -92), ("衣帽区右", 92), ("鞋区", -92), ("上柜", -92))
+COAT_SHOE_LEVELS = (.310, .550)
 SIDE = 0.022
 PLINTH = 0.086
 SHELF = 0.021
@@ -47,6 +54,47 @@ VIEWS = {
 
 def utility_axis(label):
     return f"家政高柜_{label}移门滑动轴"
+
+
+def coat_axis(label):
+    return f"玄关衣帽柜_{label}偏置转轴"
+
+
+def coat_pivots(label, leaf, edge, handed, front, bottom, top, surface, steel):
+    x = edge + handed * .009
+    y = front + .006
+    axis = bpy.data.objects.new(coat_axis(label), None)
+    axis.location = (x, y, (bottom + top) / 2)
+    axis.empty_display_size = .035
+    bpy.context.scene.collection.objects.link(axis)
+    moving, fixed = [], []
+    for direction, z in ((-1, bottom), (1, top)):
+        # 转轴靠近门前缘，偏置刀铰从门顶、门底入槽，门面无外露页片。
+        seat_z = z - direction * .0012
+        moving.append(hinge_knuckle("玄关衣帽柜_嵌入轴衬", x, y, seat_z - .0016, seat_z + .0016,
+                                    .0056, steel))
+        drill(leaf, [((x, y, z - direction * .0025), .0057, .008)], (0, 0, 0), surface)
+        flange_z = z + direction * .0034
+        arm = rounded_box("玄关衣帽柜_偏置刀铰固定叶", (x, y + .032, flange_z),
+                          (.014, .076, .0032), .0007, steel)
+        pin = cylinder("玄关衣帽柜_刀铰轴芯", (x, y, z + direction * .0002), .0027, .0083, steel, vertices=32)
+        fixed.extend((arm, pin))
+        for shift in (.049, .062):
+            fixed.append(cylinder("玄关衣帽柜_刀铰沉头固定件", (x, y + shift, flange_z - direction * .0015),
+                                  .0027, .0011, steel, vertices=24))
+    return axis, moving, fixed
+
+
+def shoe_liner(x, z, width, material):
+    depth = .401
+    bends = ((.011, 0, .019), (.004, .0012, .022), (.001, .005, .024), (0, .0125, .024),
+             (.001, .015, .023), (.003, .015, .022), (.004, .0125, .021), (.005, .006, .020),
+             (.008, .003, .018), (.013, .0013, .017))
+    contours = [list(rounded_rectangle(width - inset * 2, depth - inset * 2, rise, radius, 14))
+                for inset, rise, radius in bends]
+    liner = ring_surface("玄关衣帽柜_可拆冲压搪瓷鞋盘", contours, [material], caps=(True, True))
+    liner.location = (x, -.002, z)
+    return liner
 
 
 def utility_sliding_doors(parts, panel, width, paint, steel, metal):
@@ -105,17 +153,17 @@ def cabinet(prefix, width, depth, height, is_coat):
                         (SIDE, depth + face_extension, height)) for sign in (-1, 1)]
     panel("后侧封板", (0, depth / 2 - 0.008, height / 2), (full_width, 0.016, height - 0.021), backing)
     panel_inset = 0 if is_coat else .033
-    top_front = -inside_depth / 2 if is_coat else local_front - face_extension
+    top_front = local_front - face_extension
     top_back = inside_depth / 2
     panel("顶板", (0, (top_front + top_back) / 2, height - SIDE / 2),
           (full_width, top_back - top_front, SIDE), grain=0)
     panel("底板", (0, panel_inset / 2, PLINTH + SHELF / 2), (full_width, inside_depth - panel_inset, SHELF), grain=0)
     panel("内缩踢脚", (0, local_front + 0.076, PLINTH / 2), (full_width, 0.022, PLINTH), paint, 0)
     split = -0.17 if is_coat else 0
-    partition_top = height - (SIDE / 2 if is_coat else SIDE)
-    partition_bottom = PLINTH + (SIDE / 2 if is_coat else SHELF)
-    partition = panel("内隔板", (split, panel_inset / 2, (partition_bottom + partition_top) / 2),
-                      (SIDE, inside_depth - panel_inset, partition_top - partition_bottom), grain=2)
+    partition_top, partition_bottom = height - SIDE, PLINTH + SHELF
+    partition_front = local_front if is_coat else -inside_depth / 2 + panel_inset
+    partition = panel("内隔板", (split, (partition_front + top_back) / 2, (partition_bottom + partition_top) / 2),
+                      (SIDE, top_back - partition_front, partition_top - partition_bottom), grain=2)
 
     left_edge, right_edge = -full_width / 2, full_width / 2
     left_span = (left_edge, split - SIDE / 2)
@@ -134,24 +182,50 @@ def cabinet(prefix, width, depth, height, is_coat):
         thickness = 0.022
         mid_height = (bottom + top) / 2
         door_y = local_front - thickness / 2 - 0.002
-        panel(f"{label}门板", ((lo + hi) / 2, door_y, mid_height),
-              (hi - lo - 0.004, thickness, top - bottom - 0.004), mat)
-        grip_x = hi - 0.056 if opens_left else lo + 0.056
+        leaf = panel(f"{label}门板", ((lo + hi) / 2, door_y, mid_height),
+                     (hi - lo - 0.004, thickness, top - bottom - 0.004), mat)
+        if mat != paint:
+            grain(leaf, 2, .31, 1.42, 2.25)
+        handed = 1 if opens_left else -1
+        edge = lo + .002 if opens_left else hi - .002
+        axis, moving, fixed = coat_pivots(label, leaf, edge, handed, door_y - thickness / 2,
+                                         bottom + .002, top - .002, mat, steel)
+        grip_x = hi - 0.041 if opens_left else lo + 0.041
         grip_z = min(max(1.040, bottom + 0.105), top - 0.105)
-        panel(f"{label}拉手", (grip_x, door_y - 0.023, grip_z), (0.014, 0.014, 0.142), metal)
-        for z in (grip_z - 0.047, grip_z + 0.047):
-            panel(f"{label}拉手脚", (grip_x, door_y - 0.014, z), (0.011, 0.019, 0.012), metal)
+        face_y = door_y - thickness / 2
+        grip = tube(f"{prefix}_{label}一体弯管拉手", [(grip_x, face_y + inset, grip_z + z)
+                    for z, inset in ((-.059, 0), (-.059, -.010), (-.054, -.014), (-.043, -.014),
+                                     (.043, -.014), (.054, -.014), (.059, -.010), (.059, 0))],
+                    .0045, metal, 24)
+        parts.extend((parent_parts(axis, [leaf, grip, *moving]), grip, *moving, *fixed))
 
     if is_coat:
-        for z in (0.31, 0.55, 0.78, 1.102, 1.78, 2.01):
+        steel = room_material(f"{prefix}_拉丝浅锡轴套", (.44, .41, .35), .32, .85)
+        with TemporaryDirectory(prefix="house-a119-veneer-") as scratch:
+            face = matched_veneer(oak, Path(scratch) / "entry-matched-oak.png", f"{prefix}_通高顺拼白橡",
+                                  "玄关门面整幅白橡 2K")
+            for node in face.node_tree.nodes:
+                if node.type == "TEX_IMAGE":
+                    node.image.pack()
+        for z in (*COAT_SHOE_LEVELS, .78, 1.102, 1.78, 2.01):
             shelf(left_span, z)
+        enamel = room_material(f"{prefix}_鞋盘苔灰搪瓷", (.15, .179, .149), .32)
+        for z in (PLINTH + SHELF, *(level + SHELF / 2 for level in COAT_SHOE_LEVELS)):
+            parts.append(shoe_liner(sum(left_span) / 2, z, left_span[1] - left_span[0] - .054, enamel))
         for z in (0.33, 1.925):
             shelf(right_span, z)
         c = (right_span[0] + right_span[1]) / 2
-        rail = cylinder(f"{prefix}_挂衣杆", (c, 0.022, 1.813), 0.014, right_span[1] - right_span[0], metal)
+        rod_length = right_span[1] - right_span[0] - .012
+        rail = cylinder(f"{prefix}_挂衣杆", (c, 0.022, 1.813), 0.0125, rod_length, metal, vertices=64)
         rail.rotation_euler.y = pi / 2
         parts.append(rail)
-        coat_door(right_span, PLINTH + 0.024, height - 0.025, False, oak, "衣帽区")
+        for x in (right_span[0] + .006, right_span[1] - .006):
+            socket = cylinder(f"{prefix}_挂杆独立承插件", (x, .022, 1.813), .021, .012, steel, vertices=48)
+            socket.rotation_euler.y = pi / 2
+            parts.append(socket)
+        middle = sum(right_span) / 2
+        coat_door((right_span[0], middle), PLINTH + 0.024, height - .025, True, face, "衣帽区左")
+        coat_door((middle, right_span[1]), PLINTH + 0.024, height - .025, False, face, "衣帽区右")
         coat_door(left_span, PLINTH + 0.024, 0.789, True, paint, "鞋区")
         coat_door(left_span, 1.785, height - 0.025, True, paint, "上柜")
         panel("随手格木饰背板", ((left_span[0] + left_span[1]) / 2, depth / 2 - 0.022, 1.287),
@@ -208,7 +282,7 @@ def add_storage(source, output):
     coat_east = walls["east"][0] - walls["east"][1] / 2
     for asset, prefix, placeholder, wall_x, width, depth, height, floor in (
         (UTILITY, "家政高柜", "STUDY_utility_storage", utility_east, *UTILITY_SIZE, FLOOR_TOP),
-        (COAT, "玄关衣帽柜", "STUDY_entry_storage", coat_east, 1.724, 0.541, 2.290, 0.0),
+        (COAT, "玄关衣帽柜", "STUDY_entry_storage", coat_east, *COAT_SIZE, 0.0),
     ):
         old = scene.objects[placeholder]
         center = old.location.y
@@ -264,16 +338,18 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "utility-folding/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "utility-and-entry-storage/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
-    parser.add_argument("--candidate", type=Path, help="在正式库之外独立输出 A118")
+    parser.add_argument("--candidate", type=Path, help="在正式库之外独立输出 A118 或 A119")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.candidate:
         output = args.candidate.resolve()
-        if output.name != UTILITY or output.is_relative_to(LIBRARY):
-            parser.error("请在正式资产库之外指定 A118 候选目录")
+        assets = {UTILITY: ("家政高柜", UTILITY_SIZE, False), COAT: ("玄关衣帽柜", COAT_SIZE, True)}
+        if output.name not in assets or output.is_relative_to(LIBRARY):
+            parser.error("请在正式资产库之外指定 A118 或 A119 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = cabinet("家政高柜", *UTILITY_SIZE, False)
+        prefix, size, is_coat = assets[output.name]
+        parts = cabinet(prefix, *size, is_coat)
         bpy.context.view_layer.update()
-        write_asset_package(own_collection(UTILITY, parts, (0, 0, 0)), output)
+        write_asset_package(own_collection(output.name, parts, (0, 0, 0)), output)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

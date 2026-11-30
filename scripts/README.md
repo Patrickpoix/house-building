@@ -326,6 +326,8 @@ A117 独立重跑使用 `scripts/build_s003_utility.py -- --candidate "$env:TEMP
 
 A118 独立重跑使用 `scripts/build_s003_storage.py -- --candidate "$env:TEMP/house-utility-tall-cabinet-quality/A118"`。复开 `house.blend` 后用 `scripts/check_s003_tall_cabinet.py` 核对移门行程、轮轨贴合及落地，以 `-- --render <输出目录>` 生成三幅实景。用 `scripts/render_geometry_check.py` 的 `--translate-x <轴名> <米>` 在独立 GLB 上复现两门开启姿态。
 
+A119 独立重跑使用 `scripts/build_s003_storage.py -- --candidate "$env:TEMP/house-entry-coat-cabinet-quality/A119"`。复开 `house.blend` 后用 `scripts/check_s003_entry_cabinet.py` 逐度核对四扇门，测量随手格物件底面和层板的贴合，并以 `-- --render <输出目录>` 生成三幅实景。
+
 ### S003 餐厨烹饪工位
 
 从储物阶段重跑烟罩、烤箱和东侧分舱柜，输出房间实景及三件 GLB 的诊断视角。

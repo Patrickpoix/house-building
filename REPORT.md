@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A119 玄关衣帽柜
+
+- 原通高单门改为双扇顺拼白橡门，配上下偏置刀铰和嵌入式轴衬。挂杆增加两端承插件，鞋格增加三只可取出的冲压搪瓷托盘。保留原安装位置和随手格标高，成品 1724 × 583.5 × 2290 mm。正式 BLEND 追加及 GLB 回导各 70 件网格，六张 2K 贴图打包，局部包围盒一致。[刀铰实物](https://brusso.com/products/offset-pivot-hinges?variant=42585431244878) · [闭合对照](renders/library/A119-comparison.jpg) · [独立开启](renders/library/A119-open.png) · [上刀铰特写](renders/library/A119-pivot.png)
+- 重开根工程后，两侧落地。挂衣区左右门分别逐度检查至 −92° 和 +92°，鞋区和上柜门各逐度至 −92°。四件随手格物件的底面与层板差值在 −0.12 至 +0.30 mm 内。住宅四樘门保持 1° 扫掠通过。已目视核对闭合、挂衣和鞋区实景，累计 25/207 款通过，Tripo 实扣 0。[住宅闭合](renders/S003/entry-storage-fitted.png) · [挂衣区](renders/S003/entry-storage-coats-open.png) · [鞋区](renders/S003/entry-storage-shoes-open.png)
+
 ## 2026-11-30 · A118 家政高柜
 
 - 原摆门在住宅中与折叠台、衣物篓、除湿机的布置冲突。正式改为双轨重叠移门，保留原轴心、1180 mm 柜宽、2320 mm 柜高及 2K 白橡木皮，成品深 631.1 mm。将门底尼龙轮嵌装到门板，增设上导轮、齐平金属扣手和限位缓冲。柜内设 32 mm 排孔、独立层板销、防倾木梁及带弹性衬垫的双位长柄夹。[双轨结构参考](https://www.cinetto.it/en/product/ps48-sliding-system-for-overlapping-doors/) · [层板销参考](https://shop.hettich.com/us_EN/Further-products/Shelf-supports-rails/Shelf-supports/Push-in-shelf-supports-%C3%B8-5-mm%2C-steel-galvanised/p/1005432) · [闭合对照](renders/library/A118-comparison.jpg) · [板边排孔](renders/library/A118-shelves.png) · [夹爪](renders/library/A118-grips.png)
