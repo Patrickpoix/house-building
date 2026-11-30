@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A108 白橡软包床架
+
+- 保留 1640 × 2137 × 859 mm 外形、原轴心、12 根排骨条及五张白橡木皮和织物 PBR 贴图。参考市售框架加入围板角码、中心梁端部支托与独立可调底脚，四角补防响毡片，软包增加同色连续包绳。独立 BLEND 追加和 GLB 回导均为 64 件网格，包围一致。[Ethnicraft Nordic II 安装图](https://media.ethnicraft.com/sys-master/s3_product_medias/hf7/haa/8822948003870/51217_general_Nordic%20II%20Bed%20with%20slats_AI_31082020-GIR.pdf) · [独立回导](renders/library/A108.png) · [床底](renders/library/A108-underframe.png) · [托梁端部](renders/library/A108-joinery.png)
+- 正式工程重新打开后，中心梁顶与 12 根排骨条底同为 301 mm，排骨条顶与床垫底同为 325 mm，消除中心梁原约 9 mm 的竖向空隙。五处落地支点贴合房间标高 2 mm 的木地板。已重新渲染主卧整床和包绳近景。累计 11/207 款通过，Tripo 实扣 0。[主卧整床](renders/S003/bedroom-bed-frame-fitted.png) · [床头近景](renders/S003/bedroom-bed-frame-detail.png)
+
 ## 2026-11-30 · A109 主卧床垫与床品
 
 - 保留 A108 配套轴心和原床垫芯体尺寸 1536 × 1957 × 192 mm，增加上下两道车边。暖白枕套在共缝处收薄，底面按床垫挤压 0.5 mm。薄被采用连续棉面、棉里、折包边及双向线迹，罩面回折与垂坠沿实际床沿建立。对照首版后减薄格内填充。[West Elm 绗格薄被](https://www.westelm.com/products/cp-jersey-grid-quilt-shams-d510/) · [Quince 轻量棉面薄被](https://www.quince.com/home/organic-cotton-channel-quilt?color=green) · [独立对照](renders/library/A109-comparison.jpg) · [针线特写](renders/library/A109-stitch.png)
