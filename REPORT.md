@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A111 主卧暖灰双幅帘
+
+- 保留 2814 mm 轨道总宽、原挂墙位置和 Terlenka 2K 贴图。改为开槽铝轨、16 只尼龙滑座、可拆穿带挂钩及有开口的织带针袋。按统一裁片长度计算收拢波浪褶，底摆略放宽并减浅，增加背面内折与同色车线。回导布面正反及轨道挂件已目视复核。[Silent Gliss 波浪帘裁缝指南](https://www.silentgliss.co.uk/fileadmin/redaktion/contentserv/Images/Web_Partner_Downloads/SGGB/Various_Documents/Wave_-_Curtain_Workroom_Guide.pdf) · [IKEA DYTÅG 双幅尺寸及织带](https://www.ikea.com/gb/en/p/dytag-curtains-1-pair-white-with-heading-tape-00466715/) · [独立回导](renders/library/A111.png) · [织带及挂钩](renders/library/A111-heading.png)
+- BLEND 与 GLB 均为 89 件网格，包围约 2814 × 195.4 × 2582.5 mm，含两张内嵌织物数据图。根工程保留正式相对库引用，重开实测布底离地 26 mm，布面距南墙净空约 100 mm，距床头两侧约 77 和 127 mm，三只支座均贴墙。正式住宅的同机位前后图确认褶峰更宽、阴影过渡更连续。当前交付为双幅收拢挂设状态。累计 12/207 款通过，Tripo 实扣 0。[主卧实景](renders/S003/bedroom-curtain-fitted.png) · [窗帘近景](renders/S003/bedroom-curtain-heading.png)
+
 ## 2026-11-30 · 南北檐底及吊顶外沿
 
 - 沿南入口原图黑带反查视线，确认吊顶外沿与外墙封口在同一平面，角部与侧山墙端面共面。吊顶四边退入墙体 10 mm，下表面仍为 3.000 m。补齐南北檐底木板与墙体的搭接，各进入约 10 mm。复开根工程核对接缝与库引用，南入口和西北庭院原机位均已目视确认黑带消失。[南入口](renders/S003/garden-eaves-arrival.png) · [西北庭院](renders/S003/garden-eaves-northwest.png)
