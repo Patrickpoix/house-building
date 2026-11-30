@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,10 +18,12 @@ from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe
-from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, place_new, publish_asset, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, place_new, publish_asset, room_material, write_asset_package
+from build_s003_sink_tap import TAP, drill_tap_hole
 import texture_a019_study as maps
 
 WORKTOP, SHELF, COLANDER = "A186", "A187", "A188"
+NORTH_TOP = "餐厨_北侧一体开孔台面"
 VIEWS = {
     "kitchen-quartz-and-sink": ((7.19, 8.64, 1.52), (8.04, 9.47, 0.95), 37),
     "kitchen-open-shelf": ((8.47, 8.34, 1.78), (9.27, 9.68, 2.06), 39),
@@ -59,7 +61,7 @@ def quartz():
 
 def publish_worktop(scene):
     material = quartz()
-    parts = [scene.objects[name] for name in ("餐厨_北侧一体开孔台面", "餐厨_东侧台面")]
+    parts = [scene.objects[name] for name in (NORTH_TOP, "餐厨_东侧台面")]
     points = [part.matrix_world @ Vector(p) for part in parts for p in part.bound_box]
     low = Vector(min(p[i] for p in points) for i in range(3))
     high = Vector(max(p[i] for p in points) for i in range(3))
@@ -95,6 +97,21 @@ def wall_shelf():
             screw.rotation_euler.x = pi / 2
             parts.append(screw)
     return parts
+
+
+def tap_hole_candidate(scene, destination):
+    root = scene.objects[WORKTOP]
+    instance = root.instance_collection
+    local = root.matrix_world @ Matrix.Translation(-instance.instance_offset)
+    mounting_center = local.inverted() @ scene.objects[TAP].matrix_world.translation
+    source = Path(bpy.path.abspath(instance.library.filepath))
+    with bpy.data.libraries.load(str(source), link=False) as (_, loaded):
+        loaded.collections = [WORKTOP]
+    worktop = loaded.collections[0]
+    scene.collection.children.link(worktop)
+    bpy.context.view_layer.update()
+    drill_tap_hole(worktop.objects[NORTH_TOP], mounting_center)
+    write_asset_package(worktop, destination)
 
 
 def perforated_shell(steel, radius_z, *, name, sectors, hole_radius, thickness, bevel_width, stagger=0.28):
@@ -179,8 +196,16 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "counter-seating-and-doors/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "kitchen-modules/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--tap-hole-candidate", type=Path, help="按已装配的龙头中心在石英台面加工穿台孔")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
+    if args.tap_hole_candidate:
+        target = args.tap_hole_candidate.resolve()
+        if target.name != WORKTOP or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {WORKTOP} 候选目录")
+        bpy.ops.wm.open_mainfile(filepath=str(source))
+        tap_hole_candidate(bpy.context.scene, target)
+        return
     if source == output:
         parser.error("输出工程需与输入工程分开")
     bpy.ops.wm.open_mainfile(filepath=str(source))

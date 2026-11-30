@@ -348,6 +348,8 @@ A122 使用 `scripts/refine_s003_east_cabinet.py -- --source <精修前的 A122.
 
 A123 可用 `scripts/build_s003_sink.py -- --basin-candidate <库外的 A123 目录>` 独立重跑正式结构。用 `scripts/check_s003_sink.py -- --glb assets/A123/A123.glb` 核对冲孔、尾管和提篮行程，重开 `house.blend` 执行同脚本可校验石英台面与四个压点，附加 `-- --render <输出目录>` 可重跑住宅实图。
 
+A124 用 `scripts/build_s003_sink.py -- --tap-candidate <库外的 A124 目录>` 重跑。若从无孔的历史工程恢复，`scripts/build_s003_kitchen_modules.py -- --source <历史工程> --tap-hole-candidate <库外的 A186 目录>` 可从住宅链接的台面独立加工穿台孔。用 `scripts/check_s003_sink_tap.py -- --glb assets/A124/A124.glb` 校验蜂窝和双轴行程，在 `house.blend` 中运行该脚本可另查落水投影、台面孔及密封垫贴合。加 `-- --render <输出目录>` 重跑两幅正式厨房实图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A124 高弯式厨房龙头
+
+- 保留台面零点、346 mm 台上高度、192 mm 出水伸距和 2K 拉丝钢。重做一体弯制空心钢管，钢管拉丝沿弯曲路径延续。回转套、混水拨杆和可拆蜂窝起泡器分别分件。台下补中空穿台套螺纹、六角锁母、密封垫及双进水短接头。进水几何止于两个短接头。[Franke 穿台回转结构](https://www.franke.com/au/en/home-solutions/products/kitchen-taps/product-detail-page.html/115.0710.977.html) · [Neoperl 起泡器分件](https://www.neoperl.com/us/en/aftermarket/products/faucet-aerators/aerators-with-housings) · [独立回导](renders/library/A124.png) · [起泡器](renders/library/A124-aerator.png) · [台下组件](renders/library/A124-mount.png)
+- BLEND 与 GLB 均为 18 件网格，含台下组件的总尺寸为 80.8 × 235.5 × 434.5 mm。正式包与住宅逐度复验弯管 ±60°、拨杆 ±32°，回转全程的落水投影在盆内。A186 北台新开 Ø35 mm 孔，两侧密封垫均贴合。重开根工程后，A123 盆沿密封、四只压爪、提篮及排水线均复验通过。本次 A186 加工是龙头装配配合。累计 30/207 款通过，Tripo 实扣 0。[原厨房机位](renders/S003/kitchen-tap-before.png) · [改后同机位](renders/S003/kitchen-tap-fitted.png) · [回转与拨杆姿态](renders/S003/kitchen-tap-turned.png)
+
 ## 2026-11-30 · A123 台上式不锈钢水槽
 
 - 保留 664 × 414 × 249 mm、台面零点、排水位置及 2K 拉丝不锈钢贴图。用同一放射网格构造 1 mm 拉深钢盆，从卷边、盆壁圆角到排水坡面连续过渡，消除了旧版在落水口后方压出的尖锐高光。补上环形密封带和四只台下压爪。滤篮采用三圈共 36 个贯穿冲孔，落水环下有承托台阶及开口尾管。[钢盆与夹装参考](https://www.franke.com/us/en/water-solutions/products/stainless_steel_sinks/product-detail-page.html/207.0683.110.html) · [薄边参考](https://www.blanco.com/au-en/download/specsheet/210.510/) · [同机位对照](renders/library/A123-comparison.jpg) · [底面](renders/library/A123-underside.png)

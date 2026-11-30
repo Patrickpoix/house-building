@@ -35,10 +35,10 @@ def board(name, center, dimensions, material, grain_axis, offset):
     return obj
 
 
-def drill(obj, holes, rotation, material):
+def drill(obj, holes, rotation, material, *, sides=24):
     cutters = []
     for center, radius, depth in holes:
-        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=radius, depth=depth,
+        bpy.ops.mesh.primitive_cylinder_add(vertices=sides, radius=radius, depth=depth,
                                             location=center, rotation=rotation)
         cutter = bpy.context.object
         cutter.data.materials.append(material)
@@ -46,9 +46,10 @@ def drill(obj, holes, rotation, material):
     bpy.ops.object.select_all(action="DESELECT")
     for cutter in cutters:
         cutter.select_set(True)
-    bpy.context.view_layer.objects.active = cutters[0]
-    bpy.ops.object.join()
-    cutter = bpy.context.object
+    cutter = cutters[0]
+    bpy.context.view_layer.objects.active = cutter
+    if len(cutters) > 1:
+        bpy.ops.object.join()
     bore = obj.modifiers.new("装配盲孔与沉孔", "BOOLEAN")
     bore.operation, bore.object = "DIFFERENCE", cutter
     obj.modifiers.move(len(obj.modifiers) - 1, 0)
