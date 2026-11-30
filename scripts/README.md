@@ -63,8 +63,10 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_garden.py -- --source house.blend --output house-window-candidate.blend --clear-glazing
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_bookshelf.py -- --fit-house house-window-candidate.blend house-bookshelf-candidate.blend
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_counter_seating_and_doors.py -- --door-candidates "$reviewDir/doors"
-& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/check_s001_door_sweep.py -- --assets A116 A117 A118 A119 entry-bench
+& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/check_s001_door_sweep.py -- --nearby --step 1
 ```
+
+门组候选通过后同名更新正式包，根工程沿用既有相对链接。用 `check_asset_library.py -- --house house.blend A174 A184` 核对包文件，用 `render_s003_review.py` 重跑 `bedroom-hinged-door`、`entry-door-interior`、`entry-door-exterior` 三处正式机位。
 
 已建住宅可单独修复山墙内面与西、东外墙的共面交叠，另存候选并重新打开检查相对资产链接。
 

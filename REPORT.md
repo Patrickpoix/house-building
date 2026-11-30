@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-11-30 · A174 白橡内门与 A184 保温入户门
+
+- A174 沿用 1000 × 2150 mm 洞口及 90° 出厂预览姿态。铰链分为三段铰节和独立通销，门框开铰座避让槽，承口有实际凹槽，回头执手为连续曲面。BLEND 追加和 GLB 回导均为 64 件网格，三张 2K 白橡木皮贴图均内嵌。重开根工程后复核主卧开门姿态、铰节和门框贴合。[SIMONSWERK 木门铰链](https://selector.simonswerk.com/en/products/detail/butt-hinge-q-1-80) · [独立回导](renders/library/A174.png) · [铰节](renders/library/A174-hinge.png) · [执手](renders/library/A174-lever.png) · [主卧实景](renders/S003/bedroom-door-fitted.png)
+- A184 沿用 950 × 2200 mm 洞口和暖绿内面、白橡外面。补齐分体锁芯、回头执手、三点铰链、外坡铝槛、防滑棱和双道 EPDM 扫唇。BLEND 追加和 GLB 回导均为 72 件网格，闭合包围 942 × 183 × 2195.5 mm，贴图与 A174 同规格。正式外侧机位采用庭院一致的 −1.75 EV。[Therma-Tru 门槛和密封安装](https://projectcenter.thermatru.com/knowledge/full_door_installation) · [独立回导](renders/library/A184.png) · [锁芯](renders/library/A184-lock.png) · [门槛](renders/library/A184-sill.png) · [入户外侧](renders/S003/entry-door-exterior.png) · [入户内侧](renders/S003/entry-door-interior.png)
+- 正式根工程四樘门在 0°–90° 每 1° 采样，纳入 13 个邻近装配和其他门的停放状态，检查范围内未检出网格表面相交。全屋连续通行待复核。累计 14/207 款通过商品级复核，Tripo 实扣 0。
+
 ## 2026-11-30 · A111 主卧暖灰双幅帘
 
 - 保留 2814 mm 轨道总宽、原挂墙位置和 Terlenka 2K 贴图。改为开槽铝轨、16 只尼龙滑座、可拆穿带挂钩及有开口的织带针袋。按统一裁片长度计算收拢波浪褶，底摆略放宽并减浅，增加背面内折与同色车线。回导布面正反及轨道挂件已目视复核。[Silent Gliss 波浪帘裁缝指南](https://www.silentgliss.co.uk/fileadmin/redaktion/contentserv/Images/Web_Partner_Downloads/SGGB/Various_Documents/Wave_-_Curtain_Workroom_Guide.pdf) · [IKEA DYTÅG 双幅尺寸及织带](https://www.ikea.com/gb/en/p/dytag-curtains-1-pair-white-with-heading-tape-00466715/) · [独立回导](renders/library/A111.png) · [织带及挂钩](renders/library/A111-heading.png)

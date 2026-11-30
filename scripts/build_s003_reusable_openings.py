@@ -1,7 +1,7 @@
 """从 S001 洞口发布带真实窗扇与门铰的独立资产。"""
 
 import argparse
-from math import pi
+from math import cos, pi, sin, tau
 from pathlib import Path
 import sys
 
@@ -16,8 +16,11 @@ from build_s001_whitebox import WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
+from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_living import RENDERS, cylinder, place_new, room_material
+from build_s003_lived_in import ring_surface
 
 DOOR, WINDOW = "A174", "A175"
 VIEWS = {
@@ -58,16 +61,106 @@ def parent_parts(controller, moving):
     return controller
 
 
+def hinge_knuckle(name, axis_x, axis_y, bottom, top, radius, material):
+    inner, bevel = 0.0029, 0.00045
+    profile = (
+        (inner, bottom), (radius - bevel, bottom), (radius, bottom + bevel),
+        (radius, top - bevel), (radius - bevel, top), (inner, top),
+    )
+    angles = [tau * i / 40 for i in range(40)]
+    rings = [[(axis_x + r * cos(a), axis_y + r * sin(a), z) for a in angles] for r, z in profile]
+    return ring_surface(name, rings, [material], closed_rows=True)
+
+
+def interior_hinge(axis_x, axis_y, z, clearance, metal):
+    radius = 0.0075
+    half_height, half_knuckle, separation = 0.0305, 0.010, 0.00065
+    frame_x = axis_x - clearance - 0.00055
+    leaf_x = axis_x + 0.00015
+    plates, rotating = [], []
+    for x, target, name in ((frame_x, plates, "门框铰座"), (leaf_x, rotating, "门扇铰座")):
+        target.append(rounded_box("室内门_" + name, (x, axis_y + 0.02255, z),
+                                  (0.0023, 0.029, 0.056), 0.0006, metal))
+        side = 1 if x < axis_x else -1
+        for dz in (-0.017, 0.017):
+            target.append(rod("室内门_" + name + "沉头固定件",
+                              (x + side * 0.0008, axis_y + 0.024, z + dz),
+                              (x + side * 0.00135, axis_y + 0.024, z + dz), 0.0026, metal))
+    for dz in (-1, 1):
+        limits = sorted((z + dz * (half_knuckle + separation), z + dz * half_height))
+        plates.append(hinge_knuckle("室内门_框侧铰节", axis_x, axis_y, *limits, radius, metal))
+        plates.append(rounded_box("室内门_门框铰节翼板", (frame_x, axis_y + 0.0065, sum(limits) / 2),
+                                  (0.0023, 0.0066, limits[1] - limits[0] - 0.002), 0.0005, metal))
+    plates.extend((
+        cylinder("室内门_通长铰销", (axis_x, axis_y, z), 0.0027, 2 * half_height + 0.001,
+                 metal, vertices=32),
+        cylinder("室内门_独立铰销帽", (axis_x, axis_y, z + half_height + 0.00055),
+                 0.0047, 0.0011, metal, vertices=32),
+    ))
+    rotating.extend((
+        hinge_knuckle("室内门_门扇中间铰节", axis_x, axis_y, z - half_knuckle, z + half_knuckle,
+                      radius, metal),
+        rounded_box("室内门_门扇铰节翼板", (leaf_x, axis_y + 0.0065, z),
+                    (0.0023, 0.0066, 2 * half_knuckle - 0.002), 0.0005, metal),
+    ))
+    return plates, rotating
+
+
+def return_lever(prefix, x, y, z, side, metal, bearing):
+    rosette = cylinder(prefix + "_独立执手圆座", (x, y + side * 0.004, z), 0.026, 0.008, metal)
+    rosette.rotation_euler.x = pi / 2
+    bushing = cylinder(prefix + "_执手轴衬", (x, y + side * 0.0081, z), 0.0105, 0.002, bearing)
+    bushing.rotation_euler.x = pi / 2
+    radius, reach = 0.014, 0.034
+    points = [(x, y + side * 0.008, z), (x, y + side * 0.013, z)]
+    for segment, center_x in enumerate((x - radius, x - 0.101)):
+        for k in range(13):
+            angle = (segment + k / 12) * pi / 2
+            points.append((center_x + radius * cos(angle), y + side * (reach - radius + radius * sin(angle)), z))
+    points.append((x - 0.101 - radius, y + side * 0.012, z))
+    handle = tube(prefix + "_一体弯管回头执手", points, 0.0088, metal, sides=28)
+    return rosette, bushing, handle
+
+
+def cut_mortise(part, cutter):
+    bpy.context.view_layer.objects.active = part
+    bore = part.modifiers.new("隐藏五金嵌槽", "BOOLEAN")
+    bore.object = cutter
+    # 先开槽再倒圆，避免把同一层倒角重复写入网格。
+    bpy.ops.object.modifier_move_to_index(modifier=bore.name, index=0)
+    bpy.ops.object.modifier_apply(modifier=bore.name)
+    bpy.data.objects.remove(cutter, do_unlink=True)
+
+
+def strike_plate(name, x, y, z, height, metal):
+    profile = (
+        (-0.00075, 0.014, 0.020, 0.002),
+        (-0.00075, 0.026, height - 0.001, 0.003),
+        (-0.00037, 0.027, height, 0.0034),
+        (0.00037, 0.027, height, 0.0034),
+        (0.00075, 0.026, height - 0.001, 0.003),
+        (0.00075, 0.014, 0.020, 0.002),
+    )
+    rings = [[(depth, y + a, z + b) for a, b, depth in rounded_rectangle(w, h, x + dx, r, 8)]
+             for dx, w, h, r in profile]
+    plate = ring_surface(name, rings, [metal], closed_rows=True)
+    for face in plate.data.polygons:
+        face.use_smooth = abs(face.normal.x) < 0.99
+    return plate
+
+
 def hinged_door(width, height):
     oak, _ = white_oak_material("室内门_白橡径切木皮", "WoodUV")
     brass = room_material("室内门_深暖镍五金", (0.19, 0.15, 0.10), 0.37, 0.73)
     gasket = room_material("室内门_低反光弹性止口", (0.145, 0.122, 0.096), 0.75)
     parts = []
+    jambs = {}
     edge, jamb, reveal = 0.005, 0.032, 0.004
     outer = width / 2 - edge
     for sign in (-1, 1):
-        parts.append(wood_board("室内门_装配深框", (sign * (outer - jamb / 2), 0, (height - 0.009) / 2),
-                                (jamb, 0.118, height - 0.009), oak, 2))
+        jambs[sign] = wood_board("室内门_装配深框", (sign * (outer - jamb / 2), 0, (height - 0.009) / 2),
+                                 (jamb, 0.118, height - 0.009), oak, 2)
+        parts.append(jambs[sign])
         for y in (-0.069, 0.069):
             parts.append(wood_board("室内门_两侧压墙线脚", (sign * (outer - 0.008), y, (height - 0.006) / 2),
                                     (0.048, 0.018, height - 0.006), oak, 2))
@@ -84,19 +177,35 @@ def hinged_door(width, height):
     anchor.location = (axis_x, axis_y, 0)
     leaf_w = 2 * (outer - jamb - reveal)
     leaf_h = height - jamb - edge - 0.012
-    moving = [wood_board("室内门_独立木皮平板门扇", (0, -0.001, leaf_h / 2 + 0.009),
-                         (leaf_w, 0.043, leaf_h), oak, 2)]
+    leaf = wood_board("室内门_独立木皮平板门扇", (0, -0.001, leaf_h / 2 + 0.009),
+                      (leaf_w, 0.043, leaf_h), oak, 2)
+    moving = [leaf]
     for z in (0.261, 1.061, 1.849):
-        parts.append(cylinder("室内门_三点可见铰接轴管", (axis_x, axis_y, z), 0.0075, 0.061, brass, vertices=28))
-        moving.append(rounded_box("室内门_铰座叶片", (axis_x + 0.018, -0.023, z), (0.037, 0.006, 0.053), 0.002, brass))
+        cut_mortise(jambs[-1], cylinder("室内门_活动铰节让位", (axis_x, axis_y, z),
+                                        0.0087, 0.024, oak, vertices=48))
+        stationary, turning = interior_hinge(axis_x, axis_y, z, reveal, brass)
+        parts.extend(stationary)
+        moving.extend(turning)
+    bearing = room_material("室内门_锁具聚甲醛轴衬", (0.062, 0.055, 0.047), 0.52)
+    center_y, handle_z = -0.001, 1.022
     for side in (-1, 1):
-        x, z = leaf_w / 2 - 0.064, 1.022
-        rosette = cylinder("室内门_执手圆座", (x, side * 0.023, z), 0.025, 0.0095, brass)
-        rosette.rotation_euler.x = pi / 2
-        moving.extend((rosette, rod("室内门_执手短轴", (x, side * 0.026, z), (x, side * 0.054, z), 0.010, brass),
-                       rounded_box("室内门_圆角笔直执手", (x - 0.046, side * 0.055, z),
-                                   (0.112, 0.018, 0.015), 0.005, brass)))
-    moving.append(rounded_box("室内门_锁边金属面", (leaf_w / 2, -0.001, 1.019), (0.004, 0.027, 0.106), 0.0012, brass))
+        moving.extend(return_lever("室内门", leaf_w / 2 - 0.064, center_y + side * 0.0215,
+                                   handle_z, side, brass, bearing))
+    leaf_edge, frame_edge = leaf_w / 2, outer - jamb
+    cut_mortise(leaf, rounded_box("室内门_锁舌让位", (leaf_edge - 0.008, center_y, handle_z),
+                                  (0.020, 0.016, 0.023), 0.0014, oak))
+    cut_mortise(jambs[1], rounded_box("室内门_承扣让位", (frame_edge + 0.007, center_y, handle_z),
+                                      (0.020, 0.017, 0.023), 0.0014, oak))
+    moving.extend((
+        strike_plate("室内门_锁边嵌板", leaf_edge + 0.0005, center_y, handle_z, 0.100, brass),
+        rounded_box("室内门_收回斜舌端面", (leaf_edge - 0.0009, center_y, handle_z),
+                    (0.003, 0.012, 0.016), 0.0013, brass),
+    ))
+    parts.extend((
+        strike_plate("室内门_门框承口", frame_edge - 0.001, center_y, handle_z, 0.058, brass),
+        rounded_box("室内门_承口黑色内槽", (frame_edge + 0.015, center_y, handle_z),
+                    (0.002, 0.017, 0.023), 0.00075, bearing),
+    ))
     parent_parts(anchor, moving)
     anchor.rotation_euler.z = -pi / 2
     return [*parts, anchor, *moving]

@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,10 +36,14 @@ def tree(mesh, world):
     return BVHTree.FromPolygons([world @ point for point in vertices], polygons, epsilon=0.000001)
 
 
+def structure(obj):
+    return obj.name.startswith("wall_") or (
+        obj.name.startswith("opening_") and ("_jamb" in obj.name or "_rail" in obj.name))
+
+
 def doors_and_obstacles(scene, depsgraph, assets):
     obstacle = [obj for obj in scene.objects if obj.type == "MESH" and
-                (obj.name.startswith("wall_") or (
-                    obj.name.startswith("opening_") and ("_jamb" in obj.name or "_rail" in obj.name)))]
+                structure(obj)]
     static = [(obj.name, tree(geometry(obj.evaluated_get(depsgraph)), obj.matrix_world)) for obj in obstacle]
     door_groups = {hinge.name: (hinge, hinge.matrix_world.copy(),
                    [(obj.name, geometry(obj.evaluated_get(depsgraph)), obj.matrix_world.copy()) for obj in hinge.children])
@@ -76,24 +80,83 @@ def doors_and_obstacles(scene, depsgraph, assets):
     return door_groups, static
 
 
+def door_envelopes(groups):
+    envelopes = []
+    for _, pivot, parts in groups.values():
+        center = pivot.translation
+        points = [world @ vertex for _, (vertices, _), world in parts for vertex in vertices]
+        radius2 = max((p.x - center.x) ** 2 + (p.y - center.y) ** 2 for p in points)
+        envelopes.append((center, radius2, min(p.z for p in points), max(p.z for p in points)))
+    return envelopes
+
+
+def in_envelopes(obj, world, envelopes):
+    points = [world @ Vector(corner) for corner in obj.bound_box]
+    low = [min(point[i] for point in points) for i in range(3)]
+    high = [max(point[i] for point in points) for i in range(3)]
+    for center, radius2, bottom, top in envelopes:
+        if high[2] < bottom or low[2] > top:
+            continue
+        dx = max(low[0] - center.x, center.x - high[0], 0)
+        dy = max(low[1] - center.y, center.y - high[1], 0)
+        if dx * dx + dy * dy <= radius2:
+            return True
+    return False
+
+
+def nearby_obstacles(scene, depsgraph, groups, specified):
+    envelopes = door_envelopes(groups)
+    nearby = []
+    labels = set()
+    for obj in scene.objects:
+        if obj.type != "MESH" or obj.hide_render or structure(obj) or obj.parent and obj.parent.name in groups:
+            continue
+        evaluated = obj.evaluated_get(depsgraph)
+        if in_envelopes(evaluated, obj.matrix_world, envelopes):
+            nearby.append((obj.name, tree(geometry(evaluated), obj.matrix_world)))
+            labels.add(obj.name)
+    for item in depsgraph.object_instances:
+        if not item.is_instance or item.object.type != "MESH" or not item.parent:
+            continue
+        parent = item.parent.original
+        if parent.hide_render or parent.name in specified or parent.name in groups:
+            continue
+        if in_envelopes(item.object, item.matrix_world, envelopes):
+            nearby.append((f"{parent.name}/{item.object.name}", tree(geometry(item.object), item.matrix_world)))
+            labels.add(parent.name)
+    return nearby, labels
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--assets", nargs="+", default=[], help="同时检查指定资产实例的静态网格")
+    parser.add_argument("--nearby", action="store_true", help="纳入所有进入门扇包围圆柱的可见装配")
+    parser.add_argument("--step", type=int, default=5, help="采样间隔，单位为度")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.step <= 0 or 90 % args.step:
+        parser.error("采样间隔须为 90 的正整数约数")
     scene = bpy.context.scene
     depsgraph = bpy.context.evaluated_depsgraph_get()
     groups, static = doors_and_obstacles(scene, depsgraph, args.assets)
+    parked_doors = {}
+    if args.nearby:
+        nearby, labels = nearby_obstacles(scene, depsgraph, groups, set(args.assets))
+        static.extend(nearby)
+        print(f"按扫掠包围圆柱纳入 {len(labels)} 个附近装配", flush=True)
+        for label, (_, _, parts) in groups.items():
+            parked_doors[label] = [(f"{label}/{part}", tree(mesh, world)) for part, mesh, world in parts]
     collisions = {}
     for label, (hinge, pivot, parts) in sorted(groups.items()):
         print(f"检查 {label}，铰轴 {hinge.name}，移动网格 {len(parts)} 件", flush=True)
         parked = hinge.rotation_euler.z
         inverse = pivot.inverted()
-        for degrees in range(0, 91, 5):
+        obstacles = [*static, *(item for other, items in parked_doors.items() if other != label for item in items)]
+        for degrees in range(0, 91, args.step):
             angle = math.copysign(math.radians(degrees), parked)
             delta = pivot @ Matrix.Rotation(angle - parked, 4, "Z") @ inverse
             for part_name, mesh, world in parts:
                 moving = tree(mesh, delta @ world)
-                for name, collider in static:
+                for name, collider in obstacles:
                     # 铰座叶片与同一门的轴管是预定装配，仍检查轴管与门扇及把手。
                     if any(part_name.startswith(leaf) and name.startswith(f"{label}/{pin}") for leaf, pin in HINGE_JOINTS):
                         continue
@@ -103,7 +166,7 @@ def main():
         for (label, part, obstacle), angles in sorted(collisions.items()):
             print(f"门扇与障碍相交：{label} {part} 与 {obstacle}，角度 {angles}")
         raise AssertionError(f"在 {len(collisions)} 对网格间发现 {sum(map(len, collisions.values()))} 个相交记录")
-    print(f"{len(groups)} 樘门每 5° 检查一次，与墙体、框体及 {len(args.assets)} 个指定资产的网格表面未检出相交。")
+    print(f"{len(groups)} 樘门每 {args.step}° 检查一次，检查范围内的网格表面未检出相交。")
 
 
 if __name__ == "__main__":

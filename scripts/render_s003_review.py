@@ -13,7 +13,7 @@ DEFAULT_VIEWS = (
     "garden-arrival", "living", "dining-window-counter", "kitchen-in-use",
     "bedroom-bed", "bathroom-complete", "utility-folding", "entry-arrival-interior", "house-plan",
 )
-EXTERIOR_EXPOSURE_OFFSETS = {"garden-arrival": -1.75, "garden-northwest": -1.75}
+EXTERIOR_EXPOSURE_OFFSETS = dict.fromkeys(("garden-arrival", "garden-northwest", "entry-door-exterior"), -1.75)
 
 
 def share_packed_images():

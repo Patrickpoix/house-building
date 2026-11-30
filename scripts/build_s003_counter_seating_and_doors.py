@@ -16,8 +16,10 @@ from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_props import rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
-from build_s003_reusable_openings import DOOR, hinged_door, parent_parts, rectangle, selected_opening, wood_board
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material
+from build_s003_living import write_asset_package
+from build_s003_reusable_openings import DOOR, cut_mortise, hinge_knuckle, hinged_door, parent_parts
+from build_s003_reusable_openings import rectangle, return_lever, selected_opening, wood_board
 
 STOOL, TABLE, ENTRY, WET = "A182", "A183", "A184", "A185"
 TABLE_POS = (5.94, 9.565, 0.002)
@@ -149,16 +151,92 @@ def door_frame(prefix, width, height, depth, bottom, finish, seal, stop_y=0.011,
     return [*frame, *stops]
 
 
+def sill_section(name, width, profile, material):
+    vertices = [(x, y, z) for x in (-width / 2, width / 2) for y, z in profile]
+    count = len(profile)
+    faces = [tuple(reversed(range(count))), tuple(range(count, 2 * count))]
+    for a in range(count):
+        b = (a + 1) % count
+        faces.append((a, b, b + count, a + count))
+    obj = mesh_object(name, vertices, faces, [material])
+    uv = obj.data.uv_layers.new(name="SillUV")
+    distance = [0.0]
+    for previous, current in zip(profile, [*profile[1:], profile[0]]):
+        distance.append(distance[-1] + (Vector(current) - Vector(previous)).length)
+    for face in obj.data.polygons:
+        for loop in face.loop_indices:
+            index = obj.data.loops[loop].vertex_index
+            x, y, z = vertices[index]
+            row = index % count or (count if face.index == count + 1 else 0)
+            uv.data[loop].uv = (y, z) if face.index < 2 else (x, distance[row])
+    bevel = obj.modifiers.new("踏边倒圆", "BEVEL")
+    bevel.width, bevel.segments = 0.0006, 3
+    obj.modifiers.new("挤型平面法线", "WEIGHTED_NORMAL")
+    return obj
+
+
+def entrance_sill(width, metal, gasket):
+    threshold = (
+        ((-0.0915, 0.0), (-0.018, 0.0), (-0.018, 0.009), (-0.027, 0.015),
+         (-0.075, 0.0065), (-0.0915, 0.005)),
+        ((-0.019, 0.0), (0.038, 0.0), (0.038, 0.009), (0.028, 0.0169),
+         (-0.014, 0.0169), (-0.020, 0.012)),
+        ((0.034, 0.0), (0.0915, 0.0), (0.0915, 0.0065), (0.046, 0.011), (0.034, 0.011)),
+    )
+    for profile, label, mat in zip(threshold, ("外坡排水踏件", "低位保温门槛盖", "内侧收口踏件"),
+                                  (metal, gasket, metal), strict=True):
+        yield sill_section("入户门_" + label, width, profile, mat)
+    for y in (-0.061, -0.051, -0.041):
+        z = 0.015 + (y + 0.027) * (0.015 - 0.0065) / (0.075 - 0.027)
+        yield rounded_box("入户门_排水坡防滑棱", (0, y, z + 0.0004),
+                          (width - 0.010, 0.0028, 0.0014), 0.00055, metal)
+
+
+def entrance_hinge(axis_x, axis_y, frame_x, z, left, metal):
+    radius, half_height, half_center = 0.009, 0.0455, 0.014
+    fixed = [rounded_box("入户门_承重框侧翼板", (frame_x - 0.0003, axis_y + 0.025, z),
+                         (0.0031, 0.025, 0.079), 0.0007, metal)]
+    for sign in (-1, 1):
+        low, high = sorted((z + sign * (half_center + 0.0007), z + sign * half_height))
+        fixed.extend((
+            hinge_knuckle("入户门_上下框侧承重铰节", axis_x, axis_y, low, high, radius, metal),
+            rounded_box("入户门_框侧铰节延伸翼", (frame_x - 0.0003, axis_y + 0.0107, (low + high) / 2),
+                        (0.0031, 0.011, high - low - 0.002), 0.00065, metal),
+        ))
+    fixed.extend((
+        cylinder("入户门_三点通长铰销", (axis_x, axis_y, z), 0.0027, 2 * half_height + 0.001,
+                 metal, vertices=36),
+        cylinder("入户门_轴端封帽", (axis_x, axis_y, z + half_height + 0.00075),
+                 0.0051, 0.0015, metal, vertices=36),
+    ))
+    moving = [
+        hinge_knuckle("入户门_门扇中间铰节", axis_x, axis_y, z - half_center, z + half_center,
+                      radius, metal),
+        rounded_box("入户门_嵌入扇面铰页", (left + 0.023, 0.0425, z),
+                    (0.047, 0.010, 0.026), 0.0012, metal),
+    ]
+    for offset in (-0.0075, 0.0075):
+        moving.append(rod("入户门_铰页沉头固定件", (left + 0.024, 0.0468, z + offset),
+                          (left + 0.024, 0.0477, z + offset), 0.0033, metal))
+    return fixed, moving
+
+
 def entrance_door(width, height):
     oak, _ = white_oak_material("入户门_户外油封白橡", "WoodUV")
     coating = room_material("入户门_灰绿喷涂框及实心背板", (0.12, 0.178, 0.155), 0.37, 0.15)
     gasket = room_material("入户门_碳灰EPDM止风密封", (0.036, 0.039, 0.036), 0.82)
     metal = room_material("入户门_深暖灰不锈锁具", (0.227, 0.191, 0.139), 0.33, 0.72)
+    sill_metal = room_material("入户门_丝面阳极铝门槛", (0.20, 0.198, 0.180), 0.39, 0.78)
     parts = door_frame("入户门", width, height, 0.183, 0.014, coating, gasket, stop_y=-0.0335, stop_depth=0.009)
+    old_sill = parts.pop(2)
+    bpy.data.objects.remove(old_sill, do_unlink=True)
+    parts.extend(entrance_sill(width - 0.008, sill_metal, gasket))
     core_w, core_h, center_z = width - 0.083, height - 0.063, (height - 0.063) / 2 + 0.018
     left = -core_w / 2
     axis_y = 0.052
-    pivot = hinge("入户门_内开铰轴", (left - 0.003, axis_y, 0))
+    axis_x = left - 0.003
+    frame_x = -(width - 0.008) / 2 + 0.033
+    pivot = hinge("入户门_内开铰轴", (axis_x, axis_y, 0))
     moving = [rounded_box("入户门_保温压合门扇", (0, 0.014, center_z),
                           (core_w, 0.051, core_h), 0.003, coating)]
     # 户外侧窄槽由独立板件保留，能看见门扇侧缘和板缝深度。
@@ -170,15 +248,30 @@ def entrance_door(width, height):
         x = clear * ((i + 0.5) / 9 - 0.5)
         moving.append(wood_board("入户门_竖向白橡通长板", (x, -0.018, center_z),
                                  (clear / 9 - 0.0026, 0.019, core_h - 0.003), oak, 2))
-    moving.extend(lever_set("入户门", core_w / 2 - 0.071, 0.0055, 0.0335, 1.021, metal))
-    for y in (-0.029, 0.043):
-        lock = cylinder("入户门_独立锁芯端面", (core_w / 2 - 0.071, y, 0.935), 0.016, 0.008, metal, vertices=36)
-        lock.rotation_euler.x = pi / 2
-        moving.append(lock)
+    latch_x = core_w / 2 - 0.071
+    for side, y in ((-1, -0.028), (1, 0.0395)):
+        moving.extend(return_lever("入户门", latch_x, y, 1.041, side, metal, gasket))
+        cover = cylinder("入户门_锁芯围座", (latch_x, y + side * 0.004, 0.935),
+                         0.017, 0.008, metal, vertices=40)
+        cover.rotation_euler.x = pi / 2
+        plug = cylinder("入户门_分体锁芯", (latch_x, y + side * 0.0085, 0.935),
+                        0.0098, 0.004, sill_metal, vertices=40)
+        plug.rotation_euler.x = pi / 2
+        cut_mortise(plug, rounded_box("入户门_钥匙入口", (latch_x, y + side * 0.011, 0.935),
+                                      (0.0036, 0.009, 0.0112), 0.0007, gasket))
+        moving.extend((cover, plug))
     for z in (0.28, 1.09, 1.90):
-        parts.append(cylinder("入户门_室内三点重载铰管", (left - 0.003, axis_y, z), 0.009, 0.091, metal, vertices=32))
-        moving.append(rounded_box("入户门_铰链门扇页", (left + 0.023, 0.0425, z),
-                                   (0.043, 0.011, 0.072), 0.0018, metal))
+        cut_mortise(parts[0], cylinder("入户门_承重铰节让位", (axis_x, axis_y, z),
+                                      0.0102, 0.096, coating, vertices=48))
+        stationary, turning = entrance_hinge(axis_x, axis_y, frame_x, z, left, metal)
+        parts.extend(stationary)
+        moving.extend(turning)
+    moving.append(rounded_box("入户门_门扇底部双唇密封基座", (0, 0.006, 0.0194),
+                               (core_w - 0.008, 0.031, 0.004), 0.0015, gasket))
+    for y in (-0.005, 0.011):
+        lip = ((y - 0.002, 0.0194), (y - 0.0003, 0.01725),
+               (y + 0.001, 0.01725), (y + 0.0027, 0.0195))
+        moving.append(sill_section("入户门_EPDM弹性扫唇", core_w - 0.012, lip, gasket))
     moving.append(rounded_box("入户门_锁舌边板", (core_w / 2, 0.009, 1.03), (0.003, 0.035, 0.214), 0.001, metal))
     return [*parts, parent_parts(pivot, moving), *moving]
 
