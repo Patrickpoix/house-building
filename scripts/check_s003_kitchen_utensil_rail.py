@@ -10,8 +10,9 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import LADLE, RAIL, STRAINER, TURNER
-from build_s003_kitchen_utensil_rail import (ARM, BAR, BASE, COLLAR, COVER, HOOK, HOOK_X, RAIL_RADIUS,
-                                            RAIL_Y, collection_space, hang_utensils)
+from build_s003_kitchen_ladle import BOWL_Z, CENTER_X, LADLE_BOWL, LADLE_HANDLE
+from build_s003_kitchen_utensil_rail import (ARM, BAR, BASE, COLLAR, COVER, EYE_CENTER_SUFFIX, HOOK,
+                                            HOOK_X, RAIL_RADIUS, RAIL_Y, collection_space, hang_utensils)
 from build_s003_living import LIBRARY
 from check_s001_door_sweep import geometry, tree
 from render_s003_review import main as render
@@ -78,6 +79,29 @@ def wall_contacts(scene, rail, depsgraph):
         print(f"墙座贴合 {min(hits)[1]}，偏差 {min(hits)[0]*1000:.2f} mm。", flush=True)
 
 
+def ladle_structure(objects, depsgraph):
+    bowl_part, handle_part = objects[LADLE_BOWL], objects[LADLE_HANDLE]
+    marker, = (obj for obj in objects if obj.name.endswith(EYE_CENTER_SUFFIX))
+    bowl = tree(geometry(bowl_part.evaluated_get(depsgraph)), bowl_part.matrix_world)
+    handle = tree(geometry(handle_part.evaluated_get(depsgraph)), handle_part.matrix_world)
+    center = marker.matrix_world.translation
+    if handle.ray_cast(center - .02 * BACK, BACK, .04)[0] is not None:
+        raise ValueError("汤勺椭圆冲孔不贯通")
+    base = Vector((CENTER_X, -.036, BOWL_Z))
+    inner = bowl.ray_cast(base, BACK, .075)[0]
+    outer = bowl.ray_cast(base + .075 * BACK, -BACK, .075)[0]
+    if inner is None or outer is None or abs(outer.y - inner.y - .00115) > CONTACT_TOLERANCE:
+        raise ValueError("汤勺中心薄壁厚度不符")
+    for z in (-.223, -.220, -.217, -.214):
+        start = Vector((CENTER_X, -.032, z))
+        front = bowl.ray_cast(start, BACK, .060)[0]
+        back = bowl.ray_cast(start + .060 * BACK, -BACK, .060)[0]
+        neck = handle.ray_cast(start, BACK, .060)[0]
+        if front is None or back is None or neck is None or not front.y < neck.y < back.y:
+            raise ValueError(f"勺柄在 Z={z:.3f} 未接合勺背，或已伸入勺内")
+    print("椭圆挂孔贯通，勺体中心壁厚 1.15 mm，四处柄脚接合藏于勺背。", flush=True)
+
+
 def utensil_contacts(rail, utensils, depsgraph):
     objects = rail.instance_collection.all_objects
     pose = collection_space(rail)
@@ -108,33 +132,41 @@ def utensil_contacts(rail, utensils, depsgraph):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--glb", type=Path)
-    parser.add_argument("--candidate", type=Path)
+    sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--glb", type=Path)
+    sources.add_argument("--ladle-glb", type=Path)
+    sources.add_argument("--candidate", type=Path)
+    sources.add_argument("--ladle-candidate", type=Path)
     parser.add_argument("--seat-utensils", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--render", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.glb:
+    if args.glb or args.ladle_glb:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        bpy.ops.import_scene.gltf(filepath=str(args.glb.resolve()))
-        rail_structure(bpy.context.scene.objects, bpy.context.evaluated_depsgraph_get())
+        source, check = (args.glb, rail_structure) if args.glb else (args.ladle_glb, ladle_structure)
+        bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
+        check(bpy.context.scene.objects, bpy.context.evaluated_depsgraph_get())
         return
-    if args.output and (args.candidate or not args.seat_utensils):
+    candidate = args.candidate or args.ladle_candidate
+    if args.output and (candidate or not args.seat_utensils):
         parser.error("只有重新落位的正式挂杆才可保存住宅工程")
     scene = bpy.context.scene
     rail = scene.objects[RAIL]
     utensils = [scene.objects[name] for name in (LADLE, TURNER, STRAINER)]
-    if args.candidate:
-        with bpy.data.libraries.load(str(args.candidate.resolve()), link=True) as (_, loaded):
-            loaded.collections = [RAIL]
-        rail.instance_collection = loaded.collections[0]
-    elif Path(bpy.path.abspath(rail.instance_collection.library.filepath)).resolve() != LIBRARY / RAIL / f"{RAIL}.blend":
+    if candidate:
+        root = rail if args.candidate else utensils[0]
+        with bpy.data.libraries.load(str(candidate.resolve()), link=True) as (_, loaded):
+            loaded.collections = [root.name]
+        root.instance_collection = loaded.collections[0]
+    if not args.candidate and Path(bpy.path.abspath(rail.instance_collection.library.filepath)).resolve() != LIBRARY / RAIL / f"{RAIL}.blend":
         raise ValueError("挂杆未使用正式资产库")
     bpy.context.view_layer.update()
-    if args.candidate or args.seat_utensils:
+    if candidate or args.seat_utensils:
         hang_utensils(rail, utensils)
     depsgraph = bpy.context.evaluated_depsgraph_get()
     rail_structure(rail.instance_collection.all_objects, depsgraph)
+    if LADLE_BOWL in utensils[0].instance_collection.all_objects:
+        ladle_structure(utensils[0].instance_collection.all_objects, depsgraph)
     wall_contacts(scene, rail, depsgraph)
     utensil_contacts(rail, utensils, depsgraph)
     if args.output:

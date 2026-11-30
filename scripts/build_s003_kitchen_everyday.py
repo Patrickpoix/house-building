@@ -73,18 +73,6 @@ def handle(metal, name, joint):
     return [eye, shank]
 
 
-def ladle(metal):
-    profile = [(0.006, 0.001), (0.018, 0.004), (0.030, 0.010), (0.038, 0.019),
-               (0.043, 0.030), (0.043, 0.033), (0.041, 0.034), (0.039, 0.032),
-               (0.038, 0.023), (0.032, 0.015), (0.022, 0.008), (0.005, 0.004)]
-    bowl = lathe("汤勺_冲压深圆勺", metal, profile, 0.001, 0.004)
-    bowl.rotation_euler.x = pi / 2
-    bowl.location = (0.013, 0.027, -0.249)
-    neck = tube("汤勺_勺柄焊脚", [(0.013, 0.009, -0.207), (0.013, 0.008, -0.217),
-                                (0.013, 0.0065, -0.223)], 0.0039, metal)
-    return [*handle(metal, "汤勺", -0.208), neck, bowl]
-
-
 def turner(metal):
     wood, _ = white_oak_material("锅铲_长纹白橡握柄", "WoodUV")
     grip = board("锅铲_白橡握柄", (0.013, 0, -0.085), (0.020, 0.015, 0.130), wood, 2, 0.27)
@@ -343,6 +331,7 @@ def grinder(metal):
 
 
 def main():
+    from build_s003_kitchen_ladle import ladle
     from build_s003_kitchen_utensil_rail import HOOK_X, HOOK_Y, hang_utensils, utensil_rail
 
     parser = argparse.ArgumentParser()
@@ -353,10 +342,13 @@ def main():
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--knife-candidate", type=Path, help="在正式库以外输出白橡柄厨刀候选")
     candidates.add_argument("--rail-candidate", type=Path, help="在正式库以外输出墙装厨具杆候选")
+    candidates.add_argument("--ladle-candidate", type=Path, help="在正式库以外输出深拉汤勺候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.knife_candidate or args.rail_candidate:
-        asset, model, directory = ((KNIFE, kitchen_knife, args.knife_candidate) if args.knife_candidate
-                                   else (RAIL, utensil_rail, args.rail_candidate))
+    choices = ((KNIFE, kitchen_knife, args.knife_candidate), (RAIL, utensil_rail, args.rail_candidate),
+               (LADLE, ladle, args.ladle_candidate))
+    selected = next((choice for choice in choices if choice[2] is not None), None)
+    if selected:
+        asset, model, directory = selected
         target = directory.resolve()
         if target.name != asset or target.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")

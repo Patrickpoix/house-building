@@ -360,6 +360,8 @@ A141 用 `scripts/build_s003_kitchen_everyday.py -- --knife-candidate <库外的
 
 A137 用 `scripts/build_s003_kitchen_everyday.py -- --rail-candidate <库外的 A137 目录>` 重跑。执行 `scripts/check_s003_kitchen_utensil_rail.py -- --glb assets/A137/A137.glb` 核对墙座接合、管壁及钩口。打开 `house.blend` 运行同一脚本可复验墙座和厨具承托，附加 `-- --render <输出目录>` 生成实景。替换正式挂杆后用 `-- --seat-utensils --output house.blend` 重算三个挂点。
 
+A138 用 `scripts/build_s003_kitchen_everyday.py -- --ladle-candidate <库外的 A138 目录>` 重跑。执行 `scripts/check_s003_kitchen_utensil_rail.py -- --ladle-glb assets/A138/A138.glb` 核对挂孔、薄壁与柄脚。打开 `house.blend` 执行同一脚本，附加 `-- --ladle-candidate <候选 BLEND>` 检查候选悬挂，正式替换后用挂杆同一入口重算挂点并复开检查。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

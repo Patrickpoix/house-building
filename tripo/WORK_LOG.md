@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-30 · A138 不锈钢汤勺
+
+- 用 Blender 制作深拉勺体、导流唇及背贴成形柄。正式回导与住宅实图已复验，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-11-30 · A137 墙装厨具挂杆
 
 - 用 Blender 精修薄壁圆管、暗装墙座和三只成形弯钩。正式回导、北墙接触和三件厨具承托复验通过，Tripo 实扣 0。[复核](../REPORT.md)

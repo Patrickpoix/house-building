@@ -17,6 +17,7 @@ from check_s001_door_sweep import geometry, tree
 BAR = "厨具挂杆_薄壁拉丝圆管"
 END = "厨具挂杆_压入端塞"
 HOOK = "厨具挂杆_整根成形挂钩"
+EYE_CENTER_SUFFIX = "_挂孔中心"
 BASE = "厨具挂杆_双孔暗装底板"
 ARM = "厨具挂杆_独立套筒支臂"
 COVER = "厨具挂杆_暗扣拉丝面盖"
@@ -125,9 +126,15 @@ def hang_utensils(rail, utensils):
         eye_shape = geometry(eye.evaluated_get(depsgraph))
         eye_matrix = collection_space(utensil) @ eye.matrix_world
         # 用挂眼的开口对准弯钩，沿重力方向落到首个接触点。
-        center = sum((Vector(p) for p in eye.bound_box), Vector()) / len(eye.bound_box)
+        marker = next((obj for obj in utensil.instance_collection.all_objects
+                       if obj.name.endswith(EYE_CENTER_SUFFIX)), None)
+        if marker is not None:
+            eye_center = collection_space(utensil) @ marker.matrix_world.translation
+        else:
+            center = sum((Vector(p) for p in eye.bound_box), Vector()) / len(eye.bound_box)
+            eye_center = eye_matrix @ center
         bend = space @ Vector((x, HOOK_Y, LOWER_BEND_Z - lower_radius))
-        delta = bend - eye_matrix @ center
+        delta = bend - eye_center
         eye_surface = tree(eye_shape, Matrix.Translation(delta) @ eye_matrix)
         hook_to_world = space @ hook.matrix_world
         hook_surface = tree(hook_shape, hook_to_world)

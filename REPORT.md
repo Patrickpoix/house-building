@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A138 不锈钢汤勺
+
+- 保留 86 mm 勺口、约 306 mm 总长及原挂杆位置。重做深拉勺体、连续精抛导流唇及带椭圆冲孔的成形长柄，保留原 2K 钢纹用于握柄。柄脚改为从勺背接合，勺内高光连续。[导流唇参考](https://www.roesle.com/en/round-handle-ladle-with-pouring-rim-oe-9-cm-35-in/) · [抛光与缎面参考](https://www.zwilling.com/ca/zwilling-pro-soup-ladle-32-cm-18%2F10-stainless-steel-37160-000/37160-000-0.html) · [独立对照](renders/library/A138-comparison.jpg) · [勺背特写](renders/library/A138-back-joint.png)
+- 正式 BLEND、GLB 均保留两件网格及挂孔中心。回导核对椭圆孔、1.15 mm 中心壁厚和四处勺背接合。重开住宅确认汤勺在左钩承托，间隙 0.11 mm，挂眼与钩无穿插。累计 37/207 款通过，Tripo 实扣 0。[厨房实景](renders/S003/kitchen-ladle-fitted.png)
+
 ## 2026-11-30 · A137 墙装厨具挂杆
 
 - 保留 606 mm 杆长、安装基准及 2K 拉丝钢。改为 1.1 mm 空心钢管、独立压入端塞、两套带空腔面盖的墙座、圆管夹套和三只独立弯钩。轴向展开的拉丝纹让横杆高光连贯。[钢杆参考](https://www.ikea.com/gb/en/p/kungsfors-rail-stainless-steel-40334916/) · [弯钩参考](https://www.ikea.com/us/en/p/kungsfors-s-hook-stainless-steel-20334922/) · [前后对照](renders/library/A137-comparison.jpg) · [暗装墙座](renders/library/A137-mount.png)
