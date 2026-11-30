@@ -352,6 +352,8 @@ A124 用 `scripts/build_s003_sink.py -- --tap-candidate <库外的 A124 目录>`
 
 A125 用 `scripts/build_s003_kitchen_props.py -- --pot-candidate <库外的 A125 目录>` 重跑。`scripts/check_s003_kitchen_pot.py -- --glb assets/A125/A125.glb` 核对盖口、蒸汽通孔、鞍座和竖直取盖。由 `-b house.blend` 运行同一检查可核对左灶落位与室内障碍，附加 `-- --render <输出目录>` 生成闭合与取盖实图。
 
+A126 和 A127 用 `scripts/build_s003_kitchen_props.py` 的 `--board-candidate <库外的 A126 目录>`、`--rack-candidate <库外的 A127 目录>` 分别重跑。复开 `house.blend` 执行 `scripts/check_s003_kitchen_board.py` 或 `scripts/check_s003_kitchen_rack.py`，附加 `-- --render <输出目录>` 可生成住宅实景。架体脚座、斜底接水与可提钢篮另可直接用 `scripts/check_s003_kitchen_rack.py -- --glb assets/A127/A127.glb` 检查回导。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

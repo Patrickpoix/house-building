@@ -1,12 +1,13 @@
 """布置北侧洗涤台及东侧双灶的日常炊具。"""
 
 import argparse
+from bisect import bisect_right
 from math import cos, dist, pi, radians, sin, sqrt, tau
 from pathlib import Path
 import sys
 
 import bpy
-import numpy as np
+import bmesh
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,14 +16,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_a019_study import rounded_box
 from build_a103_bowl_study import ceramic_vessel
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, drill, white_oak_material
+from build_s003_bookshelf_study import drill, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import GLASS_Z, ZONE_CENTER_Y, ZONE_CENTERS, scene_camera
 from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
-import texture_a019_study as pbr
 
 
-POT, BOARD, RACK, SOAP = "A125", "A126", "A127", "A128"
+POT, BOARD, SOAP = "A125", "A126", "A128"
 POT_LID = "奶锅_可提起玻璃盖总成"
 POT_VENT = (-.041, .026)
 VIEWS = {
@@ -157,52 +157,74 @@ def saucepan():
 
 
 def cutting_board():
-    wood, _ = white_oak_material("砧板_白橡长纹", "WoodUV")
-    middle, _ = white_oak_material("砧板_深色拼条", "WoodUV")
-    shader = middle.node_tree.nodes["Principled BSDF"]
-    color_node = shader.inputs["Base Color"].links[0].from_node
-    pixels = np.empty(len(color_node.image.pixels), dtype=np.float32)
-    color_node.image.pixels.foreach_get(pixels)
-    oak = pixels.reshape(pbr.RESOLUTION, pbr.RESOLUTION, 4)[:, :, :3]
-    # 将木纹染色保存进颜色图，避免 GLB 丢失 Blender 混色节点。
-    pbr.OUTPUT = LIBRARY / BOARD
-    color_node.image = pbr.save_image("dark-oak_BaseColor", oak * (0.77, 0.70, 0.61), False)
-    color_node.image.filepath = str(pbr.OUTPUT / "textures/dark-oak_BaseColor.png")
-    color_node.image.pack()
-    slab = board("砧板_一体胶合板", (0, 0, 0.013), (0.322, 0.218, 0.026), wood, 0, 0.16)
-    slab.modifiers[0].width = 0.006
-    slab.modifiers[0].segments = 6
-    # 边缘留出浅色握位，拼条可在回导时由独立网格保留。
-    strip = board("砧板_深色端纹嵌条", (0, 0.075, 0.02605), (0.311, 0.008, 0.0002), middle, 0, 0.37)
-    strip.modifiers[0].width = 0.00008
-    return [slab, strip]
+    from build_s003_dining import rounded_rectangle
+    from build_s003_lived_in import ring_surface
+    from build_s003_reusable_openings import cut_mortise
 
+    oak, _ = white_oak_material("砧板_食品级油饰白橡实木", "WoodUV")
+    accent = oak.copy()
+    accent.name = "砧板_整厚深色白橡拼条"
+    shader = accent.node_tree.nodes["Principled BSDF"]
+    tint = bpy.data.images.load(str(LIBRARY / BOARD / "textures/dark-oak_BaseColor.png"), check_existing=True)
+    shader.inputs["Base Color"].links[0].from_node.image = tint
+    tint.pack()
+    end_grain = room_material("砧板_油饰横截年轮", (.32, .24, .17), .43)
+    nodes = end_grain.node_tree
+    rings_map = nodes.nodes.new("ShaderNodeTexImage")
+    rings_map.image = bpy.data.images.load(str(LIBRARY / BOARD / "textures/end-grain_BaseColor.png"), check_existing=True)
+    rings_map.image.pack()
+    nodes.links.new(rings_map.outputs["Color"], nodes.nodes["Principled BSDF"].inputs["Base Color"])
 
-def draining_rack():
-    steel = satin_steel(RACK)
-    base = room_material("沥水架_石墨底托", (0.056, 0.064, 0.061), 0.49)
-    feet = room_material("沥水架_防滑脚垫", (0.025, 0.031, 0.029), 0.72)
-    parts = [rounded_box("沥水架_可抽洗底板", (0, 0, 0.010), (0.305, 0.237, 0.010), 0.004, base)]
-    for x in (-0.148, 0.148):
-        parts.append(rounded_box("沥水架_底托左右防溢沿", (x, 0, 0.019), (0.010, 0.229, 0.017), 0.004, base))
-        for y in (-0.089, 0.089):
-            parts.append(cylinder("沥水架_防滑脚垫", (x * 0.87, y, 0.003), 0.013, 0.006, feet))
-    for y in (-0.114, 0.114):
-        parts.append(rounded_box("沥水架_底托前后防溢沿", (0, y, 0.019), (0.291, 0.010, 0.017), 0.004, base))
-        parts.append(rod("沥水架_承重横杆", (-0.136, y * 0.78, 0.030), (0.136, y * 0.78, 0.030), 0.005, steel))
-        for x in (-0.121, 0.121):
-            parts.append(rod("沥水架_横杆支座", (x, y * 0.78, 0.014), (x, y * 0.78, 0.032), 0.004, steel))
-    for i in range(11):
-        x = (i - 5) * 0.024
-        parts.append(rod("沥水架_承碟底杆", (x, -0.089, 0.033), (x, 0.089, 0.033), 0.0027, steel))
-    for i in range(6):
-        x = (i - 2.5) * 0.040
-        profile = [(x, -0.089, 0.034), (x + 0.014, -0.053, 0.101),
-                   (x + 0.020, -0.035, 0.111), (x + 0.020, 0.035, 0.111),
-                   (x + 0.014, 0.053, 0.101), (x, 0.089, 0.034)]
-        parts.extend(rod("沥水架_斜插碟分隔杆", start, end, 0.0029, steel)
-                     for start, end in zip(profile, profile[1:]))
-    return parts
+    width, depth, height, corner = .322, .218, .026, .010
+    profile = ((.0032, 0), (.0015, .0004), (.00045, .0014), (0, .0031),
+               (0, height - .0031), (.00045, height - .0014), (.0015, height - .0004), (.0032, height))
+    rings = [list(rounded_rectangle(width - 2 * inset, depth - 2 * inset, z, corner - inset, 12))
+             for inset, z in profile]
+    slab = ring_surface("砧板_七条长纹实木连续胶合", rings, [oak, accent, end_grain], caps=(True, True))
+    for side in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=1,
+                                             location=(side * .170, 0, -.002))
+        cutter = bpy.context.object
+        cutter.scale = (.032, .053, .015)
+        cutter.data.materials.append(oak)
+        cut_mortise(slab, cutter)
+
+    # 同一实木条的木纹在上、下工作面连续，深色拼条贯穿板厚。
+    junctions = (-.073, -.034, .006, .041, .070, .080)
+    edges = (-depth / 2, *junctions, depth / 2)
+    grain_offsets = (.23, .55, .11, .64, .38, .69, .16)
+    mesh = slab.data
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    for y in junctions:
+        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], dist=.000001,
+                              plane_co=(0, y, 0), plane_no=(0, 1, 0))
+    bm.normal_update()
+    # 把刀口与凹腔的法线分开，避免布尔边缘在亮光下形成齿纹。
+    for edge in bm.edges:
+        if edge.is_manifold and edge.calc_face_angle() > radians(32):
+            edge.smooth = False
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    uv = mesh.uv_layers.active
+    uv.name = "WoodUV"
+    for face in mesh.polygons:
+        stave = bisect_right(junctions, face.center.y)
+        face.use_smooth = abs(face.normal.z) < .9995
+        end = abs(face.normal.x) > .65 or (abs(face.center.x) > .137 and abs(face.center.y) < .054
+                                           and .001 < face.center.z < .0135)
+        face.material_index = 2 if end else int(stave == 5)
+        for index in face.loop_indices:
+            x, y, z = mesh.vertices[mesh.loops[index].vertex_index].co
+            if end:
+                fraction = (y - edges[stave]) / (edges[stave + 1] - edges[stave])
+                u = .10 + .19 * ((stave + 2 * int(x < 0)) % 4) + .13 * fraction
+                v = (.10 if stave == 5 else .60) + .29 * z / height
+            else:
+                u, v = (y + z) / .45 + grain_offsets[stave], .50 + x / .53
+            uv.data[index].uv = (u, v)
+    return [slab]
 
 
 def soap_dispenser():
@@ -225,18 +247,29 @@ def soap_dispenser():
 
 
 def main():
+    from build_s003_kitchen_drain_rack import RACK, draining_rack
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=STAGES / "washing-station/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "kitchen-in-use/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
-    parser.add_argument("--pot-candidate", type=Path, help="在正式库之外输出奶锅候选")
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--pot-candidate", type=Path, help="在正式库之外输出奶锅候选")
+    candidates.add_argument("--board-candidate", type=Path, help="在正式库之外输出砧板候选")
+    candidates.add_argument("--rack-candidate", type=Path, help="在正式库之外输出沥水架候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.pot_candidate:
-        target = args.pot_candidate.resolve()
-        if target.name != POT or target.is_relative_to(LIBRARY):
-            parser.error(f"请在正式资产库之外指定 {POT} 候选目录")
+    for candidate, asset, build in (
+        (args.pot_candidate, POT, saucepan),
+        (args.board_candidate, BOARD, cutting_board),
+        (args.rack_candidate, RACK, draining_rack),
+    ):
+        if candidate is None:
+            continue
+        target = candidate.resolve()
+        if target.name != asset or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(POT, saucepan(), (0, 0, 0)), target)
+        write_asset_package(own_collection(asset, build(), (0, 0, 0)), target)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

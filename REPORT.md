@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A126 白橡砧板与 A127 插碟沥水架
+
+- A126 保留 322 × 218 × 26 mm 和东侧备料台位置。改用七根长纹木条胶合、贯穿板厚的深色拼条及双端铣削握槽。端纹使用 CC0 横截面原图的无树皮、无裂纹区域，像素取区为 `(530, 290, 1460, 575)`，调为深浅木色并打包为 2K 色图。正式 BLEND、GLB 各一件网格。住宅复开后两端握深各 18 mm，板底四点贴台，原木柄厨刀在 Z=0.966 m 接触工作面。厨刀柄片之间的可见缝隙归入 A141 复核。[实物构造参考](https://www.johnboos.com/products/maple-cutting-board-1-thick-4-series?Size=12%22+x+8%22+x+1%22) · [CC0 端纹来源](https://cc0materials.com/materials/wood-end-grain-slice) · [独立前后对照](renders/library/A126-comparison.jpg) · [握槽特写](renders/library/A126-grip.png) · [住宅实景](renders/S003/kitchen-board-fitted.png)
+- A127 保留 306 × 238 × 114 mm 和原 2K 拉丝钢。以连续圆角弯丝、闭合外框和带四点缓冲座的可提钢篮替换分段骨架。石墨色一体托盘在两个测点间落差 7.8 mm，左前倾倒唇降低约 4.2 mm。正式 BLEND、GLB 各 33 件网格。住宅复开后四只防滑脚贴台，水槽与木托盘的东西向余量为 76.5/63.5 mm，钢篮四点落座，80 mm 取出行程每 2 mm 复验通过。累计 33/207 款，本批 Tripo 实扣 0。[实物构造参考](https://www.yamazakihome.com/en/products/h10203) · [独立前后对照](renders/library/A127-comparison.jpg) · [钢篮及分体托盘](renders/library/A127-lifted.png) · [住宅实景](renders/S003/kitchen-rack-fitted.png) · [取篮检查](renders/S003/kitchen-rack-lifted.png)
+
 ## 2026-11-30 · A125 带盖长柄奶锅
 
 - 保留 315 × 180 × 148 mm、灶面轴心和原 2K 拉丝钢。锅壁拉深后连续翻出圆润锅口，底下补独立的导磁复合底。酚醛握柄的椭圆截面随握位变化，鞍座沿锅壁外曲面贴合，内腔仅露出两颗铆钉头。可取盖总成为 3.4 mm 弧面无色钢化玻璃、扣合式卷压圈、贯通蒸汽孔和带隔热垫的盖钮。[复合底与锅盖参考](https://www.tramontina.com/collections/new-arrivals/products/tempo-tri-ply-base-stainless-steel-covered-saucepan) · [独立前后对照](renders/library/A125-comparison.jpg) · [盖件与锅体](renders/library/A125-lifted.png) · [锅内双铆特写](renders/library/A125-rivets.png)
