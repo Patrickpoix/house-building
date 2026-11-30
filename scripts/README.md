@@ -25,6 +25,14 @@ $reviewDir = Join-Path $env:TEMP 'house-living-realism'
 
 台灯隔离开灯图沿用 `living-table-lamp-review`，待渲染副本中将世界 `Background` 强度设为 0.018，并只打开 `台灯_2700K`。正式工程保留原日光与其他灯具设置。
 
+木边几的未加工资产和住宅来自 `b908713`。候选住宅放在工程根目录以保留相对引用。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_side_table.py -- --source "$reviewDir/previous/living-side-table.blend" --output "$reviewDir/living-side-table"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_side_table.py -- --fit-house house.blend house-side-table-candidate.blend
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- living-side-table-review --device CUDA --width 1440 --samples 36 --focus-zone -9 5.6 3.5 14
+```
+
 书架升级取 `30a31e5` 的未加工书架和住宅作为源。候选住宅应在工程根目录暂存，以保留各链接库的相对路径。门窗脚本可独立输出 A174、A184，不依赖历史房间阶段。
 
 ```powershell

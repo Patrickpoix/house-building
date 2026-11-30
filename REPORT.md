@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · 起居白橡木边几
+
+- 保留 480 × 480 × 540 mm 边几外尺寸、轴心、四腿与围板，台面改用圆角及连续圆弧手感边。腿脚收分，底部增加角撑、固定片、螺钉和独立毡垫。参考市售边几的沙发侧标高与浅色实木收边。[Karimoku Case A-ST01](https://e-karimoku.com/i/T32112ZW) · [Case Furniture Cross](https://casefurniture.com/products/cross-side-table?variant=43524947869923) · [独立对照](renders/library/living-side-table-comparison.jpg) · [底面结构](renders/library/living-side-table-underside.png)
+- Blender 5.2.3 独立追加 BLEND 和回导 GLB 各 25 件网格，包围一致，三张白橡木皮 2K 贴图内嵌。重开根工程确认使用正式相对库路径。四脚垫底和木地板同为 2 mm，台灯底与台面同为 542 mm，光源中心为 966 mm。台灯线缆从桌后下垂，低点约 2.08 mm，与桌体网格表面未检出相交。累计 7 款通过本阶段复核，Tripo 实扣 0。[起居实景](renders/S003/living-side-table-fitted.png)
+
 ## 2026-11-29 · 白橡书架、窗玻璃及四门扫掠
 
 - 白橡书架沿用 330 × 1150 × 2100 mm 外形、原轴心与七块板的标高。借鉴市售书架的可调层板及防倾固定。四个活动层各有四组承托翼和插销，沿实际盲孔调位。五块中段层板新增 28 mm 高实木前缘，中层、顶板和底板固定。8 mm 背板使用大幅橡木扫描，经降反差和白橡色相匹配，保留独立的粗糙度和法线。[IKEA BILLY 实物与安装说明](https://www.ikea.com/gb/en/p/billy-bookcase-oak-effect-10508932/) · [前侧对照](renders/library/living-bookshelf-comparison.jpg) · [背面](renders/library/living-bookshelf-rear.png) · [承托特写](renders/library/living-bookshelf-support.png)
