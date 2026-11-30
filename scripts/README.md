@@ -336,6 +336,8 @@ A120 独立重跑使用 `scripts/build_s003_cooking_station.py -- --hood-candida
 
 A121 独立重跑使用 `scripts/build_s003_cooking_station.py -- --oven-candidate "$env:TEMP/house-oven-quality/A121"`。已安装工程可同脚本指定 `--source house.blend --output <输出工程> --center-installed-oven` 重施柜舱找中。用 `scripts/check_s003_oven.py -- --glb assets/A121/A121.glb` 核对独立门扇，或复开正式住宅执行同脚本，按需加 `-- --render <输出目录>`。
 
+A122 使用 `scripts/refine_s003_east_cabinet.py -- --source <精修前的 A122.blend> --candidate <库外的 A122 目录>`。源文件可从精修前的提交 `b8307f7` 取回。用 `scripts/check_s003_east_cabinet.py -- --glb assets/A122/A122.glb` 检查独立包，重开 `house.blend` 运行同脚本可检查相邻障碍及洗碗机行程。附加 `-- --render <输出目录>` 可重跑厨房证据图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_cooking_station.py
 ```

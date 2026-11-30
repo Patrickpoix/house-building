@@ -27,6 +27,8 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--preserve-materials", action="store_true")
     parser.add_argument("--view", choices=VIEWS, default="front")
+    parser.add_argument("--direction", type=float, nargs=3, metavar=("X", "Y", "Z"),
+                        help="从取景中心指向相机，覆盖预设视角")
     parser.add_argument("--size", type=int, default=768, help="方形图像的边长，单位为像素")
     parser.add_argument("--samples", type=int, default=24, help="Cycles 采样数")
     parser.add_argument("--focus", type=float, nargs=3, metavar=("X", "Y", "Z"),
@@ -42,6 +44,9 @@ def main():
         parser.error("--ortho-scale 必须大于零")
     if args.size <= 0 or args.samples <= 0:
         parser.error("像素尺寸和采样数必须大于零")
+    view = Vector(args.direction if args.direction is not None else VIEWS[args.view])
+    if view.length_squared <= 0:
+        parser.error("相机方向不能为零向量")
     source, destination = args.source, args.destination
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
@@ -76,7 +81,7 @@ def main():
         for obj in meshes:
             obj.data.materials.clear()
             obj.data.materials.append(material)
-    direction = Vector(VIEWS[args.view]).normalized()
+    direction = view.normalized()
     fill_side = Vector((-direction.y, direction.x, 0)).normalized()
     for offset, power, size in ((direction * 3 + fill_side * 1.35 + Vector((0, 0, 2)), 460, 2.8),
                                 (direction * 2.8 - fill_side * 1.8 + Vector((0, 0, 0.8)), 210, 3.5)):
@@ -86,7 +91,7 @@ def main():
         light.data.size = size * extent
         light.rotation_euler = (center - light.location).to_track_quat("-Z", "Y").to_euler()
     focus = Vector(args.focus) if args.focus is not None else center
-    bpy.ops.object.camera_add(location=focus + extent * Vector(VIEWS[args.view]))
+    bpy.ops.object.camera_add(location=focus + extent * view)
     camera = bpy.context.object
     camera.rotation_euler = (focus - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"

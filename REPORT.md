@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A122 东侧分舱地柜
+
+- 沿用 4.900 m 柜列、2K 白橡木皮和灰绿门面。六只独立抽箱补齐内前板、侧装折轨和滑芯。桥式拉手留 21.5 mm 指隙，四扇门采用有安装座的偏置刀铰。烤箱上方用三叶通风格栅收口。北端原门扫入洗碗机，改为固定盲板，通过南侧相邻门使用连通搁板和底板。正式 BLEND、GLB 各 197 件网格，闭合尺寸 0.7395 × 4.900 × 0.8075 m。[折轨参考](https://www.accuride.com/media/amasty/amfile/attach/5d3275f703c9dec3898e9331b075578e.pdf) · [转角柜参考](https://www.ikea.com/us/en/assembly_instructions/sektion-base-corner-cabinet-frame-white__AA-2552239-3-100.pdf) · [独立对照](renders/library/A122-comparison.png) · [刀铰与搁板](renders/library/A122-corner-open.png) · [抽箱与导轨](renders/library/A122-drawer-slide.png)
+- 正式 GLB 与住宅逐扇核对 0° 至 94°、每 2° 一点，逐抽核对 0 至 410 mm、每 10 mm 一点。相邻洗碗机门 0° 至 90° 逐度核对，下篮 0 至 235 mm 每 5 mm 核对，两者对地柜均无扫掠相交。烤箱门重开通过 0° 至 88°，承轨仍贴 250 mm 托板，玻璃两侧各留 3 mm。累计 28/207 款通过，Tripo 实扣 0。[闭合](renders/S003/kitchen-east-cabinet-closed.png) · [住宅转角](renders/S003/kitchen-east-turn-open.png) · [住宅开抽](renders/S003/kitchen-east-drawer-open.png) · [洗碗机开启](renders/S003/kitchen-east-dishwasher-clear.png)
+
 ## 2026-11-30 · A121 嵌入式烤箱
 
 - 保留 590.5 × 606 × 568 mm 外形与原 2K 拉丝钢贴图。重做一体深拉搪瓷内胆、五档可卸侧架、焊接钢丝烤架和开放对流罩。门改为整面钢化玻璃、背印黑釉、中间隔热玻璃与可拆内片，轴销穿过固定衬套和活动轴耳。正式 BLEND 与 GLB 各 98 件网格，包围盒一致。[厂家结构参考](https://media3.bosch-home.com/Documents/specsheet/en-GB/HBG7741B1B.pdf) · [同机位闭合对照](renders/library/A121-comparison.jpg) · [独立开门](renders/library/A121-open.png)
