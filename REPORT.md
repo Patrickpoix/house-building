@@ -1,5 +1,12 @@
 # 进度与验收报告
 
+## 2026-11-30 · A129 壁装阅读灯与 A130 西窗罗马帘
+
+- 阅读灯保留主卧安装面、灯头与光源位置。烟青粉末涂层灯身加入可拆背罩、环形绝缘垫和暗装进线，两转轴使用独立叉耳、贯通销及摩擦垫圈。灯头为外烟青、内暖白的卷边罩，扩散片装入阶梯压圈。[Louis Poulsen 可转臂与罩内涂层](https://www.louispoulsen.com/en-us/products/indoor-lighting/wall-lamps/njp-wall-lamp) · [独立回导](renders/library/A129.png) · [灯罩底面](renders/library/A129-underside.png) · [转轴姿态](renders/library/A129-yaw.png)
+- A129 的 BLEND 与 GLB 各 40 件网格，尺寸同为 178 × 388 × 171.5 mm，缎面钢 2K 数据已内嵌。重开根工程核对绝缘垫与西墙同为 X=200 mm，圆盘光与扩散片同轴，中心在片底下方 8.75 mm。分别查看日光及隔离开灯的主卧实景。[日光](renders/S003/bedroom-reading-light-day.png) · [隔离开灯](renders/S003/bedroom-reading-light-lit.png)
+- 罗马帘维持 1680 mm 宽和半升状态。根据撑杆拉住的后折谷重画连续折幅，添加棉衬、背面撑杆袋、配重布袋和三列提升绳。头轨为可拆布面的开槽铝盒，内有短驱动模块、传动轴与三个卷绳轮。[Blindtex 罩帘构造](https://www.trade.blindtex.co.uk/pdf/technical-specifications/Roman%20Blinds%20v6.pdf) · [Hunter Douglas 电动头轨](https://www.hunterdouglashospitality.com/wp-content/uploads/2025/03/classicplusrms_motor_2025_diagram_01_01.pdf) · [独立正面](renders/library/A130.png) · [独立背面](renders/library/A130-rear.png) · [提拉导环](renders/library/A130-rings.png)
+- A130 的 BLEND 与 GLB 各 72 件网格，包围一致，内嵌两张 Terlenka 数据贴图。正式安装的三处支架均贴西墙，布面左右各盖过洞口约 59 mm，帘底距窗台约 850 mm。两处室内镜头复看折幅与窗框关系。罗马帘以半升姿态交付，完整升降动画未制作。累计 18/207 款通过，Tripo 实扣 0。[西窗实景](renders/S003/bedroom-roman-shade.png) · [折幅近景](renders/S003/bedroom-roman-shade-fold.png)
+
 ## 2026-11-30 · A112 白橡床头柜
 
 - 保留 394 × 376.3 × 492 mm 闭合外形、原柜身、青铜拉手和白橡贴图。将实心抽屉占位改为木侧板、内前板、后板和嵌入底板，侧板铣出实际导轨槽，装入独立 C 轨、滑轨和滚珠。抽面两侧留缝，台缘手感边略加宽，四只收分木脚下增加毡垫。[市售白橡床头柜](https://www.ikea.com/us/en/p/tonstad-nightstand-oak-veneer-80489322/) · [Hettich 槽装滚珠导轨](https://shop.hettich.com/tr_EN/-/KA-1730-partial-extension-runner%2C-load-class-10-kg%2C-17-mm-slot/bp/variant9396452118507) · [独立闭合](renders/library/A112.png) · [独立打开](renders/library/A112-open.png)

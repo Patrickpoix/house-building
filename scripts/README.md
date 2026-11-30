@@ -333,6 +333,16 @@ A019 和 A030 结构研究稿分别依赖 `stages/S002/experiments/A019-generate
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_bedroom_lighting.py
 ```
 
+独立重跑阅读灯和罗马帘时，将候选输出到临时目录。原 `house.blend` 按同名相对集合读取正式件。
+
+```powershell
+$blender = '.tools/blender-5.2.3-windows-x64/blender.exe'
+$reviewDir = Join-Path $env:TEMP 'house-bedroom-light-and-shade'
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_bedroom_lighting.py -- --lamp-candidate "$reviewDir/A129"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/build_s003_bedroom_lighting.py -- --shade-candidate "$reviewDir/A130"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --library $reviewDir A129 A130
+```
+
 从主卧照明阶段生成庭院和双坡屋盖，再装配餐区吊灯和版画。庭院默认使用已归档的 A131/A132 集合，`--plant-source` 可指定含官方两组 glTF 子目录的源目录。餐区需要 A136 印画原图。
 
 ```powershell
