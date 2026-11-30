@@ -55,7 +55,7 @@
 | [A136](A136/) 白橡木框版画 | 已正式验收 | 0.820 × 0.032 × 0.680 | [生成画心](../references/A136/)、实木斜拼框、衬纸与背挂条。家政门旁餐区墙面。 |
 | [A137](A137/) 墙装厨具挂杆 | 升级通过 | 0.606 × 0.098 × 0.092 | 1.1 mm 缎面空心横杆、双孔暗装座、压入端塞和三只独立成形挂钩。两座贴墙、三钩承托复验。[独立对照](../renders/library/A137-comparison.jpg) · [厨房实景](../renders/S003/kitchen-utensil-rail-fitted.png) |
 | [A138](A138/) 不锈钢汤勺 | 升级通过 | 0.086 × 0.032 × 0.306 | 深拉薄壁勺碗、精抛导流唇、缎面成形柄和椭圆悬孔。柄脚从勺背接合。[独立对照](../renders/library/A138-comparison.jpg) · [厨房实景](../renders/S003/kitchen-ladle-fitted.png) |
-| [A139](A139/) 白橡柄漏槽锅铲 | 已正式验收 | 0.077 × 0.020 × 0.298 | 参考 [V017](video-evidence/frame_0300.png)，三条排液通槽及木柄，厨房挂杆。 |
+| [A139](A139/) 白橡柄漏槽锅铲 | 升级通过 | 0.077 × 0.022 × 0.298 | 连续弯颈与全长钢芯，2K 白橡夹柄、贯通双铆和三条排液槽。[独立对照](../renders/library/A139-comparison.jpg) · [厨房实景](../renders/S003/kitchen-turner-fitted.png) |
 | [A140](A140/) 金属网漏勺 | 已正式验收 | 0.110 × 0.026 × 0.305 | 参考 [V016](video-evidence/frame_0300.png)，弧面经纬网和独立压圈，厨房挂杆。 |
 | [A141](A141/) 白橡柄厨刀 | 升级通过 | 0.303 × 0.043 × 0.012 | 一体钢刃与全长柄芯、2K 实木柄片、贯通三铆，落于 A126 砧板。[独立对照](../renders/library/A141-comparison.jpg) · [住宅实景](../renders/S003/kitchen-board-knife-fitted.png) |
 | [A142](A142/) 台沿搭布 | 已正式验收 | 0.235 × 0.198 × 0.158 | 参考 [V027](video-evidence/frame_0720.png)的转折及悬垂，厨房北台左端。 |

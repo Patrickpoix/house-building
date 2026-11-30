@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-11-30 · A139 白橡柄漏槽锅铲
+
+- 保留 77 mm 铲宽、298 mm 总长与 2K 白橡和钢材。将悬孔、全长钢芯、弯颈与薄铲面制成连续件，白橡柄片用两只齐平铆钉贯穿固定。工作面拉丝沿长度一致，三槽周围平整，前缘做精磨过渡。[实物构造参考](https://www.vollrathfoodservice.com/downloads/103313/CAT2024SmallwaresCountertopEquipmentCatalogen-pdf) · [独立对照](renders/library/A139-comparison.jpg) · [铲片特写](renders/library/A139-blade.png)
+- 正式 BLEND、GLB 各五件网格，三条贯通槽及两铆通过回导检查。重开住宅确认中钩承托偏差 0.12 mm，三件厨具相邻位置无穿插。累计 38/207 款通过，Tripo 实扣 0。[厨房实景](renders/S003/kitchen-turner-fitted.png)
+
 ## 2026-11-30 · A138 不锈钢汤勺
 
 - 保留 86 mm 勺口、约 306 mm 总长及原挂杆位置。重做深拉勺体、连续精抛导流唇及带椭圆冲孔的成形长柄，保留原 2K 钢纹用于握柄。柄脚改为从勺背接合，勺内高光连续。[导流唇参考](https://www.roesle.com/en/round-handle-ladle-with-pouring-rim-oe-9-cm-35-in/) · [抛光与缎面参考](https://www.zwilling.com/ca/zwilling-pro-soup-ladle-32-cm-18%2F10-stainless-steel-37160-000/37160-000-0.html) · [独立对照](renders/library/A138-comparison.jpg) · [勺背特写](renders/library/A138-back-joint.png)

@@ -362,6 +362,8 @@ A137 用 `scripts/build_s003_kitchen_everyday.py -- --rail-candidate <库外的 
 
 A138 用 `scripts/build_s003_kitchen_everyday.py -- --ladle-candidate <库外的 A138 目录>` 重跑。执行 `scripts/check_s003_kitchen_utensil_rail.py -- --ladle-glb assets/A138/A138.glb` 核对挂孔、薄壁与柄脚。打开 `house.blend` 执行同一脚本，附加 `-- --ladle-candidate <候选 BLEND>` 检查候选悬挂，正式替换后用挂杆同一入口重算挂点并复开检查。
 
+A139 用 `scripts/build_s003_kitchen_everyday.py -- --turner-candidate <库外的 A139 目录>` 重跑。用 `scripts/check_s003_kitchen_utensil_rail.py -- --turner-glb assets/A139/A139.glb` 核对三条排液槽和两只贯通铆钉。打开 `house.blend` 附加 `-- --turner-candidate <候选 BLEND>` 可检查新锅铲承托。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

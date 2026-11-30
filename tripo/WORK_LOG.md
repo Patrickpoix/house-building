@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-11-30 · A139 白橡柄漏槽锅铲
+
+- 用 Blender 精修通芯、冲制槽、白橡夹柄及双铆。正式回导与厨房实图已复验，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-11-30 · A138 不锈钢汤勺
 
 - 用 Blender 制作深拉勺体、导流唇及背贴成形柄。正式回导与住宅实图已复验，Tripo 实扣 0。[复核](../REPORT.md)

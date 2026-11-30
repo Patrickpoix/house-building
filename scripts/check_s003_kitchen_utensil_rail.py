@@ -11,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import LADLE, RAIL, STRAINER, TURNER
 from build_s003_kitchen_ladle import BOWL_Z, CENTER_X, LADLE_BOWL, LADLE_HANDLE
+from build_s003_kitchen_turner import (CENTER_X as TURNER_X, PIN_HEIGHTS, TURNER_CORE, TURNER_GRIP,
+                                      TURNER_PIN, TURNER_SLOTS)
 from build_s003_kitchen_utensil_rail import (ARM, BAR, BASE, COLLAR, COVER, EYE_CENTER_SUFFIX, HOOK,
                                             HOOK_X, RAIL_RADIUS, RAIL_Y, collection_space, hang_utensils)
 from build_s003_living import LIBRARY
@@ -130,31 +132,63 @@ def utensil_contacts(rail, utensils, depsgraph):
         neighbors.extend(surfaces)
 
 
+def turner_structure(objects, depsgraph):
+    def object_surface(obj):
+        return tree(geometry(obj.evaluated_get(depsgraph)), obj.matrix_world)
+
+    core = object_surface(objects[TURNER_CORE])
+    grips = [object_surface(part) for part in objects if part.name.startswith(TURNER_GRIP)]
+    pins = [object_surface(part) for part in objects if part.name.startswith(TURNER_PIN)]
+    if len(grips) != 2 or len(pins) != len(PIN_HEIGHTS):
+        raise ValueError("锅铲柄片或贯通铆钉缺件")
+    for x, z, length in TURNER_SLOTS:
+        for dz in (-.4 * length, 0, .4 * length):
+            if core.ray_cast(Vector((TURNER_X + x, -.015, z + dz)), BACK, .048)[0] is not None:
+                raise ValueError("锅铲排液槽不贯通")
+        if core.ray_cast(Vector((TURNER_X + x + .005, -.015, z)), BACK, .048)[0] is None:
+            raise ValueError("锅铲排液槽侧面的实钢缺失")
+    for z in PIN_HEIGHTS:
+        for side in (-1, 1):
+            start = Vector((TURNER_X, side * .016, z))
+            ends = [point for pin in pins if (point := pin.ray_cast(start, -side * BACK, .016)[0]) is not None]
+            edge = min((point for grip in grips if (point := grip.ray_cast(
+                        start + Vector((.0032, 0, 0)), -side * BACK, .016)[0]) is not None),
+                       key=lambda p: abs(p.y - start.y), default=None)
+            if len(ends) != 1 or edge is None or abs(ends[0].y - edge.y) > CONTACT_TOLERANCE:
+                raise ValueError("锅铲铆钉未与白橡柄片齐平")
+    print("三条排液槽贯通，两只贯穿铆钉与白橡柄片齐平。", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     sources = parser.add_mutually_exclusive_group()
     sources.add_argument("--glb", type=Path)
     sources.add_argument("--ladle-glb", type=Path)
+    sources.add_argument("--turner-glb", type=Path)
     sources.add_argument("--candidate", type=Path)
     sources.add_argument("--ladle-candidate", type=Path)
+    sources.add_argument("--turner-candidate", type=Path)
     parser.add_argument("--seat-utensils", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--render", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.glb or args.ladle_glb:
+    glb_checks = ((args.glb, rail_structure), (args.ladle_glb, ladle_structure),
+                  (args.turner_glb, turner_structure))
+    glb = next((item for item in glb_checks if item[0]), None)
+    if glb:
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        source, check = (args.glb, rail_structure) if args.glb else (args.ladle_glb, ladle_structure)
+        source, check = glb
         bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
         check(bpy.context.scene.objects, bpy.context.evaluated_depsgraph_get())
         return
-    candidate = args.candidate or args.ladle_candidate
+    candidate = args.candidate or args.ladle_candidate or args.turner_candidate
     if args.output and (candidate or not args.seat_utensils):
         parser.error("只有重新落位的正式挂杆才可保存住宅工程")
     scene = bpy.context.scene
     rail = scene.objects[RAIL]
     utensils = [scene.objects[name] for name in (LADLE, TURNER, STRAINER)]
     if candidate:
-        root = rail if args.candidate else utensils[0]
+        root = rail if args.candidate else scene.objects[LADLE if args.ladle_candidate else TURNER]
         with bpy.data.libraries.load(str(candidate.resolve()), link=True) as (_, loaded):
             loaded.collections = [root.name]
         root.instance_collection = loaded.collections[0]
@@ -167,6 +201,8 @@ def main():
     rail_structure(rail.instance_collection.all_objects, depsgraph)
     if LADLE_BOWL in utensils[0].instance_collection.all_objects:
         ladle_structure(utensils[0].instance_collection.all_objects, depsgraph)
+    if TURNER_CORE in utensils[1].instance_collection.all_objects:
+        turner_structure(utensils[1].instance_collection.all_objects, depsgraph)
     wall_contacts(scene, rail, depsgraph)
     utensil_contacts(rail, utensils, depsgraph)
     if args.output:

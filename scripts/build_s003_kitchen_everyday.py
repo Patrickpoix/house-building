@@ -1,7 +1,7 @@
 """餐厨墙挂炊具、备料器物以及两种实际使用状态的布巾。"""
 
 import argparse
-from math import atan, cos, hypot, pi, radians, sin, tau
+from math import atan, cos, pi, radians, sin, tau
 from pathlib import Path
 import sys
 
@@ -11,9 +11,8 @@ from mathutils import Matrix, Vector
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, drill, white_oak_material
+from build_s003_bookshelf_study import drill, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_props import lathe
@@ -71,25 +70,6 @@ def handle(metal, name, joint):
     shank = tube(f"{name}_长柄", [(0.013, 0, -0.011), (0.013, 0, joint + 0.025),
                                 (0.013, 0.009, joint)], 0.0040, metal)
     return [eye, shank]
-
-
-def turner(metal):
-    wood, _ = white_oak_material("锅铲_长纹白橡握柄", "WoodUV")
-    grip = board("锅铲_白橡握柄", (0.013, 0, -0.085), (0.020, 0.015, 0.130), wood, 2, 0.27)
-    grip.modifiers[0].width = 0.005
-    blade = rounded_box("锅铲_薄铲面", (0.013, 0.010, -0.243), (0.077, 0.004, 0.083), 0.002, metal)
-    # 铲面是实体，三条透孔供油液流回锅中。
-    for x in (-0.008, 0.013, 0.034):
-        cutter = rounded_box("锅铲_槽加工工具", (x, 0.01, -0.246), (0.007, 0.016, 0.042), 0.003, metal)
-        bpy.context.view_layer.objects.active = cutter
-        for modifier in list(cutter.modifiers):
-            bpy.ops.object.modifier_apply(modifier=modifier.name)
-        cut = blade.modifiers.new("铲面贯通槽", "BOOLEAN")
-        cut.object = cutter
-        bpy.context.view_layer.objects.active = blade
-        bpy.ops.object.modifier_apply(modifier=cut.name)
-        bpy.data.objects.remove(cutter, do_unlink=True)
-    return [*handle(metal, "锅铲", -0.211), grip, blade]
 
 
 def strainer(metal):
@@ -332,6 +312,7 @@ def grinder(metal):
 
 def main():
     from build_s003_kitchen_ladle import ladle
+    from build_s003_kitchen_turner import turner
     from build_s003_kitchen_utensil_rail import HOOK_X, HOOK_Y, hang_utensils, utensil_rail
 
     parser = argparse.ArgumentParser()
@@ -343,9 +324,10 @@ def main():
     candidates.add_argument("--knife-candidate", type=Path, help="在正式库以外输出白橡柄厨刀候选")
     candidates.add_argument("--rail-candidate", type=Path, help="在正式库以外输出墙装厨具杆候选")
     candidates.add_argument("--ladle-candidate", type=Path, help="在正式库以外输出深拉汤勺候选")
+    candidates.add_argument("--turner-candidate", type=Path, help="在正式库以外输出漏槽锅铲候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((KNIFE, kitchen_knife, args.knife_candidate), (RAIL, utensil_rail, args.rail_candidate),
-               (LADLE, ladle, args.ladle_candidate))
+               (LADLE, ladle, args.ladle_candidate), (TURNER, turner, args.turner_candidate))
     selected = next((choice for choice in choices if choice[2] is not None), None)
     if selected:
         asset, model, directory = selected
