@@ -33,6 +33,16 @@ $reviewDir = Join-Path $env:TEMP 'house-living-realism'
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- living-side-table-review --device CUDA --width 1440 --samples 36 --focus-zone -9 5.6 3.5 14
 ```
 
+A245 以 `59cb55c` 中的原资产和住宅为输入。用 `--candidate` 可把房间临时指向另存的候选包。采用后将候选文件安装到正式同名目录，生成住宅时省略该选项以保留正式相对库引用。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_floor_lamp.py -- --source "$reviewDir/previous/A245.blend" --output "$reviewDir/A245"
+& $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_living_floor_lamp.py -- --fit-house house.blend house-floor-lamp-candidate.blend --candidate "$reviewDir/A245/A245.blend"
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- living-floor-lamp living-floor-lamp-power --device CUDA --width 1400 --samples 36 --focus-zone -8 5 4.4 14
+```
+
+A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落地灯_2700K`，预览世界强度设为 0.025。
+
 书架升级取 `30a31e5` 的未加工书架和住宅作为源。候选住宅应在工程根目录暂存，以保留各链接库的相对路径。门窗脚本可独立输出 A174、A184，不依赖历史房间阶段。
 
 ```powershell

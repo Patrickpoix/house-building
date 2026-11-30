@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-11-30 · A245 阅读落地灯
+
+- 保留釉石底座、亚麻锥罩比例与本地轴心。改为两段相切弯管、可见套管接头、灯罩卷边与背缝、三根支撑辐条、E27 灯座及可换 A60 乳白灯泡。以市售弯臂灯的分段套接、灯头紧固和可拆罩构造为参照。[IKEA SKAFTET 安装](https://www.ikea.com/us/en/assembly_instructions/skaftet-floor-lamp-base-arched-black__AA-2168975-5-100.pdf) · [West Elm 亚麻罩灯安装](https://assets.weimgs.com/weimgs/ab/images/i/202036/0024/images/pdf/assembly-instructions/english/overarching_linen_shade_floor_lamp.pdf) · [独立对照](renders/library/A245-comparison.jpg) · [罩内构造](renders/library/A245-bulb.png)
+- BLEND 追加及 GLB 回导均为 23 件网格，包围约 576.8 × 343.8 × 1537.1 mm，三张内嵌亚麻 PBR 贴图。独立灯体交付凹入式双触点进线座，接墙引线作为住宅装配保留。[接口特写](renders/library/A245-inlet.png)
+- 原底座和毡垫分别与阅读椅后腿及脚垫相交。新版落位向西移 105 mm，重开根工程确认灯与椅未检出网格表面相交。两者均贴合 2 mm 木地板，线缆最低点 2.26 mm，与椅、墙和踢脚未检出网格表面相交。2700 K 光源位于灯泡内，标高 1376 mm。累计 8 款通过本阶段复核，Tripo 实扣 0。[日光实景](renders/S003/living-floor-lamp-fitted.png) · [接墙布线](renders/S003/living-floor-lamp-power.png) · [隔离开灯](renders/S003/living-floor-lamp-lit.png)
+
 ## 2026-11-30 · 起居白橡木边几
 
 - 保留 480 × 480 × 540 mm 边几外尺寸、轴心、四腿与围板，台面改用圆角及连续圆弧手感边。腿脚收分，底部增加角撑、固定片、螺钉和独立毡垫。参考市售边几的沙发侧标高与浅色实木收边。[Karimoku Case A-ST01](https://e-karimoku.com/i/T32112ZW) · [Case Furniture Cross](https://casefurniture.com/products/cross-side-table?variant=43524947869923) · [独立对照](renders/library/living-side-table-comparison.jpg) · [底面结构](renders/library/living-side-table-underside.png)
