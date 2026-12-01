@@ -60,7 +60,7 @@
 | [A141](A141/) 白橡柄厨刀 | 升级通过 | 0.303 × 0.043 × 0.012 | 一体钢刃与全长柄芯、2K 实木柄片、贯通三铆，落于 A126 砧板。[独立对照](../renders/library/A141-comparison.jpg) · [住宅实景](../renders/S003/kitchen-board-knife-fitted.png) |
 | [A142](A142/) 亚麻棉台沿搭布 | 升级通过 | 0.235 × 0.197 × 0.155 | 厨房北台左端。原尺寸裁片、2K 经纬、蓝灰染纱条与双折锁线。[独立对照](../renders/library/A142-comparison.jpg) · [织纹特写](../renders/library/A142-weave.png) · [台沿承托](../renders/S003/kitchen-counter-linen-fitted.png) |
 | [A143](A143/) 蜂巢棉清洁布 | 升级通过 | 0.300 × 0.163 × 0.006 | 家政台折放。300 mm 方裁片、2K 蜂巢棉与几何包缝。[独立对照](../renders/library/A143-comparison.jpg) · [折边近景](../renders/library/A143-weave.png) · [家政实景](../renders/S003/utility-cleaning-cloth-fitted.png) |
-| [A144](A144/) 带盖陶调味罐 | 已正式验收 | 0.099 × 0.099 × 0.112 | 参考 [V021](video-evidence/frame_0300.png)，连续陶胎、木盖、盖钮，东侧台面。 |
+| [A144](A144/) 带盖炻器调味罐 | 升级通过 | 0.099 × 0.099 × 0.112 | 餐厨东侧石英台。釉面炻器、无釉足圈、白橡木盖与硅胶密封唇。[独立对照](../renders/library/A144-comparison.jpg) · [提盖实景](../renders/S003/kitchen-spice-jar-lift.png) |
 | [A145](A145/) 手转胡椒研磨器 | 已正式验收 | 0.057 × 0.057 × 0.167 | 参考 [V020](video-evidence/frame_0300.png)，车削木身、旋帽与底磨芯，东侧台面。 |
 | [A104](A104/) 暖白釉面水壶 | 已正式验收 | 0.192 × 0.133 × 0.180 | 基于 [三向生成原图](../references/A104/)用 Blender 制作捏嘴、壶腔及 D 形握把，内嵌自制 2K 釉面。餐桌中央。 |
 | [A146](A146/) 麦青早餐盘 | 已正式验收 | 0.209 × 0.209 × 0.028 | 连续浅盘胎体、微翘盘沿及露胎圈足。四张餐垫共用一款。 |

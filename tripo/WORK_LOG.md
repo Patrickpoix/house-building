@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A144 带盖炻器调味罐
+
+- 用 Blender 制作连续炻器胎和可提木盖，复用 2K 白橡及钢纹。独立回导、厨房落座和提盖实景通过，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-11-30 · A143 蜂巢棉清洁布
 
 - 以 Blender 制作一体折放裁片和包缝，改放家政台。正式回导、双层厚度和抽屉及柜门行程已复验，Tripo 实扣 0。[复核](../REPORT.md)

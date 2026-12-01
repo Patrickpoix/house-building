@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-01 · A144 带盖炻器调味罐
+
+- 保留约 Ø99 × 112 mm 和东侧石英台轴心。重作炻器连续内外壁、车制白橡木盖、两道硅胶密封唇、拉丝钢提钮与独立扣件。原木盖倒角的径向跳纹改为一致的长纹，足圈用无釉胎土。[市售炻器木盖与密封结构](https://www.lecreuset.com/signature-storage-canister-7-oz-sea-salt/70819120717000.html) · [独立对照](renders/library/A144-comparison.jpg) · [提盖细节](renders/library/A144-lid.png)
+- 正式 BLEND 和 GLB 各五件网格，包围一致。回导和住宅重开均通过 0–80 mm、每 2 mm 提盖扫掠，盖肩间隙 0.10 mm，硅胶唇最小径向间隙 0.09 mm。正式石英台八点落座。累计 42/207 款，Tripo 实扣 0。[闭合实景](renders/S003/kitchen-spice-jar-fitted.png) · [提盖实景](renders/S003/kitchen-spice-jar-lift.png)
+
 ## 2026-11-30 · A143 蜂巢棉清洁布
 
 - 用 300 × 300 mm 单张棉裁片制作折脊、错位自由边和四边包缝，采用 3.15 mm 蜂巢单元及三张 2K 贴图。原地面落位移至家政间折叠台，呈现洁净的待用状态。[商品编织参考](https://rawganique.com/products/everdale-organic-cotton-honeycomb-woven-dish-towel-11x11) · [独立对照](renders/library/A143-comparison.jpg) · [棉线近景](renders/library/A143-weave.png)

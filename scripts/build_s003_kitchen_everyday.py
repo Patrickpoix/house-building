@@ -219,19 +219,6 @@ def sewn_sheet(name, cloth, binding, width, length, point):
     return obj
 
 
-def spice_jar(metal):
-    glaze = room_material("调味罐_温灰釉", (0.53, 0.50, 0.38), 0.34)
-    wood, _ = white_oak_material("调味罐_白橡防潮盖", "WoodUV")
-    profile = [(0.036, 0), (0.044, 0), (0.047, 0.005), (0.048, 0.010),
-               (0.050, 0.070), (0.049, 0.081), (0.044, 0.086), (0.044, 0.091),
-               (0.041, 0.092), (0.039, 0.087), (0.042, 0.026), (0.040, 0.015), (0.030, 0.008)]
-    lid = lathe("调味罐_车旋压盖", wood, [(0.039, 0.083), (0.044, 0.087), (0.049, 0.090),
-                (0.049, 0.096), (0.047, 0.101), (0.040, 0.102), (0.010, 0.102)], 0.083, 0.102)
-    lid.data.uv_layers.active.name = "WoodUV"
-    knob = cylinder("调味罐_盖钮", (0, 0, 0.107), 0.010, 0.010, metal)
-    return [lathe("调味罐_有短颈的陶胎", glaze, profile, 0, 0.008), lid, knob]
-
-
 def grinder(metal):
     wood, _ = white_oak_material("磨胡椒器_白橡车纹", "WoodUV")
     profile = [(0.022, 0), (0.027, 0.002), (0.029, 0.007), (0.028, 0.046),
@@ -253,6 +240,7 @@ def main():
     from build_s003_kitchen_strainer import strainer
     from build_s003_kitchen_turner import turner
     from build_s003_kitchen_utensil_rail import HOOK_X, HOOK_Y, hang_utensils, utensil_rail
+    from build_s003_spice_jar import spice_jar
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=STAGES / "dining-lighting/house.blend")
@@ -268,11 +256,12 @@ def main():
     candidates.add_argument("--strainer-candidate", type=Path, help="在正式库以外输出金属网漏勺候选")
     candidates.add_argument("--linen-candidate", type=Path, help="在正式库以外输出亚麻棉台沿布候选")
     candidates.add_argument("--cleaning-cloth-candidate", type=Path, help="在正式库以外输出家政清洁布候选")
+    candidates.add_argument("--spice-jar-candidate", type=Path, help="在正式库以外输出炻器调味罐候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((KNIFE, kitchen_knife, args.knife_candidate), (RAIL, utensil_rail, args.rail_candidate),
                (LADLE, ladle, args.ladle_candidate), (TURNER, turner, args.turner_candidate),
                (STRAINER, strainer, args.strainer_candidate), (TOWEL, countertop_towel, args.linen_candidate),
-               (RAG, cleaning_cloth, args.cleaning_cloth_candidate))
+               (RAG, cleaning_cloth, args.cleaning_cloth_candidate), (JAR, spice_jar, args.spice_jar_candidate))
     selected = next((choice for choice in choices if choice[2] is not None), None)
     if selected:
         asset, model, directory = selected
