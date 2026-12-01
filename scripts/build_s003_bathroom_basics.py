@@ -1,7 +1,7 @@
 """制作独立的洗漱、卫浴与家政日用资产，并用 S003 复核尺度。"""
 
 import argparse
-from math import cos, pi, radians, sin, tau
+from math import cos, pi, radians, sin
 from pathlib import Path
 import sys
 
@@ -12,7 +12,6 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_a019_study import rounded_box
 from build_s001_whitebox import WALLS
 from build_s003_bathroom_vanity import TOP
 from build_s003_bedroom import STAGES
@@ -20,62 +19,21 @@ from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
 from build_s003_hand_towel import TOWEL, hand_towel
-from build_s003_kitchen_everyday import sewn_sheet, tube
-from build_s003_kitchen_props import rod
+from build_s003_kitchen_everyday import tube
 from build_s003_living import (LIBRARY, RENDERS, mesh_object, own_collection, place_new, room_material,
                                textile, write_asset_package)
+from build_s003_paper_holder import PAPER, paper_holder
 from build_s003_soap_dish import SOAP, soap_bar
 from build_s003_toothbrush import BRUSH, toothbrush
 from build_s003_utility import FLOOR_TOP
 import texture_a019_study as maps
 
-PAPER, HAMPER = (f"A{i}" for i in range(159, 161))
+HAMPER = "A160"
 VIEWS = {
     "bathroom-wash-items": ((5.19, 1.59, 1.26), (4.31, 1.95, 0.89), 39),
     "bathroom-drying-items": ((5.48, 1.43, 1.48), (6.58, 2.39, 1.08), 29),
     "utility-laundry-hamper": ((6.13, 3.53, 1.04), (6.07, 2.82, 0.25), 38),
 }
-
-
-def paper_holder(metal):
-    paper = textile("卷纸_本白细纹纸面", (0.83, 0.80, 0.73))
-    core = room_material("卷纸_浅灰瓦楞芯", (0.41, 0.33, 0.24), 0.85)
-    ring_y, roll_length = -0.084, 0.105
-    a, b = -roll_length / 2, roll_length / 2
-    contour = [(a, 0.021), (a, 0.053), (a + 0.002, 0.054), (b - 0.002, 0.054), (b, 0.053), (b, 0.021)]
-    steps = 80
-    vertices = [(x, ring_y + radius * cos(tau * i / steps), radius * sin(tau * i / steps))
-                for x, radius in contour for i in range(steps)]
-    faces = []
-    for row in range(len(contour)):
-        for col in range(steps):
-            a, b = row * steps + col, row * steps + (col + 1) % steps
-            faces.append((a, b, (b + steps) % len(vertices), (a + steps) % len(vertices)))
-    roll = mesh_object("卷纸_贯通纸芯与可换纸卷", vertices, faces, [paper, core])
-    # 纸卷受重力下垂，纸芯内缘接触穿芯横杆的上缘。
-    roll.location.z = -(0.021 - 0.008)
-    uv = roll.data.uv_layers.new(name="卷纸UV")
-    for face in roll.data.polygons:
-        row = face.index // steps
-        face.material_index = int(row == len(contour) - 1)
-        face.use_smooth = row not in (0, 4)
-        for index in face.loop_indices:
-            vertex = roll.data.loops[index].vertex_index
-            ring, col = divmod(vertex, steps)
-            uv.data[index].uv = (col / steps, ring / (len(contour) - 1))
-    def free_end(u, v):
-        spin = 0.41 - min(1, v * 2.0) * 0.79
-        drop = max(0, 2 * v - 1) * 0.045
-        x = (u - 0.5) * (roll_length - 0.003)
-        y = ring_y - 0.0548 * cos(spin) + 0.008 * (drop / 0.045) ** 2
-        z = roll.location.z + 0.0548 * sin(spin) - drop
-        return x, y, z
-
-    tail = sewn_sheet("卷纸_外层自然垂尾", paper, paper, roll_length, 0.087, free_end)
-    tail.modifiers[0].thickness = 0.00025
-    return [roll, tail, rounded_box("纸卷架_贴墙安装板", (-0.077, -0.007, 0), (0.045, 0.014, 0.058), 0.007, metal),
-            rod("纸卷架_悬臂", (-0.077, -0.012, 0), (-0.077, ring_y, 0), 0.007, metal),
-            rod("纸卷架_过芯横杆", (-0.078, ring_y, 0), (0.072, ring_y, 0), 0.008, metal)]
 
 
 def hamper():
@@ -149,9 +107,10 @@ def main():
     candidates.add_argument("--brush-candidate", type=Path, help="在正式库以外输出软毛牙刷候选")
     candidates.add_argument("--soap-candidate", type=Path, help="在正式库以外输出香皂与皂座候选")
     candidates.add_argument("--towel-candidate", type=Path, help="在正式库以外输出棉巾与横杆候选")
+    candidates.add_argument("--paper-candidate", type=Path, help="在正式库以外输出开放卷纸架候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((BRUSH, toothbrush, args.brush_candidate), (SOAP, soap_bar, args.soap_candidate),
-               (TOWEL, hand_towel, args.towel_candidate))
+               (TOWEL, hand_towel, args.towel_candidate), (PAPER, paper_holder, args.paper_candidate))
     for asset, make, folder in choices:
         if folder is None:
             continue
@@ -159,7 +118,7 @@ def main():
         if directory.name != asset or directory.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = make(satin_steel(TOWEL, keep_existing=True)) if asset == TOWEL else make()
+        parts = make(satin_steel(TOWEL, keep_existing=True)) if asset in (TOWEL, PAPER) else make()
         write_asset_package(own_collection(asset, parts, (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()

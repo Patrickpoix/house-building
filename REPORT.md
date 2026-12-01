@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A159 开口卷纸架与纸卷
+
+- 保留墙装轴心、105 mm 纸幅和 Ø42 mm 贯通纸芯。100 圈连续纸层在外圈沿切线自然垂落，裁口保留逐层细线，纸面内嵌 2K 压花纤维法线。换卷通过独立轴编辑，开放钢杆连续弯制。正式 BLEND、GLB 各 7 件网格。正式住宅四点贴墙，纸芯三点离杆 0.045–0.058 mm，抬升 4 mm 后取卷至 130 mm 的三个采样位置与横杆、坐便器和挂巾均无相交。独立全件、卷边特写和正式浴室实景已目视。累计 57/207 款，Tripo 实扣 0。[旧版](renders/library/A159-before.png) · [回导产品图](renders/library/A159-product.png) · [卷边及纤维压花](renders/library/A159-paper-edge.png) · [浴室实景](renders/S003/bathroom-embossed-paper-roll.png) · [Tork 纸卷参考](https://www.torkglobal.com/US/en/product/toilet-paper/refills/conventional-rolls/2461200) · [Kohler 单座安装参考](https://resources.kohler.com/onlinecatalog/pdf/113319_2.pdf#page=7)
+
 ## 2026-12-01 · A158 棉质挂巾与单杆
 
 - 保留 395 mm 裁片宽度和卫浴北墙安装轴心。麦灰棉巾按两层自重下垂和杆面承托塑形，采用毛圈、浅橄榄平织横带和双折锁线，三种表面均内嵌 2K PBR。按实际弧长展开钢杆 UV，使拉丝连续经过折弯。正式 BLEND、GLB 各 9 件网格。回导与正式住宅均验证绕杆 35 点，内巾面离杆 0.043–0.056 mm，自由下垂区两层外表面最小间距 27.3 mm。两组暗座与四点贴墙通过。产品图、织纹及杆端特写、住宅实景已目视复核。累计 56/207 款，Tripo 实扣 0。[旧版](renders/library/A158-before.png) · [回导产品图](renders/library/A158-product.png) · [织纹与双折边](renders/library/A158-stitches.png) · [杆端](renders/library/A158-mount.png) · [浴室实景](renders/S003/bathroom-terry-towel.png) · [IKEA 棉毛圈参考](https://www.ikea.com/se/en/p/vagsjoen-hand-towel-light-beige-40607370/) · [Moen 墙装参考](https://assets.moen.com/shared/docs/instruction-sheets/ins10742.pdf)
