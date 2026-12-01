@@ -1,20 +1,22 @@
 """制作餐桌陶杯、车线餐垫，并接续 S003 餐厨工程。"""
 
 import argparse
-from math import cos, hypot, pi, sin
+from itertools import pairwise
+from math import atan2, cos, hypot, sin, tau
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import bpy
 from mathutils import Vector
+import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_a103_bowl_study import ceramic_vessel, material as glaze_material
+from build_a103_bowl_study import ceramic_vessel, packed_glaze
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
 from build_s003_living import LIBRARY, mesh_object, own_collection, place_new, room_material, write_asset_package
-import texture_a019_study as textures
+from texture_a019_study import RESOLUTION, save_image
 
 
 MUG = "A106"
@@ -26,11 +28,15 @@ MAT_BODY = "餐垫_双层亚麻主体"
 MAT_SEAM = "餐垫_四边锁线"
 MAT_HEM_WIDTH = .0138
 MUG_BODY = "马克杯_带圈足的空心杯身"
+MUG_LOWER_SOCKET = (.017, .021, .025, .029, .033)
+MUG_UPPER_SOCKET = (.069, .073, .077, .081, .085)
 MUG_PROFILE = (
     (0.026, 0.0035), (0.030, 0.0035), (0.031, 0.002), (0.032, 0),
     (0.035, 0), (0.036, 0.0011), (0.036, 0.004), (0.038, 0.006),
-    (0.040, 0.012), (0.042, 0.023), (0.045, 0.042), (0.046, 0.065),
-    (0.045, 0.083), (0.045, 0.092), (0.0445, 0.094), (0.0435, 0.095),
+    (0.040, 0.012), *zip((.041, .04175, .04247, .04318, .04376), MUG_LOWER_SOCKET, strict=True),
+    (0.045, 0.042), (0.046, 0.065),
+    *zip((.04590, .04563, .04530, .04508, .045), MUG_UPPER_SOCKET, strict=True),
+    (0.045, 0.092), (0.0445, 0.094), (0.0435, 0.095),
     (0.0418, 0.095), (0.0405, 0.094), (0.040, 0.092), (0.040, 0.085),
     (0.041, 0.064), (0.040, 0.047), (0.038, 0.032), (0.035, 0.023),
     (0.030, 0.016), (0.024, 0.0145), (0.012, 0.014),
@@ -41,64 +47,121 @@ VIEWS = {
 }
 
 
+def mug_glaze():
+    glaze = packed_glaze(LIBRARY / MUG, "青灰石陶釉")
+    nodes = glaze.node_tree.nodes
+    shader = nodes["Principled BSDF"]
+    shader.inputs["Coat Weight"].default_value = .16
+    shader.inputs["Coat Roughness"].default_value = .23
+    # 釉内矿物颗粒以圆形色晕呈现，尺寸小于半毫米，保持表面平滑。
+    rng = np.random.default_rng(106)
+    pigment = np.zeros((RESOLUTION, RESOLUTION), dtype=np.float32)
+    offsets = np.arange(-8, 9)
+    for row, col in rng.integers(0, RESOLUTION, size=(770, 2)):
+        size = rng.uniform(1.15, 2.65)
+        x = (offsets[None, :] - rng.uniform(-.5, .5)) / size
+        y = (offsets[:, None] - rng.uniform(-.5, .5)) / (size * rng.uniform(.77, 1.23))
+        spot = rng.uniform(.16, .35) * np.exp(-.5 * (x*x + y*y))
+        patch = np.ix_((row + offsets) % RESOLUTION, (col + offsets) % RESOLUTION)
+        pigment[patch] = np.maximum(pigment[patch], spot)
+    phase = np.linspace(0, tau, RESOLUTION, endpoint=False, dtype=np.float32)
+    flow = .016 * np.cos(2 * phase[:, None] + .25 * np.sin(phase[None, :]))
+    color = (1 + flow - pigment)[:, :, None] * np.array((.33, .42, .39), dtype=np.float32)
+    roughness = .283 + .26 * flow + .025 * pigment
+    with TemporaryDirectory(prefix="house-mug-glaze-") as folder:
+        output = Path(folder)
+        nodes["PBR_BaseColor"].image = save_image("A106_青灰矿物釉_BaseColor", color, False, output=output, pack=True)
+        nodes["PBR_Roughness"].image = save_image("A106_青灰矿物釉_Roughness", roughness, True, output=output, pack=True)
+    return glaze
+
+
 def mug():
-    textures.OUTPUT = LIBRARY / MUG
-    glaze = glaze_material("青灰石陶釉", (0.33, 0.42, 0.39), 0.27, 106)
-    for node in glaze.node_tree.nodes:
-        if node.type == "TEX_IMAGE":
-            node.image.filepath = str(textures.OUTPUT / "textures" / bpy.path.basename(node.image.filepath))
-            node.image.pack()
+    glaze = mug_glaze()
     clay = room_material("露胎圈足", (0.36, 0.26, 0.18), 0.65)
-    cup = ceramic_vessel(
+    source = ceramic_vessel(
         glaze, clay, MUG_PROFILE, name=MUG_BODY, underside_z=0.0035,
-        inner_floor_z=0.014, foot_height=0.004, planar_inner_row=24,
+        inner_floor_z=0.014, foot_height=0.004, planar_inner_row=len(MUG_PROFILE) - 3,
         uv_size=(0.12, 0.125), uv_repeats=2,
     )
+    mesh = source.data
+    sides = (len(mesh.vertices) - 2) // len(MUG_PROFILE)
+    half_columns = 4
+    height = len(MUG_UPPER_SOCKET) - 1
+    upper, lower = [next(i for i, (_, z) in enumerate(MUG_PROFILE) if z == socket[0])
+                    for socket in (MUG_UPPER_SOCKET, MUG_LOWER_SOCKET)]
+    vertices = [v.co.copy() for v in mesh.vertices]
+    polygons, uv_faces, indices = [], [], []
+    for face in mesh.polygons:
+        row, col = divmod(face.index - sides, sides)
+        if ((col < half_columns or col >= sides - half_columns)
+                and (upper <= row < upper + height or lower <= row < lower + height)):
+            continue
+        polygons.append(tuple(face.vertices))
+        uv_faces.append([tuple(mesh.uv_layers.active.data[index].uv) for index in face.loop_indices])
+        indices.append(face.material_index)
 
-    # 两端埋入厚壁，保留干净的内杯壁和贯通握孔。
-    steps, sides = 48, 20
-    vertices = []
-    for step in range(steps + 1):
-        angle = (step / steps - 0.5) * pi
-        x = 0.038 + 0.003 * sin(angle) + 0.033 * cos(angle)
-        z = 0.052 + 0.029 * sin(angle)
-        tangent = Vector((0.003 * cos(angle) - 0.033 * sin(angle), 0, 0.029 * cos(angle)))
-        normal = tangent.cross(Vector((0, 1, 0))).normalized()
-        for side in range(sides):
-            cross = 2 * pi * side / sides
-            offset = normal * (0.007 * cos(cross)) + Vector((0, 0.0058 * sin(cross), 0))
-            vertices.append(Vector((x, 0, z)) + offset)
+    # 两个柄脚沿杯壁开环，与截面放样共用顶点，保持釉面高光连续。
+    outline = [(col, 0) for col in range(-half_columns, half_columns)]
+    outline.extend((half_columns, row) for row in range(height))
+    outline.extend((col, height) for col in range(half_columns, -half_columns, -1))
+    outline.extend((-half_columns, row) for row in range(height, 0, -1))
+    angles = [atan2(2 * row / height - 1, col / half_columns) for col, row in outline]
+    centers = (
+        (.0453, .077, .009, .008), (.0505, .0776, .0076, .0071),
+        (.0564, .0768, .0068, .0066), (.0634, .0740, .0062, .0064),
+        (.0688, .0692, .0058, .0063), (.0722, .0630, .0057, .0063),
+        (.0732, .0555, .0056, .0062), (.0724, .0477, .0056, .0061),
+        (.0692, .0406, .0057, .0061), (.0641, .0346, .0059, .0062),
+        (.0577, .0299, .0063, .0064), (.0519, .0267, .0067, .0067),
+        (.0472, .0256, .0074, .0073), (.0425, .025, .0084, .008),
+    )
+    handle = [[1 + (upper + row) * sides + col % sides for col, row in outline]]
+    across = Vector((0, 1, 0))
+    lengths = [0.0]
+    for before, current, after in zip(centers, centers[1:], centers[2:]):
+        x, z, width, depth = current
+        normal = Vector((after[0] - before[0], 0, after[1] - before[1])).normalized().cross(across)
+        handle.append(list(range(len(vertices), len(vertices) + len(angles))))
+        vertices.extend(Vector((x, 0, z)) + width * cos(a) * across + depth * sin(a) * normal for a in angles)
+        lengths.append(lengths[-1] + hypot(x - before[0], z - before[1]))
+    handle.append([1 + (lower + height - row) * sides + col % sides for col, row in outline])
+    lengths.append(lengths[-1] + hypot(centers[-1][0] - centers[-2][0], centers[-1][1] - centers[-2][1]))
+    for row, (first, last) in enumerate(pairwise(handle)):
+        lo, hi = (lengths[index] / .125 for index in (row, row + 1))
+        for col in range(len(angles)):
+            following = (col + 1) % len(angles)
+            left, right = (0.29 * index / len(angles) for index in (col, col + 1))
+            polygons.append((first[col], first[following], last[following], last[col]))
+            uv_faces.append(((left, lo), (right, lo), (right, hi), (left, hi)))
+            indices.append(0)
 
-    faces = [tuple(range(sides))]
-    for step in range(steps):
-        for side in range(sides):
-            a = step * sides + side
-            b = step * sides + (side + 1) % sides
-            faces.append((b, a, a + sides, b + sides))
-    faces.append(tuple(reversed(range(steps * sides, len(vertices)))))
-    handle = mesh_object("马克杯_椭圆截面单柄", vertices, faces, [glaze])
-    uv = handle.data.uv_layers.new(name="ceramic_uv")
-    for face in handle.data.polygons:
-        is_side = len(face.vertices) == 4
-        face.use_smooth = is_side
-        segment = (face.index - 1) % sides
-        for loop in face.loop_indices:
-            vertex = handle.data.loops[loop].vertex_index
-            row, side = divmod(vertex, sides)
-            if is_side:
-                if segment == sides - 1 and side == 0:
-                    side = sides
-                uv.data[loop].uv = (side / sides, row / steps)
-            else:
-                angle = 2 * pi * side / sides
-                uv.data[loop].uv = (0.5 + 0.15 * cos(angle), 0.5 + 0.15 * sin(angle))
-    # 细分会抬高圈足，以评估网格的实际接触面作为资产原点。
+    bpy.data.objects.remove(source, do_unlink=True)
+    used = sorted({index for face in polygons for index in face})
+    remap = {old: new for new, old in enumerate(used)}
+    cup = mesh_object(MUG_BODY, [vertices[index] for index in used],
+                      [tuple(remap[index] for index in face) for face in polygons], [glaze, clay])
+    uv = cup.data.uv_layers.new(name="陶胎釉面与柄脚 UV")
+    for face, coords, slot in zip(cup.data.polygons, uv_faces, indices, strict=True):
+        face.use_smooth = True
+        face.material_index = slot
+        for loop, coord in zip(face.loop_indices, coords, strict=True):
+            uv.data[loop].uv = coord
+    smooth = cup.modifiers.new("烧成曲面", "SUBSURF")
+    smooth.levels = smooth.render_levels = 2
+    heel = cup.vertex_groups.new(name="上下柄脚")
+    joints = (Vector((.046, 0, .077)), Vector((.043, 0, .025)))
+    for vertex in cup.data.vertices:
+        distance = min((vertex.co - joint).length for joint in joints)
+        if vertex.co.x > .042 and distance < .016:
+            heel.add([vertex.index], min(1, (.016 - distance) / .009), "REPLACE")
+    roundover = cup.modifiers.new("湿接柄脚圆顺", "SMOOTH")
+    roundover.vertex_group = heel.name
+    roundover.factor, roundover.iterations = .58, 5
     bpy.context.view_layer.update()
     evaluated = cup.evaluated_get(bpy.context.evaluated_depsgraph_get())
-    bottom = min(vertex.co.z for vertex in evaluated.data.vertices)
-    cup.location.z -= bottom
-    handle.location.z -= bottom
-    return [cup, handle]
+    cup.location.z -= min(vertex.co.z for vertex in evaluated.data.vertices)
+    bpy.context.view_layer.update()
+    return [cup]
 
 
 def mat_body(linen, tile):
@@ -229,14 +292,17 @@ def main():
     parser.add_argument("--renders", type=Path, default=ROOT / "renders/S003")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--mat-candidate", type=Path)
+    modes.add_argument("--mug-candidate", type=Path)
     modes.add_argument("--fit-mat-cups", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    if args.mat_candidate:
-        folder = args.mat_candidate.resolve()
-        if folder.name != MAT or folder.is_relative_to(LIBRARY):
-            parser.error("请在正式资产库之外指定 A107 候选目录")
+    candidate = args.mat_candidate or args.mug_candidate
+    if candidate:
+        asset, build = (MAT, placemat) if args.mat_candidate else (MUG, mug)
+        folder = candidate.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(MAT, placemat(), (0, 0, 0)), folder)
+        write_asset_package(own_collection(asset, build(), (0, 0, 0)), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

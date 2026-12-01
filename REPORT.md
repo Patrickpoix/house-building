@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-02 · A135 餐桌吊灯与 A106 青灰釉马克杯
+
+- A135 保留 Ø409 × 994 mm、吊点和餐桌灯池，重做约 1.15 mm 薄壁的连续旋压罩、回折卷口、暖白内釉和内退乳白扩散片。正式 BLEND、GLB 各 7 件网格，复用 2K 拉丝钢。回导确认罩、压边、扩散片和吊线接合，扩散片与搪瓷罩无相交。正式吊杯贴顶误差低于 0.001 mm，房间面积光源位于扩散面下 4.0 mm。已目视独立罩口及同机位昼夜实景。[旧版](renders/library/A135-before.png) · [新版](renders/library/A135-product.png) · [罩口](renders/library/A135-shade.png) · [日光](renders/S003/dining-pendant-day.png) · [黄昏](renders/S003/dining-pendant-dusk.png) · [Louis Poulsen 旋压罩与扩散片资料](https://www.louispoulsen.com/en/c/indoor-lighting/pendants/toldbod-pendant?v=91319-5741944213-01)
+- A106 以杯壁开环和放样共拓扑重做上下柄脚，保留圈足、杯口与原餐位。新 2K 色图以圆形矿物色晕表现透釉颗粒，沿用原法线。正式 BLEND、GLB 各 1 件网格，尺寸 124.8 × 91.8 × 94.9 mm，足底为本地 Z=0。回导连续壳体、贯通握孔和内壁 64 点复验通过，内壁半径为 35.25–40.57 mm。正式住宅重开后，三只杯最大承托误差 0.078 mm，与相邻餐具无相交。已目视同角度前后、柄脚与餐桌原位。累计 70/207 款，本批 Tripo 实扣 0。[旧版](renders/library/A106-before.png) · [新版](renders/library/A106-product.png) · [柄脚](renders/library/A106-handle.png) · [桌面近景](renders/S003/table-setting-detail.png) · [KINTO 石陶杯与釉色参考](https://kinto-usa.com/products/29513?variant=22206883987504)
+
 ## 2026-12-02 · 白橡软包餐椅与 A107 亚麻餐垫
 
 - 餐椅保留四席布局，重做座包垂弧、凹形腰背、同色滚边和连续后脚背柱。两张软包裁片按表面弧长展开，2K 浅燕麦平织保持约 0.7 mm 织纹，实木腿沿长度排纹。BLEND 与 GLB 各 18 件网格，尺寸 434.0 × 451.9 × 807.4 mm。正式住宅重开后，四把椅子的 16 个脚垫最大贴地误差 0.001 mm，与餐桌无相交。已目视正背面、织纹与餐区原位。[旧版](renders/library/dining-chair-before.png) · [新版](renders/library/dining-chair-product.png) · [背面](renders/library/dining-chair-rear.png) · [织纹](renders/library/dining-chair-weave.png) · [餐椅近景](renders/S003/dining-chair-detail.png) · [餐区实景](renders/S003/dining-seating.png) · [HAY 实物曲面参考](https://www.hay.com/hay/furniture/seating/chair/soft-edge-chair/soft-edge-60)

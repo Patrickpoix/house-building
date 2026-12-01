@@ -133,6 +133,8 @@ S003 餐厨阶段从含餐桌和托盘的根目录工程接续。先安装 A105 
 
 写实版餐椅用 `build_s003_dining.py -- --chair-candidate <库外 dining-chair 目录>` 打包，`--fit-chairs <输入工程> <输出工程>` 按木地板校正四椅标高。A107 用 `build_s003_table_setting.py -- --mat-candidate <库外 A107 目录>` 打包，`--source <输入工程> --output <输出工程> --fit-mat-cups` 将未完整落在餐垫上的杯按实际圈足校正。分别用 `check_s003_dining_chair.py`、`check_s003_placemat.py` 的 `-- --glb <文件>` 查回导接合，或在 `-b house.blend` 下传 `-- --render <目录>` 核对正式落位与出图。
 
+A106 用 `build_s003_table_setting.py -- --mug-candidate <库外 A106 目录>` 重跑连续陶胎与釉面。A135 用 `build_s003_dining_lighting.py -- --pendant-candidate <库外 A135 目录>` 重跑搪瓷薄罩和扩散片。分别用 `check_s003_dining_mug.py`、`check_s003_dining_pendant.py` 的 `-- --glb <文件>` 复验结构，或在 `-b house.blend` 下传 `-- --render <目录>` 检查实际餐位。吊灯检查可用 `--phase day` 或 `--phase dusk` 单独渲染。
+
 从餐椅阶段重跑 A106 马克杯、A107 餐垫和[餐桌陈设工程](../stages/S003/table-setting/house.blend)。脚本更新这两个资产库和餐桌对应视图。
 
 ```powershell

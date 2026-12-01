@@ -27,7 +27,7 @@ def check_hem(objects, depsgraph):
     print("主体、四条斜接折包和锁线均接合。", flush=True)
 
 
-def check_table(roots, depsgraph):
+def check_table(roots, depsgraph, *, mugs=None):
     if len(roots) != 4:
         raise ValueError(f"住宅应有四张餐垫，实际找到 {len(roots)} 张")
     table = bpy.context.scene.objects["dining-table"]
@@ -58,7 +58,8 @@ def check_table(roots, depsgraph):
     plate = inspect_body(plates[0].instance_collection.all_objects, depsgraph)
     check_seats(plates, plate, FOOT, depsgraph)
 
-    mugs = linked_asset_roots(MUG, None)
+    if mugs is None:
+        mugs = linked_asset_roots(MUG, None)
     if not mugs:
         raise ValueError("餐桌未找到青灰釉马克杯")
     mug_errors = []

@@ -22,7 +22,7 @@
 | [dining-serving-tray](dining-serving-tray/) 木托盘 | 已正式验收 | 0.380 × 0.260 × 0.034 | 参考 [V004 的围边](video-evidence/frame_2340.png)，原创圆角浅托盘，白橡木皮 2K。北台面水槽右侧。 |
 | [A105](A105/) 双灶电磁炉 | 已正式验收 | 0.585 × 0.355 × 0.056 | 参考 [V011 的双加热区及面板](video-evidence/frame_0300.png)，原创台式机身、止滑脚、丝印和 2K 颜色贴图。东台面原灶位。 |
 | [dining-chair](dining-chair/) 白橡软包餐椅 | 升级通过 | 0.434 × 0.4519 × 0.8074 | 餐桌南北四席共用。前缘垂弧、内弧腰背、两张弧长展开裁片及 2K 平织，配渐收木脚和连续后背柱。[独立回导](../renders/library/dining-chair-product.png) · [织纹](../renders/library/dining-chair-weave.png) · [餐区近景](../renders/S003/dining-chair-detail.png) |
-| [A106](A106/) 青灰釉面马克杯 | 已正式验收 | 0.124 × 0.091 × 0.095 | 参考 [V007 的杯身和单柄](video-evidence/frame_2340.png)，原创空心杯、贯通握孔、露胎圈足与 2K 釉面。餐桌上三只共用一个资产。 |
+| [A106](A106/) 青灰釉面马克杯 | 升级通过 | 0.1248 × 0.0918 × 0.0949 | 连续陶胎、湿接柄脚、露胎圈足和 2K 矿物釉。餐桌三处共用。[独立回导](../renders/library/A106-product.png) · [柄脚](../renders/library/A106-handle.png) · [住宅实景](../renders/S003/table-setting-detail.png) |
 | [A107](A107/) 亚麻平织餐垫 | 升级通过 | 0.420 × 0.300 × 0.0044 | 餐桌四席共用。双层亚麻、四边斜接折包、独立锁线及 2K 经/纬。[独立回导](../renders/library/A107-product.png) · [斜接特写](../renders/library/A107-mitre.png) · [餐桌实景](../renders/S003/table-setting-detail.png) |
 | [A108](A108/) 白橡软包双人床架 | 升级通过 | 1.640 × 2.137 × 0.859 | 主卧南窗下。原白橡框架与苔灰软包，增设床头包绳、围板角码、中心梁托片、可调脚和四只毡片。[独立回导](../renders/library/A108.png) · [托梁端部](../renders/library/A108-joinery.png) · [主卧实景](../renders/S003/bedroom-bed-frame-fitted.png) |
 | [A109](A109/) 双人床垫与床品 | 升级通过 | 1.7721 × 2.0741 × 0.3660 | 与 A108 共用床架轴心。保留床垫芯体，新增双车边、枕套合缝、带棉里和线迹的绗缝薄被。[独立回导](../renders/library/A109.png) · [针线特写](../renders/library/A109-stitch.png) · [主卧实景](../renders/S003/bedroom-bedding-fitted.png) |
@@ -51,7 +51,7 @@
 | [A132](A132/) 白花灌木带 | 已正式验收 | 2.587 × 0.219 × 0.396 | [Poly Haven 灌木模型](https://polyhaven.com/a/shrub_01)，CC0，适用于碎石与草地过渡。 |
 | [A133](A133/) 磨面混凝土踏板 | 已正式验收 | 0.720 × 0.570 × 0.056 | 入户双列及北庭单列，使用 [磨面混凝土 2K](https://polyhaven.com/a/concrete_floor_worn_001)。 |
 | [A134](A134/) 通风木格栅 | 已正式验收 | 1.812 × 0.094 × 1.633 | 独立竖条、背横撑、套筒及立柱，白橡木皮 2K，北庭及东侧。 |
-| [A135](A135/) 赤陶色搪瓷餐桌吊灯 | 已正式验收 | 0.409 × 0.409 × 0.994 | 按餐桌和吊高制作卷口薄罩、扩散盘及吊杯，自制拉丝金属 2K，面积光源随房间保存。 |
+| [A135](A135/) 赤陶色搪瓷餐桌吊灯 | 升级通过 | 0.409 × 0.409 × 0.994 | 连续旋压卷口罩、暖白内釉、内退乳白扩散片、2K 拉丝钢夹线件。面积光源随房间保存。[罩口特写](../renders/library/A135-shade.png) · [餐区日光](../renders/S003/dining-pendant-day.png) · [黄昏](../renders/S003/dining-pendant-dusk.png) |
 | [A136](A136/) 白橡木框版画 | 已正式验收 | 0.820 × 0.032 × 0.680 | [生成画心](../references/A136/)、实木斜拼框、衬纸与背挂条。家政门旁餐区墙面。 |
 | [A137](A137/) 墙装厨具挂杆 | 升级通过 | 0.606 × 0.098 × 0.092 | 1.1 mm 缎面空心横杆、双孔暗装座、压入端塞和三只独立成形挂钩。两座贴墙、三钩承托复验。[独立对照](../renders/library/A137-comparison.jpg) · [厨房实景](../renders/S003/kitchen-utensil-rail-fitted.png) |
 | [A138](A138/) 不锈钢汤勺 | 升级通过 | 0.086 × 0.032 × 0.306 | 深拉薄壁勺碗、精抛导流唇、缎面成形柄和椭圆悬孔。柄脚从勺背接合。[独立对照](../renders/library/A138-comparison.jpg) · [厨房实景](../renders/S003/kitchen-ladle-fitted.png) |

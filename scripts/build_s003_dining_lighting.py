@@ -1,11 +1,13 @@
 """安装餐桌的搪瓷吊灯及餐区墙面的木框版画。"""
 
 import argparse
+from math import cos, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
 from mathutils import Vector
+from mathutils.geometry import interpolate_bezier
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -15,13 +17,17 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
-from build_s003_kitchen_props import lathe
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material
+from build_s003_lived_in import ring_surface
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material
+from build_s003_living import write_asset_package
 
 
 PENDANT, PRINT = "A135", "A136"
 SHELL_BOTTOM = -0.995
 LENS_Z = SHELL_BOTTOM + 0.016
+SHADE = "餐桌灯_连续旋压卷口搪瓷罩"
+DIFFUSER = "餐桌灯_内嵌乳白扩散片"
+CANOPY = "餐桌灯_贴顶搪瓷吊杯"
 PRINT_SOURCE = ROOT / "references" / PRINT / "garden-woodcut.png"
 VIEWS = {
     "dining-pendant-day": ((4.33, 5.35, 1.64), (6.54, 7.77, 1.36), 23),
@@ -31,30 +37,71 @@ VIEWS = {
 
 
 def pendant_parts():
-    enamel = room_material("餐桌灯_红褐烧瓷", (0.197, 0.083, 0.053), 0.28, 0.12)
-    steel = satin_steel(PENDANT)
-    opal = room_material("餐桌灯_柔白扩散面", (0.92, 0.88, 0.77), 0.45)
+    enamel = room_material("餐桌灯_陶红搪瓷釉", (.185, .062, .038), .34)
+    glaze = enamel.node_tree.nodes["Principled BSDF"]
+    glaze.inputs["Coat Weight"].default_value = .22
+    glaze.inputs["Coat Roughness"].default_value = .28
+    liner = room_material("餐桌灯_暖白内釉", (.77, .73, .66), .39)
+    steel = satin_steel(PENDANT, keep_existing=True)
+    opal = room_material("餐桌灯_哑面乳白扩散片", (.86, .84, .79), .46)
     shader = opal.node_tree.nodes["Principled BSDF"]
-    shader.inputs["Emission Color"].default_value = (1, 0.77, 0.51, 1)
-    shader.inputs["Emission Strength"].default_value = 2.10
-    cord = room_material("餐桌灯_深咖色悬吊线", (0.073, 0.052, 0.036), 0.64)
-    profile = [
-        (0.030, 0.152), (0.048, 0.147), (0.066, 0.132), (0.089, 0.108),
-        (0.115, 0.078), (0.145, 0.052), (0.177, 0.029), (0.202, 0.011),
-        (0.205, 0.006), (0.204, 0.001), (0.199, 0.001), (0.195, 0.007),
-        (0.191, 0.014), (0.163, 0.033), (0.133, 0.056), (0.093, 0.100),
-        (0.061, 0.130), (0.045, 0.141), (0.027, 0.145),
-    ]
-    shell = lathe("餐桌灯_连续卷口搪瓷伞罩", enamel, profile, 0.152, 0.145)
-    shell.location.z = SHELL_BOTTOM
-    start, end = SHELL_BOTTOM + 0.165, -0.027
+    shader.inputs["Emission Color"].default_value = (1, .86, .69, 1)
+    shader.inputs["Emission Strength"].default_value = .65
+    gasket = room_material("餐桌灯_扩散片耐热密封环", (.14, .104, .083), .57)
+    cord = room_material("餐桌灯_深咖悬吊线", (.044, .029, .022), .65)
+    angles = [tau * index / 160 for index in range(160)]
+
+    def revolve(name, section, materials, *, closed=True):
+        rings = [[(radius * cos(a), radius * sin(a), z) for a in angles] for radius, z in section]
+        return ring_surface(name, rings, materials, caps=(not closed, not closed), closed_rows=closed)
+
+    # 罩口先收边再回折，薄壁内面由外轮廓沿法向偏移，保住侧光下的连续反射。
+    outer = [tuple(p) for p in interpolate_bezier(
+        Vector((.023, .152)), Vector((.082, .152)),
+        Vector((.079, .099)), Vector((.203, .008)), 56)]
+    inner = []
+    for index, (radius, z) in enumerate(outer):
+        tang = (Vector(outer[min(index + 1, len(outer) - 1)])
+                - Vector(outer[max(index - 1, 0)])).normalized()
+        inner.append((radius + .00115 * tang.y, z - .00115 * tang.x))
+    rolled = [(.2040, .0070), (.2045, .0057), (.2045, .0043),
+              (.2040, .0028), (.2029, .0016), (.2013, .001),
+              (.1996, .0013), (.1985, .0024), (.1983, .0038),
+              (.1989, .0051), (.2000, .0056), (.2011, .0052),
+              (.2021, .0056)]
+    shell_profile = [*outer, *rolled, *reversed(inner)]
+    shell = revolve(SHADE, [(radius, SHELL_BOTTOM + z) for radius, z in reversed(shell_profile)], [enamel, liner])
+    for face in shell.data.polygons:
+        row = face.index // len(angles)
+        if row < len(inner) - 1 and min(shell_profile[-1 - row][0], shell_profile[-2 - row][0]) > .027:
+            face.material_index = 1
+
+    lens = revolve(DIFFUSER, [
+        (.174, LENS_Z - .004), (.183, LENS_Z - .0038), (.188, LENS_Z - .0032),
+        (.1902, LENS_Z - .0024), (.1906, LENS_Z - .0014),
+        (.1906, LENS_Z - .0006), (.1892, LENS_Z + .0004), (.186, LENS_Z + .0008),
+    ], [opal], closed=False)
+    seal = revolve("餐桌灯_缩口压边与密封环", [
+        (.1902, LENS_Z - .0024), (.1928, LENS_Z - .0024), (.1932, LENS_Z - .0019),
+        (.1909, LENS_Z), (.1899, LENS_Z + .0003),
+        (.1895, LENS_Z - .0003), (.1902, LENS_Z - .0013),
+    ], [gasket])
+    canopy = revolve(CANOPY, [
+        (.007, -.024), (.064, -.024), (.068, -.0233), (.0705, -.0218), (.071, -.019),
+        (.071, -.002), (.0703, 0), (.0690, 0), (.0694, -.019), (.0683, -.0217), (.007, -.0226),
+    ], [enamel])
+    start, end = SHELL_BOTTOM + .159, -.027
     return [
-        shell,
-        cylinder("餐桌灯_内嵌扩散盘", (0, 0, LENS_Z), 0.194, 0.006, opal, vertices=96),
-        cylinder("餐桌灯_吊顶杯", (0, 0, -0.012), 0.071, 0.024, enamel),
-        cylinder("餐桌灯_吊顶应力套", (0, 0, -0.029), 0.011, 0.015, steel),
-        cylinder("餐桌灯_线芯", (0, 0, (end + start) / 2), 0.003, end - start, cord),
-        cylinder("餐桌灯_灯罩锁帽", (0, 0, SHELL_BOTTOM + 0.151), 0.026, 0.036, steel),
+        shell, lens, seal, canopy,
+        cylinder("餐桌灯_吊顶应力套", (0, 0, -.027), .0085, .013, steel, vertices=64),
+        cylinder("餐桌灯_悬吊线", (0, 0, (end + start) / 2), .003, end - start, cord, vertices=24),
+        revolve("餐桌灯_灯罩夹线帽", [
+            (.018, SHELL_BOTTOM + .149), (.025, SHELL_BOTTOM + .149),
+            (.025, SHELL_BOTTOM + .154), (.023, SHELL_BOTTOM + .157),
+            (.009, SHELL_BOTTOM + .164), (.0036, SHELL_BOTTOM + .164),
+            (.0029, SHELL_BOTTOM + .162), (.0029, SHELL_BOTTOM + .157),
+            (.018, SHELL_BOTTOM + .152),
+        ], [steel]),
     ]
 
 
@@ -118,7 +165,16 @@ def main():
     parser.add_argument("--output", type=Path, default=STAGES / "dining-lighting/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
+    parser.add_argument("--pendant-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.pendant_candidate:
+        folder = args.pendant_candidate.resolve()
+        if folder.name != PENDANT or folder.is_relative_to(LIBRARY):
+            parser.error("请指定正式库之外的 A135 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        collection = own_collection(PENDANT, pendant_parts(), Vector((0, 0, 0)))
+        write_asset_package(collection, folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")
