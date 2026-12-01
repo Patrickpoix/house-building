@@ -50,21 +50,21 @@ def inspect_hardware(objects, depsgraph):
     print("三只铸铜钩和两组暗装钢挂片通过，钥匙孔贯通至凹腔。", flush=True)
 
 
-def inspect_wall(rail, depsgraph):
+def inspect_wall(rail, depsgraph, across=(-.244, -.105, 0, .105, .244), heights=(-.024, .024)):
     space = collection_space(rail)
     direction = (space.to_3x3() @ WALLWARD).normalized()
     wall_parts = [obj for obj in bpy.context.scene.objects if obj.type == "MESH" and "wall_bath_east" in obj.name]
     walls = [tree(geometry(part.evaluated_get(depsgraph)), part.matrix_world) for part in wall_parts]
     gaps = []
-    for x in (-.244, -.105, 0, .105, .244):
-        for z in (-.024, .024):
+    for x in across:
+        for z in heights:
             contact = space @ Vector((x, 0, z))
             hits = [wall.ray_cast(contact - .006 * direction, direction, .012)[0] for wall in walls]
             gap = min(((hit - contact).dot(direction) for hit in hits if hit is not None), default=None)
             if gap is None or abs(gap) > .0003:
                 raise ValueError(f"背板在 {x:.3f}, {z:.3f} 处未贴墙，间距 {gap}")
             gaps.append(abs(gap))
-    print(f"背板十点贴墙最大误差 {max(gaps)*1000:.2f} mm。", flush=True)
+    print(f"背板 {len(gaps)} 点贴墙最大误差 {max(gaps)*1000:.2f} mm。", flush=True)
 
 
 def inspect_hanging(rail, depsgraph):

@@ -18,13 +18,14 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_cooking_station import satin_steel
+from build_s003_entry_memo import MEMO, message_board
 from build_s003_kitchen_everyday import tube
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, upholstered, write_asset_package
 from build_s003_reusable_openings import cut_mortise
 from build_s003_sink_tap import turning
 
-HOOKS, MEMO, KEYS, MAT, NOTEBOOK, MIRROR = (f"A{i}" for i in range(150, 156))
+HOOKS, KEYS, MAT, NOTEBOOK, MIRROR = "A150", "A152", "A153", "A154", "A155"
 HOOK_X = (-.167, 0, .167)
 RECEIVER_X = (-.208, .208)
 RAIL_DEPTH = .020
@@ -152,28 +153,6 @@ def seat_hanging_objects(scene):
     bpy.context.view_layer.update()
 
 
-def message_board():
-    wood, _ = white_oak_material("留言板_橡木窄框", "WoodUV")
-    magnetic = room_material("留言板_暖灰哑光磁吸钢板", (0.23, 0.22, 0.19), 0.57, 0.33)
-    paper = room_material("留言板_本色卡纸", (0.68, 0.57, 0.42), 0.83)
-    envelope = room_material("留言板_浅色折口信封", (0.79, 0.74, 0.61), 0.82)
-    pin = room_material("留言板_松针绿磁扣", (0.14, 0.21, 0.17), 0.42)
-    parts = [board("留言板_漆面与钢背板", (0, -0.007, 0), (0.431, 0.014, 0.292), magnetic, 0, 0.12)]
-    for sign in (-1, 1):
-        parts.extend((
-            board("留言板_侧框", (sign * 0.223, -0.011, 0), (0.015, 0.022, 0.322), wood, 2, 0),
-            board("留言板_横框", (0, -0.011, sign * 0.153), (0.431, 0.022, 0.016), wood, 0, 0.19),
-        ))
-    for x, z, w, h, angle, material in ((-0.089, -0.005, 0.118, 0.146, -5, paper),
-                                      (0.059, -0.026, 0.153, 0.094, 9, envelope)):
-        note = rounded_box("留言板_随手夹存纸件", (x, -0.015, z), (w, 0.002, h), 0.0007, material)
-        note.rotation_euler.y = radians(angle)
-        pin_head = cylinder("留言板_夹纸磁扣", (x, -0.018, z + h * 0.33), 0.005, 0.008, pin)
-        pin_head.rotation_euler.x = pi / 2
-        parts.extend((note, pin_head))
-    return parts
-
-
 def keyring():
     nickel = satin_steel(KEYS)
     bow = room_material("钥匙_深绿护片", (0.067, 0.14, 0.12), 0.43)
@@ -260,14 +239,17 @@ def main():
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--hooks-candidate", type=Path, help="在正式库以外输出玄关三位挂钩候选")
+    modes.add_argument("--memo-candidate", type=Path, help="在正式库以外输出玄关磁吸留言板候选")
     modes.add_argument("--reposition-hanging", action="store_true", help="更新正式玄关挂放位置")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.hooks_candidate:
-        directory = args.hooks_candidate.resolve()
-        if directory.name != HOOKS or directory.is_relative_to(LIBRARY):
-            parser.error(f"请在正式资产库之外指定 {HOOKS} 候选目录")
+    if args.hooks_candidate or args.memo_candidate:
+        asset, make, folder = ((HOOKS, entry_hooks, args.hooks_candidate) if args.hooks_candidate else
+                               (MEMO, message_board, args.memo_candidate))
+        directory = folder.resolve()
+        if directory.name != asset or directory.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(HOOKS, entry_hooks(), (0, 0, 0)), directory)
+        write_asset_package(own_collection(asset, make(), (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output and not args.reposition_hanging:

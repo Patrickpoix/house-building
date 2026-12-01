@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A151 磁吸留言板
+
+- 保留 461 × 22 × 322 mm 和玄关原墙面轴心。四段白橡 45° 斜接框夹住绿灰粉末涂层折缘钢盘，背面以木纤维板支承并设双钢丝暗挂耳。计划卡、折压信封和两只磁扣均有独立编辑轴。正式 BLEND 和 GLB 各 23 件网格，五处钢盘实测厚 0.75 mm。磁扣与纸件十点贴合误差均小于 0.01 mm，住宅重开后框背六处贴墙。累计 49/207 款，Tripo 实扣 0。[粉末涂层磁吸板厂商参考](https://www.blomus.com/en/article/66507/magnetic-board-koreo-colour-mourning-dove-size-75-x-115-cm) · [独立对照](renders/library/A151-comparison.jpg) · [木框接角](renders/library/A151-mitre.png) · [背面挂耳](renders/library/A151-hanger.png) · [玄关原位](renders/S003/entry-wood-magnetic-board.png)
+
 ## 2026-12-01 · A150 三位玄关挂钩
 
 - 保留 525 mm 白橡背板和原墙面轴心。钩头与弯体改为一体铸造黄铜，独立车削圆座遮住前定位孔。背面有两组与背板齐平的钥匙孔钢挂片及四枚一字沉头螺钉。正式 BLEND 和 GLB 各 13 件网格，尺寸 525 × 85.2 × 84.1 mm，复用原 2K 白橡 PBR。住宅重开后十点贴墙复验通过，衣架与鞋拔调整落位后均无相交，下移 0.4 mm 内接触对应挂钩。累计 48/207 款，Tripo 实扣 0。[暗装挂轨厂商参考](https://www.pegandrailusa.com/Solid-Oak-with-Single-Style-Hooks_p_36.html) · [铸铜钩厂商参考](https://schoolhouse.com/products/thomas-hook) · [独立对照](renders/library/A150-comparison.jpg) · [背面挂片](renders/library/A150-hardware.png) · [玄关挂放](renders/S003/entry-cast-brass-hooks.png)
