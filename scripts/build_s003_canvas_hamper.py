@@ -105,6 +105,11 @@ def webbing(side, band, thread):
     center = pi / 2 if side > 0 else 3 * pi / 2
     left = wall(center + side * .23, .359)
     right = wall(center - side * .22, .355)
+    return woven_handle(HANDLE, "衣物篓_织带两端的横向回针", left, right, side, band, thread,
+                        reach=.041, sag=.063)
+
+
+def woven_handle(name, seam, left, right, side, band, thread, *, reach, sag):
     samples = 65
     centers = []
     for i in range(samples):
@@ -112,7 +117,7 @@ def webbing(side, band, thread):
         s = sin(pi * t)
         # 提带两端落在缝接片上，中段因自重垂下并弯离篓壁。
         point = left.lerp(right, (1 - cos(pi * t)) / 2)
-        point += Vector((0, side * (.0010 + .041 * s**2), -.063 * s))
+        point += Vector((0, side * (.0010 + reach * s**2), -sag * s))
         centers.append(point)
     rings = []
     frames = []
@@ -129,7 +134,7 @@ def webbing(side, band, thread):
         rings.append([point + .0115 * signed_power(cos(phi), .58) * cross_section
                       + .00115 * signed_power(sin(phi), .58) * normal
                       for phi in (tau * j / sides for j in range(sides))])
-    grip = ring_surface(HANDLE, rings, [band], (True, True))
+    grip = ring_surface(name, rings, [band], (True, True))
     arclength = [0.0]
     for a, b in zip(centers, centers[1:]):
         arclength.append(arclength[-1] + (b - a).length)
@@ -149,7 +154,7 @@ def webbing(side, band, thread):
         return point, distance, normal, cross, tangent
 
     length = arclength[-1]
-    stitch = fabric_lockstitch("衣物篓_织带两端的横向回针", thread, stitched_end,
+    stitch = fabric_lockstitch(seam, thread, stitched_end,
                                [("x", offset, -.0086, .0086)
                                 for offset in (.003, .009, length - .009, length - .003)], .0027)
     return grip, stitch

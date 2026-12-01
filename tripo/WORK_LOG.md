@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A227 带盖亚麻衣物箱
+
+- Blender 精修连片棉衬、箱盖和双侧扁织带，正式双格式、开盖及家政柜原位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A132 白花溲疏
 
 - Blender 精修拱垂枝叶和枝端花序并重排庭院组团，正式双格式与住宅内外实图通过。Tripo 实扣 0。[复核](../REPORT.md)

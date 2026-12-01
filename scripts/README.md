@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 家政柜布艺衣物箱
+
+用 `build_s003_storage_and_care.py -- --linen-bin-candidate <库外 A227 目录>` 构建。`check_s003_linen_bin.py -- --glb <A227.glb>` 核对内衬、提带缝接和四侧盖座，以 `-b house.blend` 打开工程则检查家政柜承托和邻板，附 `-- --render <输出目录>` 出正式机位近景。
+
 ### 庭院溲疏与整屋通行
 
 用 `build_s003_garden.py -- --shrub-candidate <库外 A132 目录>` 生成双格式，`--source house.blend --output <同目录临时工程> --refine-shrubs` 重排庭院组团，附 `--shrub-library <库外 A132.blend>` 可临时链接候选。用 `check_s003_garden_shrub.py -- --glb <A132.glb>` 核对独立回导，以 `-b house.blend` 打开工程运行同一脚本复核庭院撞检。使用 `render_s003_review.py` 串行出 `living`、`garden-northwest`、`garden-arrival`。

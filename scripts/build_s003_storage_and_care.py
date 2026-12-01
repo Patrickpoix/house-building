@@ -1,7 +1,7 @@
 """制作家用急救收纳、衣物护理、温湿度与便携供电资产。"""
 
 import argparse
-from math import cos, pi, sin, tau
+from math import cos, pi, sin
 from pathlib import Path
 import sys
 
@@ -18,8 +18,9 @@ from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_kitchen_storage import print_mark
+from build_s003_linen_bin import linen_bin
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material, textile
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 
 
 KIT, BIN, METER, CHARGER, STEP, ROLLER = ('A226', 'A227', 'A228', 'A229', 'A230', 'A231')
@@ -50,32 +51,6 @@ def first_aid_case():
     grip = [(-0.037, -0.084, 0.043), (-0.038, -0.103, 0.038), (-0.028, -0.112, 0.037),
             (0.029, -0.112, 0.037), (0.038, -0.103, 0.038), (0.037, -0.084, 0.043)]
     parts.append(tube('急救箱_独立提柄', grip, 0.0052, latch, 22))
-    return parts
-
-
-def linen_bin():
-    fabric = textile('衣物箱_麦饼色亚麻面布', (0.37, 0.279, 0.161))
-    tape = textile('衣物箱_胡桃棕顶沿织带', (0.246, 0.159, 0.092))
-    lining = textile('衣物箱_浅砂棉质内衬', (0.55, 0.47, 0.34))
-    profile = ((0.339, 0.286, 0.000, 0.021), (0.350, 0.300, 0.009, 0.026),
-               (0.353, 0.303, 0.100, 0.026), (0.350, 0.305, 0.211, 0.025),
-               (0.346, 0.300, 0.219, 0.023), (0.336, 0.290, 0.219, 0.019),
-               (0.331, 0.283, 0.204, 0.017), (0.332, 0.281, 0.019, 0.014))
-    rings = [list(rounded_rectangle(*row, 16)) for row in profile]
-    for row in rings[1:4]:
-        for i, (x, y, z) in enumerate(row):
-            row[i] = (x * (1 + 0.004 * sin(x * 225 + z * 12)), y * (1 + 0.008 * cos(x * 39 + z * 7)), z)
-    body = ring_surface('衣物箱_裁片软包壳与浅色内衬', rings, [fabric, tape, lining], caps=(True, True))
-    for face in body.data.polygons:
-        row = face.index // 64
-        face.material_index = 2 if row >= 5 else 1 if row == 4 else 0
-    lid = rounded_box('衣物箱_独立包棉上盖', (0, 0, 0.226), (0.363, 0.318, 0.023), 0.010, fabric)
-    band = list(rounded_rectangle(0.359, 0.314, 0.216, 0.025, 15))
-    parts = [body, lid, tube('衣物箱_上盖周缘车缝滚带', [*band, band[0]], 0.0024, tape, 12)]
-    for side in (-1, 1):
-        y = side * 0.151
-        parts.append(tube('衣物箱_可穿手前后织带把', [(-0.063, y, 0.151), (-0.046, y * 1.05, 0.139),
-                          (0, y * 1.13, 0.131), (0.046, y * 1.05, 0.139), (0.063, y, 0.151)], 0.0060, tape, 14))
     return parts
 
 
@@ -167,7 +142,15 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'home-essentials/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'storage-and-care/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument("--linen-bin-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.linen_bin_candidate:
+        folder = args.linen_bin_candidate.resolve()
+        if folder.name != BIN or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {BIN} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(BIN, linen_bin(), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

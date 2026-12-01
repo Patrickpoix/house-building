@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A227 带盖亚麻衣物箱
+
+- 保留家政柜下格和箱底轴心。包布芯板沿四角收拢，整片细棉衬连续，独立箱盖以内凹围口落座。两条扁织带自然垂落，四端回缝与箱面接合。正式 BLEND、GLB 各 8 件网格，约 363 × 350 × 238 mm，内嵌五张 2K 贴图。已目视独立同机位前后、开盖内衬和正式住宅原位。四侧盖座贴合，柜底九点最大误差小于 0.001 mm，未与周围柜板相交。累计 76/207，Tripo 实扣 0。[旧版](renders/library/A227-before.png) · [闭合](renders/library/A227-product.png) · [开盖](renders/library/A227-lid-and-lining.png) · [家政原位](renders/S003/utility-linen-bin.png) · [MUJI 带盖布箱参考](https://www.muji.com/my/products/cmdty/detail/4549738369721)
+
 ## 2026-12-02 · A132 白花溲疏与庭院组团
 
 - 以矮生溲疏的拱垂分枝、成对细齿叶和枝端白花重做原灌木带。正式 BLEND 与 GLB 各有枝、叶、花三件网格，约 972 × 949 × 559 mm，GLB 回导保留 UV、材质及 78,624 个叶色采样。把前景灌丛按地面层次布为 34 株，重开正式住宅后核对根颈均埋入 3 mm，与步道、外墙、门槛和格栅无相交。已目视独立渲染、起居窗景、西北外景和南入口。累计 75/207，Tripo 实扣 0。[独立回导](renders/library/A132-product.png) · [起居旧版](renders/S003/garden-deutzia-living-before.png) · [正式窗景](renders/S003/garden-deutzia-living.png) · [西北](renders/S003/garden-northwest.png) · [南入口](renders/S003/garden-arrival.png) · [美国国家植物园物种资料](https://usna.usda.gov/assets/images/as_pdf_image/Deutzia_gracilis_Nikko.pdf#page=2)
