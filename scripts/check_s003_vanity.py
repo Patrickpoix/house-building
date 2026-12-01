@@ -9,13 +9,45 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_s003_bathroom_vanity import ASSET, DRAWER_TRAVEL, LOWER_DRAWER, TOP, UPPER_DRAWER
+from build_s003_bathroom_vanity import ASSET, BASIN, DRAWER_TRAVEL, LOWER_DRAWER, TOP, UPPER_DRAWER
+from build_s003_kitchen_utensil_rail import collection_space
 from check_s001_door_sweep import geometry, tree
 from check_s003_wardrobe import bounds, overlap
 
 
 DRAWERS = (UPPER_DRAWER, LOWER_DRAWER)
 STEP = .010
+UP = Vector((0, 0, 1))
+
+
+def verify_counter_seat(scene, root, support, samples, depsgraph):
+    vanity = scene.objects[ASSET]
+    top = vanity.instance_collection.all_objects[BASIN]
+    top_shape = tree(geometry(top.evaluated_get(depsgraph)), collection_space(vanity) @ top.matrix_world)
+    placement = collection_space(root)
+    gaps = []
+    for x, y in samples:
+        point = support.ray_cast(Vector((x, y, -.002)), UP, .003)[0]
+        if point is None or abs(point.z) > .00004:
+            raise ValueError(f"{root.name} 在 X={x}、Y={y} 未落在设计零面")
+        world = placement @ point
+        hit = top_shape.ray_cast(world + .004 * UP, -UP, .010)[0]
+        if hit is None or abs(hit.z - world.z) > .00012:
+            raise ValueError(f"{root.name} 未落在台盆实测平面")
+        gaps.append(abs(hit.z - world.z) * 1000)
+    parts = tuple(obj for obj in root.instance_collection.all_objects if obj.type == "MESH")
+    shapes = [tree(geometry(obj.evaluated_get(depsgraph)), placement @ obj.matrix_world) for obj in parts]
+    ranges = bounds([placement @ obj.matrix_world @ Vector(corner) for obj in parts for corner in obj.bound_box])
+    for instance in depsgraph.object_instances:
+        item = instance.object
+        if item.type != "MESH" or item.original == top or (instance.parent and instance.parent.original == root):
+            continue
+        corners = [instance.matrix_world @ Vector(corner) for corner in item.bound_box]
+        if overlap(ranges, bounds(corners)):
+            nearby = tree(geometry(item), instance.matrix_world)
+            if any(shape.overlap(nearby) for shape in shapes):
+                raise ValueError(f"{root.name} 与相邻物品 {item.name} 相交")
+    print(f"{root.name} 台盆承托 {len(samples)} 点最大贴合误差 {max(gaps):.3f} mm，邻近物品未见相交。", flush=True)
 
 
 def shifted(box, travel):
@@ -99,7 +131,7 @@ def verify(scene):
     moving, cabinet, obstacles, nearby = placed_geometry(root)
     samples = verify_drawers(moving, cabinet + obstacles)
 
-    basin, = (box for name, box, _ in cabinet if name == "浴室柜_一体陶瓷台盆")
+    basin, = (box for name, box, _ in cabinet if name == BASIN)
     hanger, = (box for name, box, _ in cabinet if name == "浴室柜_挂件墙侧钢轨")
     tile_faces = [box[1][0] for name, box in nearby if name.startswith("卫浴_西墙薄釉砖")
                   and all(box[i][0] < hanger[i][1] and box[i][1] > hanger[i][0] for i in (0, 2))]

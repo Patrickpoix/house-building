@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-01 · A156 软毛牙刷与 A157 植物皂及浅釉皂座
+
+- **A156** 保留 162.1 mm 长度、12.8 mm 刷头宽和原台面落位。刷柄、细颈与刷头连续注塑，TPE 握片进入实切嵌槽。22 处植毛盲孔内有热熔根片，逐一回读 2,002 根直径 0.106 mm 的圆端尼龙丝。正式 BLEND、GLB 各 4 件网格。重开住宅后，台盆两处承托区共四点最大贴合误差 0.002 mm，附近网格未见相交。[旧版](renders/library/A156-before.png) · [新版](renders/library/A156-product.png) · [刷丝特写](renders/library/A156-filaments.png) · [台盆右侧实景](renders/S003/bathroom-soft-toothbrush.png) · [TePe 紧凑圆头刷参考](https://pro.tepeusa.com/products/tepe-select-compact)
+- **A157** 保留 93 × 66 × 38 mm 组合外廓与台盆左侧落位。皂座使用连续瓷胎、青松色釉、无釉足圈及三道一体平冠筋，压模植物皂可单独拿取。正式 BLEND、GLB 各 2 件网格。两个主导水槽在 40 mm 长度上均下降 0.84 mm。皂底九点与筋顶留 0.018 mm 间隔，原创水纹凹印深 0.34 mm。正式住宅八处足圈点最大贴合误差 0.002 mm。两件均已目视复核，累计 55/207 款，Tripo 实扣 0。[旧版](renders/library/A157-before.png) · [新版](renders/library/A157-product.png) · [取皂后的导水筋](renders/library/A157-open.png) · [台盆左侧实景](renders/S003/bathroom-glazed-soap-dish.png) · [Notary 导水型皂座](https://www.notaryceramics.com/collections/living/products/ceramic-soap-dish-toast) · [植物皂模压参考](https://tonsavon.com/triple-milled-soaps/)
+
 ## 2026-12-01 · A155 白橡挂镜
 
 - 保留 394 × 33.6 × 758 mm 外廓和贴墙轴心。采用四段顺纹斜接白橡、4 mm 低铁玻璃、独立背银与防护漆、嵌槽背板及互扣铝轨。横梁由四处盲榫固定，镜背轨由四枚沉头钉紧贴横梁，四枚缓冲垫嵌入竖框。正式 BLEND、GLB 各 33 件网格，白橡沿用三张嵌入的 2K PBR。GLB 五处玻璃厚度均为 4.00 mm，暗轨三点垂直间隔 0.10 mm，模拟下移 0.20 mm 确认承托面相交。重开正式住宅，四处贴墙最大误差小于 0.01 mm，镜面反射、入墙阴影和原位构图目视通过。累计 53/207 款，Tripo 实扣 0。[旧反射](renders/library/A155-reflection-before.png) · [新反射](renders/library/A155-reflection.png) · [背面暗轨](renders/library/A155-mount.png) · [换鞋区实景](renders/S003/entry-oak-mirror.png) · [AGC 银镜安装资料](https://www.agc-yourglass.com/sites/default/files/2024-09/IG_Mirox_V06_EN.pdf) · [Eagle 铝轨装配](https://eagle-aluminum.com/z-clips/)

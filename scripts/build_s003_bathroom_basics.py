@@ -21,67 +21,19 @@ from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import sewn_sheet, tube
 from build_s003_kitchen_props import rod
-from build_s003_living import LIBRARY, RENDERS, mesh_object, place_new, room_material, textile
+from build_s003_living import (LIBRARY, RENDERS, mesh_object, own_collection, place_new, room_material,
+                               textile, write_asset_package)
+from build_s003_soap_dish import SOAP, soap_bar
+from build_s003_toothbrush import BRUSH, toothbrush
 from build_s003_utility import FLOOR_TOP
 import texture_a019_study as maps
 
-BRUSH, SOAP, TOWEL, PAPER, HAMPER = (f"A{i}" for i in range(156, 161))
+TOWEL, PAPER, HAMPER = (f"A{i}" for i in range(158, 161))
 VIEWS = {
     "bathroom-wash-items": ((5.19, 1.59, 1.26), (4.31, 1.95, 0.89), 39),
     "bathroom-drying-items": ((5.48, 1.43, 1.48), (6.58, 2.39, 1.08), 29),
     "utility-laundry-hamper": ((6.13, 3.53, 1.04), (6.07, 2.82, 0.25), 38),
 }
-
-
-def toothbrush():
-    body = room_material("牙刷_雾蓝聚丙烯", (0.14, 0.28, 0.32), 0.37)
-    grip = room_material("牙刷_细粒深灰握片", (0.062, 0.105, 0.111), 0.72)
-    bristle = room_material("牙刷_半透米白尼龙", (0.72, 0.71, 0.64), 0.36)
-    points = [(0, y, z) for y, z in ((-0.082, 0.006), (-0.060, 0.0065), (-0.020, 0.007),
-                                    (0.026, 0.006), (0.043, 0.006), (0.058, 0.009))]
-    handle = tube("牙刷_带偏置颈的细柄", points, 0.0047, body, sides=20)
-    for vertex in handle.data.vertices:
-        vertex.co.x *= 1.28 if vertex.co.y < -0.02 else 0.73
-    head = rounded_box("牙刷_含牙刷孔的刷头", (0, 0.067, 0.009), (0.0128, 0.026, 0.007), 0.0028, body)
-    friction = rounded_box("牙刷_握柄防滑带", (0, -0.044, 0.0102), (0.0063, 0.054, 0.0019), 0.0008, grip)
-    vertices, faces = [], []
-    for row in range(7):
-        for col in range(-1, 2):
-            xc, yc = col * 0.0031, 0.057 + row * 0.0033
-            for fiber in range(7):
-                tx = xc + 0.00058 * cos(tau * fiber / 7)
-                ty = yc + 0.00058 * sin(tau * fiber / 7)
-                start = len(vertices)
-                height = 0.0215 + 0.0007 * cos(row * pi / 3)
-                for z, scale in ((0.012, 1), (height, 0.65)):
-                    vertices.extend((tx + scale * 0.00016 * cos(tau * i / 5),
-                                     ty + scale * 0.00016 * sin(tau * i / 5), z) for i in range(5))
-                for i in range(5):
-                    a, b = start + i, start + (i + 1) % 5
-                    faces.append((a, b, b + 5, a + 5))
-                faces.append(tuple(range(start + 5, start + 10)))
-    tuft = mesh_object("牙刷_独立尼龙丝束", vertices, faces, [bristle])
-    uv = tuft.data.uv_layers.new(name="尼龙丝束UV")
-    for loop in tuft.data.loops:
-        corner = loop.vertex_index % 5
-        uv.data[loop.index].uv = (corner / 4, int(loop.vertex_index % 10 >= 5))
-    parts = [handle, head, friction, tuft]
-    for part in parts:
-        part.location.z -= 0.00130
-    return parts
-
-
-def soap_bar():
-    soap = room_material("皂块_柔白冷制皂", (0.74, 0.675, 0.47), 0.57)
-    shader = soap.node_tree.nodes["Principled BSDF"]
-    shader.inputs["Subsurface Weight"].default_value = 0.15
-    clay = room_material("皂座_青灰浅釉", (0.26, 0.36, 0.35), 0.48)
-    pebble = rounded_box("手工皂_缓圆边皂体", (0, 0, 0.025), (0.065, 0.045, 0.026), 0.014, soap)
-    drain = rounded_box("皂座_有导水筋浅碟", (0, 0, 0.005), (0.093, 0.066, 0.010), 0.0045, clay)
-    pieces = [pebble, drain]
-    for x in (-0.022, 0, 0.022):
-        pieces.append(rounded_box("皂座_下部架空导水筋", (x, 0, 0.0105), (0.005, 0.046, 0.003), 0.0013, clay))
-    return pieces
 
 
 def hand_towel(metal):
@@ -221,7 +173,19 @@ def main():
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
     parser.add_argument("--build-only", action="store_true")
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--brush-candidate", type=Path, help="在正式库以外输出软毛牙刷候选")
+    candidates.add_argument("--soap-candidate", type=Path, help="在正式库以外输出香皂与皂座候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    for asset, make, folder in ((BRUSH, toothbrush, args.brush_candidate), (SOAP, soap_bar, args.soap_candidate)):
+        if folder is None:
+            continue
+        directory = folder.resolve()
+        if directory.name != asset or directory.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(asset, make(), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

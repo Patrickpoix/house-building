@@ -26,6 +26,7 @@ from build_s003_reusable_openings import cut_mortise, parent_parts
 
 
 ASSET = "A113"
+BASIN = "浴室柜_一体陶瓷台盆"
 WIDTH, DEPTH = 0.880, 0.522
 TOP, BOTTOM = 0.868, 0.222
 DRAIN_Y = 0.018
@@ -58,7 +59,7 @@ def basin(white):
         for index in range(size):
             a, b = size * row + index, size * row + (index + 1) % size
             faces.append((a, b, b + size, a + size))
-    top = mesh_object("浴室柜_一体陶瓷台盆", vertices, faces, [white])
+    top = mesh_object(BASIN, vertices, faces, [white])
     uv = top.data.uv_layers.new(name="CeramicUV")
     for face in top.data.polygons:
         face.use_smooth = True

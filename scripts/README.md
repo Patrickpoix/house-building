@@ -394,6 +394,8 @@ A154 用 `scripts/build_s003_entry_details.py -- --journal-candidate <库外的 
 
 A155 用 `scripts/build_s003_entry_details.py -- --mirror-candidate <库外的 A155 目录>` 重跑。用 `scripts/check_s003_entry_mirror.py -- --glb assets/A155/A155.glb` 检查玻璃、暗轨、盲榫和缓冲垫。以 `-b house.blend` 打开正式工程运行同一检查脚本并传 `-- --render <目录>`，核对贴墙并输出玄关反射图。
 
+A156 和 A157 通过 `scripts/build_s003_bathroom_basics.py` 分别传 `-- --brush-candidate <库外的 A156 目录>`、`-- --soap-candidate <库外的 A157 目录>` 生成。相应检查入口为 `scripts/check_s003_toothbrush.py` 和 `scripts/check_s003_soap_dish.py`，以 `-- --glb <正式 GLB>` 回导。以 `-b house.blend` 打开正式工程并向相同脚本传 `-- --render <目录>` 可复验台盆承托和出图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```
