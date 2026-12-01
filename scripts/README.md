@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 石英转角台面
+
+`build_s003_kitchen_modules.py -- --source house.blend --surface-candidate <库外 A186 目录>` 精修台板、树脂拼缝和 2K 饰面。以 `-b house.blend` 打开正式工程运行 `check_s003_quartz_surface.py`，复验台板承托、钢盆、龙头及东柜和洗碗机。附 `-- --render <输出目录>` 重跑转角与钢盆场景，候选可另传 `--candidate <A186.blend>`。
+
 ### 白橡换鞋凳
 
 `build_s003_living.py -- --bench-candidate <库外 entry-bench 目录>` 重跑。用 `check_s003_entry_bench.py -- --glb <entry-bench.glb>` 核对分件及凳面。更新正式包后以 `build_s003_reading_and_hydration.py -- --source house.blend --output <同目录候选 BLEND> --settle-bottle` 校准 A265。正式工程重开后用 `check_s003_entry_bench.py` 核对毡脚、凳上用品与藤篮，附 `-- --render <输出目录>` 渲染玄关和凳脚。

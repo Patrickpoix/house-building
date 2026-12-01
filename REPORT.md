@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A186 石英转角台面
+
+- 延长旧台板的两个端边，在转角闭合原缺口，保留 2650 × 5100 × 60 mm 总尺度、轴心和两处开孔。两板在相邻柜侧板上齐平落座，五段实测 1.40 mm 配色树脂缝，胶面低于石板 0.40 mm。外露边轻倒角，暖象牙饰面使用实尺度石英粒与三张 2K PBR。正式 BLEND、GLB 各 3 件网格。重开住宅后复验水槽密封和四压爪、Ø35 mm 龙头孔和双轴、四扇东柜门、六只抽箱及洗碗机。已目视独立回导、转角特写和厨房同机位前后。累计 79/207，Tripo 实扣 0。[转角旧版](renders/S003/kitchen-quartz-corner-before.png) · [正式转角](renders/S003/kitchen-quartz-corner.png) · [水槽装配](renders/S003/kitchen-quartz-and-sink.png) · [独立回导](renders/library/A186-product.png) · [石粒与拼缝](renders/library/A186-edge.png) · [Cosentino 台板分件与承托资料](https://assetstools.cosentino.com/api/v1/bynder/doc/0B425745-8BAC-4A87-9D7B54DA7AC39A1D/silestone-installation-manual.pdf#page=10)
+
 ## 2026-12-02 · 玄关白橡换鞋凳
 
 - 保留 410 × 1080 × 470 mm 外包与凳面标高，板脚下收，后置撑梁与四片底毡分件，保留 2K 白橡顺纹并加入端面年轮。正式 BLEND、GLB 各 8 件网格。重开正式住宅后，四毡齐地，帆布袋与双肩包各九点贴合误差最大 0.002 mm，藤篮提把距凳底 156.8 mm，折叠伞与重新落位的 A265 保温瓶贴凳面。独立前后和两幅玄关实图已目视。累计 78/207，Tripo 实扣 0。[独立旧版](renders/library/entry-bench-before.png) · [正式回导](renders/library/entry-bench-product.png) · [玄关落位](renders/S003/entry-bench-and-hooks.png) · [凳脚和藤篮](renders/S003/entry-bench-floor-fit.png) · [实木凳尺度和撑梁参考](https://media.ethnicraft.com/sys-master/s3_product_medias/ha9/h81/8805135613982/10150386_LD.pdf#page=1)

@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A186 石英转角台面
+
+- Blender 修复旧转角缺口、接缝和实尺石英饰面，正式双格式及厨房通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · 玄关白橡换鞋凳
 
 - Blender 精修板脚、撑梁与木材端面，校准凳上保温瓶标高。正式双格式和玄关实图通过。Tripo 实扣 0。[复核](../REPORT.md)
