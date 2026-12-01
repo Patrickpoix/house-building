@@ -38,10 +38,14 @@ MAGNET_AXES = ("留言板_计划卡磁扣轴", "留言板_信封磁扣轴")
 def mitred_frame(wood):
     section = ((0, 0), (-.0208, 0), (-.022, .0011), (-.022, RIM - .00065),
                (-.02135, RIM), (-.0161, RIM), (-.0161, .0082), (0, .0082))
+    return mitred_wood_frame("留言板", WIDTH, HEIGHT, section, wood)
+
+
+def mitred_wood_frame(name, width, height, section, wood):
     parts = []
     for index, label in enumerate(("顶", "右", "底", "左")):
-        span, other = (HEIGHT, WIDTH) if index % 2 else (WIDTH, HEIGHT)
-        part = ring_surface(f"留言板_白橡斜接{label}框", [
+        span, other = (height, width) if index % 2 else (width, height)
+        part = ring_surface(f"{name}_白橡斜接{label}框", [
             [(side * (span / 2 - inset), y, -inset) for y, inset in section]
             for side in (-1, 1)], [wood], caps=(True, True))
         uv = part.data.uv_layers.active

@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A155 白橡挂镜
+
+- 保留 394 × 33.6 × 758 mm 外廓和贴墙轴心。采用四段顺纹斜接白橡、4 mm 低铁玻璃、独立背银与防护漆、嵌槽背板及互扣铝轨。横梁由四处盲榫固定，镜背轨由四枚沉头钉紧贴横梁，四枚缓冲垫嵌入竖框。正式 BLEND、GLB 各 33 件网格，白橡沿用三张嵌入的 2K PBR。GLB 五处玻璃厚度均为 4.00 mm，暗轨三点垂直间隔 0.10 mm，模拟下移 0.20 mm 确认承托面相交。重开正式住宅，四处贴墙最大误差小于 0.01 mm，镜面反射、入墙阴影和原位构图目视通过。累计 53/207 款，Tripo 实扣 0。[旧反射](renders/library/A155-reflection-before.png) · [新反射](renders/library/A155-reflection.png) · [背面暗轨](renders/library/A155-mount.png) · [换鞋区实景](renders/S003/entry-oak-mirror.png) · [AGC 银镜安装资料](https://www.agc-yourglass.com/sites/default/files/2024-09/IG_Mirox_V06_EN.pdf) · [Eagle 铝轨装配](https://eagle-aluminum.com/z-clips/)
+
 ## 2026-12-01 · A154 布封旅行手记
 
 - 保留接近 A5 的规格，采用松绿布封、弧形布套圆脊、双锁线织带、12 帖共 120 叶独立裁口、环绕封面的弹力带和原创山线压箔。沿用 Terlenka 2K 粗糙度与法线，整体 158.8 × 220.3 × 24.4 mm，正式 BLEND 和 GLB 各 23 件网格。120 叶裁口逐叶回导，弹力带五点距前盖 0.058 mm，织带与圆脊无相交。手记沿书架向南移 90 mm，解决旧位置与四件相邻书壳、书口网格的重叠。原层板 Z=1431.00 mm，重开正式整屋后五点最大贴合误差 0.001 mm，附近网格未检出相交。累计 52/207 款，Tripo 实扣 0。[实物装订参考](https://lt1917.com/products/leuchtturm1917-hardcover-a5-medium-notebook-sage-ruled) · [独立对照](renders/library/A154-comparison.jpg) · [圆脊与裁口](renders/library/A154-binding.png) · [书架原位](renders/S003/living-travel-journal.png)

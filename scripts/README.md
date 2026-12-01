@@ -392,6 +392,8 @@ A153 用 `scripts/build_s003_entry_details.py -- --mat-candidate <库外的 A153
 
 A154 用 `scripts/build_s003_entry_details.py -- --journal-candidate <库外的 A154 目录>` 重跑。以同一入口传 `--source house.blend --output house.blend --reposition-journal` 更新正式层板落位。用 `scripts/check_s003_entry_journal.py -- --glb assets/A154/A154.glb` 核对纸叶及闭合带，以 `-b house.blend` 打开正式工程运行同一检查脚本，复验层板承托与邻近物品净空。
 
+A155 用 `scripts/build_s003_entry_details.py -- --mirror-candidate <库外的 A155 目录>` 重跑。用 `scripts/check_s003_entry_mirror.py -- --glb assets/A155/A155.glb` 检查玻璃、暗轨、盲榫和缓冲垫。以 `-b house.blend` 打开正式工程运行同一检查脚本并传 `-- --render <目录>`，核对贴墙并输出玄关反射图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

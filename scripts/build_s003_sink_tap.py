@@ -25,7 +25,7 @@ SWIVEL_ANGLE = 60
 LEVER_ANGLE = 32
 
 
-def turning(name, profile, material, *, origin=(0, 0, 0), axis="Z", sides=80, hex_outer=False):
+def turning(name, profile, material, *, origin=(0, 0, 0), axis="Z", sides=80, hex_outer=False, solid=False):
     angles = [tau * i / sides for i in range(sides)]
     x, y, z = origin
     if axis == "X":
@@ -37,7 +37,7 @@ def turning(name, profile, material, *, origin=(0, 0, 0), axis="Z", sides=80, he
             radii = ([radius * cos(pi / 6) / cos(a % (pi / 3) - pi / 6) for a in angles]
                      if hex_outer and radius > .020 else [radius] * sides)
             rings.append([(x + r * cos(a), y + r * sin(a), z + height) for r, a in zip(radii, angles, strict=True)])
-    return ring_surface(name, rings, [material], closed_rows=True)
+    return ring_surface(name, rings, [material], caps=(solid, solid), closed_rows=not solid)
 
 
 def hollow_spout(metal):

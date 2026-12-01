@@ -12,7 +12,6 @@ from mathutils.geometry import interpolate_bezier
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_a019_study import rounded_box
 from build_s001_whitebox import WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, drill, white_oak_material
@@ -21,12 +20,13 @@ from build_s003_entry_journal import NOTEBOOK, travel_journal
 from build_s003_entry_keyring import KEYS, keyring
 from build_s003_entry_mat import MAT, doormat
 from build_s003_entry_memo import MEMO, message_board
+from build_s003_entry_mirror import MIRROR, mirror
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 from build_s003_reusable_openings import cut_mortise
 from build_s003_sink_tap import turning
 
-HOOKS, MIRROR = "A150", "A155"
+HOOKS = "A150"
 JOURNAL_SHELF_Y = 9.24
 HOOK_X = (-.167, 0, .167)
 RECEIVER_X = (-.208, .208)
@@ -155,15 +155,6 @@ def seat_hanging_objects(scene):
     bpy.context.view_layer.update()
 
 
-def mirror():
-    wood, _ = white_oak_material("玄关镜_白橡边与挂背", "WoodUV")
-    silver = room_material("玄关镜_银膜镜面", (0.92, 0.95, 0.94), 0.025, 1)
-    frame = board("玄关镜_连续楔形木框", (0, -0.016, 0), (0.394, 0.032, 0.758), wood, 2, 0.20)
-    frame.modifiers[0].width = 0.014
-    face = rounded_box("玄关镜_带边磨砂收口的镜片", (0, -0.032, 0), (0.365, 0.003, 0.727), 0.0013, silver)
-    return [frame, face]
-
-
 def shelf_top(instance, name, target_z):
     candidates = (part for part in instance.instance_collection.objects if name in part.name)
     levels = (max((instance.matrix_world @ part.matrix_world @ Vector(corner)).z for corner in part.bound_box)
@@ -183,12 +174,13 @@ def main():
     modes.add_argument("--keyring-candidate", type=Path, help="在正式库以外输出玄关钥匙串候选")
     modes.add_argument("--mat-candidate", type=Path, help="在正式库以外输出玄关低绒垫候选")
     modes.add_argument("--journal-candidate", type=Path, help="在正式库以外输出布封手记候选")
+    modes.add_argument("--mirror-candidate", type=Path, help="在正式库以外输出玄关挂镜候选")
     modes.add_argument("--reposition-journal", action="store_true", help="给旅行手记留出与相邻书本的净空")
     modes.add_argument("--reposition-hanging", action="store_true", help="更新正式玄关挂放位置")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     candidates = ((HOOKS, entry_hooks, args.hooks_candidate), (MEMO, message_board, args.memo_candidate),
                   (KEYS, keyring, args.keyring_candidate), (MAT, doormat, args.mat_candidate),
-                  (NOTEBOOK, travel_journal, args.journal_candidate))
+                  (NOTEBOOK, travel_journal, args.journal_candidate), (MIRROR, mirror, args.mirror_candidate))
     for asset, make, folder in candidates:
         if folder is None:
             continue

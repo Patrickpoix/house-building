@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A155 白橡挂镜
+
+- Blender 精修实木斜接、低铁玻璃与背银、双铝轨及榫接横梁。正式回导、反射和玄关贴墙实景通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A154 布封旅行手记
 
 - Blender 重作圆脊、12 帖纸芯、环绕弹力带和自主压箔图样，更新正式书架位置并通过回导实景。Tripo 实扣 0。[复核](../REPORT.md)
