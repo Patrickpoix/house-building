@@ -19,6 +19,7 @@ from build_s003_bedroom import STAGES
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
+from build_s003_hand_towel import TOWEL, hand_towel
 from build_s003_kitchen_everyday import sewn_sheet, tube
 from build_s003_kitchen_props import rod
 from build_s003_living import (LIBRARY, RENDERS, mesh_object, own_collection, place_new, room_material,
@@ -28,41 +29,12 @@ from build_s003_toothbrush import BRUSH, toothbrush
 from build_s003_utility import FLOOR_TOP
 import texture_a019_study as maps
 
-TOWEL, PAPER, HAMPER = (f"A{i}" for i in range(158, 161))
+PAPER, HAMPER = (f"A{i}" for i in range(159, 161))
 VIEWS = {
     "bathroom-wash-items": ((5.19, 1.59, 1.26), (4.31, 1.95, 0.89), 39),
     "bathroom-drying-items": ((5.48, 1.43, 1.48), (6.58, 2.39, 1.08), 29),
     "utility-laundry-hamper": ((6.13, 3.53, 1.04), (6.07, 2.82, 0.25), 38),
 }
-
-
-def hand_towel(metal):
-    cloth = textile("浴巾_浅麦棉绒", (0.61, 0.54, 0.37))
-    rim = textile("浴巾_苔灰织边", (0.29, 0.32, 0.24))
-    center_y, radius = -0.091, 0.012
-    back, front = 0.205, 0.301
-    arc = pi * radius
-    width, length = 0.395, back + front + arc
-
-    def around_rail(u, v):
-        x = width * (u - 0.5)
-        distance = length * v
-        if distance < back:
-            drop = back - distance
-            ripple = sin(tau * (u * 2.89 + drop)) + 0.21 * sin(tau * (5.1 * u - drop))
-            return x, center_y + radius + 0.04 * drop * ripple, -drop
-        if distance < back + arc:
-            angle = (distance - back) / radius
-            return x, center_y + radius * cos(angle), radius * sin(angle)
-        drop = distance - back - arc
-        ripple = sin(tau * (u * 2.89 + drop)) + 0.21 * sin(tau * (5.1 * u - drop))
-        return x + 0.007 * drop * sin(tau * u), center_y - radius + 0.048 * drop * ripple, -drop
-
-    towel = sewn_sheet("浴巾_跨杆双面自然落垂", cloth, rim, width, length, around_rail)
-    hardware = [rod("浴巾_水平承托杆", (-0.242, center_y, 0), (0.242, center_y, 0), 0.0112, metal)]
-    for x in (-0.233, 0.233):
-        hardware.append(rod("浴巾_贴墙支座", (x, -0.001, 0), (x, -0.087, 0), 0.013, metal))
-    return [towel, *hardware]
 
 
 def paper_holder(metal):
@@ -176,15 +148,19 @@ def main():
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--brush-candidate", type=Path, help="在正式库以外输出软毛牙刷候选")
     candidates.add_argument("--soap-candidate", type=Path, help="在正式库以外输出香皂与皂座候选")
+    candidates.add_argument("--towel-candidate", type=Path, help="在正式库以外输出棉巾与横杆候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    for asset, make, folder in ((BRUSH, toothbrush, args.brush_candidate), (SOAP, soap_bar, args.soap_candidate)):
+    choices = ((BRUSH, toothbrush, args.brush_candidate), (SOAP, soap_bar, args.soap_candidate),
+               (TOWEL, hand_towel, args.towel_candidate))
+    for asset, make, folder in choices:
         if folder is None:
             continue
         directory = folder.resolve()
         if directory.name != asset or directory.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(asset, make(), (0, 0, 0)), directory)
+        parts = make(satin_steel(TOWEL, keep_existing=True)) if asset == TOWEL else make()
+        write_asset_package(own_collection(asset, parts, (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -197,7 +173,7 @@ def main():
     place_new(SOAP, soap_bar(), vanity.matrix_world @ Vector((-0.351, 0.103, TOP)), pi / 2)
     _, _, wall, _, _, thickness, _ = next(row for row in WALLS if row[0] == "bath_north")
     north = wall - thickness / 2
-    metal = satin_steel(TOWEL)
+    metal = satin_steel(TOWEL, keep_existing=True)
     place_new(TOWEL, hand_towel(metal), (6.52, north, 1.49))
     # 卷纸架与浴巾挂杆共用表面规格，GLB 分别打包。
     place_new(PAPER, paper_holder(metal), (6.32, north, 0.84))

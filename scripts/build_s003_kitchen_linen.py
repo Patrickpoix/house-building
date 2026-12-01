@@ -84,39 +84,47 @@ def linen_body(fabric, stripe):
                         [*(BEND_RADIUS * pi / 2 * i / 12 for i in range(13)),
                          *(-REAR_LENGTH + t for t in (.0007, .0016, HEM - .0016, HEM)),
                          *(DROP_LENGTH - t for t in (.0007, .0016, HEM - .0016, HEM))])
+
+    def dye(x, _):
+        return int(any(low <= abs(x) < high for low, high in STRIPES))
+
+    return cloth_shell(LINEN_BODY, (fabric, stripe), cloth_point, xs, ss, TILE, dye, "亚麻原裁片尺寸")
+
+
+def cloth_shell(name, materials, point, xs, ss, tile, material_at, uv_name, *, edge_material=0):
+    half = (xs[-1] - xs[0]) / 2
     front, back, uvs = [], [], []
     for s in ss:
         for x in xs:
-            outer, inner, *_ = cloth_point(x, s)
+            outer, inner, *_ = point(x, s)
             front.append(outer)
             back.append(inner)
-            uvs.append(((x + half) / TILE, (s + REAR_LENGTH) / TILE))
+            uvs.append(((x + half) / tile, (s - ss[0]) / tile))
     columns, rows = len(xs), len(ss)
     count = len(front)
-    faces, materials = [], []
+    faces, slots = [], []
     for row in range(rows - 1):
         for column in range(columns - 1):
             a = row * columns + column
             face = (a, a + columns, a + columns + 1, a + 1)
             faces.extend((face, tuple(i + count for i in reversed(face))))
-            across = abs((xs[column] + xs[column + 1]) / 2)
-            material = int(any(low <= across < high for low, high in STRIPES))
-            materials.extend((material, material))
+            material = material_at((xs[column] + xs[column + 1]) / 2, (ss[row] + ss[row + 1]) / 2)
+            slots.extend((material, material))
     perimeter = boundary(columns, rows)
     edge_uv = []
     travelled = 0.0
     for first, second in zip(perimeter, [*perimeter[1:], perimeter[0]], strict=True):
         faces.append((first, second, second + count, first + count))
-        materials.append(0)
+        slots.append(edge_material)
         following = travelled + (front[second] - front[first]).length
-        edge_uv.append(((travelled / TILE, 0), (following / TILE, 0),
-                        (following / TILE, (front[second] - back[second]).length / TILE),
-                        (travelled / TILE, (front[first] - back[first]).length / TILE)))
+        edge_uv.append(((travelled / tile, 0), (following / tile, 0),
+                        (following / tile, (front[second] - back[second]).length / tile),
+                        (travelled / tile, (front[first] - back[first]).length / tile)))
         travelled = following
-    cloth = mesh_object(LINEN_BODY, [*front, *back], faces, [fabric, stripe])
-    uv = cloth.data.uv_layers.new(name="亚麻原裁片尺寸")
+    cloth = mesh_object(name, [*front, *back], faces, materials)
+    uv = cloth.data.uv_layers.new(name=uv_name)
     face_count = 2 * (rows - 1) * (columns - 1)
-    for face, material in zip(cloth.data.polygons, materials, strict=True):
+    for face, material in zip(cloth.data.polygons, slots, strict=True):
         face.material_index = material
         face.use_smooth = face.index < face_count
         coordinates = ([uvs[cloth.data.loops[i].vertex_index % count] for i in face.loop_indices]
@@ -129,11 +137,15 @@ def linen_body(fabric, stripe):
 def linen_seam(material):
     half = SIZE_X / 2
     pitch, inner = .00305, HEM - .0012
-    vertices, faces, uvs = [], [], []
     lines = (
         *(("s", side * (half - inner), -REAR_LENGTH + inner, DROP_LENGTH - inner) for side in (-1, 1)),
         *(("x", end, -half + inner, half - inner) for end in (-REAR_LENGTH + inner, DROP_LENGTH - inner)),
     )
+    return fabric_lockstitch(LINEN_SEAM, material, cloth_point, lines, pitch)
+
+
+def fabric_lockstitch(name, material, fabric_point, lines, pitch):
+    vertices, faces, uvs = [], [], []
     for axis, fixed, low, high in lines:
         steps = int((high - low) / pitch)
         for i in range(steps):
@@ -142,7 +154,7 @@ def linen_seam(material):
             for lead, lift, radius in ((-.00105, -.00003, .000077), (0, .00017, .000125),
                                        (.00105, -.00003, .000077)):
                 x, s = (fixed, middle + lead) if axis == "s" else (middle + lead, fixed)
-                point, _, normal, cross, length = cloth_point(x, s)
+                point, _, normal, cross, length = fabric_point(x, s)
                 side = cross if axis == "s" else -length
                 for j in range(6):
                     angle = tau * j / 6
@@ -154,7 +166,7 @@ def linen_seam(material):
                               (first + j + 6, first + k + 6, first + k + 12, first + j + 12)))
             faces.extend((tuple(first + j for j in range(5, -1, -1)),
                           tuple(first + j for j in range(12, 18))))
-    seam = mesh_object(LINEN_SEAM, vertices, faces, [material])
+    seam = mesh_object(name, vertices, faces, [material])
     uv = seam.data.uv_layers.new(name="锁线展开")
     for face in seam.data.polygons:
         face.use_smooth = len(face.vertices) == 4

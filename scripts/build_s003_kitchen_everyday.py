@@ -26,7 +26,7 @@ VIEWS = {
 }
 
 
-def tube(name, points, radius, material, sides=12):
+def tube(name, points, radius, material, sides=12, *, brush_tile=None):
     centers = [Vector(point) for point in points]
     vertices = []
     last_tangent = first = None
@@ -51,13 +51,24 @@ def tube(name, points, radius, material, sides=12):
     faces.append(tuple(range(len(vertices) - sides, len(vertices))))
     part = mesh_object(name, vertices, faces, [material])
     uv = part.data.uv_layers.new(name="金属沿程")
+    lengths = [0.0]
+    if brush_tile is not None:
+        for start, end in zip(centers[:-1], centers[1:], strict=True):
+            lengths.append(lengths[-1] + (end - start).length)
     for face in part.data.polygons:
         face.use_smooth = len(face.vertices) == 4
         for index in face.loop_indices:
             row, side = divmod(part.data.loops[index].vertex_index, sides)
             if side == 0 and any(v % sides == sides - 1 for v in face.vertices):
                 side = sides
-            uv.data[index].uv = (side / sides, row / (len(centers) - 1))
+            if brush_tile is None:
+                coords = side / sides, row / (len(centers) - 1)
+            elif face.use_smooth:
+                coords = lengths[row] / brush_tile, side / sides
+            else:
+                angle = tau * side / sides
+                coords = .5 + .5 * cos(angle), .5 + .5 * sin(angle)
+            uv.data[index].uv = coords
     return part
 
 

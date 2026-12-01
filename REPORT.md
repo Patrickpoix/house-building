@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A158 棉质挂巾与单杆
+
+- 保留 395 mm 裁片宽度和卫浴北墙安装轴心。麦灰棉巾按两层自重下垂和杆面承托塑形，采用毛圈、浅橄榄平织横带和双折锁线，三种表面均内嵌 2K PBR。按实际弧长展开钢杆 UV，使拉丝连续经过折弯。正式 BLEND、GLB 各 9 件网格。回导与正式住宅均验证绕杆 35 点，内巾面离杆 0.043–0.056 mm，自由下垂区两层外表面最小间距 27.3 mm。两组暗座与四点贴墙通过。产品图、织纹及杆端特写、住宅实景已目视复核。累计 56/207 款，Tripo 实扣 0。[旧版](renders/library/A158-before.png) · [回导产品图](renders/library/A158-product.png) · [织纹与双折边](renders/library/A158-stitches.png) · [杆端](renders/library/A158-mount.png) · [浴室实景](renders/S003/bathroom-terry-towel.png) · [IKEA 棉毛圈参考](https://www.ikea.com/se/en/p/vagsjoen-hand-towel-light-beige-40607370/) · [Moen 墙装参考](https://assets.moen.com/shared/docs/instruction-sheets/ins10742.pdf)
+
 ## 2026-12-01 · A156 软毛牙刷与 A157 植物皂及浅釉皂座
 
 - **A156** 保留 162.1 mm 长度、12.8 mm 刷头宽和原台面落位。刷柄、细颈与刷头连续注塑，TPE 握片进入实切嵌槽。22 处植毛盲孔内有热熔根片，逐一回读 2,002 根直径 0.106 mm 的圆端尼龙丝。正式 BLEND、GLB 各 4 件网格。重开住宅后，台盆两处承托区共四点最大贴合误差 0.002 mm，附近网格未见相交。[旧版](renders/library/A156-before.png) · [新版](renders/library/A156-product.png) · [刷丝特写](renders/library/A156-filaments.png) · [台盆右侧实景](renders/S003/bathroom-soft-toothbrush.png) · [TePe 紧凑圆头刷参考](https://pro.tepeusa.com/products/tepe-select-compact)

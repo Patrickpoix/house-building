@@ -396,6 +396,8 @@ A155 用 `scripts/build_s003_entry_details.py -- --mirror-candidate <库外的 A
 
 A156 和 A157 通过 `scripts/build_s003_bathroom_basics.py` 分别传 `-- --brush-candidate <库外的 A156 目录>`、`-- --soap-candidate <库外的 A157 目录>` 生成。相应检查入口为 `scripts/check_s003_toothbrush.py` 和 `scripts/check_s003_soap_dish.py`，以 `-- --glb <正式 GLB>` 回导。以 `-b house.blend` 打开正式工程并向相同脚本传 `-- --render <目录>` 可复验台盆承托和出图。
 
+A158 通过 `scripts/build_s003_bathroom_basics.py -- --towel-candidate <库外的 A158 目录>` 生成。用 `scripts/check_s003_hand_towel.py -- --glb <正式 GLB>` 复验曲杆和裁片。以 `-b house.blend` 打开正式工程，向同一脚本传 `-- --render <目录>` 复验浴室北墙原位并出图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A158 棉质挂巾与单杆
+
+- Blender 精修受托裁片、2K 毛圈、双折锁线和连续弯杆。双格式、织物特写及正式住宅实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A156 软毛牙刷与 A157 浅釉皂座
 
 - Blender 精修注塑柄和圆头刷丝、连续瓷胎和压模皂。独立回导、构造特写与正式台盆实景通过。Tripo 实扣 0。[复核](../REPORT.md)

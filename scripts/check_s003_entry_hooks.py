@@ -50,10 +50,11 @@ def inspect_hardware(objects, depsgraph):
     print("三只铸铜钩和两组暗装钢挂片通过，钥匙孔贯通至凹腔。", flush=True)
 
 
-def inspect_wall(rail, depsgraph, across=(-.244, -.105, 0, .105, .244), heights=(-.024, .024)):
+def inspect_wall(rail, depsgraph, across=(-.244, -.105, 0, .105, .244), heights=(-.024, .024),
+                 *, wall_name="wall_bath_east"):
     space = collection_space(rail)
     direction = (space.to_3x3() @ WALLWARD).normalized()
-    wall_parts = [obj for obj in bpy.context.scene.objects if obj.type == "MESH" and "wall_bath_east" in obj.name]
+    wall_parts = [obj for obj in bpy.context.scene.objects if obj.type == "MESH" and wall_name in obj.name]
     walls = [tree(geometry(part.evaluated_get(depsgraph)), part.matrix_world) for part in wall_parts]
     gaps = []
     for x in across:
