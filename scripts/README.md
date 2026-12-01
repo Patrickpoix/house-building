@@ -4,6 +4,12 @@
 
 ## Blender 阶段
 
+### 北窗工作位与低反射玻璃
+
+用 `build_s003_counter_seating_and_doors.py -- --stool-candidate <库外 A182 目录>` 或 `-- --table-candidate <库外 A183 目录>` 分别构建。独立回导用 `check_s003_counter_stool.py -- --glb <A182.glb>` 和 `check_s003_window_table.py -- --glb <A183.glb>`。以 `-b house.blend` 打开后运行 `check_s003_window_table.py -- --render <输出目录>` 联合检查落地、桌面承托、250 mm 拉椅行程与正式相机。
+
+用 `build_s003_garden.py -- --source house.blend --output <同目录临时文件> --clear-glazing` 更新正式窗玻璃的低反射节点。用 `render_s003_review.py` 串行复看 `dining-pendant-day`、`living` 与 `garden-northwest`。普通窗反射在 `coat_glazing()` 统一配置。
+
 ### 起居资产写实升级
 
 在独立候选目录构建，目视验收后用同名包更新正式资产。原住宅使用相对集合库引用。历史起居构建入口会另行导出旧造型，复跑历史阶段时先用独立工作目录。

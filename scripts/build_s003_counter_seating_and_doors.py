@@ -1,7 +1,8 @@
 """发布窗边高桌、高脚椅、入户门及共用的湿区门。"""
 
 import argparse
-from math import copysign, cos, pi, sin, tau
+from itertools import pairwise
+from math import pi
 from pathlib import Path
 import sys
 
@@ -12,9 +13,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_bookshelf_study import white_oak_material
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_props import rod
+from build_s003_counter_stool import counter_stool
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material
 from build_s003_living import write_asset_package
@@ -25,7 +28,7 @@ STOOL, TABLE, ENTRY, WET = "A182", "A183", "A184", "A185"
 TABLE_POS = (5.94, 9.565, 0.002)
 STOOL_POS = (5.97, 9.415, 0.002)
 TABLE_WIDTH, TABLE_DEPTH, TABLE_HEIGHT = 1.49, 0.454, 0.904
-SEAT_HEIGHT = 0.633
+WINDOW_TOP = "窗桌_整块圆边白橡台板"
 VIEWS = {
     "dining-window-counter": ((7.35, 8.23, 1.47), (5.97, 9.51, 0.62), 31),
     "dining-stool-joints": ((6.61, 8.56, 0.91), (5.99, 9.38, 0.58), 37),
@@ -43,79 +46,62 @@ def furniture():
     return oak, powder, rubber, fastener
 
 
-def window_table(materials):
-    oak, powder, rubber, fastener = materials
-    slab = board("窗桌_整块圆边白橡台板", (0, 0, TABLE_HEIGHT - 0.020),
-                 (TABLE_WIDTH, TABLE_DEPTH, 0.040), oak, 0, 0.37)
-    slab.modifiers[0].width, slab.modifiers[0].segments = 0.013, 6
-    parts = [slab]
-    for x in (-0.664, 0.664):
-        for y in (-0.165, 0.165):
-            parts.append(rounded_box("窗桌_焊接矩管腿", (x, y, 0.432), (0.034, 0.034, 0.852), 0.003, powder))
-            parts.append(rounded_box("窗桌_包底静音尼龙脚座", (x, y, 0.005), (0.037, 0.037, 0.010), 0.002, rubber))
-        for z in (0.203, 0.841):
-            parts.append(rounded_box("窗桌_端框连撑", (x, 0, z), (0.028, 0.327, 0.025), 0.002, powder))
-        parts.append(rounded_box("窗桌_台面下可拆连接耳", (x, -0.059, 0.858),
-                                 (0.083, 0.072, 0.014), 0.004, powder))
-        for side in (-1, 1):
-            parts.append(cylinder("窗桌_固定台板螺钉", (x + side * 0.028, -0.059, 0.850), 0.006, 0.005, fastener, vertices=24))
-    for z in (0.228, 0.841):
-        parts.append(rounded_box("窗桌_后侧抗侧移长撑", (0, 0.165, z), (1.322, 0.030, 0.026), 0.003, powder))
-    return parts
-
-
-def bent_wood(name, rings, oak, grain_axis):
-    part = ring_surface(name, rings, [oak], (True, True))
-    uv = part.data.uv_layers.active
+def window_top(oak):
+    # 台面保持原标高。下口斜收给桌沿减重，台板面及环形封边沿各自纹向铺贴。
+    section = ((.014, .864, .010), (.011, .864, .012), (.005, .869, .015),
+               (.001, .876, .018), (0, .882, .019), (0, TABLE_HEIGHT - .004, .019),
+               (.0007, TABLE_HEIGHT - .0015, .0183), (.0028, TABLE_HEIGHT, .0162))
+    rings = [list(rounded_rectangle(TABLE_WIDTH - 2 * inset, TABLE_DEPTH - 2 * inset, z, radius, 20))
+             for inset, z, radius in section]
+    top = ring_surface(WINDOW_TOP, rings, [oak], caps=(True, True))
+    uv = top.data.uv_layers.active
     uv.name = "WoodUV"
-    for face in part.data.polygons:
-        normal_axis = max(range(3), key=lambda axis: abs(face.normal[axis]))
-        axes = [axis for axis in range(3) if axis != normal_axis]
-        grain = grain_axis if grain_axis in axes else axes[-1]
-        cross = next(axis for axis in axes if axis != grain)
-        for index in face.loop_indices:
-            point = part.data.vertices[part.data.loops[index].vertex_index].co
-            uv.data[index].uv = (point[cross] * 2, point[grain] * 2)
-    return part
+    rail = [0.]
+    for a, b in pairwise([*rings[4], rings[4][0]]):
+        rail.append(rail[-1] + (Vector(b) - Vector(a)).length)
+    profile_length = [0.]
+    for a, b in pairwise(rings):
+        profile_length.append(profile_length[-1] + (Vector(b[0]) - Vector(a[0])).length)
+    columns = len(rings[0])
+    for face in top.data.polygons:
+        for loop in face.loop_indices:
+            row, col = divmod(top.data.loops[loop].vertex_index, columns)
+            x, y, _ = rings[row][col]
+            if len(face.vertices) == 4:
+                if col == 0 and face.index % columns == columns - 1:
+                    col = columns
+                uv.data[loop].uv = (.28 + profile_length[row] / .45, rail[col] / 1.53)
+            else:
+                uv.data[loop].uv = (.39 + y / .51, .12 + x / 1.27)
+    return top
 
 
-def counter_stool(materials):
+def window_table(materials):
+    from refine_reading_chair import bent_rail
+
     oak, powder, rubber, fastener = materials
-    parts = []
-    feet_y, knees_y = (-0.215, 0.207), (-0.150, 0.132)
-    for side in (-1, 1):
-        for y, upper_y in zip(feet_y, knees_y):
-            foot = (side * 0.197, y, 0.012)
-            knee = (side * 0.164, upper_y, 0.603)
-            parts.extend((rod("高脚椅_外撇粉末喷涂钢腿", foot, knee, 0.012, powder),
-                          cylinder("高脚椅_四只橡胶脚垫", (foot[0], foot[1], 0.008), 0.0135, 0.016, rubber, vertices=32)))
-        parts.append(rod("高脚椅_两侧承重横撑", (side * 0.181, -0.186, 0.284),
-                         (side * 0.181, 0.168, 0.284), 0.009, powder))
-        parts.append(rod("高脚椅_外露弯背立杆", (side * 0.164, -0.15, 0.589),
-                         (side * 0.154, -0.214, 0.872), 0.010, powder))
-        for y in (-0.111, 0.107):
-            parts.append(cylinder("高脚椅_座面底部修配螺钉", (side * 0.144, y, 0.599), 0.006, 0.005, fastener, vertices=24))
-    for y, z in ((0.178, 0.244), (-0.19, 0.253), (-0.149, 0.594), (0.132, 0.594)):
-        half = 0.181 if z < 0.3 else 0.161
-        parts.append(rod("高脚椅_前脚踏及座下撑管", (-half, y, z), (half, y, z), 0.010, powder))
-    outline = []
-    for factor, z in ((0.12, 0.601), (0.93, 0.600), (1.00, 0.608), (1.00, SEAT_HEIGHT),
-                      (0.93, SEAT_HEIGHT + 0.003), (0.52, SEAT_HEIGHT - 0.009), (0.13, SEAT_HEIGHT - 0.014)):
-        outline.append([
-            (0.195 * factor * copysign(abs(cos(tau * i / 64)) ** 0.55, cos(tau * i / 64)),
-             0.178 * factor * copysign(abs(sin(tau * i / 64)) ** 0.55, sin(tau * i / 64)), z)
-            for i in range(64)
-        ])
-    parts.append(bent_wood("高脚椅_浅碟压弯白橡座面", outline, oak, 0))
-    back = []
-    for x, scale in ((-0.178, 0.68), (-0.174, 0.92), (-0.162, 1), (-0.13, 1.02),
-                     (-0.065, 1.04), (0, 1.04), (0.065, 1.04), (0.13, 1.02),
-                     (0.162, 1), (0.174, 0.92), (0.178, 0.68)):
-        y = -0.187 - 0.027 * (x / 0.178) ** 2
-        back.append([(x, y + dy * scale - dz * 0.17, 0.822 + dz * scale)
-                     for dy, dz in ((0.006, -0.064), (0.010, -0.059), (0.010, 0.053), (0.005, 0.063),
-                                    (-0.004, 0.064), (-0.010, 0.058), (-0.010, -0.058), (-0.004, -0.064))])
-    parts.append(bent_wood("高脚椅_双向弧形白橡靠板", back, oak, 0))
+    parts = [window_top(oak)]
+    for x in (-0.664, 0.664):
+        stations = (
+            ((-.165, .008), (-.165, .27), (-.165, .62), (-.165, .805), 20),
+            ((-.165, .805), (-.165, .829), (-.147, .847), (-.123, .847), 20),
+            ((-.123, .847), (-.040, .847), (.040, .847), (.123, .847), 8),
+            ((.123, .847), (.147, .847), (.165, .829), (.165, .805), 20),
+            ((.165, .805), (.165, .62), (.165, .27), (.165, .008), 20),
+        )
+        profile = (.034, .034)
+        spans = [(*((x, y, z) for y, z in points), profile, profile, steps)
+                 for *points, steps in stations]
+        parts.append(bent_rail("窗桌_连续弯管端架", spans, powder, Vector((1, 0, 0)), 0))
+        for y in (-0.165, 0.165):
+            parts.append(rounded_box("窗桌_包底静音尼龙脚座", (x, y, 0.005), (0.037, 0.037, 0.010), 0.002, rubber))
+        parts.append(rounded_box("窗桌_端框连撑", (x, 0, 0.203), (0.028, 0.327, 0.025), 0.002, powder))
+        parts.append(rounded_box("窗桌_台面下可拆连接耳", (x, -0.059, 0.862),
+                                 (0.083, 0.072, 0.006), 0.002, powder))
+        for side in (-1, 1):
+            parts.append(cylinder("窗桌_固定台板螺钉", (x + side * 0.028, -0.059, 0.859), 0.006, 0.005, fastener, vertices=24))
+    for z in (0.228, 0.798):
+        parts.append(rounded_box("窗桌_后侧抗侧移长撑", (0, 0.165, z), (1.322, 0.030, 0.026), 0.003, powder))
     return parts
 
 
@@ -324,8 +310,21 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "table-and-cleaning/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "counter-seating-and-doors/house.blend")
     parser.add_argument("--build-only", action="store_true")
-    parser.add_argument("--door-candidates", type=Path, help="独立输出卧室门与入户门候选")
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--stool-candidate", type=Path)
+    candidates.add_argument("--table-candidate", type=Path)
+    candidates.add_argument("--door-candidates", type=Path, help="独立输出卧室门与入户门候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.stool_candidate or args.table_candidate:
+        candidate, asset, build = (args.stool_candidate, STOOL, counter_stool) if args.stool_candidate else (
+            args.table_candidate, TABLE, window_table)
+        output = candidate.resolve()
+        if output.name != asset or output.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {asset} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        collection = own_collection(asset, build(furniture()), (0, 0, 0))
+        write_asset_package(collection, output)
+        return
     if args.door_candidates:
         output = args.door_candidates.resolve()
         if output == LIBRARY:

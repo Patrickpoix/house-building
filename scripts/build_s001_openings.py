@@ -13,6 +13,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s001_whitebox import WALLS, box, material, aim
 
 GLAZING_ROUGHNESS = 0.015
+GLAZING_TINT = (0.968, 0.982, 0.974, 1.0)
+
+
+def coat_glazing(glass):
+    """为普通建筑窗配置低反射清玻璃。"""
+    glass.diffuse_color = GLAZING_TINT
+    tree = glass.node_tree
+    tree.nodes.clear()
+    fresnel = tree.nodes.new("ShaderNodeFresnel")
+    fresnel.label = "双面减反射膜"
+    # 等效界面反射约 1%，实体玻璃内的折射仍按 1.50 计算。
+    fresnel.inputs["IOR"].default_value = 1.22
+    fresnel.location = (-450, 230)
+
+    reflection = tree.nodes.new("ShaderNodeBsdfAnisotropic")
+    reflection.label = "保留掠射反光"
+    reflection.inputs["Color"].default_value = (1, 1, 1, 1)
+    reflection.inputs["Roughness"].default_value = GLAZING_ROUGHNESS
+    reflection.location = (-450, -150)
+    refraction = tree.nodes.new("ShaderNodeBsdfRefraction")
+    refraction.label = "低铁玻璃透射"
+    refraction.inputs["Color"].default_value = GLAZING_TINT
+    refraction.inputs["Roughness"].default_value = GLAZING_ROUGHNESS
+    refraction.inputs["IOR"].default_value = 1.50
+    refraction.location = (-450, 55)
+
+    mix = tree.nodes.new("ShaderNodeMixShader")
+    mix.location = (-130, 145)
+    output = tree.nodes.new("ShaderNodeOutputMaterial")
+    output.location = (110, 145)
+    tree.links.new(fresnel.outputs["Fac"], mix.inputs[0])
+    tree.links.new(refraction.outputs[0], mix.inputs[1])
+    tree.links.new(reflection.outputs[0], mix.inputs[2])
+    tree.links.new(mix.outputs[0], output.inputs["Surface"])
 
 
 def place(name, axis, fixed, along, depth, z, width, thickness, height, mat):
@@ -41,9 +75,8 @@ def main():
     panel = material("opening_door_panel", (0.60, 0.49, 0.34), 0.50)
     metal = material("opening_hardware", (0.17, 0.16, 0.13), 0.28)
     metal.node_tree.nodes.get("Principled BSDF").inputs["Metallic"].default_value = 0.85
-    glass = material("opening_glass", (0.77, 0.86, 0.83), GLAZING_ROUGHNESS)
-    shader = glass.node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Transmission Weight"].default_value = 0.95
+    glass = material("opening_glass", GLAZING_TINT[:3], GLAZING_ROUGHNESS)
+    coat_glazing(glass)
     doors = 0
     windows = 0
     for wall_name, axis, fixed, _, _, thickness, openings in WALLS:

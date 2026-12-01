@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-12-02 · A182 弧背高脚椅、A183 白橡窗桌与清玻璃
+
+- A182 采用 10 mm 压弯白橡胶合座壳、独立四点背装承座和连续弯管后腿。前脚踏双端接入钢架，四脚有独立脚垫。正式 BLEND、GLB 各 24 件网格，约 421 × 450 × 885 mm，内嵌三张白橡 2K 贴图。正式住宅四脚贴地，后拉 250 mm 全行程与窗桌、相邻餐椅无相交。[旧版](renders/library/A182-before.png) · [正面](renders/library/A182-product.png) · [背面](renders/library/A182-rear.png) · [住宅接合近景](renders/S003/dining-stool-joints.png) · [Pavilion 弯管与木皮参考](https://www.andtradition.com/products/pavilion-av15)
+- A183 保留 1490 × 454 × 904 mm 本地尺寸、台面轴心和住宅台面 Z=906 mm。顺纹实木封边向下收拢，两端为连续弯管，以背撑和板下连接耳装配。正式 BLEND、GLB 各 17 件网格。正式住宅重开后四脚贴地，九件物品维持直接承托，其中豆瓣绿托碟五点误差最大 0.002 mm。已目视回导前后、封边及北窗原位。累计 73/207，新增两款 Tripo 实扣 0。[旧版](renders/library/A183-before.png) · [回导](renders/library/A183-product.png) · [封边](renders/library/A183-edge.png) · [北窗实景](renders/S003/dining-window-counter.png) · [Muuto 薄边台板参考](https://www.muuto.com/product/70-70-Table)
+- 普通窗的涂层等效反射 IOR 取 1.22，实体折射 IOR 保持 1.50。同机位对照中，室内倒影减弱，掠射反光与庭院可见度仍在。单改 Principled 的方案曾提高倒影反差，已弃用。正式住宅重开后查看餐厨原相机，另有起居与西北外景对照。现窗外白花带在近窗平直重复，列入庭院精修。[旧餐厨](renders/S003/dining-glazing-before.png) · [正式餐厨](renders/S003/dining-pendant-day.png) · [起居旧玻璃](renders/S003/living-glazing-before.png) · [起居低反射](renders/S003/living-glazing-after.png) · [西北外景对照](renders/S003/garden-glazing-before.png) · [西北低反射](renders/S003/garden-glazing-after.png) · [Pilkington 低反射玻璃资料](https://www.pilkington.com/-/media/pilkington/site-content/usa/window-manufacturers/technical-bulletins/ats-183-optiview-fabrication--2022-08-30.pdf#page=1)
+
 ## 2026-12-02 · 白橡四足餐桌
 
 - 保留 1720 × 880 mm 平面与住宅 Z=755 mm 的桌面标高。五幅顺纹白橡木皮沿桌长铺排，实木封边过渡到圆口，渐收桌脚经围板连结并以毡垫落地。正式 BLEND、GLB 各 14 件网格，独立高度 753 mm，均内嵌白橡 2K 颜色、粗糙度、法线。已目视同机位前后、封边与围板特写。[旧版](renders/library/dining-table-before.png) · [新版](renders/library/dining-table-product.png) · [封边](renders/library/dining-table-edge.png) · [Ethnicraft 渐收腿与尺度参考](https://media.ethnicraft.com/sys-master/s3_product_medias/h5b/hca/8847853060126/51496_10151496_LD.pdf#page=1) · [IKEA 白橡木皮与封边参考](https://www.ikea.com/gb/en/p/moerbylanga-table-oak-veneer-brown-stained-50386245/)

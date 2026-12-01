@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_a019_study import rounded_box
-from build_s001_openings import GLAZING_ROUGHNESS
+from build_s001_openings import coat_glazing
 from build_s001_whitebox import HEIGHT, WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
@@ -498,7 +498,7 @@ def main():
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
     repair = parser.add_mutually_exclusive_group()
     repair.add_argument("--repair-gable", action="store_true", help="修复已建工程中的共面山墙，另存工程")
-    repair.add_argument("--clear-glazing", action="store_true", help="恢复已建住宅普通窗玻璃的清晰透射")
+    repair.add_argument("--clear-glazing", action="store_true", help="为已建住宅的普通窗配置低反射清玻璃")
     repair.add_argument("--close-soffits", action="store_true", help="补齐檐底搭接并修复吊顶外沿共面")
     repair.add_argument("--meadow-backdrop", action="store_true", help="在已建工程中装配庭院林缘与照片远景")
     repair.add_argument("--lawn-edge", action="store_true", help="在已建庭院的草地边缘补立体叶片")
@@ -516,8 +516,7 @@ def main():
                 raise RuntimeError(f"输入工程缺少 {GABLE_MESH}")
             separate_gable_inner_faces(gable)
         elif args.clear_glazing:
-            glass = bpy.data.materials["opening_glass"].node_tree.nodes["Principled BSDF"]
-            glass.inputs["Roughness"].default_value = GLAZING_ROUGHNESS
+            coat_glazing(bpy.data.materials["opening_glass"])
         elif args.close_soffits:
             close_soffits(scene)
         elif args.lawn_edge:
