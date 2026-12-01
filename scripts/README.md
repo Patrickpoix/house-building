@@ -388,6 +388,8 @@ A151 用 `scripts/build_s003_entry_details.py -- --memo-candidate <库外的 A15
 
 A152 用 `scripts/build_s003_entry_details.py -- --keyring-candidate <库外的 A152 目录>` 重跑。用 `scripts/check_s003_entry_keyring.py -- --glb assets/A152/A152.glb` 复验两个握眼的穿圈关系和独立编辑轴。以 `-b house.blend` 打开工程后用同一检查脚本复核原位层板承托，附加 `-- --render <目录>` 输出玄关图。
 
+A153 用 `scripts/build_s003_entry_details.py -- --mat-candidate <库外的 A153 目录>` 重跑。以 `-b house.blend` 打开整屋并运行 `scripts/check_s003_entry_mat.py`，测九个贴地点并用实际入户门铰轴、门底和绒顶核对整段净空，附加 `-- --render <目录>` 可输出门内实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

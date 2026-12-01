@@ -18,13 +18,14 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_entry_keyring import KEYS, keyring
+from build_s003_entry_mat import MAT, doormat
 from build_s003_entry_memo import MEMO, message_board
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, textile, upholstered, write_asset_package
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, textile, write_asset_package
 from build_s003_reusable_openings import cut_mortise
 from build_s003_sink_tap import turning
 
-HOOKS, MAT, NOTEBOOK, MIRROR = "A150", "A153", "A154", "A155"
+HOOKS, NOTEBOOK, MIRROR = "A150", "A154", "A155"
 HOOK_X = (-.167, 0, .167)
 RECEIVER_X = (-.208, .208)
 RAIL_DEPTH = .020
@@ -152,19 +153,6 @@ def seat_hanging_objects(scene):
     bpy.context.view_layer.update()
 
 
-def doormat():
-    center = textile("玄关落尘垫_苔褐粗织", (0.22, 0.19, 0.13))
-    edge = textile("玄关落尘垫_深褐包缝", (0.095, 0.076, 0.052))
-    backing = upholstered("玄关落尘垫_平织包边底", (0, 0, 0.004), (0.74, 0.45, 0.008), edge, 0.003, repeats=(3, 2))
-    pile = upholstered("玄关落尘垫_中心短绒", (0, 0, 0.0075), (0.706, 0.416, 0.006),
-                      center, 0.002, repeats=(5, 4))
-    for material in (center, edge):
-        for node in material.node_tree.nodes:
-            if node.type == "NORMAL_MAP":
-                node.inputs["Strength"].default_value = 0.68
-    return [backing, pile]
-
-
 def travel_journal():
     cover = textile("旅行手记_松针绿书布", (0.113, 0.205, 0.163))
     paper = room_material("旅行手记_暖白压页", (0.81, 0.75, 0.61), 0.82)
@@ -208,10 +196,11 @@ def main():
     modes.add_argument("--hooks-candidate", type=Path, help="在正式库以外输出玄关三位挂钩候选")
     modes.add_argument("--memo-candidate", type=Path, help="在正式库以外输出玄关磁吸留言板候选")
     modes.add_argument("--keyring-candidate", type=Path, help="在正式库以外输出玄关钥匙串候选")
+    modes.add_argument("--mat-candidate", type=Path, help="在正式库以外输出玄关低绒垫候选")
     modes.add_argument("--reposition-hanging", action="store_true", help="更新正式玄关挂放位置")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     candidates = ((HOOKS, entry_hooks, args.hooks_candidate), (MEMO, message_board, args.memo_candidate),
-                  (KEYS, keyring, args.keyring_candidate))
+                  (KEYS, keyring, args.keyring_candidate), (MAT, doormat, args.mat_candidate))
     for asset, make, folder in candidates:
         if folder is None:
             continue

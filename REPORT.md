@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A153 低绒落尘垫
+
+- 保留 740 × 450 mm、入户原轴心及门内落位。改为深褐模压斜沿、独立承托背衬、暖麦色短环绒和两端深浅条纹。14,495 簇纱圈双脚都压入背衬，使用 2K 三股捻向法线。首版高环绒和发白反射在对照中退回，正式版本降低绒圈并保留实际轮廓，最高 8.74 mm。BLEND 与 GLB 均为 3 件网格，GLB 约 56 MB。正式住宅九点贴地，竖直门轴下的最低活动扫唇为 17.25 mm，全行程保守净空为 8.51 mm。累计 51/207 款，Tripo 实扣 0。[短环绒制造参考](https://chilewich.com/collections/shag-mats) · [斜沿结构参考](https://www.mamatting.com/documents/MA%20Commercial%20Catalog%20-%20Publish.pdf#page=16) · [同机位对照](renders/library/A153-comparison.jpg) · [纱圈与斜沿](renders/library/A153-loop-edge.png) · [入户原位](renders/S003/entry-doormat-fitted.png)
+
 ## 2026-12-01 · A152 双钥匙与开口圈
 
 - 保留原住宅轴心和随手格位置。重作约 Ø33 mm 扁钢双卷圈、两枚带贯通握眼与铣槽的镍银通芯钥匙，其中一枚保留苔绿色包胶。两枚钥匙可单独编辑，齿形为原创装饰造型。整体 71.5 × 43.8 × 13.1 mm，正式 BLEND、GLB 各 4 件网格。两种格式均验证双握眼实际过圈，钢圈与钥匙、两枚钥匙互不相交。正式整屋复开后两枚钥匙与钢圈均落在原层板上，最大贴合误差 0.001 mm。累计 50/207 款，Tripo 实扣 0。[扁钢圈实物](https://www.riogrande.com/product/stainless-steel-flat-split-key-ring/628114GP/) · [镍银与包胶厂商资料](https://dvwi9lnoau63q.cloudfront.net/kabailco/pricebooks/Ilco_Key_Blanks_and_Automotive_Equipment_MSRP_PriceBook_Jan2018.pdf#page=2) · [独立对照](renders/library/A152-comparison.jpg) · [双握眼特写](renders/library/A152-threading.png) · [玄关原位](renders/S003/entry-keyring.png)
