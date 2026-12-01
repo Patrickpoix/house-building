@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A031 亚麻门挂围裙
+
+- Blender 求取布料重力垂褶并加入贴袋、锁线和 2K 平织。正式双格式、挂钩贴合及厨房画面通过，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A160 帆布衣物篓
 
 - Blender 放样承托底和翻口之间的帆布压褶，增加平织带及针线。正式双格式、篓底和家政原位实图通过。Tripo 实扣 0。[复核](../REPORT.md)

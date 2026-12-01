@@ -318,6 +318,11 @@ def stage_living(wood):
 
 
 def stage_entry_and_kitchen(wood):
+    from build_s003_apron import (
+        APRON, HOOK_BASE_RADIUS, HOOK_END_RADIUS, HOOK_LENGTH, HOOK_NAME, HOOK_WORLD,
+        INSTALL_ANGLE, INSTALL_ORIGIN, apron,
+    )
+
     dark = room_material("五金_深青铜", (0.062, 0.049, 0.035), 0.39, 0.72)
     bench = [board("换鞋凳_面板", (7.30, 2.72, 0.447), (0.41, 1.08, 0.046), wood, 1, 0)]
     for y in (2.28, 3.16):
@@ -327,10 +332,9 @@ def stage_entry_and_kitchen(wood):
     bag = load_study("stages/S002/A030-study/continuous-study.blend", "A030_")
     place_new("A030", bag, Vector((7.30, 2.99, 0.467)), pi / 2)
 
-    apron = load_study("stages/S002/A031-study/reconstructed-v2.blend", "A031_", ("A031_tripo_guide",))
-    place_new("A031", apron, Vector((9.753, 8.86, 0.978)), -pi / 2)
-    hook = cylinder("东墙_围裙挂钩", (9.765, 8.86, 2.076), 0.010, 0.069, dark, 0.013)
-    hook.rotation_euler.y = -pi / 2
+    place_new(APRON, apron(), Vector(INSTALL_ORIGIN), INSTALL_ANGLE)
+    hook = cylinder(HOOK_NAME, HOOK_WORLD, HOOK_BASE_RADIUS, HOOK_LENGTH, dark, HOOK_END_RADIUS)
+    hook.rotation_euler.y = INSTALL_ANGLE
     cooker = load_study("stages/S002/A019-study/study-textured.blend", "A019_")
     for part in cooker:
         if part.type == "MESH":

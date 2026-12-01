@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A031 亚麻门挂围裙
+
+- 以颈带两处受力点固定连续裁片，求取 100 帧布料重力和自碰撞。沿垂落形态制作双折边、微开口双格贴袋和松垂腰带，烘入 2K 平织材质。正式 BLEND、GLB 各 7 件网格，尺寸 413.2 × 120.9 × 1148.5 mm。保留餐厨原挂位，重开正式住宅核对颈带与挂钩三处贴合，最大误差 0.247 mm，围裙与相邻网格无相交。已目视同机位前后和袋口经纬特写。累计 61/207 款，Tripo 实扣 0。[旧版厨房图](renders/S003/kitchen-hanging-apron-before.png) · [正式厨房图](renders/S003/kitchen-hanging-apron.png) · [贴袋特写](renders/S003/kitchen-apron-pocket.png) · [回导图](renders/library/A031-product.png) · [AS Colour 裁片与明线资料](https://cdn11.bigcommerce.com/s-hsi95a83fz/product_images/uploaded_images/SPEC_SHEET/SPEC_SHEET_1086_US.pdf#page=1)
+
 ## 2026-12-01 · A160 帆布衣物篓
 
 - 保留家政原位与落地轴心。承托底和翻口撑住布身，帆布两者之间缓慢内收，底部受压处形成窄褶。两条棉织带随自重垂落并以双道回针接入篓壁，棉衬延续到底面。正式 BLEND、GLB 各 6 件网格，尺寸 373.5 × 417.7 × 418.0 mm，内嵌 2K 平织纹理。独立回导核对四个提带端头与空篓底。重开正式住宅后篓底九点贴地，最大误差 0.002 mm，篓体及提带与邻柜、洗衣机和除湿机无相交。A118 两扇滑门原行程各 57 个位置复验通过。同机位前后对照、回导全件与缝线特写已目视。累计 60/207 款，Tripo 实扣 0。[旧版家政图](renders/S003/utility-canvas-hamper-before.png) · [正式家政图](renders/S003/utility-canvas-hamper.png) · [回导全件](renders/library/A160-product.png) · [翻口与提带针线](renders/library/A160-sewing.png) · [L.L.Bean 帆布与双织带参考](https://www.llbean.com/llb/shop/122804)

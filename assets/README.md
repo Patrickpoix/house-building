@@ -16,7 +16,7 @@
 | [A103](A103/) 釉面陶碗 | 已正式验收 | 0.228 × 0.228 × 0.090 | [试验参考](../references/experiments/A101-A103-说明.md)，采用 [S002 碗体及 2K PBR](../stages/S002/A103-study/)。起居茶几。 |
 | [entry-bench](entry-bench/) 换鞋凳 | 已正式验收 | 0.410 × 1.080 × 0.470 | 按玄关通道尺寸制作双板脚和撑板，使用白橡木皮 2K。玄关与储物区之间。 |
 | [A030](A030/) 帆布挂袋 | 已正式验收 | 0.354 × 0.125 × 0.605 | [设计参考](../references/experiments/A030-说明.md)，采用 [S002 连续袋体和提带](../stages/S002/A030-study/)及原有 2K PBR。玄关换鞋凳。 |
-| [A031](A031/) 门挂式围裙 | 已正式验收 | 1.018 × 0.046 × 1.108 | [设计参考](../references/A031-apron/说明.md)，采用 [S002 单层重建 v2](../stages/S002/A031-study/)，保留口袋和腰带及原有 2K PBR。餐厨挂钩上。 |
+| [A031](A031/) 门挂式围裙 | 升级通过 | 0.4132 × 0.1209 × 1.1485 | 餐厨东墙挂钩。重力垂落裁片、松垂腰带、2K 亚麻棉经纬和双格贴袋。[厨房实景](../renders/S003/kitchen-hanging-apron.png) · [贴袋近景](../renders/S003/kitchen-apron-pocket.png) · [回导图](../renders/library/A031-product.png) |
 | [A019](A019/) 电饭煲 | 已正式验收 | 0.280 × 0.322 × 0.250 | [电饭煲参考](../references/experiments/A019-说明.md)，采用 [S002 纹理研究和铰接盖](../stages/S002/A019-study/)。餐厨东侧操作台。 |
 | [dining-table](dining-table/) 白橡餐桌 | 已正式验收 | 1.720 × 0.880 × 0.755 | [餐厨平面](../平面方案.md)内原创四足桌，白橡木皮 2K。餐区中央。 |
 | [dining-serving-tray](dining-serving-tray/) 木托盘 | 已正式验收 | 0.380 × 0.260 × 0.034 | 参考 [V004 的围边](video-evidence/frame_2340.png)，原创圆角浅托盘，白橡木皮 2K。北台面水槽右侧。 |

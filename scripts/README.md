@@ -400,6 +400,8 @@ A158 通过 `scripts/build_s003_bathroom_basics.py -- --towel-candidate <库外�
 
 A159 通过 `scripts/build_s003_bathroom_basics.py -- --paper-candidate <库外的 A159 目录>` 生成。用 `scripts/check_s003_paper_holder.py -- --glb <正式 GLB>` 复验承托与取卷。以 `-b house.blend` 打开正式工程，向同一脚本传 `-- --render <目录>` 复验浴室原位及周边净空。
 
+A031 用 `scripts/build_s003_apron.py -- --candidate <库外的 A031 目录>` 生成。用 `scripts/check_s003_apron.py -- --glb assets/A031/A031.glb` 核对裁片和缝接。以 `-b house.blend` 打开正式工程，向同一脚本传 `-- --render <目录>` 验证颈带落钩、周边净空并出图。
+
 A160 通过 `scripts/build_s003_bathroom_basics.py -- --hamper-candidate <库外的 A160 目录>` 生成。用 `scripts/check_s003_canvas_hamper.py -- --glb assets/A160/A160.glb` 复验四个提带端头和棉衬底。以 `-b house.blend` 打开正式工程，向同一脚本传 `-- --render <目录>` 验证篓底与地砖、邻柜和家电并出图。
 
 A168 通过 `scripts/build_s003_lived_in.py -- --cushion-candidate <库外的 A168 目录>` 生成。打开住宅后用 `scripts/check_s003_linen_cushion.py -- --render <目录>` 复验坐面与靠背承托并出图。更换靠垫或沙发几何后可加 `--settle` 重求接触位置，需要保存时再加 `--write`。平织 2K 材质由 `scripts/texture_s003_plain_weave.py` 为 A142 与 A168 生成。
