@@ -11,15 +11,13 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_a103_bowl_study import ceramic_vessel, material as ceramic_material
 from build_s003_bedroom import STAGES
+from build_s003_breakfast_pitcher import pitcher
 from build_s003_cooktop import scene_camera
-from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_soap import turned
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, RENDERS, own_collection, place_new, room_material, write_asset_package
 from build_s003_table_setting import place_repeated
-import texture_a019_study as maps
 
 PITCHER, PLATE, GLASS, SPOON = "A104", "A146", "A147", "A148"
 PLATE_RADIUS, PLATE_HEIGHT = .1045, .0282
@@ -31,47 +29,6 @@ VIEWS = {
     "dining-breakfast": ((4.75, 5.91, 1.55), (6.20, 7.58, 0.91), 32),
     "dining-ceramics": ((5.71, 6.59, 1.22), (6.02, 7.36, 0.84), 58),
 }
-
-
-def glaze(asset, title, color, roughness):
-    maps.OUTPUT = LIBRARY / asset
-    mat = ceramic_material(title, color, roughness, int(asset[1:]))
-    for node in mat.node_tree.nodes:
-        if node.type == "TEX_IMAGE":
-            node.image.filepath = str(maps.OUTPUT / "textures" / bpy.path.basename(node.image.filepath))
-            node.image.pack()
-    return mat
-
-
-def pitcher():
-    cream = glaze(PITCHER, "手捏水壶_暖白细斑釉", (0.75, 0.675, 0.52), 0.31)
-    clay = room_material("手捏水壶_无釉细陶足", (0.46, 0.35, 0.25), 0.71)
-    profile = [(0.033, 0.003), (0.040, 0), (0.046, 0), (0.049, 0.004), (0.052, 0.011),
-               (0.060, 0.028), (0.066, 0.054), (0.067, 0.078), (0.064, 0.103),
-               (0.055, 0.127), (0.045, 0.147), (0.044, 0.159), (0.046, 0.171),
-               (0.045, 0.175), (0.042, 0.176), (0.040, 0.173), (0.040, 0.160),
-               (0.040, 0.148), (0.050, 0.126), (0.059, 0.103), (0.062, 0.078),
-               (0.061, 0.057), (0.055, 0.034), (0.045, 0.017), (0.035, 0.013), (0.019, 0.013)]
-    shell = ceramic_vessel(cream, clay, profile, name="水壶_捏嘴陶胎和连续壶腔", underside_z=0.003,
-                           inner_floor_z=0.013, foot_height=0.007, planar_inner_row=24,
-                           uv_size=(0.22, 0.14), uv_repeats=2)
-    for vertex in shell.data.vertices:
-        x, y, z = vertex.co
-        length = (x * x + y * y) ** 0.5
-        if length == 0:
-            continue
-        lobe = (max(0, -x / length) ** 18) * max(0, (z - 0.132) / 0.044) ** 1.6
-        vertex.co.x -= 0.026 * lobe
-        vertex.co.y *= 1 - 0.33 * lobe
-        vertex.co.z += 0.005 * lobe
-    # 使用一条连续握把，两个端点都进入壶壁。
-    nodes = [(0.053, 0, 0.129), (0.066, 0, 0.138), (0.083, 0, 0.139), (0.103, 0, 0.128),
-             (0.114, 0, 0.111), (0.116, 0, 0.092), (0.111, 0, 0.073),
-             (0.098, 0, 0.059), (0.081, 0, 0.053), (0.061, 0, 0.050)]
-    handle = tube("水壶_贯通D形陶握把", nodes, 0.0085, cream, sides=20)
-    bevel = handle.modifiers.new("手压陶柄转角细化", "SUBSURF")
-    bevel.levels = 2
-    return [shell, handle]
 
 
 def plate():
@@ -200,9 +157,10 @@ def main():
     candidates.add_argument("--plate-candidate", type=Path, help="在正式库以外输出早餐盘候选")
     candidates.add_argument("--glass-candidate", type=Path, help="在正式库以外输出压纹玻璃杯候选")
     candidates.add_argument("--spoon-candidate", type=Path, help="在正式库以外输出不锈钢茶匙候选")
+    candidates.add_argument("--pitcher-candidate", type=Path, help="在正式库以外输出暖白水壶候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     options = ((PLATE, plate, args.plate_candidate), (GLASS, fluted_glass, args.glass_candidate),
-               (SPOON, teaspoon, args.spoon_candidate))
+               (SPOON, teaspoon, args.spoon_candidate), (PITCHER, pitcher, args.pitcher_candidate))
     candidate = next((option for option in options if option[2] is not None), None)
     if candidate:
         asset, make, folder = candidate

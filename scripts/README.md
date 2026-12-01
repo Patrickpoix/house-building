@@ -380,6 +380,8 @@ A147 用 `scripts/build_s003_breakfast.py -- --glass-candidate <库外的 A147 �
 
 A148 用 `scripts/build_s003_breakfast.py -- --spoon-candidate <库外的 A148 目录>` 重跑。用 `scripts/check_s003_breakfast_spoon.py -- --glb assets/A148/A148.glb` 核对匙腔、握柄及连续厚度。以 `-b house.blend` 打开工程运行同一脚本可复验四个餐位，附加 `-- --render <目录>` 输出实景。
 
+A104 用 `scripts/build_s003_breakfast.py -- --pitcher-candidate <库外的 A104 目录>` 重跑。用 `scripts/check_s003_breakfast_pitcher.py -- --glb assets/A104/A104.glb` 核对陶胎接合、厚度、壶腔及柄孔。以 `-b house.blend` 打开工程运行同一脚本可复验餐桌承托，附加 `-- --render <目录>` 输出实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

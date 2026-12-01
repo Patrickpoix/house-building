@@ -62,7 +62,7 @@
 | [A143](A143/) 蜂巢棉清洁布 | 升级通过 | 0.300 × 0.163 × 0.006 | 家政台折放。300 mm 方裁片、2K 蜂巢棉与几何包缝。[独立对照](../renders/library/A143-comparison.jpg) · [折边近景](../renders/library/A143-weave.png) · [家政实景](../renders/S003/utility-cleaning-cloth-fitted.png) |
 | [A144](A144/) 带盖炻器调味罐 | 升级通过 | 0.099 × 0.099 × 0.112 | 餐厨东侧石英台。釉面炻器、无釉足圈、白橡木盖与硅胶密封唇。[独立对照](../renders/library/A144-comparison.jpg) · [提盖实景](../renders/S003/kitchen-spice-jar-lift.png) |
 | [A145](A145/) 手转胡椒研磨器 | 升级通过 | 0.057 × 0.057 × 0.167 | 厨房东侧石英台。车削中空白橡、可提木帽、滚花调节钮、方钢轴和实体双齿组。[底部齿组](../renders/library/A145-burr.png) · [补料](../renders/library/A145-refill.png) · [厨房实景](../renders/S003/kitchen-pepper-mill-fitted.png) |
-| [A104](A104/) 暖白釉面水壶 | 已正式验收 | 0.192 × 0.133 × 0.180 | 基于 [三向生成原图](../references/A104/)用 Blender 制作捏嘴、壶腔及 D 形握把，内嵌自制 2K 釉面。餐桌中央。 |
+| [A104](A104/) 暖白釉面水壶 | 升级通过 | 0.191 × 0.133 × 0.180 | 连续陶胎与 D 形柄、捏嘴、半亮暖白釉和无釉圈足，保留餐桌原位。[独立对照](../renders/library/A104-comparison.jpg) · [陶柄接合](../renders/library/A104-handle.png) · [餐桌实景](../renders/S003/dining-stoneware-pitcher.png) |
 | [A146](A146/) 麦青早餐盘 | 升级通过 | 0.209 × 0.209 × 0.028 | 半亮麦青釉、连续压制瓷胎与无釉精磨承托环。四个餐位共用一款。[盘背与圈足](../renders/library/A146-foot.png) · [餐桌实景](../renders/S003/dining-breakfast-plate.png) |
 | [A147](A147/) 烟灰压纹玻璃杯 | 升级通过 | 0.077 × 0.077 × 0.097 | 原餐垫。24 道渐收模压外纹、圆口、连续杯壁和透光体积吸收。[杯口近景](../renders/library/A147-rim.png) · [餐桌实景](../renders/S003/dining-fluted-glass.png) |
 | [A148](A148/) 不锈钢茶匙 | 升级通过 | 0.037 × 0.139 × 0.011 | 一体冲压钢坯、连体弯颈和收圆扁柄。四个餐位共用一款。[匙颈](../renders/library/A148-neck.png) · [餐桌实景](../renders/S003/dining-teaspoon.png) |

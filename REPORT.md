@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A104 暖白釉面水壶
+
+- 保留原餐桌轴心、收颈捏嘴和 D 形把。壶壁与两处柄脚共用连续陶胎，修正接合扭折。外壁与内腔用暖白半亮釉，圈足保留无釉承托面。正式 BLEND 与 GLB 各一件网格，尺寸 191.4 × 132.8 × 180.0 mm。回导陶胎闭合，五处壁厚 5.15–6.56 mm。正式住宅重开后，十二点承托最大误差 0.02 mm，邻近物件无相交。累计 47/207 款，Tripo 本次实扣 0。[厂商轮廓参考](https://montesdoggett.com/productpdf/download/file/id/3592/name/Pitcher_No._431.pdf/) · [独立对照](renders/library/A104-comparison.jpg) · [陶柄接合](renders/library/A104-handle.png) · [餐桌实景](renders/S003/dining-stoneware-pitcher.png)
+
 ## 2026-12-01 · A148 不锈钢茶匙
 
 - 保留 139 mm 级长度与四处原餐位。改为单片亮抛不锈钢，匙腔经缓弯匙颈连续过渡到展宽的扁柄和圆尾。正式 BLEND 与 GLB 各一件网格，包围 37.1 × 138.8 × 10.7 mm。十处回导截面厚 0.98–2.97 mm，四个餐位各两处承托通过，最大误差 0.01 mm。累计 46/207 款，Tripo 实扣 0。[市售茶匙轮廓参考](https://www.amefa.com/en/products/paul-wirths-medium-tea-spoon-0082-rhodos) · [独立对照](renders/library/A148-comparison.jpg) · [匙颈形态](renders/library/A148-neck.png) · [餐桌实景](renders/S003/dining-teaspoon.png)
