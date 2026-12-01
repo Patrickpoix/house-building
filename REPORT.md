@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-12-01 · A145 手转胡椒研磨器与 A146 麦青早餐盘
+
+- A145 保留 Ø57 × 167 mm、白橡与拉丝钢 2K PBR 及石英台原位。中空木身、可取木帽、方钢轴、滚花调节钮与底部承载法兰独立。18 齿固定环配 12 齿活动磨锥，两枚一字沉头螺钉装入法兰。正式 BLEND、GLB 各 13 件网格。回导和住宅均通过 72 个转动位置、调节钮移除及木帽提取 54 mm。四截面测得磨齿最小径向间隙 1.02 mm，住宅石英台八点承托通过。[商品操作参考](https://us.peugeot-saveurs.com/en_us/inspiration/mfaq/) · [组件装配参考](https://www.penblanks.ca/instructions/english/PKGRIND7XX-ProfMill.pdf) · [独立对照](renders/library/A145-comparison.jpg) · [补料](renders/library/A145-refill.png) · [底部齿组](renders/library/A145-burr.png) · [厨房实景](renders/S003/kitchen-pepper-mill-fitted.png)
+- A146 保留 Ø209 × 28.2 mm 和四处原位。重做连续压制瓷胎、半亮纯色麦青釉与无釉精磨承托环，釉面延伸至盘背。正式 BLEND、GLB 各一件网格。七处截面最薄 4.63 mm，四个餐位圈足各十二点贴合通过。[早餐盘规格参考](https://www.iittala.com/en-gb/tableware/plates-and-bowls/plates/teema-plate-21cm-linen-1059145) · [独立对照](renders/library/A146-comparison.jpg) · [盘背与圈足](renders/library/A146-foot.png) · [餐桌实景](renders/S003/dining-breakfast-plate.png)
+- 累计 44/207 款，Tripo 实扣 0。
+
 ## 2026-12-01 · A144 带盖炻器调味罐
 
 - 保留约 Ø99 × 112 mm 和东侧石英台轴心。重作炻器连续内外壁、车制白橡木盖、两道硅胶密封唇、拉丝钢提钮与独立扣件。原木盖倒角的径向跳纹改为一致的长纹，足圈用无釉胎土。[市售炻器木盖与密封结构](https://www.lecreuset.com/signature-storage-canister-7-oz-sea-salt/70819120717000.html) · [独立对照](renders/library/A144-comparison.jpg) · [提盖细节](renders/library/A144-lid.png)

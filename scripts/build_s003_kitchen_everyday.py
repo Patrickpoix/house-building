@@ -15,7 +15,6 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import drill, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
-from build_s003_kitchen_props import lathe
 from build_s003_living import (LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new,
                               room_material, write_asset_package)
 
@@ -219,20 +218,6 @@ def sewn_sheet(name, cloth, binding, width, length, point):
     return obj
 
 
-def grinder(metal):
-    wood, _ = white_oak_material("磨胡椒器_白橡车纹", "WoodUV")
-    profile = [(0.022, 0), (0.027, 0.002), (0.029, 0.007), (0.028, 0.046),
-               (0.024, 0.064), (0.020, 0.088), (0.020, 0.100), (0.026, 0.122),
-               (0.026, 0.128), (0.024, 0.129), (0.012, 0.129)]
-    body = lathe("磨胡椒器_车削腰形木身", wood, profile, 0, 0.129)
-    head = lathe("磨胡椒器_旋转木帽", wood, [(0.019, 0.130), (0.026, 0.131),
-                 (0.028, 0.140), (0.027, 0.151), (0.022, 0.158), (0.009, 0.160)], 0.130, 0.160)
-    for part in (body, head):
-        part.data.uv_layers.active.name = "WoodUV"
-    return [body, head, cylinder("磨胡椒器_调节帽", (0, 0, 0.163), 0.009, 0.007, metal),
-            cylinder("磨胡椒器_底部磨芯", (0, 0, 0.002), 0.016, 0.004, metal, vertices=24)]
-
-
 def main():
     from build_s003_cleaning_cloth import CLEANING_VIEW, cleaning_cloth, cleaning_view, worktop_pose
     from build_s003_kitchen_ladle import ladle
@@ -240,6 +225,7 @@ def main():
     from build_s003_kitchen_strainer import strainer
     from build_s003_kitchen_turner import turner
     from build_s003_kitchen_utensil_rail import HOOK_X, HOOK_Y, hang_utensils, utensil_rail
+    from build_s003_pepper_mill import grinder
     from build_s003_spice_jar import spice_jar
 
     parser = argparse.ArgumentParser()
@@ -257,11 +243,13 @@ def main():
     candidates.add_argument("--linen-candidate", type=Path, help="在正式库以外输出亚麻棉台沿布候选")
     candidates.add_argument("--cleaning-cloth-candidate", type=Path, help="在正式库以外输出家政清洁布候选")
     candidates.add_argument("--spice-jar-candidate", type=Path, help="在正式库以外输出炻器调味罐候选")
+    candidates.add_argument("--pepper-mill-candidate", type=Path, help="在正式库以外输出手转胡椒研磨器候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((KNIFE, kitchen_knife, args.knife_candidate), (RAIL, utensil_rail, args.rail_candidate),
                (LADLE, ladle, args.ladle_candidate), (TURNER, turner, args.turner_candidate),
                (STRAINER, strainer, args.strainer_candidate), (TOWEL, countertop_towel, args.linen_candidate),
-               (RAG, cleaning_cloth, args.cleaning_cloth_candidate), (JAR, spice_jar, args.spice_jar_candidate))
+               (RAG, cleaning_cloth, args.cleaning_cloth_candidate), (JAR, spice_jar, args.spice_jar_candidate),
+               (PRESS, grinder, args.pepper_mill_candidate))
     selected = next((choice for choice in choices if choice[2] is not None), None)
     if selected:
         asset, model, directory = selected

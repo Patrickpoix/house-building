@@ -61,9 +61,9 @@
 | [A142](A142/) 亚麻棉台沿搭布 | 升级通过 | 0.235 × 0.197 × 0.155 | 厨房北台左端。原尺寸裁片、2K 经纬、蓝灰染纱条与双折锁线。[独立对照](../renders/library/A142-comparison.jpg) · [织纹特写](../renders/library/A142-weave.png) · [台沿承托](../renders/S003/kitchen-counter-linen-fitted.png) |
 | [A143](A143/) 蜂巢棉清洁布 | 升级通过 | 0.300 × 0.163 × 0.006 | 家政台折放。300 mm 方裁片、2K 蜂巢棉与几何包缝。[独立对照](../renders/library/A143-comparison.jpg) · [折边近景](../renders/library/A143-weave.png) · [家政实景](../renders/S003/utility-cleaning-cloth-fitted.png) |
 | [A144](A144/) 带盖炻器调味罐 | 升级通过 | 0.099 × 0.099 × 0.112 | 餐厨东侧石英台。釉面炻器、无釉足圈、白橡木盖与硅胶密封唇。[独立对照](../renders/library/A144-comparison.jpg) · [提盖实景](../renders/S003/kitchen-spice-jar-lift.png) |
-| [A145](A145/) 手转胡椒研磨器 | 已正式验收 | 0.057 × 0.057 × 0.167 | 参考 [V020](video-evidence/frame_0300.png)，车削木身、旋帽与底磨芯，东侧台面。 |
+| [A145](A145/) 手转胡椒研磨器 | 升级通过 | 0.057 × 0.057 × 0.167 | 厨房东侧石英台。车削中空白橡、可提木帽、滚花调节钮、方钢轴和实体双齿组。[底部齿组](../renders/library/A145-burr.png) · [补料](../renders/library/A145-refill.png) · [厨房实景](../renders/S003/kitchen-pepper-mill-fitted.png) |
 | [A104](A104/) 暖白釉面水壶 | 已正式验收 | 0.192 × 0.133 × 0.180 | 基于 [三向生成原图](../references/A104/)用 Blender 制作捏嘴、壶腔及 D 形握把，内嵌自制 2K 釉面。餐桌中央。 |
-| [A146](A146/) 麦青早餐盘 | 已正式验收 | 0.209 × 0.209 × 0.028 | 连续浅盘胎体、微翘盘沿及露胎圈足。四张餐垫共用一款。 |
+| [A146](A146/) 麦青早餐盘 | 升级通过 | 0.209 × 0.209 × 0.028 | 半亮麦青釉、连续压制瓷胎与无釉精磨承托环。四个餐位共用一款。[盘背与圈足](../renders/library/A146-foot.png) · [餐桌实景](../renders/S003/dining-breakfast-plate.png) |
 | [A147](A147/) 烟灰压纹玻璃杯 | 已正式验收 | 0.077 × 0.077 × 0.097 | 参考 [V006](video-evidence/frame_2340.png)，实体玻璃壁和几何压纹，透光和粗糙度为常数。 |
 | [A148](A148/) 不锈钢茶匙 | 已正式验收 | 0.037 × 0.139 × 0.012 | 椭圆匙腔、扁柄及连续圆颈，四张餐垫共用一款。 |
 | [A150](A150/) 三位玄关挂钩 | 已正式验收 | 0.525 × 0.087 × 0.086 | 参考 [V028](video-evidence/frame_2280.png)悬挂用途，实木背板与铸铜圆钩，用于换鞋凳上方。 |

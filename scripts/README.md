@@ -372,6 +372,10 @@ A143 用 `scripts/build_s003_kitchen_everyday.py -- --cleaning-cloth-candidate <
 
 A144 用 `scripts/build_s003_kitchen_everyday.py -- --spice-jar-candidate <库外的 A144 目录>` 重跑。用 `scripts/check_s003_spice_jar.py -- --glb assets/A144/A144.glb` 核对足圈、密封唇及提盖行程。同一检查脚本打开正式住宅后可附加 `-- --render <目录>` 生成闭合和提盖实景。
 
+A145 用 `scripts/build_s003_kitchen_everyday.py -- --pepper-mill-candidate <库外的 A145 目录>` 重跑。用 `scripts/check_s003_pepper_mill.py -- --glb assets/A145/A145.glb` 核对磨齿间隙、旋转和提帽行程。以 `-b house.blend` 打开正式工程运行同一检查脚本，附加 `-- --render <目录>` 输出实景。
+
+A146 用 `scripts/build_s003_breakfast.py -- --plate-candidate <库外的 A146 目录>` 重跑。用 `scripts/check_s003_breakfast_plate.py -- --glb assets/A146/A146.glb` 核对瓷胎和圈足。以 `-b house.blend` 打开工程运行同一脚本，附加 `-- --render <目录>` 核对四个正式餐位并输出实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

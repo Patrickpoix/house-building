@@ -17,11 +17,14 @@ from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe
-from build_s003_living import LIBRARY, RENDERS, place_new, room_material
+from build_s003_kitchen_soap import turned
+from build_s003_living import LIBRARY, RENDERS, own_collection, place_new, room_material, write_asset_package
 from build_s003_table_setting import place_repeated
 import texture_a019_study as maps
 
 PITCHER, PLATE, GLASS, SPOON = "A104", "A146", "A147", "A148"
+PLATE_RADIUS, PLATE_HEIGHT = .1045, .0282
+PLATE_FOOT_INNER, PLATE_FOOT_OUTER = .0566, .0614
 VIEWS = {
     "dining-breakfast": ((4.75, 5.91, 1.55), (6.20, 7.58, 0.91), 32),
     "dining-ceramics": ((5.71, 6.59, 1.22), (6.02, 7.36, 0.84), 58),
@@ -70,15 +73,33 @@ def pitcher():
 
 
 def plate():
-    surface = glaze(PLATE, "麦青釉面早餐盘", (0.44, 0.52, 0.44), 0.32)
-    clay = room_material("餐盘_素陶圈足", (0.57, 0.43, 0.32), 0.66)
-    profile = [(0.050, 0.003), (0.056, 0), (0.062, 0), (0.064, 0.003), (0.065, 0.006),
-               (0.079, 0.007), (0.094, 0.014), (0.103, 0.021), (0.105, 0.025),
-               (0.104, 0.028), (0.101, 0.029), (0.096, 0.024), (0.087, 0.019),
-               (0.075, 0.015), (0.064, 0.013), (0.035, 0.012), (0.018, 0.012)]
-    return [ceramic_vessel(surface, clay, profile, name="早餐盘_微翘盘沿和露胎圈足", underside_z=0.003,
-                           inner_floor_z=0.012, foot_height=0.005, planar_inner_row=14,
-                           uv_size=(0.22, 0.16), uv_repeats=2)]
+    surface = room_material("早餐盘_麦青半亮烧成釉", (.414, .492, .421), .258)
+    shader = surface.node_tree.nodes["Principled BSDF"]
+    shader.inputs["IOR"].default_value = 1.49
+    shader.inputs["Coat Weight"].default_value = .19
+    shader.inputs["Coat Roughness"].default_value = .206
+    clay = room_material("早餐盘_无釉精磨承托足", (.53, .438, .341), .61)
+    # 浅盘背仍有釉。仅承托环及贴着窑具的两侧低倒角露出胎土。
+    profile = (
+        (.024, .00465), (.040, .00465), (.050, .00465), (.053, .00453),
+        (.0546, .00415), (.05552, .00335), (.05565, .00225), (.05585, .00106),
+        (.05614, .00040), (PLATE_FOOT_INNER, 0), (PLATE_FOOT_OUTER, 0),
+        (.0620, .00026), (.06243, .0010), (.06266, .00239), (.06315, .00408),
+        (.064, .0050), (.066, .00548), (.069, .00588), (.073, .00650),
+        (.077, .00758), (.081, .00908), (.085, .01096), (.089, .01318),
+        (.093, .01579), (.0966, .01849), (.09964, .02110), (.10221, .02336),
+        (.10350, .02466), (.10418, .02568), (PLATE_RADIUS, .02642),
+        (.10439, .02716), (.10408, .02768), (.10358, .02804), (.10292, PLATE_HEIGHT),
+        (.10220, .02805), (.10157, .02770), (.10065, .02685), (.09860, .02495),
+        (.09512, .02199), (.09138, .01923), (.08722, .01662), (.08304, .01449),
+        (.07885, .01288), (.07475, .01174), (.07075, .01102), (.06630, .01059),
+        (.0600, .01040), (.0530, .01038), (.0400, .01038), (.0240, .01038),
+    )
+    part = turned("早餐盘_连续釉面压制瓷胎", profile, [surface, clay], solid=True, sides=192)
+    for face in part.data.polygons:
+        if face.center.z < .00109:
+            face.material_index = 1
+    return [part]
 
 
 def fluted_glass():
@@ -129,7 +150,15 @@ def main():
     parser.add_argument("--output", type=Path, default=STAGES / "breakfast/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
+    parser.add_argument("--plate-candidate", type=Path, help="在正式库以外输出早餐盘候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.plate_candidate:
+        directory = args.plate_candidate.resolve()
+        if directory.name != PLATE or directory.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {PLATE} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(PLATE, plate(), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")
