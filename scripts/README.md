@@ -410,6 +410,8 @@ A166 通过 `scripts/build_s003_lived_in.py -- --slipper-candidate <库外的 A1
 
 A209 用 `scripts/build_s003_daypack.py -- --candidate <库外的 A209 目录>` 生成。用 `scripts/check_s003_daypack.py -- --glb assets/A209/A209.glb` 复验拉链、前袋、提手及肩带。以 `-b house.blend` 打开正式工程，向同一脚本传 `-- --render <目录>` 可复验换鞋凳承托和玄关实图。
 
+A260 用 `scripts/build_s003_woven_basket.py -- --candidate <库外的 A260 目录>` 生成。用 `scripts/check_s003_woven_basket.py -- --glb assets/A260/A260.glb` 检查围篾、底板、把脚和针脚。以 `-b house.blend` 打开正式工程，向同一脚本传 `-- --render <目录>` 复验凳下落位及出图。
+
 A290 用 `scripts/build_s003_hot_water_bottle.py -- --candidate <库外的 A290 目录>` 生成。对已有住宅传 `-- --fit-existing --source <输入工程> --output <另存工程>`，以实际被面坡度和最低净空重算落位。可加 `--candidate <库外的 A290 目录>` 试装。用 `scripts/check_asset_library.py -- --house house.blend A290` 检查正式库与链接，以 `scripts/render_s003_review.py` 的 `bedroom-knit-hot-water-bottle` 机位出图。
 
 A168 通过 `scripts/build_s003_lived_in.py -- --cushion-candidate <库外的 A168 目录>` 生成。打开住宅后用 `scripts/check_s003_linen_cushion.py -- --render <目录>` 复验坐面与靠背承托并出图。更换靠垫或沙发几何后可加 `--settle` 重求接触位置，需要保存时再加 `--write`。平织 2K 材质由 `scripts/texture_s003_plain_weave.py` 为 A142 与 A168 生成。
@@ -447,6 +449,8 @@ $reviewDir = Join-Path $env:TEMP 'house-bedroom-light-and-shade'
 ```
 
 从主卧照明阶段生成庭院和双坡屋盖，再装配餐区吊灯和版画。庭院默认使用已归档的 A131/A132 集合，`--plant-source` 可指定含官方两组 glTF 子目录的源目录。餐区需要 A136 印画原图。
+
+已有碎石铺面的庭院可用 `scripts/build_s003_garden.py -- --source <输入工程> --output <同目录候选工程> --lawn-edge` 建立低草过渡，随后以 `garden-arrival` 和 `garden-northwest` 同机位对照。当前正式住宅已包含该草带。
 
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b -t 10 --factory-startup --python-exit-code 1 --python scripts/build_s003_garden.py

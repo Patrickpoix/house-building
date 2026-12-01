@@ -1,8 +1,9 @@
 """完成庭边书屋的屋盖、入户步道及窗外庭院。"""
 
 import argparse
-from math import atan2, hypot, radians, sin
+from math import atan2, cos, hypot, radians, sin, tau
 from pathlib import Path
+from random import Random
 import sys
 
 import bpy
@@ -31,6 +32,13 @@ CEILING = "ceiling_hidden_for_inspection"
 CEILING_EDGE_SETBACK = 0.010
 SOFFIT = "屋盖_檐底木饰面"
 GRASS = "庭院_草地"
+LAWN_EDGE = "庭院_草地边缘立体叶片"
+GRAVEL_BEDS = (
+    ("南入口", (6.84, 10.21), (-5.95, 0.01)),
+    ("西侧碎石温庭", (-2.17, 0.01), (3.70, 9.96)),
+    ("北侧碎石庭", (-1.97, 10.00), (9.97, 12.42)),
+    ("东侧碎石边", (10, 11.32), (2.07, 9.92)),
+)
 MEADOW = LIBRARY / "environments/meadow_2/meadow_2_4k.hdr"
 ROOF_WIDTH = 10.84
 EAVES_Z = HEIGHT + 0.19
@@ -91,13 +99,88 @@ def ground(site):
     grass.node_tree.links.new(color, tint.inputs[1])
     grass.node_tree.links.new(tint.outputs["Color"], shader.inputs["Base Color"])
     rectangle_ground(GRASS, (-150, 150), (-150, 150), GRADE, grass, 1.76)
-    for name, x, y in (
-        ("南入口", (6.84, 10.21), (-5.95, 0.01)),
-        ("西侧碎石温庭", (-2.17, 0.01), (3.70, 9.96)),
-        ("北侧碎石庭", (-1.97, 10.00), (9.97, 12.42)),
-        ("东侧碎石边", (10, 11.32), (2.07, 9.92)),
-    ):
+    for name, x, y in GRAVEL_BEDS:
         rectangle_ground("庭院_" + name, x, y, GRADE + 0.004, gravel, 1.80)
+
+
+def bed_distance(x, y, bounds):
+    (left, right), (low, high) = bounds
+    return hypot(max(left - x, x - right, 0), max(low - y, y - high, 0))
+
+
+def lawn_edge(scene):
+    if GRASS not in scene.objects or LAWN_EDGE in scene.objects:
+        raise ValueError("草地边缘精修需要已铺草地且未重复装配")
+    rng = Random(317)
+    vertices, faces, colors = [], [], []
+    borders = [(x, y) for _, x, y in GRAVEL_BEDS]
+    footprint = ((0, 10), (0, 10))
+    spacing, width = .075, 2.20
+    xmin = min(x[0] for x, _ in borders) - width
+    xmax = max(x[1] for x, _ in borders) + width
+    ymin = min(y[0] for _, y in borders) - width
+    ymax = max(y[1] for _, y in borders) + width
+    # 沿硬质铺面形成连续短草带，向外围平顺过渡到实拍草面。
+    for col in range(round((xmax - xmin) / spacing)):
+        for row in range(round((ymax - ymin) / spacing)):
+            x, y = xmin + spacing * (col + rng.random()), ymin + spacing * (row + rng.random())
+            distance = min(bed_distance(x, y, bounds) for bounds in borders)
+            if distance < .026 or bed_distance(x, y, footprint) < .075:
+                continue
+            transition = 1.35 + .45 * sin(x * .68 + y * .94) + .33 * cos(x * 1.1 - y * .57)
+            fade = max(0., min(1., (transition - distance) / .91))
+            if rng.random() >= fade:
+                continue
+            tuft = rng.uniform(.031, .069) * (.57 + .43 * fade)
+            phase = rng.random()
+            for leaf in range(5):
+                azimuth = (leaf + phase + .35 * rng.random()) * tau / 5
+                dx, dy = cos(azimuth), sin(azimuth)
+                height = tuft * rng.uniform(.59, 1.25)
+                spread = min(distance - .006, height * rng.uniform(.38, .76))
+                width_leaf = rng.uniform(.0009, .0018)
+                green = rng.uniform(.84, 1.08)
+                index = len(vertices)
+                for t in (0, .28, .60, .85, 1.):
+                    reach = .004 + spread * t**1.6
+                    z = GRADE - .003 + height * sin(1.92 * t)
+                    px, py = x + dx * reach, y + dy * reach
+                    half = width_leaf * (1 - t)**.6 * (0.78 + .35 * sin(3.14 * t))
+                    across = (-dy * half, dx * half)
+                    ridge = half * .26
+                    shade = (green * (.095 + .059 * t), green * (.143 + .078 * t), green * (.050 + .040 * t), 1.)
+                    if t == 1.:
+                        vertices.append((px, py, z))
+                        colors.append(shade)
+                    else:
+                        vertices.extend(((px - across[0], py - across[1], z), (px, py, z + ridge),
+                                         (px + across[0], py + across[1], z)))
+                        colors.extend((shade,) * 3)
+                for row in range(index, index + 9, 3):
+                    faces.extend(((row, row + 3, row + 4, row + 1), (row + 1, row + 4, row + 5, row + 2)))
+                faces.extend(((index + 9, index + 12, index + 10), (index + 10, index + 12, index + 11)))
+    for name, (left, right), (low, high) in GRAVEL_BEDS:
+        if any(left <= x <= right and low <= y <= high for x, y, _ in vertices):
+            raise ValueError(f"草叶伸入{name}碎石边界")
+    leaves = room_material("庭院草叶_根部至叶尖", (.11, .18, .07), .56)
+    nodes, links = leaves.node_tree.nodes, leaves.node_tree.links
+    shader = nodes["Principled BSDF"]
+    shader.inputs["Specular IOR Level"].default_value = .20
+    tint = nodes.new("ShaderNodeVertexColor")
+    tint.layer_name = "叶片生长色"
+    links.new(tint.outputs["Color"], shader.inputs["Base Color"])
+    translucent = nodes.new("ShaderNodeBsdfTranslucent")
+    links.new(tint.outputs["Color"], translucent.inputs["Color"])
+    thin = nodes.new("ShaderNodeMixShader")
+    thin.inputs[0].default_value = .14
+    links.new(shader.outputs[0], thin.inputs[1])
+    links.new(translucent.outputs[0], thin.inputs[2])
+    links.new(thin.outputs[0], nodes["Material Output"].inputs["Surface"])
+    edge = mesh_object(LAWN_EDGE, vertices, faces, [leaves])
+    color_attribute = edge.data.color_attributes.new(name=tint.layer_name, type="FLOAT_COLOR", domain="POINT")
+    color_attribute.data.foreach_set("color", [value for color in colors for value in color])
+    for face in edge.data.polygons:
+        face.use_smooth = True
 
 
 def gable_inside_faces():
@@ -418,6 +501,7 @@ def main():
     repair.add_argument("--clear-glazing", action="store_true", help="恢复已建住宅普通窗玻璃的清晰透射")
     repair.add_argument("--close-soffits", action="store_true", help="补齐檐底搭接并修复吊顶外沿共面")
     repair.add_argument("--meadow-backdrop", action="store_true", help="在已建工程中装配庭院林缘与照片远景")
+    repair.add_argument("--lawn-edge", action="store_true", help="在已建庭院的草地边缘补立体叶片")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -425,7 +509,7 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    if args.repair_gable or args.clear_glazing or args.close_soffits or args.meadow_backdrop:
+    if args.repair_gable or args.clear_glazing or args.close_soffits or args.meadow_backdrop or args.lawn_edge:
         if args.repair_gable:
             gable = scene.objects.get(GABLE_MESH)
             if not gable or gable.type != "MESH":
@@ -436,6 +520,8 @@ def main():
             glass.inputs["Roughness"].default_value = GLAZING_ROUGHNESS
         elif args.close_soffits:
             close_soffits(scene)
+        elif args.lawn_edge:
+            lawn_edge(scene)
         else:
             garden_backdrop(scene)
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -444,6 +530,7 @@ def main():
     if any(scene.objects.get(asset) for asset in (TREE, SHRUB, PAVER, SCREEN)):
         raise RuntimeError("输入工程已布置庭院")
     ground(scene)
+    lawn_edge(scene)
     roof()
     exterior_trim()
     paths()

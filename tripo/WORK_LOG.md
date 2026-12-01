@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A260 椭圆提手藤篮
+
+- Blender 精修藤篾、编边、双藤芯与皮握把，正式双格式和玄关实景通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A290 燕麦色针织套热水袋
 
 - Blender 精修软袋、织物法线和被面落位，正式双格式与主卧实图通过。Tripo 实扣 0。[复核](../REPORT.md)

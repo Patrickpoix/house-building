@@ -1,5 +1,13 @@
 # 进度与验收报告
 
+## 2026-12-02 · 庭院草地接边
+
+- 沿既有碎石铺面增加短草实体，叶片随距离减小密度和高度，过渡到实拍草面。筛除了伸入碎石边界的叶片。舍弃首版在入户两侧呈离散斑块的草簇。正式住宅重开后复看南入口和西北相机，踏板和碎石边仍清楚，檐边和既有植栽的遮光关系正常。住宅相对资产链接复核通过。[南入口对照](renders/S003/garden-arrival-lawn-before.png) · [正式南入口](renders/S003/garden-arrival.png) · [西北对照](renders/S003/garden-northwest-lawn-before.png) · [正式西北庭院](renders/S003/garden-northwest.png)
+
+## 2026-12-02 · A260 椭圆提手藤篮
+
+- 保留玄关凳下原位和椭圆篮型。以 48 根竖骨、30 道反向围篾和三股编边收紧篮壁。藤材使用沿篾条方向的 2K 颜色、粗糙度和法线。双藤芯在两端连续缠入篮口，皮握把沿双芯贴形，在内弧以 16 个针脚闭合。正式 BLEND、GLB 各 105 件网格，约 321.5 × 215.2 × 268.2 mm。正式住宅重开后底板九点贴地，最大误差 0.002 mm，提把距凳底 155.8 mm，与邻件无相交。已目视同机位独立前后、握把特写与正式实景。累计 66/207 款，Tripo 实扣 0。[旧版回导](renders/library/A260-before.png) · [正式回导](renders/library/A260-product.png) · [握把特写](renders/library/A260-handle.png) · [玄关实景](renders/S003/entry-woven-basket.png) · [篮口及提把的实物构造](https://basketsbyjames.co.uk/product/handmade-oval-willow-basket/)
+
 ## 2026-12-01 · A290 燕麦色针织套热水袋
 
 - 保留可拆针织套、橡胶内袋、旋塞和卧室朝向。重整充水后的袋腹、受压底面和颈肩过渡。连续纱路生成 2K 针织贴图，针柱间距 3.1 mm，针行间距 2.4 mm，正反纹理沿袋长。正式双格式各 6 件网格，约 185 × 292 × 54 mm。热水袋在原平面位置随薄被坡度调整俯仰和侧倾，落位计算中最低净空为 0.050 mm，351 个下部网格顶点距被面不足 1 mm。重开住宅核对正式相对库引用，已目视同机位前后、独立回导及针圈特写。累计 65/207 款，Tripo 实扣 0。[旧版主卧图](renders/S003/bedroom-knit-hot-water-bottle-before.png) · [正式主卧图](renders/S003/bedroom-knit-hot-water-bottle.png) · [独立回导](renders/library/A290-product.png) · [针圈特写](renders/library/A290-knit.png) · [Hugo Frosch 可拆针织套参考](https://hugo-frosch.de/en/waermflaschen/klassik-waermflaschen/)
