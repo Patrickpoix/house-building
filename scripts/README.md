@@ -382,6 +382,8 @@ A148 用 `scripts/build_s003_breakfast.py -- --spoon-candidate <库外的 A148 �
 
 A104 用 `scripts/build_s003_breakfast.py -- --pitcher-candidate <库外的 A104 目录>` 重跑。用 `scripts/check_s003_breakfast_pitcher.py -- --glb assets/A104/A104.glb` 核对陶胎接合、厚度、壶腔及柄孔。以 `-b house.blend` 打开工程运行同一脚本可复验餐桌承托，附加 `-- --render <目录>` 输出实景。
 
+A150 用 `scripts/build_s003_entry_details.py -- --hooks-candidate <库外的 A150 目录>` 重跑。用 `scripts/check_s003_entry_hooks.py -- --glb assets/A150/A150.glb` 核对铸铜钩、背面钥匙孔与凹腔。正式工程的衣架和鞋拔可用建模脚本的 `-- --source house.blend --output house.blend --reposition-hanging` 更新落位。以 `-b house.blend` 打开工程运行检查脚本，附加 `-- --render <目录>` 可复验玄关承托并输出实景。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

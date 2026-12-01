@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A150 三位玄关挂钩
+
+- 在 Blender 重作一体黄铜曲面、车削圆座与暗装钢挂片。正式回导、衣架和鞋拔承托及住宅图已通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A104 暖白釉面水壶
 
 - 用 Blender 重作连续接柄与半亮釉，正式回导和餐桌承托通过。本次 Tripo 实扣 0，历史 35 积分不变。[复核](../REPORT.md)

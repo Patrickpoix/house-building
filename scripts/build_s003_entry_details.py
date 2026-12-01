@@ -1,12 +1,13 @@
 """为玄关与起居安装可独立复用的日用品。"""
 
 import argparse
-from math import cos, pi, radians, sin, tau
+from math import acos, cos, pi, radians, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
 from mathutils import Vector
+from mathutils.geometry import interpolate_bezier
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -14,13 +15,28 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_a019_study import rounded_box
 from build_s001_whitebox import WALLS
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_cooking_station import satin_steel
 from build_s003_kitchen_everyday import tube
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile, upholstered
+from build_s003_lived_in import ring_surface
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, upholstered, write_asset_package
+from build_s003_reusable_openings import cut_mortise
+from build_s003_sink_tap import turning
 
 HOOKS, MEMO, KEYS, MAT, NOTEBOOK, MIRROR = (f"A{i}" for i in range(150, 156))
+HOOK_X = (-.167, 0, .167)
+RECEIVER_X = (-.208, .208)
+RAIL_DEPTH = .020
+HOOK_BASE_Z = .006
+CAST_HOOK = "玄关挂钩_一体铸造黄铜钩"
+OAK_RAIL = "玄关挂钩_实木背板"
+RECEIVER = "玄关挂钩_暗装钢挂片"
+RECEIVER_FASTENERS = ((-.0104, .0090), (.0104, -.0090))
+HANGING_POSES = {
+    "A164": ((HOOK_X[0] - .008, -.078, .01061), radians(5)),
+    "A204": ((HOOK_X[2], -.083, -.00869), 0),
+}
 VIEWS = {
     "entry-arrival-interior": ((8.66, 0.64, 1.59), (7.84, 2.90, 1.10), 22),
     "entry-bench-and-hooks": ((8.87, 2.07, 1.44), (7.23, 2.92, 1.04), 29),
@@ -30,24 +46,110 @@ VIEWS = {
 }
 
 
+def cast_entry_hook(index, x, brass):
+    stations = (
+        ((-.0239, HOOK_BASE_Z), (-.042, .006), (-.043, -.038), (-.063, -.038)),
+        ((-.063, -.038), (-.083, -.038), (-.081, -.016), (-.077, -.002)),
+        ((-.077, -.002), (-.076, .0015), (-.0744, .005), (-.074, .009)),
+    )
+    centers = [point for segment in stations for point in interpolate_bezier(
+        *(Vector((x, y, z)) for y, z in segment), 22)[:-1]]
+    centers.append(Vector((x, *stations[-1][-1])))
+    angles = [tau * segment / 48 for segment in range(48)]
+    rows = []
+    for row, center in enumerate(centers):
+        tangent = (centers[min(row + 1, len(centers) - 1)] - centers[max(row - 1, 0)]).normalized()
+        flare = max(0, 1 - row / 20) ** 2
+        tip = max(0, (row - 43) / 20)
+        radius = .0056 + .0027 * flare + .0016 * sin(pi * tip / 2) ** 2
+        normal = Vector((0, tangent.z, -tangent.y))
+        rows.append([center + radius * (Vector((cos(a), 0, 0)) + normal * sin(a)) for a in angles])
+    center = centers[-1]
+    for step in range(1, 13):
+        angle = pi * step / 26
+        rows.append([center + .004 * sin(angle) * tangent + .0072 * cos(angle) *
+                     (Vector((cos(a), 0, 0)) + normal * sin(a)) for a in angles])
+    return ring_surface(f"{CAST_HOOK}_{index}", rows, [brass], caps=(True, True))
+
+
+def entry_receiver(index, x, steel):
+    part = cylinder(f"{RECEIVER}_{index}", (x, -.00115, 0), .018, .0023, steel, vertices=80)
+    part.rotation_euler.x = pi / 2
+    part.modifiers.clear()
+    part.data.name = part.name
+    head, neck = .0052, .0025
+    opening_angle = acos(neck / head)
+    outline = [(head * cos(a), -.007 + head * sin(a)) for a in
+               (pi - opening_angle + (pi + 2 * opening_angle) * i / 48 for i in range(49))]
+    outline.extend((neck * cos(a), .007 + neck * sin(a)) for a in (pi * i / 20 for i in range(21)))
+    cutter = ring_surface("玄关挂片_钥匙孔刀具", [[(x + u, y, z) for u, z in outline] for y in (.002, -.004)],
+                          [steel], caps=(True, True))
+    cutters = [cutter]
+    fasteners = []
+    for number, (u, z) in enumerate(RECEIVER_FASTENERS, 1):
+        center = x + u
+        recess = cylinder("玄关挂片_沉头孔刀具", (center, -.0015, z), .00335, .0040, steel,
+                          narrow=.0014, vertices=48)
+        recess.rotation_euler.x = pi / 2
+        recess.modifiers.clear()
+        cutters.append(recess)
+        screw = turning(f"玄关挂钩_钢挂片沉头螺钉_{index}_{number}", (
+            (.0001, .00008), (.00285, .00008), (.00302, .00032), (.00154, .00220),
+            (.00118, .00221), (.00118, .0105), (.0001, .0112)), steel, sides=56)
+        screw.location = (center, 0, z)
+        screw.rotation_euler.x = pi / 2
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(center, 0, z))
+        slot = bpy.context.object
+        slot.data.materials.append(steel)
+        slot.scale = (.0064, .00105, .00065)
+        slot.rotation_euler.y = (number - 1.5) * .44
+        cut_mortise(screw, slot)
+        fasteners.append(screw)
+    for cutter in cutters:
+        cut_mortise(part, cutter)
+    edge = part.modifiers.new("冲切收边", "BEVEL")
+    edge.width, edge.segments = .00015, 3
+    part.modifiers.new("钢片平面法线", "WEIGHTED_NORMAL")
+    return [part, *fasteners]
+
+
 def entry_hooks():
-    wood, _ = white_oak_material("玄关挂钩_圆角橡木横板", "WoodUV")
-    brass = room_material("玄关挂钩_暗铜", (0.32, 0.22, 0.115), 0.37, 0.71)
-    backing = board("玄关挂钩_隐藏安装板", (0, -0.010, 0), (0.525, 0.020, 0.081), wood, 0, 0.27)
-    backing.modifiers[0].width = 0.006
+    wood, _ = white_oak_material("玄关挂钩_白橡哑光清漆", "WoodUV")
+    brass = room_material("玄关挂钩_缎面实心黄铜", (.58, .32, .119), .29, 1)
+    steel = room_material("玄关挂钩_暗装镀镍钢", (.46, .47, .46), .32, 1)
+    backing = board(OAK_RAIL, (0, -RAIL_DEPTH / 2, 0), (.525, RAIL_DEPTH, .081), wood, 0, .27)
+    edge = backing.modifiers[0]
+    edge.width, edge.segments = .003, 6
+    holes = [((x, -.0002, 0), .0182, .0044) for x in RECEIVER_X]
+    holes.extend(((x, -.019, HOOK_BASE_Z), .0051, .010) for x in HOOK_X)
+    drill(backing, holes, (pi / 2, 0, 0), wood, sides=80)
+    # 深腔只容纳墙钉头，挂片外缘与两枚沉头钉落在浅台阶上。
+    drill(backing, [((x, -.004, -.0009), .0127, .009) for x in RECEIVER_X], (pi / 2, 0, 0), wood, sides=80)
     parts = [backing]
-    for x in (-0.167, 0, 0.167):
-        base = cylinder("玄关挂钩_螺纹圆座", (x, -0.024, 0.006), 0.017, 0.012, brass)
+    for index, x in enumerate(RECEIVER_X, 1):
+        parts.extend(entry_receiver(index, x, steel))
+    for index, x in enumerate(HOOK_X, 1):
+        base = turning(f"玄关挂钩_车削黄铜圆座_{index}", (
+            (.0020, -.0058), (.0049, -.0058), (.0049, 0), (.0134, 0), (.0148, .00035),
+            (.0152, .0010), (.0152, .0031), (.0147, .0040), (.0135, .0046), (.0020, .0046)), brass)
+        base.location = (x, -RAIL_DEPTH, HOOK_BASE_Z)
         base.rotation_euler.x = pi / 2
-        path = [(x, y, z) for y, z in ((-0.026, 0.006), (-0.040, -0.007), (-0.046, -0.027),
-                                      (-0.057, -0.041), (-0.071, -0.039), (-0.079, -0.028),
-                                      (-0.080, -0.008), (-0.077, 0.009))]
-        hook = tube("玄关挂钩_圆弯挂趾", path, 0.007, brass)
-        rounding = hook.modifiers.new("铸铜转弯抛圆", "SUBSURF")
-        rounding.levels = 2
-        tip = cylinder("玄关挂钩_端头", (x, -0.077, 0.010), 0.010, 0.007, brass)
-        parts.extend((base, hook, tip))
+        parts.extend((base, cast_entry_hook(index, x, brass)))
+    bpy.context.view_layer.update()
     return parts
+
+
+def hanging_pose(rail, asset):
+    offset, angle = HANGING_POSES[asset]
+    return rail.matrix_world @ Vector(offset), rail.matrix_world.to_euler().z + angle
+
+
+def seat_hanging_objects(scene):
+    rail = scene.objects[HOOKS]
+    for asset in HANGING_POSES:
+        item = scene.objects[asset]
+        item.location, item.rotation_euler.z = hanging_pose(rail, asset)
+    bpy.context.view_layer.update()
 
 
 def message_board():
@@ -156,13 +258,28 @@ def main():
     parser.add_argument("--output", type=Path, default=STAGES / "entry-details/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--hooks-candidate", type=Path, help="在正式库以外输出玄关三位挂钩候选")
+    modes.add_argument("--reposition-hanging", action="store_true", help="更新正式玄关挂放位置")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.hooks_candidate:
+        directory = args.hooks_candidate.resolve()
+        if directory.name != HOOKS or directory.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {HOOKS} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(HOOKS, entry_hooks(), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
-    if source == output:
+    if source == output and not args.reposition_hanging:
         parser.error("输出工程需与输入工程分开")
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
+    if args.reposition_hanging:
+        seat_hanging_objects(scene)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+        return
     _, _, wall, _, _, thick, _ = next(spec for spec in WALLS if spec[0] == "bath_east")
     entry_face = wall + thick / 2
     place_new(HOOKS, entry_hooks(), (entry_face, 2.77, 1.37), pi / 2)

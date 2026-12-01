@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A150 三位玄关挂钩
+
+- 保留 525 mm 白橡背板和原墙面轴心。钩头与弯体改为一体铸造黄铜，独立车削圆座遮住前定位孔。背面有两组与背板齐平的钥匙孔钢挂片及四枚一字沉头螺钉。正式 BLEND 和 GLB 各 13 件网格，尺寸 525 × 85.2 × 84.1 mm，复用原 2K 白橡 PBR。住宅重开后十点贴墙复验通过，衣架与鞋拔调整落位后均无相交，下移 0.4 mm 内接触对应挂钩。累计 48/207 款，Tripo 实扣 0。[暗装挂轨厂商参考](https://www.pegandrailusa.com/Solid-Oak-with-Single-Style-Hooks_p_36.html) · [铸铜钩厂商参考](https://schoolhouse.com/products/thomas-hook) · [独立对照](renders/library/A150-comparison.jpg) · [背面挂片](renders/library/A150-hardware.png) · [玄关挂放](renders/S003/entry-cast-brass-hooks.png)
+
 ## 2026-12-01 · A104 暖白釉面水壶
 
 - 保留原餐桌轴心、收颈捏嘴和 D 形把。壶壁与两处柄脚共用连续陶胎，修正接合扭折。外壁与内腔用暖白半亮釉，圈足保留无釉承托面。正式 BLEND 与 GLB 各一件网格，尺寸 191.4 × 132.8 × 180.0 mm。回导陶胎闭合，五处壁厚 5.15–6.56 mm。正式住宅重开后，十二点承托最大误差 0.02 mm，邻近物件无相交。累计 47/207 款，Tripo 本次实扣 0。[厂商轮廓参考](https://montesdoggett.com/productpdf/download/file/id/3592/name/Pitcher_No._431.pdf/) · [独立对照](renders/library/A104-comparison.jpg) · [陶柄接合](renders/library/A104-handle.png) · [餐桌实景](renders/S003/dining-stoneware-pitcher.png)

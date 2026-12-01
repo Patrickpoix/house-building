@@ -16,6 +16,7 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
+from build_s003_entry_details import hanging_pose
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile
@@ -166,7 +167,7 @@ def main():
     place_new(BOTTLE, oil_bottle(), (9.53, 9.40, counter_top), radians(-28))
     place_new(SPONGE, dish_sponge(), sink.location + Vector((0.413, -0.12, 0)), radians(16))
     hooks = scene.objects["A150"]
-    place_new(HANGER, clothes_hanger(), hooks.matrix_world @ Vector((-0.167, -0.078, 0.011)), pi / 2)
+    place_new(HANGER, clothes_hanger(), *hanging_pose(hooks, HANGER))
     utility_counter = scene.objects["A117"]
     surface = next(part for part in utility_counter.instance_collection.objects if "连续折叠台面" in part.name)
     top = max((utility_counter.matrix_world @ surface.matrix_world @ Vector(p)).z for p in surface.bound_box)

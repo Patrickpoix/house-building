@@ -15,6 +15,7 @@ from build_s003_bedroom import STAGES
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
+from build_s003_entry_details import hanging_pose
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_lived_in import ring_surface
@@ -206,8 +207,7 @@ def main():
                   for obj in table.instance_collection.all_objects if obj.type == "MESH" for corner in obj.bound_box)
     place_new(TISSUE, tissue_box(), (table.location.x - 0.18, table.location.y + 0.04, table_z), -pi / 11)
     hook = scene.objects["A150"]
-    global_hook = hook.matrix_world @ Vector((0.17, -0.068, 0.012))
-    place_new(SHOEHORN, long_shoehorn(), global_hook, hook.rotation_euler.z)
+    place_new(SHOEHORN, long_shoehorn(), *hanging_pose(hook, SHOEHORN))
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)
     scene.camera = scene.objects["bathroom-hair-dryer"]
