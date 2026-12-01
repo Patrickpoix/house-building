@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A221 深雾蓝长嘴浇水壶
+
+- 保留窗桌轴心和原摆位。连续深拉壶壁形成收肩与卷口，握管两端分别进入壶身。弯嘴内外壁随截面渐收，薄端面露出钢材，烘漆与裸钢光泽通过标准 PBR 参数交付。正式 BLEND、GLB 各 3 件网格，约 435.7 × 173.5 × 168.3 mm。GLB 复核由壶腔至出水端连续，四处管壁为 1.2 mm；握管双端及壶嘴根部接合。已目视独立回导、深拉肩及正式住宅原位，台面支撑和与相邻豆瓣绿、冰箱的净空通过。累计 74/207，Tripo 实扣 0。[旧版](renders/library/A221-before.png) · [新回导](renders/library/A221-product.png) · [北窗实景](renders/S003/dining-watering-can.png) · [Haws 长嘴与烘漆钢参考](https://haws.co.uk/products/the-fazeley-flow-misty-lilac-two-pint)
+
 ## 2026-12-02 · A182 弧背高脚椅、A183 白橡窗桌与清玻璃
 
 - A182 采用 10 mm 压弯白橡胶合座壳、独立四点背装承座和连续弯管后腿。前脚踏双端接入钢架，四脚有独立脚垫。正式 BLEND、GLB 各 24 件网格，约 421 × 450 × 885 mm，内嵌三张白橡 2K 贴图。正式住宅四脚贴地，后拉 250 mm 全行程与窗桌、相邻餐椅无相交。[旧版](renders/library/A182-before.png) · [正面](renders/library/A182-product.png) · [背面](renders/library/A182-rear.png) · [住宅接合近景](renders/S003/dining-stool-joints.png) · [Pavilion 弯管与木皮参考](https://www.andtradition.com/products/pavilion-av15)

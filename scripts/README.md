@@ -10,6 +10,8 @@
 
 用 `build_s003_garden.py -- --source house.blend --output <同目录临时文件> --clear-glazing` 更新正式窗玻璃的低反射节点。用 `render_s003_review.py` 串行复看 `dining-pendant-day`、`living` 与 `garden-northwest`。普通窗反射在 `coat_glazing()` 统一配置。
 
+A221 以 `build_s003_home_essentials.py -- --watering-can-candidate <库外 A221 目录>` 打包。用 `check_s003_watering_can.py -- --glb <A221.glb>` 复核长嘴贯通、四处壁厚和两处握管接合。以 `-b house.blend` 打开正式工程后运行同一脚本，可补 `-- --render <输出目录>` 复看正式北窗位置。
+
 ### 起居资产写实升级
 
 在独立候选目录构建，目视验收后用同名包更新正式资产。原住宅使用相对集合库引用。历史起居构建入口会另行导出旧造型，复跑历史阶段时先用独立工作目录。

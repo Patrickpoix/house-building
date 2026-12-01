@@ -16,7 +16,8 @@ from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material, textile
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, textile, write_asset_package
+from build_s003_watering_can import indoor_watering_can
 
 
 ALARM, CAN, STRIP, ROUTER, TORCH, SPEAKER = ('A220', 'A221', 'A222', 'A223', 'A224', 'A225')
@@ -38,46 +39,6 @@ def smoke_alarm():
         post.rotation_euler.z = a
         parts.append(post)
     return parts
-
-
-def indoor_watering_can():
-    glaze = room_material('浇水壶_烧雾蓝涂层', (0.105, 0.285, 0.323), 0.37, 0.23)
-    lip = room_material('浇水壶_原色不锈钢壶嘴口', (0.49, 0.50, 0.49), 0.32, 0.88)
-    profile = ((0.063, 0.0), (0.078, 0.002), (0.088, 0.007), (0.095, 0.021), (0.103, 0.057),
-               (0.104, 0.112), (0.100, 0.134), (0.089, 0.149), (0.060, 0.157), (0.037, 0.158),
-               (0.034, 0.155), (0.035, 0.152), (0.059, 0.151), (0.084, 0.142), (0.095, 0.132),
-               (0.098, 0.112), (0.097, 0.054), (0.090, 0.022), (0.079, 0.011), (0.064, 0.007))
-    body = lathe('浇水壶_有敞口和压圆底的储水腔', glaze, profile, 0, 0.007)
-    for vertex in body.data.vertices:
-        vertex.co.y *= 0.84
-    # 壶嘴的内外壁共用一组轴向截面，因此出口有实际厚度。
-    centers = ((0.094, 0.043, 0.012), (0.120, 0.055, 0.011), (0.150, 0.078, 0.0095),
-               (0.183, 0.107, 0.0080), (0.220, 0.136, 0.0064), (0.254, 0.158, 0.0056), (0.273, 0.164, 0.006))
-    # 源水腔须与壶嘴贯通，切口直径小于安装端外壁。
-    opening = rod('浇水壶_通水孔刀体', (0.080, 0, 0.037), (0.114, 0, 0.052), 0.0104, glaze)
-    passage = body.modifiers.new('壶嘴通水孔', 'BOOLEAN')
-    passage.operation, passage.object = 'DIFFERENCE', opening
-    bpy.context.view_layer.objects.active = body
-    bpy.ops.object.modifier_apply(modifier=passage.name)
-    bpy.data.objects.remove(opening, do_unlink=True)
-    outer, inner = [], []
-    for i, (x, z, radius) in enumerate(centers):
-        start, end = centers[max(i - 1, 0)], centers[min(i + 1, len(centers) - 1)]
-        axis = Vector((end[0] - start[0], 0, end[1] - start[1])).normalized()
-        y_axis = Vector((0, 1, 0))
-        near_axis = axis.cross(y_axis)
-        center = Vector((x, 0, z))
-        for sleeved, r in ((outer, radius), (inner, radius - 0.0011)):
-            sleeved.append([center + r * (y_axis * cos(a) + near_axis * sin(a)) for a in (tau * k / 40 for k in range(40))])
-    spout = ring_surface('浇水壶_敞口长嘴与内壁', [*outer, *inner[::-1]], [glaze, lip], closed_rows=True)
-    for face in spout.data.polygons:
-        face.material_index = int(5 <= face.index // 40 <= 8)
-    # 把手以两个真实焊接座控制弧线端点。
-    grip = []
-    for i in range(49):
-        t = i / 48
-        grip.append((-0.047 - 0.041 * t - 0.087 * sin(pi * t), 0, 0.150 - 0.092 * t + 0.039 * sin(pi * t)))
-    return [body, spout, tube('浇水壶_上搁手柄与下承力焊点', grip, 0.0075, glaze, 24)]
 
 
 def power_strip():
@@ -210,7 +171,16 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'entry-utility-items/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'home-essentials/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument("--watering-can-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.watering_can_candidate:
+        folder = args.watering_can_candidate.resolve()
+        if folder.name != CAN or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {CAN} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        collection = own_collection(CAN, indoor_watering_can(), (0, 0, 0))
+        write_asset_package(collection, folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')
