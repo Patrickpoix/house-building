@@ -1,5 +1,6 @@
 """打包现有起居资产并装配 S003 正式起居场景。"""
 
+import argparse
 from math import pi
 from pathlib import Path
 import sys
@@ -323,13 +324,10 @@ def stage_entry_and_kitchen(wood):
         INSTALL_ANGLE, INSTALL_ORIGIN, apron,
     )
     from build_s003_entry_tote import TOTE, tote
+    from build_s003_entry_bench import AXIS, BENCH, bench
 
     dark = room_material("五金_深青铜", (0.062, 0.049, 0.035), 0.39, 0.72)
-    bench = [board("换鞋凳_面板", (7.30, 2.72, 0.447), (0.41, 1.08, 0.046), wood, 1, 0)]
-    for y in (2.28, 3.16):
-        bench.append(board("换鞋凳_板脚", (7.30, y, 0.212), (0.36, 0.035, 0.424), wood, 2, 0))
-    bench.append(board("换鞋凳_撑板", (7.18, 2.72, 0.274), (0.035, 0.88, 0.112), wood, 1, 0))
-    publish_asset("entry-bench", bench, Vector((7.30, 2.72, 0)))
+    publish_asset(BENCH, bench(wood, AXIS), AXIS)
     place_new(TOTE, tote(), Vector((7.30, 2.99, 0.467)), pi / 2)
 
     place_new(APRON, apron(), Vector(INSTALL_ORIGIN), INSTALL_ANGLE)
@@ -489,6 +487,21 @@ def render_views(scene):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bench-candidate", type=Path)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.bench_candidate:
+        from build_s003_bookshelf_study import white_oak_material
+        from build_s003_entry_bench import BENCH, bench
+
+        folder = args.bench_candidate.resolve()
+        if folder.name != BENCH or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {BENCH} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        wood, _ = white_oak_material("换鞋凳_清漆白橡", "WoodUV")
+        origin = Vector((0., 0., 0.))
+        write_asset_package(own_collection(BENCH, bench(wood, origin), origin), folder)
+        return
     bpy.ops.wm.open_mainfile(filepath=str(SOURCE))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene

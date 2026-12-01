@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · 玄关白橡换鞋凳
+
+- Blender 精修板脚、撑梁与木材端面，校准凳上保温瓶标高。正式双格式和玄关实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A171 双门冷藏冷冻组合柜
 
 - Blender 精修凹握门板、门封、内胆及双门开启。正式独立包和住宅原位通过。Tripo 实扣 0。[复核](../REPORT.md)

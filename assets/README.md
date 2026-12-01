@@ -14,7 +14,7 @@
 | [living-coffee-table](living-coffee-table/) 三足茶几 | 升级通过 | 0.732 × 0.732 × 0.394 | 起居地毯中央。白橡木皮台芯、环向实木包边、盲榫承重盘、车削外展腿和软木脚垫。[独立对照](../renders/library/living-coffee-table-comparison.jpg) · [底面](../renders/library/living-coffee-table-bottom.png) · [起居实景](../renders/S003/living-coffee-table.png) |
 | [living-rug](living-rug/) 燕麦色平织地毯 | 升级通过 | 2.110 × 2.630 × 0.020 | 客厅茶几下。羊毛篮织面、连续翻包和独立防滑毡垫，保留原台脚接触高度。[参考及 2K PBR](materials/carpet014/README.md) · [回导近景](../renders/library/living-rug-binding.png) |
 | [A103](A103/) 釉面陶碗 | 已正式验收 | 0.228 × 0.228 × 0.090 | [试验参考](../references/experiments/A101-A103-说明.md)，采用 [S002 碗体及 2K PBR](../stages/S002/A103-study/)。起居茶几。 |
-| [entry-bench](entry-bench/) 换鞋凳 | 已正式验收 | 0.410 × 1.080 × 0.470 | 按玄关通道尺寸制作双板脚和撑板，使用白橡木皮 2K。玄关与储物区之间。 |
+| [entry-bench](entry-bench/) 白橡换鞋凳 | 升级通过 | 0.410 × 1.080 × 0.470 | 玄关与储物区之间。渐收板脚、后置撑梁、四片底毡、2K 白橡与端面年轮。[独立回导](../renders/library/entry-bench-product.png) · [原位与承托](../renders/S003/entry-bench-floor-fit.png) |
 | [A030](A030/) 帆布挂袋 | 升级通过 | 0.3555 × 0.1932 × 0.3970 | 玄关换鞋凳。松垂棉提带、内收双折口、开口贴袋和双层加固底，内嵌 2K 平织。[玄关实景](../renders/S003/entry-canvas-tote.png) · [独立回导](../renders/library/A030-product.png) · [车线近景](../renders/library/A030-sewing.png) |
 | [A031](A031/) 门挂式围裙 | 升级通过 | 0.4132 × 0.1209 × 1.1485 | 餐厨东墙挂钩。重力垂落裁片、松垂腰带、2K 亚麻棉经纬和双格贴袋。[厨房实景](../renders/S003/kitchen-hanging-apron.png) · [贴袋近景](../renders/S003/kitchen-apron-pocket.png) · [回导图](../renders/library/A031-product.png) |
 | [A019](A019/) 电饭煲 | 已正式验收 | 0.280 × 0.322 × 0.250 | [电饭煲参考](../references/experiments/A019-说明.md)，采用 [S002 纹理研究和铰接盖](../stages/S002/A019-study/)。餐厨东侧操作台。 |

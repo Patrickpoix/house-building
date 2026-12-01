@@ -6,15 +6,18 @@ from pathlib import Path
 import sys
 
 import bpy
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
+from build_s003_entry_bench import BENCH, SEAT
 from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
+from build_s003_kitchen_utensil_rail import collection_space
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, cylinder, place_new, room_material
 from build_s003_reusable_openings import parent_parts
@@ -144,10 +147,37 @@ def insulated_bottle():
     return parts
 
 
+def settle_bottle(bench, bottle):
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    seat = bench.instance_collection.objects[SEAT].evaluated_get(depsgraph)
+    seat_space = collection_space(bench) @ seat.matrix_world
+    bottle_space = collection_space(bottle)
+    low = None
+    for part in bottle.instance_collection.all_objects:
+        if part.type == 'MESH':
+            evaluated = part.evaluated_get(depsgraph)
+            pose = bottle_space @ evaluated.matrix_world
+            point = min((pose @ vertex.co for vertex in evaluated.data.vertices), key=lambda vertex: vertex.z)
+            if low is None or point.z < low.z:
+                low = point
+    if low is None:
+        raise ValueError('保温瓶缺少可计算的底部')
+    down = Vector((0., 0., -1.))
+    inverse = seat_space.inverted()
+    found, hit, *_ = seat.ray_cast(inverse @ (low - .012*down), inverse.to_3x3() @ down, distance=.024)
+    if not found:
+        raise ValueError('保温瓶底部下方未找到凳面')
+    world = bottle.matrix_world.copy()
+    world.translation.z += (seat_space @ hit).z - low.z
+    bottle.matrix_world = world
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'desk-and-tabletop/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'reading-and-hydration/house.blend')
+    parser.add_argument('--settle-bottle', action='store_true', help='把已有 A265 对准正式换鞋凳承托面')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
@@ -155,12 +185,19 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    desk, bench = (scene.objects[name] for name in ('A183', 'entry-bench'))
+    bench = scene.objects[BENCH]
+    if args.settle_bottle:
+        settle_bottle(bench, scene.objects[BOTTLE])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+        return
+    desk = scene.objects['A183']
     desk_z, bench_z = (max(top_of(item, part) for part in item.instance_collection.all_objects
                           if part.type == 'MESH') for item in (desk, bench))
     place_new(GLASSES, eyeglasses(), (5.648, 9.401, desk_z), 0.15)
     scene_camera(scene, 'dining-reading-glasses', (5.65, 9.10, 1.08), (5.66, 9.46, desk_z + 0.022), 64)
     place_new(BOTTLE, insulated_bottle(), (7.325, 2.645, bench_z), 0.24)
+    settle_bottle(bench, scene.objects[BOTTLE])
     scene_camera(scene, 'entry-insulated-bottle', (7.94, 2.61, 0.90), (7.325, 2.645, bench_z + 0.12), 50)
     output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)

@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · 玄关白橡换鞋凳
+
+- 保留 410 × 1080 × 470 mm 外包与凳面标高，板脚下收，后置撑梁与四片底毡分件，保留 2K 白橡顺纹并加入端面年轮。正式 BLEND、GLB 各 8 件网格。重开正式住宅后，四毡齐地，帆布袋与双肩包各九点贴合误差最大 0.002 mm，藤篮提把距凳底 156.8 mm，折叠伞与重新落位的 A265 保温瓶贴凳面。独立前后和两幅玄关实图已目视。累计 78/207，Tripo 实扣 0。[独立旧版](renders/library/entry-bench-before.png) · [正式回导](renders/library/entry-bench-product.png) · [玄关落位](renders/S003/entry-bench-and-hooks.png) · [凳脚和藤篮](renders/S003/entry-bench-floor-fit.png) · [实木凳尺度和撑梁参考](https://media.ethnicraft.com/sys-master/s3_product_medias/ha9/h81/8805135613982/10150386_LD.pdf#page=1)
+
 ## 2026-12-02 · A171 双门冷藏冷冻组合柜
 
 - 保留北窗间安装位置和磁夹吸附面。以牡蛎白低光烤漆、折边凹握、独立门封、热成型内胆、玻璃层板及透光盒体更新造型。修正铰轴和内门板的闭开干涉。正式 BLEND、GLB 各 52 件网格，闭合尺寸 615 × 618.5 × 1800 mm。重开住宅后四脚贴地，票据夹背面贴合，冷藏和冷冻门各在 0–90° 每 1° 与柜身、窗桌、浇水壶、阅读椅等近件复验。开门验收的顶灯以灯罩位置模拟通电，正式住宅保留闭合姿态。已目视独立与原位的闭合、开放实图。累计 77/207，Tripo 实扣 0。[旧版](renders/library/A171-before.png) · [闭合回导](renders/library/A171-product.png) · [开门回导](renders/library/A171-open.png) · [住宅闭合](renders/S003/kitchen-refrigerator.png) · [住宅冷藏门开启](renders/S003/kitchen-refrigerator-open.png) · [Bosch 同尺度组合柜及内胆参考](https://media3.bosch-home.com/Documents/specsheet/en-GB/KGN36VWEAG.pdf)
@@ -12,7 +16,7 @@
 
 - 以矮生溲疏的拱垂分枝、成对细齿叶和枝端白花重做原灌木带。正式 BLEND 与 GLB 各有枝、叶、花三件网格，约 972 × 949 × 559 mm，GLB 回导保留 UV、材质及 78,624 个叶色采样。把前景灌丛按地面层次布为 34 株，重开正式住宅后核对根颈均埋入 3 mm，与步道、外墙、门槛和格栅无相交。已目视独立渲染、起居窗景、西北外景和南入口。累计 75/207，Tripo 实扣 0。[独立回导](renders/library/A132-product.png) · [起居旧版](renders/S003/garden-deutzia-living-before.png) · [正式窗景](renders/S003/garden-deutzia-living.png) · [西北](renders/S003/garden-northwest.png) · [南入口](renders/S003/garden-arrival.png) · [美国国家植物园物种资料](https://usna.usda.gov/assets/images/as_pdf_image/Deutzia_gracilis_Nikko.pdf#page=2)
 
-- 以正式资产包围盒和住宅门 90° 开启姿态作平面预验。直径 0.70 m 的保守包络以 25 mm 网格从南侧踏道连续到达玄关、衣帽收纳、卫浴、餐区、厨房、家政、起居和卧室床尾。四樘门另以实网格每 1° 扫掠通过。踏步高差与最终布置待复验。[通行入口](scripts/README.md)
+- 以正式资产包围盒和住宅门 90° 开启姿态作平面预验。直径 0.70 m 的保守包络以 25 mm 网格从南侧踏道连续到达玄关、衣帽收纳、卫浴、餐区、厨房、家政、起居和卧室床尾。四樘门另以实网格每 1° 扫掠通过。实测入户落尘平台宽 1.420 m，踏道到踏步高差 128.0 mm，踏步到门槛 29.9 mm，露石接缝 37.0 mm。最终布置完成后复跑通行检查。[通行入口](scripts/README.md)
 
 ## 2026-12-02 · A221 深雾蓝长嘴浇水壶
 

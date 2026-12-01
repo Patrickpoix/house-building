@@ -12,7 +12,10 @@ from mathutils import Matrix, Vector
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_s001_door_sweep import doors_and_obstacles
+from build_s003_counter_seating_and_doors import ENTRY
+from build_s003_garden import PAVER
+from check_s001_door_sweep import doors_and_obstacles, geometry, tree
+from check_s003_counter_stool import room_parts
 from study_furniture_layout import RADIUS
 
 
@@ -103,6 +106,45 @@ def shortest_paths(x, y, blocked):
     return routes, list(targets)
 
 
+def entrance_profile(scene, depsgraph):
+    step = scene.objects["入户_宽踏步及落尘平台"]
+    outline = [step.matrix_world @ Vector(vertex) for vertex in step.bound_box]
+    left, right = min(point.x for point in outline), max(point.x for point in outline)
+    front = min(point.y for point in outline)
+    landing = tree(geometry(step.evaluated_get(depsgraph)), step.matrix_world, epsilon=0.)
+    pave_group = scene.objects[PAVER].instance_collection
+    front_row = sorted((obj for obj in scene.objects if obj.instance_collection == pave_group
+                        and obj.matrix_world.translation.y < front),
+                       key=lambda obj: -obj.matrix_world.translation.y)[:2]
+    door = scene.objects[ENTRY]
+    sill = [tree(mesh, pose, epsilon=0.) for name, mesh, pose in room_parts(door, depsgraph)
+            if name.startswith(("入户门_外坡排水踏件", "入户门_低位保温门槛盖", "入户门_内侧收口踏件"))]
+    up = Vector((0., 0., 1.))
+    step_rises, sill_rises, joints = [], [], []
+    for paver in front_row:
+        _, mesh, pose = next(part for part in room_parts(paver, depsgraph) if part[0].startswith("步道_独立方石"))
+        tile = tree(mesh, pose, epsilon=0.)
+        center = [(left + right)/2, paver.matrix_world.translation.y, 0.]
+        center[0] += .18 if paver.matrix_world.translation.x > center[0] else -.18
+        stones = tile.ray_cast(Vector(center) + .07*up, -up, .40)[0]
+        tread = landing.ray_cast(Vector((center[0], -.43, .07)), -up, .34)[0]
+        plate = max((hit.z for surface in sill if
+                     (hit := surface.ray_cast(Vector((center[0], door.location.y, .07)), -up, .19)[0]) is not None),
+                    default=None)
+        if stones is None or tread is None or plate is None:
+            raise ValueError("入口实测缺少踏道、宽踏步或成品门槛承托面")
+        step_rises.append(tread.z - stones.z)
+        sill_rises.append(plate - tread.z)
+        joints.append(front - max((pose @ point).y for point in mesh[0]))
+    if len(step_rises) != 2 or min(step_rises + sill_rises) <= 0 or min(joints) < 0:
+        raise ValueError("入口两侧未形成踏道、踏步至门槛的顺序落脚面")
+    print(f"落尘平台宽 {right-left:.3f} m。踏道至踏步最大 {1000*max(step_rises):.1f} mm，"
+          f"踏步至门槛最大 {1000*max(sill_rises):.1f} mm，露石接缝最大 {1000*max(joints):.1f} mm。",
+          flush=True)
+    return {"platform_width_m": round(right - left, 4), "step_rise_m": round(max(step_rises), 4),
+            "sill_rise_m": round(max(sill_rises), 4), "joint_m": round(max(joints), 4)}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--routes", type=Path)
@@ -111,13 +153,15 @@ def main():
     if args.radius <= 0:
         parser.error("通行包络半径须大于零")
     scene = bpy.context.scene
-    x, y, blocked = navigation_grid(occupied_rects(scene, bpy.context.evaluated_depsgraph_get()), args.radius)
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    entry = entrance_profile(scene, depsgraph)
+    x, y, blocked = navigation_grid(occupied_rects(scene, depsgraph), args.radius)
     routes, missing = shortest_paths(x, y, blocked)
     for name, path in routes.items():
         print(f"{name}：从南侧踏道连续可达，路线长 {(len(path) - 1)*STEP:.2f} m。", flush=True)
     if args.routes:
         args.routes.write_text(json.dumps({"diameter_m": 2*args.radius, "step_m": STEP, "body_z_m": BODY_HEIGHT,
-                                           "routes_xy_m": routes, "unreached": missing}, ensure_ascii=False),
+                                           "entrance": entry, "routes_xy_m": routes, "unreached": missing}, ensure_ascii=False),
                                encoding="utf-8")
     if missing:
         raise RuntimeError(f"直径 {2*args.radius:.2f} m 的保守包络未达：{'、'.join(missing)}")
