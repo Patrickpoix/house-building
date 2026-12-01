@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A132 白花溲疏
+
+- Blender 精修拱垂枝叶和枝端花序并重排庭院组团，正式双格式与住宅内外实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A221 深雾蓝长嘴浇水壶
 
 - Blender 精修连续壶肩、壶口、1.2 mm 弯嘴和握管接合，正式双格式及北窗实景通过。Tripo 实扣 0。[复核](../REPORT.md)

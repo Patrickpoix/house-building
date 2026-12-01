@@ -18,7 +18,9 @@ from build_s001_whitebox import HEIGHT, WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
+from build_s003_garden_shrub import garden_shrub
 from build_s003_living import LIBRARY, RENDERS, mesh_object, place_new, room_material
+from build_s003_lived_in import own_collection, write_asset_package
 from render_s003_review import EXTERIOR_EXPOSURE_OFFSETS
 
 
@@ -38,6 +40,22 @@ GRAVEL_BEDS = (
     ("西侧碎石温庭", (-2.17, 0.01), (3.70, 9.96)),
     ("北侧碎石庭", (-1.97, 10.00), (9.97, 12.42)),
     ("东侧碎石边", (10, 11.32), (2.07, 9.92)),
+)
+SHRUB_GROUPS = (
+    ("北窗碎石", False, ((2.7, 11.92, 25, .68), (3.46, 11.69, 141, .80), (4.1, 12.07, 81, .73),
+                        (6.81, 11.76, 88, .74), (7.55, 11.70, 201, .85), (8.33, 11.78, -35, .57),
+                        (9.67, 11.68, 52, .74))),
+    ("西窗碎石", False, ((-1.33, 4.51, 24, .72), (-1.85, 5.04, 99, .79),
+                        (-1.30, 7.79, -43, .64), (-1.79, 8.22, 60, .81))),
+    ("南入口", False, ((6.36, -1.38, 70, .61), (6.75, -1.93, -48, .78),
+                       (9.91, -1.70, 25, .75), (10.36, -1.19, 117, .64), (10.98, 6.67, 51, .66))),
+    ("西侧庭缘", True, ((-6.92, 1.20, 23, 1.30), (-7.70, 1.80, 61, 1.55), (-7.19, 2.73, 108, 1.28),
+                        (-7.30, 6.97, 51, 1.24), (-8.27, 7.52, 84, 1.62), (-7.48, 8.37, 130, 1.48))),
+    ("北侧庭缘", True, ((-2.73, 14.10, 44, 1.49), (-1.74, 14.46, 88, 1.20),
+                        (2.21, 15.28, 68, 1.58), (3.18, 15.91, -20, 1.38),
+                        (7.73, 15.39, 65, 1.62), (8.88, 15.97, 22, 1.18), (9.77, 15.40, 138, 1.22))),
+    ("南侧庭缘", True, ((-1.86, -5.37, 149, 1.10), (-.91, -5.92, 59, 1.41),
+                        (2.97, -7.28, 74, 1.27), (4.05, -7.61, 54, 1.48), (4.93, -7.09, 73, 1.22))),
 )
 MEADOW = LIBRARY / "environments/meadow_2/meadow_2_4k.hdr"
 ROOF_WIDTH = 10.84
@@ -321,6 +339,34 @@ def link_copy(asset, location, angle=0, scale=1):
     return obj
 
 
+def refine_shrubs(scene, candidate):
+    base = scene.objects[SHRUB]
+    existing = base.instance_collection
+    for obj in list(scene.objects):
+        if obj != base and obj.instance_collection == existing:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    if candidate:
+        with bpy.data.libraries.load(str(candidate.resolve()), link=True, relative=True) as (src, dst):
+            if SHRUB not in src.collections:
+                raise RuntimeError("候选溲疏缺少可链接集合")
+            dst.collections = [SHRUB]
+        base.instance_collection = dst.collections[0]
+
+    for group, backdrop, placements in SHRUB_GROUPS:
+        for index, (x, y, angle, scale) in enumerate(placements, 1):
+            gravel = any(bed_distance(x, y, (xs, ys)) == 0 for _, xs, ys in GRAVEL_BEDS)
+            origin = (x, y, GRADE + (.004 if gravel else 0.) - .003)
+            if (group, index) == (SHRUB_GROUPS[0][0], 1):
+                plant = base
+                plant.location = origin
+                plant.rotation_euler.z = radians(angle)
+                plant.scale = (scale,) * 3
+            else:
+                plant = link_copy(base, origin, radians(angle), scale)
+                plant.name = f"庭院_白花_{group}_{index:02}"
+            plant["garden_backdrop"] = backdrop
+
+
 def meadow_view(world):
     nodes, links = world.node_tree.nodes, world.node_tree.links
     output = nodes["World Output"].inputs["Surface"]
@@ -502,14 +548,27 @@ def main():
     repair.add_argument("--close-soffits", action="store_true", help="补齐檐底搭接并修复吊顶外沿共面")
     repair.add_argument("--meadow-backdrop", action="store_true", help="在已建工程中装配庭院林缘与照片远景")
     repair.add_argument("--lawn-edge", action="store_true", help="在已建庭院的草地边缘补立体叶片")
+    repair.add_argument("--shrub-candidate", type=Path, help="输出独立的矮生溲疏候选")
+    repair.add_argument("--refine-shrubs", action="store_true", help="将庭院白花调成弧枝灌丛组团")
+    parser.add_argument("--shrub-library", type=Path, help="临时住宅使用库外 A132 BLEND")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.shrub_candidate:
+        folder = args.shrub_candidate.resolve()
+        if folder.name != SHRUB or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {SHRUB} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        collection = own_collection(SHRUB, garden_shrub(), (0, 0, 0))
+        write_asset_package(collection, folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    if args.repair_gable or args.clear_glazing or args.close_soffits or args.meadow_backdrop or args.lawn_edge:
+    if args.shrub_library and not args.refine_shrubs:
+        parser.error("指定库外灌丛时需同时使用 --refine-shrubs")
+    if args.repair_gable or args.clear_glazing or args.close_soffits or args.meadow_backdrop or args.lawn_edge or args.refine_shrubs:
         if args.repair_gable:
             gable = scene.objects.get(GABLE_MESH)
             if not gable or gable.type != "MESH":
@@ -521,6 +580,8 @@ def main():
             close_soffits(scene)
         elif args.lawn_edge:
             lawn_edge(scene)
+        elif args.refine_shrubs:
+            refine_shrubs(scene, args.shrub_library)
         else:
             garden_backdrop(scene)
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -547,6 +608,8 @@ def main():
         ((9.99, -0.98, GRADE + 0.006), -0.89, 0.52),
     ))
     garden_backdrop(scene)
+    if not args.plant_source:
+        refine_shrubs(scene, None)
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)
     scene.camera = scene.objects["garden-from-reading-chair"]

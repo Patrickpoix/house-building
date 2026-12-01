@@ -4,6 +4,12 @@
 
 ## Blender 阶段
 
+### 庭院溲疏与整屋通行
+
+用 `build_s003_garden.py -- --shrub-candidate <库外 A132 目录>` 生成双格式，`--source house.blend --output <同目录临时工程> --refine-shrubs` 重排庭院组团，附 `--shrub-library <库外 A132.blend>` 可临时链接候选。用 `check_s003_garden_shrub.py -- --glb <A132.glb>` 核对独立回导，以 `-b house.blend` 打开工程运行同一脚本复核庭院撞检。使用 `render_s003_review.py` 串行出 `living`、`garden-northwest`、`garden-arrival`。
+
+以 `-b house.blend` 打开工程后运行 `check_s003_circulation.py`，可附 `-- --routes <JSON 路径>` 保存室外到各房间的平面路线。另用 `check_s001_door_sweep.py -- --nearby --step 1` 复核实际门扇行程。平面路线只验证水平净空，踏步需另测标高。
+
 ### 北窗工作位与低反射玻璃
 
 用 `build_s003_counter_seating_and_doors.py -- --stool-candidate <库外 A182 目录>` 或 `-- --table-candidate <库外 A183 目录>` 分别构建。独立回导用 `check_s003_counter_stool.py -- --glb <A182.glb>` 和 `check_s003_window_table.py -- --glb <A183.glb>`。以 `-b house.blend` 打开后运行 `check_s003_window_table.py -- --render <输出目录>` 联合检查落地、桌面承托、250 mm 拉椅行程与正式相机。

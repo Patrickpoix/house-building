@@ -48,7 +48,7 @@
 | [A129](A129/) 双臂床头阅读灯 | 升级通过 | 0.178 × 0.388 × 0.1715 | 主卧西墙。可拆烟青罩壳、贴墙绝缘垫和暗装进线，双转轴、内白反光罩及低眩光扩散片。[独立回导](../renders/library/A129.png) · [进线背板](../renders/library/A129-mount.png) · [开灯实景](../renders/S003/bedroom-reading-light-lit.png) |
 | [A130](A130/) 亚麻罗马帘 | 升级通过 | 1.680 × 0.1032 × 0.694 | 主卧西窗半升安装。开槽铝头轨、三列卷绳与导环、撑杆袋、底边配重及带棉衬的亚麻裁片。[正面](../renders/library/A130.png) · [背面导环](../renders/library/A130-rings.png) · [主卧实景](../renders/S003/bedroom-roman-shade.png) |
 | [A131](A131/) 小乔木 | 已正式验收 | 2.917 × 4.293 × 4.557 | [Poly Haven 树木模型](https://polyhaven.com/a/tree_small_02)，CC0，按施工面校正根部轴心，分布在庭院外缘。 |
-| [A132](A132/) 白花灌木带 | 已正式验收 | 2.587 × 0.219 × 0.396 | [Poly Haven 灌木模型](https://polyhaven.com/a/shrub_01)，CC0，适用于碎石与草地过渡。 |
+| [A132](A132/) 白花溲疏 | 升级通过 | 0.9719 × 0.9490 × 0.5589 | 庭院碎石与草地之间。矮生拱枝、对生细齿叶和枝端五瓣白花。[独立回导](../renders/library/A132-product.png) · [庭院实景](../renders/S003/garden-northwest.png) |
 | [A133](A133/) 磨面混凝土踏板 | 已正式验收 | 0.720 × 0.570 × 0.056 | 入户双列及北庭单列，使用 [磨面混凝土 2K](https://polyhaven.com/a/concrete_floor_worn_001)。 |
 | [A134](A134/) 通风木格栅 | 已正式验收 | 1.812 × 0.094 × 1.633 | 独立竖条、背横撑、套筒及立柱，白橡木皮 2K，北庭及东侧。 |
 | [A135](A135/) 赤陶色搪瓷餐桌吊灯 | 升级通过 | 0.409 × 0.409 × 0.994 | 连续旋压卷口罩、暖白内釉、内退乳白扩散片、2K 拉丝钢夹线件。面积光源随房间保存。[罩口特写](../renders/library/A135-shade.png) · [餐区日光](../renders/S003/dining-pendant-day.png) · [黄昏](../renders/S003/dining-pendant-dusk.png) |
