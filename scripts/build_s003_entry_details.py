@@ -17,15 +17,17 @@ from build_s001_whitebox import WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooktop import scene_camera
+from build_s003_entry_journal import NOTEBOOK, travel_journal
 from build_s003_entry_keyring import KEYS, keyring
 from build_s003_entry_mat import MAT, doormat
 from build_s003_entry_memo import MEMO, message_board
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, textile, write_asset_package
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 from build_s003_reusable_openings import cut_mortise
 from build_s003_sink_tap import turning
 
-HOOKS, NOTEBOOK, MIRROR = "A150", "A154", "A155"
+HOOKS, MIRROR = "A150", "A155"
+JOURNAL_SHELF_Y = 9.24
 HOOK_X = (-.167, 0, .167)
 RECEIVER_X = (-.208, .208)
 RAIL_DEPTH = .020
@@ -153,23 +155,6 @@ def seat_hanging_objects(scene):
     bpy.context.view_layer.update()
 
 
-def travel_journal():
-    cover = textile("旅行手记_松针绿书布", (0.113, 0.205, 0.163))
-    paper = room_material("旅行手记_暖白压页", (0.81, 0.75, 0.61), 0.82)
-    fold = textile("旅行手记_棉线束边", (0.47, 0.36, 0.22))
-    parts = [rounded_box("旅行手记_连续圆书脊", (-0.071, 0, 0.012), (0.019, 0.214, 0.024), 0.008, cover)]
-    for z in (0.0015, 0.022):
-        parts.append(rounded_box("旅行手记_硬纸布封", (0, 0, z), (0.156, 0.218, 0.003), 0.0012, cover))
-    for row in range(12):
-        z = 0.0037 + row * 0.00151
-        seed_angle = 0.18 * sin(row * 1.83)
-        section = rounded_box("旅行手记_分帖纸芯", (0.001, 0, z), (0.147, 0.208, 0.00164), 0.0004, paper)
-        section.rotation_euler.z = radians(seed_angle)
-        parts.append(section)
-    parts.append(rounded_box("旅行手记_闭合橡筋带", (0.054, 0, 0.024), (0.009, 0.218, 0.0019), 0.0008, fold))
-    return parts
-
-
 def mirror():
     wood, _ = white_oak_material("玄关镜_白橡边与挂背", "WoodUV")
     silver = room_material("玄关镜_银膜镜面", (0.92, 0.95, 0.94), 0.025, 1)
@@ -197,10 +182,13 @@ def main():
     modes.add_argument("--memo-candidate", type=Path, help="在正式库以外输出玄关磁吸留言板候选")
     modes.add_argument("--keyring-candidate", type=Path, help="在正式库以外输出玄关钥匙串候选")
     modes.add_argument("--mat-candidate", type=Path, help="在正式库以外输出玄关低绒垫候选")
+    modes.add_argument("--journal-candidate", type=Path, help="在正式库以外输出布封手记候选")
+    modes.add_argument("--reposition-journal", action="store_true", help="给旅行手记留出与相邻书本的净空")
     modes.add_argument("--reposition-hanging", action="store_true", help="更新正式玄关挂放位置")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     candidates = ((HOOKS, entry_hooks, args.hooks_candidate), (MEMO, message_board, args.memo_candidate),
-                  (KEYS, keyring, args.keyring_candidate), (MAT, doormat, args.mat_candidate))
+                  (KEYS, keyring, args.keyring_candidate), (MAT, doormat, args.mat_candidate),
+                  (NOTEBOOK, travel_journal, args.journal_candidate))
     for asset, make, folder in candidates:
         if folder is None:
             continue
@@ -211,13 +199,16 @@ def main():
         write_asset_package(own_collection(asset, make(), (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()
-    if source == output and not args.reposition_hanging:
+    if source == output and not (args.reposition_hanging or args.reposition_journal):
         parser.error("输出工程需与输入工程分开")
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    if args.reposition_hanging:
-        seat_hanging_objects(scene)
+    if args.reposition_hanging or args.reposition_journal:
+        if args.reposition_hanging:
+            seat_hanging_objects(scene)
+        else:
+            scene.objects[NOTEBOOK].location.y = JOURNAL_SHELF_Y
         output.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
         return
@@ -232,7 +223,7 @@ def main():
     cabinet = scene.objects["A119"]
     place_new(KEYS, keyring(), (9.53, 3.45, shelf_top(cabinet, "可调搁板", 0.79)), radians(-14))
     shelf = scene.objects["living-bookshelf"]
-    place_new(NOTEBOOK, travel_journal(), (0.414, 9.33, shelf_top(shelf, "书架层板_", 1.43)), radians(-13))
+    place_new(NOTEBOOK, travel_journal(), (0.414, JOURNAL_SHELF_Y, shelf_top(shelf, "书架层板_", 1.43)), radians(-13))
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)
     scene.camera = scene.objects["entry-bench-and-hooks"]

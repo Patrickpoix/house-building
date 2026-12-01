@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A154 布封旅行手记
+
+- 保留接近 A5 的规格，采用松绿布封、弧形布套圆脊、双锁线织带、12 帖共 120 叶独立裁口、环绕封面的弹力带和原创山线压箔。沿用 Terlenka 2K 粗糙度与法线，整体 158.8 × 220.3 × 24.4 mm，正式 BLEND 和 GLB 各 23 件网格。120 叶裁口逐叶回导，弹力带五点距前盖 0.058 mm，织带与圆脊无相交。手记沿书架向南移 90 mm，解决旧位置与四件相邻书壳、书口网格的重叠。原层板 Z=1431.00 mm，重开正式整屋后五点最大贴合误差 0.001 mm，附近网格未检出相交。累计 52/207 款，Tripo 实扣 0。[实物装订参考](https://lt1917.com/products/leuchtturm1917-hardcover-a5-medium-notebook-sage-ruled) · [独立对照](renders/library/A154-comparison.jpg) · [圆脊与裁口](renders/library/A154-binding.png) · [书架原位](renders/S003/living-travel-journal.png)
+
 ## 2026-12-01 · A153 低绒落尘垫
 
 - 保留 740 × 450 mm、入户原轴心及门内落位。改为深褐模压斜沿、独立承托背衬、暖麦色短环绒和两端深浅条纹。14,495 簇纱圈双脚都压入背衬，使用 2K 三股捻向法线。首版高环绒和发白反射在对照中退回，正式版本降低绒圈并保留实际轮廓，最高 8.74 mm。BLEND 与 GLB 均为 3 件网格，GLB 约 56 MB。正式住宅九点贴地，竖直门轴下的最低活动扫唇为 17.25 mm，全行程保守净空为 8.51 mm。累计 51/207 款，Tripo 实扣 0。[短环绒制造参考](https://chilewich.com/collections/shag-mats) · [斜沿结构参考](https://www.mamatting.com/documents/MA%20Commercial%20Catalog%20-%20Publish.pdf#page=16) · [同机位对照](renders/library/A153-comparison.jpg) · [纱圈与斜沿](renders/library/A153-loop-edge.png) · [入户原位](renders/S003/entry-doormat-fitted.png)
