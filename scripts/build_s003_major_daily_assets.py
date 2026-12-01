@@ -19,9 +19,10 @@ from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
+from build_s003_refrigerator import FRIDGE, refrigerator
 
-KETTLE, FRIDGE, OUTLET, SWITCH = ("A170", "A171", "A172", "A173")
+KETTLE, OUTLET, SWITCH = ("A170", "A172", "A173")
 VIEWS = {
     "kitchen-refrigerator": ((6.12, 7.37, 1.53), (4.49, 9.37, 1.06), 40),
     "kitchen-gooseneck": ((8.34, 6.11, 1.46), (9.46, 6.58, 1.04), 54),
@@ -65,66 +66,6 @@ def kettle():
             rod("细嘴壶_下握柄座", (-0.076, 0, 0.033), (-0.104, 0, 0.038), 0.009, steel)]
 
 
-def refrigerator():
-    steel = satin_steel(FRIDGE)
-    shell = room_material("冰箱_浅砂灰细纹烤漆", (0.54, 0.51, 0.445), 0.42, 0.12)
-    inside = room_material("冰箱_暖白热成型内胆", (0.74, 0.77, 0.71), 0.41)
-    rubber = room_material("冰箱_灰色磁吸密封胶条", (0.15, 0.165, 0.156), 0.69)
-    glass = room_material("冰箱_略青透明钢化搁板", (0.79, 0.94, 0.88), 0.14)
-    glass.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.95
-    parts = []
-
-    def panel(name, xyz, size, material, radius=0.005):
-        part = rounded_box("冰箱_" + name, xyz, size, radius, material)
-        parts.append(part)
-        return part
-
-    for x in (-0.285, 0.285):
-        panel("保温侧板", (x, 0.045, 0.920), (0.045, 0.549, 1.758), shell, 0.011)
-        panel("白色侧内胆", (x * 0.900, 0.037, 0.925), (0.009, 0.514, 1.690), inside)
-    panel("压缩机后背和箱后板", (0, 0.293, 0.920), (0.524, 0.052, 1.752), shell, 0.010)
-    panel("冷风后内壁", (0, 0.263, 0.922), (0.520, 0.012, 1.686), inside)
-    for z in (0.059, 0.625, 1.777):
-        panel("隔温横板", (0, 0.044, z), (0.538, 0.545, 0.046), shell)
-        panel("内胆横缘", (0, 0.037, z + (0.027 if z < 1.7 else -0.027)), (0.516, 0.520, 0.010), inside)
-    for z in (0.94, 1.22, 1.51):
-        panel("层架透明面", (0, 0.060, z), (0.502, 0.426, 0.006), glass, 0.002)
-        for y in (-0.152, 0.26):
-            panel("玻璃层架托条", (0, y, z), (0.511, 0.018, 0.013), inside, 0.003)
-    for z in (0.115, 0.355, 0.686):
-        panel("抽屉滑板", (0, 0.048, z), (0.484, 0.432, 0.022), inside)
-        panel("抽面浅青挡板", (0, -0.160, z + 0.078), (0.475, 0.018, 0.166), glass, 0.009)
-        panel("抽屉内收握沿", (0, -0.164, z + 0.158), (0.477, 0.031, 0.016), inside)
-    for x in (-0.226, 0.226):
-        for y in (-0.166, 0.232):
-            parts.append(cylinder("冰箱_落地调平脚", (x, y, 0.018), 0.023, 0.036, rubber))
-
-    for number, bottom, height in [(1, 0.046, 0.570), (2, 0.623, 1.174)]:
-        hinge = bpy.data.objects.new(f"冰箱_{number}号门左铰轴", None)
-        bpy.context.scene.collection.objects.link(hinge)
-        hinge.location = (-0.284, -0.252, bottom)
-        parts.append(hinge)
-        center = bottom + height / 2
-        moving = [panel("独立烤漆门", (0, -0.266, center), (0.611, 0.066, height), shell, 0.018),
-                  panel("门背内板", (0, -0.225, center), (0.538, 0.026, height - 0.055), inside, 0.008)]
-        for x in (-0.269, 0.269):
-            moving.append(panel("门封竖边", (x, -0.226, center), (0.012, 0.009, height - 0.041), rubber, 0.003))
-        for z in (bottom + 0.019, bottom + height - 0.019):
-            moving.append(panel("门封横边", (0, -0.226, z), (0.542, 0.009, 0.012), rubber, 0.003))
-        handle = bottom + height - 0.095 if number == 1 else bottom + 0.117
-        moving.extend((panel("门把底座", (0.224, -0.303, handle), (0.027, 0.027, 0.131), rubber),
-                       panel("独立拉丝细把手", (0.224, -0.323, handle), (0.021, 0.026, 0.157), steel, 0.008)))
-        for z in ((bottom + 0.12,) if number == 1 else (bottom + 0.19, bottom + 0.53, bottom + 0.89)):
-            moving.extend((panel("门架底盘", (0, -0.177, z), (0.464, 0.078, 0.016), inside),
-                           panel("门架防掉落沿", (0, -0.136, z + 0.043), (0.466, 0.012, 0.083), glass)))
-        bpy.context.view_layer.update()
-        for part in moving:
-            world = part.matrix_world.copy()
-            part.parent = hinge
-            part.matrix_world = world
-    return parts
-
-
 def plate(asset, contact):
     face = room_material(f"{asset}_微纹米白面板", (0.73, 0.713, 0.656), 0.47)
     dark = room_material(f"{asset}_孔槽和分缝", (0.14, 0.139, 0.125), 0.62)
@@ -158,7 +99,15 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "lived-in/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "major-daily-assets/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--fridge-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.fridge_candidate:
+        folder = args.fridge_candidate.resolve()
+        if folder.name != FRIDGE or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {FRIDGE} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(FRIDGE, refrigerator(), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 双门冷藏冷冻组合柜
+
+`build_s003_major_daily_assets.py -- --fridge-candidate <库外 A171 目录>` 生成独立包。`check_s003_refrigerator.py -- --glb <A171.glb>` 核对门轴、凹握和内胆分件。以 `-b house.blend` 打开工程运行同一脚本，检查两门、四脚和磁夹吸附面，附 `-- --render <输出目录>` 出闭合图，同一命令再附 `--open` 出开启图。
+
 ### 家政柜布艺衣物箱
 
 用 `build_s003_storage_and_care.py -- --linen-bin-candidate <库外 A227 目录>` 构建。`check_s003_linen_bin.py -- --glb <A227.glb>` 核对内衬、提带缝接和四侧盖座，以 `-b house.blend` 打开工程则检查家政柜承托和邻板，附 `-- --render <输出目录>` 出正式机位近景。

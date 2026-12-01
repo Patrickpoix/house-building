@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A171 双门冷藏冷冻组合柜
+
+- 保留北窗间安装位置和磁夹吸附面。以牡蛎白低光烤漆、折边凹握、独立门封、热成型内胆、玻璃层板及透光盒体更新造型。修正铰轴和内门板的闭开干涉。正式 BLEND、GLB 各 52 件网格，闭合尺寸 615 × 618.5 × 1800 mm。重开住宅后四脚贴地，票据夹背面贴合，冷藏和冷冻门各在 0–90° 每 1° 与柜身、窗桌、浇水壶、阅读椅等近件复验。开门验收的顶灯以灯罩位置模拟通电，正式住宅保留闭合姿态。已目视独立与原位的闭合、开放实图。累计 77/207，Tripo 实扣 0。[旧版](renders/library/A171-before.png) · [闭合回导](renders/library/A171-product.png) · [开门回导](renders/library/A171-open.png) · [住宅闭合](renders/S003/kitchen-refrigerator.png) · [住宅冷藏门开启](renders/S003/kitchen-refrigerator-open.png) · [Bosch 同尺度组合柜及内胆参考](https://media3.bosch-home.com/Documents/specsheet/en-GB/KGN36VWEAG.pdf)
+
 ## 2026-12-02 · A227 带盖亚麻衣物箱
 
 - 保留家政柜下格和箱底轴心。包布芯板沿四角收拢，整片细棉衬连续，独立箱盖以内凹围口落座。两条扁织带自然垂落，四端回缝与箱面接合。正式 BLEND、GLB 各 8 件网格，约 363 × 350 × 238 mm，内嵌五张 2K 贴图。已目视独立同机位前后、开盖内衬和正式住宅原位。四侧盖座贴合，柜底九点最大误差小于 0.001 mm，未与周围柜板相交。累计 76/207，Tripo 实扣 0。[旧版](renders/library/A227-before.png) · [闭合](renders/library/A227-product.png) · [开盖](renders/library/A227-lid-and-lining.png) · [家政原位](renders/S003/utility-linen-bin.png) · [MUJI 带盖布箱参考](https://www.muji.com/my/products/cmdty/detail/4549738369721)

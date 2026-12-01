@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A171 双门冷藏冷冻组合柜
+
+- Blender 精修凹握门板、门封、内胆及双门开启。正式独立包和住宅原位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A227 带盖亚麻衣物箱
 
 - Blender 精修连片棉衬、箱盖和双侧扁织带，正式双格式、开盖及家政柜原位通过。Tripo 实扣 0。[复核](../REPORT.md)
