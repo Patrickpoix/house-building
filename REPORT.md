@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A147 烟灰压纹玻璃杯
+
+- 保留 Ø76.6 × 97 mm、杯底轴心和原餐垫位置。24 道模压外纹渐收至光口和承托环，内壁连续光滑。采用 1.51 折射率和体积吸收表现浅烟灰色，GLB 保留透光、折射率与体积吸收。正式 BLEND、GLB 各一件网格，四截面测得杯壁 2.00–3.77 mm，凹底、圆口及住宅餐垫十二点承托均通过。累计 45/207 款，Tripo 实扣 0。[压纹玻璃制造和尺度参考](https://fermliving.com/products/ripple-glasses-set-of-4-smoked-grey) · [独立对照](renders/library/A147-comparison.jpg) · [杯口与压纹](renders/library/A147-rim.png) · [餐桌实景](renders/S003/dining-fluted-glass.png)
+
 ## 2026-12-01 · A145 手转胡椒研磨器与 A146 麦青早餐盘
 
 - A145 保留 Ø57 × 167 mm、白橡与拉丝钢 2K PBR 及石英台原位。中空木身、可取木帽、方钢轴、滚花调节钮与底部承载法兰独立。18 齿固定环配 12 齿活动磨锥，两枚一字沉头螺钉装入法兰。正式 BLEND、GLB 各 13 件网格。回导和住宅均通过 72 个转动位置、调节钮移除及木帽提取 54 mm。四截面测得磨齿最小径向间隙 1.02 mm，住宅石英台八点承托通过。[商品操作参考](https://us.peugeot-saveurs.com/en_us/inspiration/mfaq/) · [组件装配参考](https://www.penblanks.ca/instructions/english/PKGRIND7XX-ProfMill.pdf) · [独立对照](renders/library/A145-comparison.jpg) · [补料](renders/library/A145-refill.png) · [底部齿组](renders/library/A145-burr.png) · [厨房实景](renders/S003/kitchen-pepper-mill-fitted.png)

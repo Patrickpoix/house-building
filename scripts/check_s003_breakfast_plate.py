@@ -41,7 +41,7 @@ def inspect_body(objects, depsgraph):
     return shape
 
 
-def check_seats(roots, shape, depsgraph):
+def check_seats(roots, shape, radius, depsgraph):
     mats = []
     for instance in depsgraph.object_instances:
         if instance.object.type != "MESH" or instance.parent is None:
@@ -54,7 +54,7 @@ def check_seats(roots, shape, depsgraph):
         gaps = []
         for tick in range(12):
             theta = tau * tick / 12
-            local = Vector((FOOT * cos(theta), FOOT * sin(theta), 0))
+            local = Vector((radius * cos(theta), radius * sin(theta), 0))
             sole = shape.ray_cast(local - .01 * UP, UP, .02)[0]
             if sole is None or abs(sole.z) > .00002:
                 raise ValueError(f"{root.name} 圈足未落在资产零面")
@@ -65,6 +65,20 @@ def check_seats(roots, shape, depsgraph):
                 raise ValueError(f"{root.name} 在第 {tick + 1} 点未与餐垫贴合，接触标高 {contact}")
             gaps.append(ground.z - contact)
         print(f"{root.name} 圈足十二点最大接触误差 {max(map(abs, gaps))*1000:.2f} mm。", flush=True)
+
+
+def linked_asset_roots(asset, candidate):
+    formal = LIBRARY / asset / f"{asset}.blend"
+    roots = [obj for obj in bpy.context.scene.objects if obj.instance_collection
+             and obj.instance_collection.library
+             and Path(bpy.path.abspath(obj.instance_collection.library.filepath)).resolve() == formal]
+    if candidate and roots:
+        with bpy.data.libraries.load(str(candidate.resolve()), link=True) as (_, loaded):
+            loaded.collections = [asset]
+        for root in roots:
+            root.instance_collection = loaded.collections[0]
+    bpy.context.view_layer.update()
+    return roots
 
 
 def main():
@@ -79,21 +93,12 @@ def main():
         bpy.ops.import_scene.gltf(filepath=str(args.glb.resolve()))
         inspect_body(bpy.context.scene.objects, bpy.context.evaluated_depsgraph_get())
         return
-    formal = LIBRARY / PLATE / f"{PLATE}.blend"
-    roots = [obj for obj in bpy.context.scene.objects if obj.instance_collection
-             and obj.instance_collection.library
-             and Path(bpy.path.abspath(obj.instance_collection.library.filepath)).resolve() == formal]
+    roots = linked_asset_roots(PLATE, args.candidate)
     if len(roots) != 4:
         raise ValueError(f"正式住宅需要四处早餐盘引用，实际为 {len(roots)}")
-    if args.candidate:
-        with bpy.data.libraries.load(str(args.candidate.resolve()), link=True) as (_, loaded):
-            loaded.collections = [PLATE]
-        for root in roots:
-            root.instance_collection = loaded.collections[0]
-    bpy.context.view_layer.update()
     depsgraph = bpy.context.evaluated_depsgraph_get()
     plate = inspect_body(roots[0].instance_collection.all_objects, depsgraph)
-    check_seats(roots, plate, depsgraph)
+    check_seats(roots, plate, FOOT, depsgraph)
     if args.render:
         from build_s003_cooktop import scene_camera
 

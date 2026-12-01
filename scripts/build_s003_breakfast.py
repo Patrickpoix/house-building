@@ -1,7 +1,7 @@
 """按餐桌和餐垫的实际支撑面装配早餐器皿。"""
 
 import argparse
-from math import cos, radians, tau
+from math import cos, radians, sin, tau
 from pathlib import Path
 import sys
 
@@ -18,6 +18,7 @@ from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe
 from build_s003_kitchen_soap import turned
+from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, RENDERS, own_collection, place_new, room_material, write_asset_package
 from build_s003_table_setting import place_repeated
 import texture_a019_study as maps
@@ -25,6 +26,9 @@ import texture_a019_study as maps
 PITCHER, PLATE, GLASS, SPOON = "A104", "A146", "A147", "A148"
 PLATE_RADIUS, PLATE_HEIGHT = .1045, .0282
 PLATE_FOOT_INNER, PLATE_FOOT_OUTER = .0566, .0614
+GLASS_RADIUS, GLASS_HEIGHT = .0383, .097
+GLASS_FOOT_RADIUS = .027
+GLASS_FLUTES, GLASS_REFRACTION = 24, 1.51
 VIEWS = {
     "dining-breakfast": ((4.75, 5.91, 1.55), (6.20, 7.58, 0.91), 32),
     "dining-ceramics": ((5.71, 6.59, 1.22), (6.02, 7.36, 0.84), 58),
@@ -103,23 +107,46 @@ def plate():
 
 
 def fluted_glass():
-    glass = room_material("压纹水杯_烟灰透光玻璃", (0.78, 0.83, 0.73), 0.113)
-    bsdf = glass.node_tree.nodes["Principled BSDF"]
+    from io_scene_gltf2.blender.com.material_helpers import create_settings_group, get_gltf_node_name
+
+    glass = room_material("压纹水杯_轻烟灰吸收玻璃", (1, 1, 1), .057)
+    nodes = glass.node_tree.nodes
+    bsdf = nodes["Principled BSDF"]
     bsdf.inputs["Transmission Weight"].default_value = 1
-    bsdf.inputs["IOR"].default_value = 1.48
-    profile = [(0.019, 0), (0.027, 0), (0.031, 0.002), (0.032, 0.006), (0.033, 0.012),
-               (0.034, 0.021), (0.035, 0.044), (0.037, 0.071), (0.038, 0.091),
-               (0.038, 0.096), (0.036, 0.097), (0.034, 0.096), (0.033, 0.090),
-               (0.032, 0.066), (0.030, 0.042), (0.028, 0.019), (0.026, 0.011), (0.015, 0.010)]
-    cup = lathe("玻璃杯_实体杯壁与透光压纹", glass, profile, 0, 0.010)
-    for i in range(1, 1 + 128 * 9):
-        vertex = cup.data.vertices[i]
-        x, y, z = vertex.co
-        band = (min(1, z / 0.018, (0.096 - z) / 0.012)) * 0.0011
-        multiplier = 1 + band * cos(tau * ((i - 1) % 128) / 8) / (x * x + y * y) ** 0.5
-        vertex.co.x *= multiplier
-        vertex.co.y *= multiplier
-    return [cup]
+    bsdf.inputs["IOR"].default_value = GLASS_REFRACTION
+    absorption = nodes.new("ShaderNodeVolumeAbsorption")
+    absorption.inputs["Color"].default_value = (.42, .48, .51, 1)
+    absorption.inputs["Density"].default_value = 36
+    absorption.location = (0, -425)
+    output = next(node for node in nodes if node.type == "OUTPUT_MATERIAL")
+    glass.node_tree.links.new(absorption.outputs["Volume"], output.inputs["Volume"])
+    export = nodes.new("ShaderNodeGroup")
+    export.node_tree = create_settings_group(get_gltf_node_name())
+    export.inputs["Thickness"].default_value = .004
+    export.location = (0, -650)
+
+    # 起伏只施加在模压外表面，两端渐退至平足和火抛光圆口。
+    profile = (
+        (.014, .00145, 0), (.0218, .00145, 0), (.0237, .00125, 0),
+        (.0246, .00044, 0), (.0255, 0, 0), (.0287, 0, 0), (.0295, .00021, 0),
+        (.03065, .00090, 0), (.03155, .00215, .00013), (.03228, .00385, .00042),
+        (.0328, .0060, .00076), (.03329, .0087, .00102), (.03372, .0132, .00119),
+        (.03417, .0195, .00127), (.03472, .0300, .00131), (.03543, .0460, .00134),
+        (.03633, .0630, .00134), (.03722, .0770, .00125), (.03764, .0845, .00103),
+        (.03792, .0880, .00064), (.03808, .0900, .00029), (.03816, .0917, .00008),
+        (.03822, .09310, 0), (GLASS_RADIUS, .09445, 0), (.03818, .09555, 0),
+        (.03780, .09630, 0), (.03710, .09683, 0), (.03635, GLASS_HEIGHT, 0),
+        (.03559, .09685, 0), (.03496, .09636, 0), (.03460, .09570, 0), (.03451, .09450, 0),
+        (.03445, .0915, 0), (.03421, .085, 0), (.03382, .078, 0), (.03300, .063, 0),
+        (.0321, .046, 0), (.03128, .029, 0), (.03048, .01662, 0), (.02993, .01321, 0),
+        (.02893, .01103, 0), (.02740, .00953, 0), (.02527, .00877, 0),
+        (.0225, .00850, 0), (.014, .00850, 0),
+    )
+    angles = [tau * i / (16 * GLASS_FLUTES) for i in range(16 * GLASS_FLUTES)]
+    directions = [(cos(angle), sin(angle), ((1 + cos(GLASS_FLUTES * angle)) / 2) ** 1.65) for angle in angles]
+    rows = [[((radius - depth * (1 - rib)) * x, (radius - depth * (1 - rib)) * y, z)
+             for x, y, rib in directions] for radius, z, depth in profile]
+    return [ring_surface("玻璃杯_渐收竖纹与光口杯体", rows, [glass], caps=(True, True))]
 
 
 def teaspoon(metal):
@@ -150,14 +177,18 @@ def main():
     parser.add_argument("--output", type=Path, default=STAGES / "breakfast/house.blend")
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
-    parser.add_argument("--plate-candidate", type=Path, help="在正式库以外输出早餐盘候选")
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--plate-candidate", type=Path, help="在正式库以外输出早餐盘候选")
+    candidates.add_argument("--glass-candidate", type=Path, help="在正式库以外输出压纹玻璃杯候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.plate_candidate:
-        directory = args.plate_candidate.resolve()
-        if directory.name != PLATE or directory.is_relative_to(LIBRARY):
-            parser.error(f"请在正式资产库之外指定 {PLATE} 候选目录")
+    if args.plate_candidate or args.glass_candidate:
+        asset, make, folder = ((PLATE, plate, args.plate_candidate) if args.plate_candidate
+                               else (GLASS, fluted_glass, args.glass_candidate))
+        directory = folder.resolve()
+        if directory.name != asset or directory.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(PLATE, plate(), (0, 0, 0)), directory)
+        write_asset_package(own_collection(asset, make(), (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

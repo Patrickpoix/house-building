@@ -376,6 +376,8 @@ A145 用 `scripts/build_s003_kitchen_everyday.py -- --pepper-mill-candidate <库
 
 A146 用 `scripts/build_s003_breakfast.py -- --plate-candidate <库外的 A146 目录>` 重跑。用 `scripts/check_s003_breakfast_plate.py -- --glb assets/A146/A146.glb` 核对瓷胎和圈足。以 `-b house.blend` 打开工程运行同一脚本，附加 `-- --render <目录>` 核对四个正式餐位并输出实景。
 
+A147 用 `scripts/build_s003_breakfast.py -- --glass-candidate <库外的 A147 目录>` 重跑。用 `scripts/check_s003_breakfast_glass.py -- --glb assets/A147/A147.glb` 核对杯壁、圆口、厚底和回导透光。以 `-b house.blend` 打开工程，运行同一脚本并附加 `-- --render <目录>` 可复验原位。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```
