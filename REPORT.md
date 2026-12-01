@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A166 低跟毛毡室内鞋
+
+- 保留左右鞋在玄关的摆位、外底尺度和防滑底纹。鞋面沿鞋楦过渡到薄后跟，整条鞋口封合内外毡，脚床按足底和后跟浅槽塑形。采用 64 mm 平铺的 2K 毡面与微凸贴图，另加不足 1 mm 的同色表层短纤维。正式 BLEND、GLB 各 48 件网格，一双的尺寸约 245.0 × 287.2 × 68.5 mm。回导后两只鞋各测鞋床 21 点，鞋床顶面高于外底至少 3.40 mm，开口无阻。重开住宅，两鞋橡胶底纹落地误差均为 0.001 mm。已目视同机位前后、鞋口和毛毡表面。累计 63/207 款，Tripo 实扣 0。[旧版玄关图](renders/S003/entry-felt-slippers-before.png) · [正式玄关图](renders/S003/entry-felt-slippers.png) · [回导图](renders/library/A166-product.png) · [毛毡特写](renders/library/A166-felt.png) · [Glerups 羊毛毡和橡胶外底参考](https://www.glerups.com/products/the-slip-on-with-natural-rubber-sole-honey-nature-brown)
+
 ## 2026-12-01 · A030 帆布挂袋
 
 - 换鞋凳原位采用空袋静放状态，前后提带沿各自车缝点回落，双折袋口向中间收拢，加固底上方形成受力褶。双道锁线按实际袋口弧长等距排布，暖帆布和橄榄织带使用 2K 经纱、纬纱、粗糙度和法线纹理。正式 BLEND、GLB 各 8 件网格，静放包围 355.5 × 193.2 × 397.0 mm。回导复核四个缝头和内衬，重开住宅复核袋底九点贴凳，最大误差 0.002 mm，与邻件无相交。已目视同机位前后、独立回导及车线近景。累计 62/207 款，Tripo 实扣 0。[旧版玄关图](renders/S003/entry-canvas-tote-before.png) · [正式玄关图](renders/S003/entry-canvas-tote.png) · [独立回导](renders/library/A030-product.png) · [翻口及车线](renders/library/A030-sewing.png) · [L.L.Bean 帆布加固底参考](https://www.llbean.com/llb/shop/33381)

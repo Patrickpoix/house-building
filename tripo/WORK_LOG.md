@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A166 低跟毛毡室内鞋
+
+- Blender 修整整毡鞋口、足底浅槽和微米级毡面，沿用橡胶底纹与玄关落位。正式双格式、毛毡特写与实景通过，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A030 帆布挂袋
 
 - Blender 以落座袋底、松弛袋身和织带放样重整空袋形态，正式双格式与玄关实图通过。Tripo 实扣 0。[复核](../REPORT.md)

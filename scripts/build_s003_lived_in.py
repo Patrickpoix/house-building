@@ -4,6 +4,7 @@ import argparse
 from math import cos, pi, radians, sin, sqrt, tau
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
 import numpy as np
@@ -19,6 +20,7 @@ from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe
 from build_s003_linen_cushion import CUSHION, cushion, sofa_contact
 from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, write_asset_package
+from texture_a019_study import RESOLUTION, save_image
 
 SLIPPERS, BOOK, CLOCK = ("A166", "A167", "A169")
 VIEWS = {
@@ -28,41 +30,49 @@ VIEWS = {
 }
 
 
-def felt_material():
-    mat = room_material("室内鞋_麦色密实毛毡", (0.36, 0.23, 0.14), 0.83)
+FELT_TILE = .064
+
+
+def felt_materials():
     rng = np.random.default_rng(166)
-    size = 2048
-    grain = rng.standard_normal((size, size), dtype=np.float32)
-    broad = rng.standard_normal((128, 128), dtype=np.float32)
-    broad = broad.repeat(16, axis=0).repeat(16, axis=1)
-    for _ in range(4):
-        broad = (2 * broad + np.roll(broad, 2, 0) + np.roll(broad, -2, 1)) / 4
-    fiber = sum(np.roll(grain, (i, i * 2), (0, 1)) for i in range(5)) / 2.24
-    color = np.clip(1 + 0.085 * broad + 0.055 * fiber, 0.62, 1.36)
-    dy, dx = np.gradient(fiber)
-    rgba = np.ones((size, size, 4), dtype=np.float32)
-    nodes, links = mat.node_tree.nodes, mat.node_tree.links
-    shader = nodes["Principled BSDF"]
-    shader.inputs["Sheen Weight"].default_value = 0.16
-    for role, rgb in (
-        ("BaseColor", color[..., None] * np.array([0.36, 0.23, 0.14], dtype=np.float32)),
-        ("Normal", np.stack((0.5 - dx * 0.09, 0.5 - dy * 0.09, np.ones_like(dx)), axis=-1)),
-    ):
-        image = bpy.data.images.new(f"A166_Felt_{role}", width=size, height=size)
-        image.colorspace_settings.name = "sRGB" if role == "BaseColor" else "Non-Color"
-        rgba[..., :3] = np.clip(rgb, 0, 1)
-        image.pixels.foreach_set(rgba.ravel())
-        image.pack()
-        texture = nodes.new("ShaderNodeTexImage")
-        texture.image = image
-        if role == "BaseColor":
+    surface = np.zeros((RESOLUTION, RESOLUTION), dtype=np.float32)
+    # 平铺内不同走向的纤维同样稠密，保留压毡本色的细微色差。
+    for dy, dx in ((1, 0), (0, 1), (1, 1), (-1, 1), (1, 2), (2, -1)):
+        grain = rng.standard_normal(surface.shape, dtype=np.float32)
+        for i in range(-4, 5):
+            surface += (5 - abs(i)) / 25 * np.roll(grain, (i * dy, i * dx), (0, 1))
+    relief = .000021 * np.tanh(surface)
+    spacing = 2 * FELT_TILE / RESOLUTION
+    dx = (np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) / spacing
+    dy = (np.roll(relief, -1, 0) - np.roll(relief, 1, 0)) / spacing
+    normal = np.stack((-dx, -dy, np.ones_like(dx)), axis=-1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    palette = (("暖栗外毡", (.296, .169, .087), .18), ("燕麦内毡", (.494, .397, .288), .17))
+    with TemporaryDirectory(prefix="house-felted-wool-") as folder:
+        output = Path(folder)
+        normal_image = save_image("A166_压毡纤维_Normal", normal * .5 + .5, True, output=output, pack=True)
+        materials = []
+        for label, color, sheen in palette:
+            variation = 1 + .093 * np.tanh(surface)
+            pixels = variation[..., None] * np.array(color, dtype=np.float32)
+            image = save_image(f"A166_{label}_BaseColor", pixels, False, output=output, pack=True)
+            mat = room_material(f"室内鞋_{label}", color, .87)
+            nodes, links = mat.node_tree.nodes, mat.node_tree.links
+            shader = nodes["Principled BSDF"]
+            shader.inputs["Sheen Weight"].default_value = sheen
+            shader.inputs["Sheen Roughness"].default_value = .65
+            shader.inputs["Specular IOR Level"].default_value = .15
+            texture = nodes.new("ShaderNodeTexImage")
+            texture.image = image
             links.new(texture.outputs["Color"], shader.inputs["Base Color"])
-        else:
-            normal = nodes.new("ShaderNodeNormalMap")
-            normal.inputs["Strength"].default_value = 0.35
-            links.new(texture.outputs["Color"], normal.inputs["Color"])
-            links.new(normal.outputs["Normal"], shader.inputs["Normal"])
-    return mat
+            texture = nodes.new("ShaderNodeTexImage")
+            texture.image = normal_image
+            bump = nodes.new("ShaderNodeNormalMap")
+            bump.inputs["Strength"].default_value = .51
+            links.new(texture.outputs["Color"], bump.inputs["Color"])
+            links.new(bump.outputs["Normal"], shader.inputs["Normal"])
+            materials.append(mat)
+    return materials
 
 
 def ring_surface(name, rings, materials, caps=(False, False), closed_rows=False):
@@ -100,11 +110,9 @@ def ring_surface(name, rings, materials, caps=(False, False), closed_rows=False)
 
 
 def slippers():
-    felt = felt_material()
-    lining = room_material("室内鞋_浅麦色内衬", (0.53, 0.44, 0.31), 0.83)
+    felt, lining = felt_materials()
     rubber = room_material("室内鞋_石墨防滑橡胶", (0.061, 0.055, 0.049), 0.84)
-    binding = textile("室内鞋_肉桂斜纹包边", (0.26, 0.122, 0.065))
-    angles = [tau * i / 96 for i in range(96)]
+    angles = [tau * i / 128 for i in range(128)]
 
     def sole_outline(angle):
         forward = -cos(angle)
@@ -119,44 +127,30 @@ def slippers():
     for side in (-1, 1):
         name = "左" if side == -1 else "右"
         transform = Matrix.Translation((side * 0.064, side * 0.008, 0)) @ Matrix.Rotation(side * 0.055, 4, "Z")
-        sole_rings = [[(side * x * width, y * width, z + toe_lift(y))
+        sole_rings = [[(side * x * width, y * width, z + toe_lift(y * width))
                        for x, y in map(sole_outline, angles)]
-                      for width, z in ((0.956, 0.0015), (0.993, 0.0035), (1, 0.0065), (0.977, 0.0114))]
-        vamp = []
-        for row in range(19):
-            s = row / 18
-            ring = []
-            for angle in angles:
-                ox, oy = sole_outline(angle)
-                hx = 0.004 + 0.041 * sin(angle)
-                hy = 0.059 - 0.070 * cos(angle)
-                hz = 0.0215 + 0.041 * ((1 + cos(angle)) / 2) ** 3.8
-                x = ox * sqrt(max(0, 1 - s * s)) + hx * (1 - sqrt(max(0, 1 - s * s)))
-                y = oy + (hy - oy) * (s ** 1.40)
-                z = (0.0105 + toe_lift(oy)) * (1 - s) + hz * s + 0.014 * sin(pi * s) * ((1 + cos(angle)) / 2)
-                ring.append((side * x, y, z))
-            vamp.append(ring)
-        collar = vamp[-1]
+                      for width, z in ((.956, .0015), (.993, .0035), (1, .0065), (.977, .0114),
+                                       (.9, .0114), (.81, .0114), (.69, .0114), (.52, .0114), (.29, .0114), (.08, .0114))]
+        vamp, lining_start = shoe_upper(angles, side, sole_outline, toe_lift)
         # 镜像后反转环的绕序，保持鞋面法线朝外。
         if side < 0:
             sole_rings = [list(reversed(ring)) for ring in sole_rings]
-            vamp = [list(reversed(ring)) for ring in vamp]
         sole = ring_surface(f"{name}鞋_成型防滑外底", sole_rings, [rubber], (True, True))
-        upper = ring_surface(f"{name}鞋_环形绒面与贯通鞋口", vamp, [felt, lining])
-        thickness = upper.modifiers.new("鞋面及贴合内衬厚度", "SOLIDIFY")
-        thickness.thickness = 0.0033
-        thickness.offset = -1
-        thickness.material_offset = 1
-        bed_rings = [[(x * scale, y * scale, z + toe_lift(y) * 0.35) for x, y, _ in sole_rings[-1]]
-                     for scale, z in ((0.87, 0.0106), (0.92, 0.0145), (0.86, 0.0172))]
+        upper = ring_surface(f"{name}鞋_整毡鞋面和低后跟", vamp, [felt, lining], closed_rows=True)
+        for face in upper.data.polygons:
+            face.material_index = int(face.index // len(angles) >= lining_start)
+        felt_uv(upper, vamp, 18)
+        fuzz = wool_nap(f"{name}鞋_压毡表层短纤维", upper, felt, seed=166 + side)
+        # 脚底浅槽和圆起的后跟床沿接住脚跟，外周延伸至内毡。
+        bed_rings = [[Vector((x * scale, (y - .0021 * (max(y, 0) / .133)**4) * scale,
+                              z + toe_lift(y * scale)
+                              + curve * (.0028 * (abs(x) / .052)**2 + .0019 * (max(y, 0) / .136)**4)))
+                      for x, y, _ in sole_rings[3]]
+                     for scale, z, curve in ((.93, .0107, 0), (.984, .0131, .5), (.980, .0154, 1),
+                                             (.906, .0158, 1), (.78, .0155, .8), (.61, .0150, .4),
+                                             (.43, .0148, .1), (.23, .0148, 0), (.08, .0148, 0))]
         footbed = ring_surface(f"{name}鞋_独立压实鞋床", bed_rings, [lining], (True, True))
-        # 包边采用闭合圆环，最后一段与第一段共享顶点。
-        seam_rings = []
-        for angle, (x, y, z) in zip(angles, collar):
-            seam_rings.append([(x + side * sin(angle) * 0.0026 * cos(tau * i / 10),
-                                y - cos(angle) * 0.0026 * cos(tau * i / 10),
-                                z - side * 0.0026 * sin(tau * i / 10)) for i in range(10)])
-        seam = ring_surface(f"{name}鞋_环形织带滚边", seam_rings, [binding], closed_rows=True)
+        felt_uv(footbed, bed_rings, 2, planar=True)
         treads = []
         for row in range(10):
             y = -0.104 + row * 0.022
@@ -170,11 +164,106 @@ def slippers():
                 tread.rotation_euler.z = radians(16) * half * side
                 treads.append(tread)
         bpy.context.view_layer.update()
-        shoe = [sole, upper, footbed, seam, *treads]
+        shoe = [sole, upper, footbed, fuzz, *treads]
         for part in shoe:
             part.matrix_world = transform @ part.matrix_world
         parts.extend(shoe)
     return parts
+
+
+def shoe_upper(angles, side, sole_outline, toe_lift):
+    outer, inner = [], []
+    for row in range(29):
+        travel = row / 28
+        outer_ring, inner_ring = [], []
+        for angle in angles:
+            nose = (1 + cos(angle)) / 2
+            ox, oy = sole_outline(angle)
+            hx = .003 + .040 * sin(angle) * (1 + .055 * sin(angle))
+            hy = .054 - .074 * cos(angle)
+            hz = .019 + .046 * nose**3.5
+            sweep = sqrt(1 - travel * travel)
+            x = hx + (ox - hx) * sweep
+            y = oy + (hy - oy) * travel**1.25
+            z = (.01035 + toe_lift(oy)) * (1 - travel) + hz * travel
+            # 鞋楦撑满脚趾与脚背，后段在低口处渐薄并释放脚跟。
+            z += .022 * nose**1.85 * sin(pi * travel)**1.25
+            point = Vector((side * x, y, z))
+            normal = Vector((side * sin(angle), -cos(angle), .25 + nose * travel)).normalized()
+            thickness = .00315 + .00135 * nose
+            outer_ring.append(point)
+            inner_ring.append(point - thickness * normal)
+        outer.append(outer_ring)
+        inner.append(inner_ring)
+    rolled = []
+    for angle in (pi / 4, pi / 2, 3 * pi / 4):
+        rolled.append([a.lerp(b, (1 - cos(angle)) / 2) + Vector((0, 0, .00095 * sin(angle)))
+                       for a, b in zip(outer[-1], inner[-1], strict=True)])
+    rings = outer + rolled + inner[::-1]
+    return ([ring[::-1] for ring in rings] if side < 0 else rings), len(outer) + len(rolled) - 1
+
+
+def felt_uv(part, rings, guide, *, planar=False):
+    columns = len(rings[0])
+    outline = rings[guide]
+    around = [0.0]
+    for a, b in zip(outline, [*outline[1:], outline[0]], strict=True):
+        around.append(around[-1] + (b - a).length)
+    along = [[0.0] * columns]
+    for a, b in zip(rings, rings[1:]):
+        along.append([value + (q - p).length for p, q, value in zip(a, b, along[-1], strict=True)])
+    uv = part.data.uv_layers.active
+    for face in part.data.polygons:
+        for i in face.loop_indices:
+            row, col = divmod(part.data.loops[i].vertex_index, columns)
+            if planar:
+                u, v, _ = rings[row][col]
+            else:
+                wrap = face.index % columns == columns - 1 and col == 0
+                u, v = around[columns if wrap else col], along[row][col]
+                if face.index // columns == len(rings) - 1 and row == 0:
+                    v = along[-1][col] + (rings[row][col] - rings[-1][col]).length
+            uv.data[i].uv = (u / FELT_TILE, v / FELT_TILE)
+
+
+def wool_nap(name, upper, material, *, seed):
+    mesh = upper.data
+    mesh.calc_loop_triangles()
+    skin = [tri for tri in mesh.loop_triangles if mesh.polygons[tri.polygon_index].material_index == 0]
+    area = np.cumsum([tri.area for tri in skin])
+    # 短纤维只在外毡露头。表面绝大部分的微观密度仍由 2K 法线表达。
+    count = round(area[-1] * 770_000)
+    rng = np.random.default_rng(seed)
+    samples = rng.random((count, 6))
+    faces, vertices, texture_coordinates = [], [], []
+    source_uv = mesh.uv_layers.active.data
+    for triangle, sampled in zip(np.searchsorted(area, samples[:, 0] * area[-1]), samples, strict=True):
+        _, u, v, direction, size, lift = sampled.tolist()
+        tri = skin[triangle]
+        root = sqrt(u)
+        weights = (1 - root, root * (1 - v), root * v)
+        corners = [mesh.vertices[i] for i in tri.vertices]
+        origin = sum((weight * corner.co for weight, corner in zip(weights, corners, strict=True)), Vector((0, 0, 0)))
+        normal = sum((weight * corner.normal for weight, corner in zip(weights, corners, strict=True)), Vector((0, 0, 0))).normalized()
+        tangent = normal.orthogonal().normalized()
+        tangent = cos(tau * direction) * tangent + sin(tau * direction) * normal.cross(tangent)
+        length = .00029 + .00068 * size
+        across = tangent.cross(normal) * (.000016 + .000009 * lift)
+        begin = origin - .00005 * normal
+        middle = origin + length * (.47 * tangent + (.15 + .21 * lift) * normal)
+        end = origin + length * (tangent + (.09 + .17 * lift) * normal)
+        start = len(vertices)
+        vertices.extend((begin - across, begin + across, middle + .68 * across, middle - .68 * across, end))
+        faces.extend(((start, start + 1, start + 2, start + 3), (start + 3, start + 2, start + 4)))
+        color_uv = sum((weight * source_uv[loop].uv for weight, loop in zip(weights, tri.loops, strict=True)), Vector((0, 0)))
+        epsilon = length / FELT_TILE
+        texture_coordinates.extend(color_uv + Vector((x * epsilon, y * epsilon))
+                                   for x, y in ((0, 0), (.08, 0), (.07, .47), (.01, .47), (.04, 1)))
+    fuzz = mesh_object(name, vertices, faces, [material])
+    tex = fuzz.data.uv_layers.new(name="外毡纤维染色")
+    for loop in fuzz.data.loops:
+        tex.data[loop.index].uv = texture_coordinates[loop.vertex_index]
+    return fuzz
 
 
 def hardback():
@@ -251,14 +340,18 @@ def main():
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
     parser.add_argument("--build-only", action="store_true")
-    parser.add_argument("--cushion-candidate", type=Path, help="在正式库以外输出亚麻靠垫候选")
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--cushion-candidate", type=Path, help="在正式库以外输出亚麻靠垫候选")
+    candidates.add_argument("--slipper-candidate", type=Path, help="在正式库以外输出毛毡室内鞋候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.cushion_candidate:
-        directory = args.cushion_candidate.resolve()
-        if directory.name != CUSHION or directory.is_relative_to(LIBRARY):
-            parser.error(f"请在正式资产库之外指定 {CUSHION} 候选目录")
+    if args.cushion_candidate or args.slipper_candidate:
+        asset, build, output = ((CUSHION, cushion, args.cushion_candidate) if args.cushion_candidate
+                                else (SLIPPERS, slippers, args.slipper_candidate))
+        directory = output.resolve()
+        if directory.name != asset or directory.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(CUSHION, cushion(), (0, 0, 0)), directory)
+        write_asset_package(own_collection(asset, build(), (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
