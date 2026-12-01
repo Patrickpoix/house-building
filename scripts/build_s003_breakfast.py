@@ -1,7 +1,7 @@
 """按餐桌和餐垫的实际支撑面装配早餐器皿。"""
 
 import argparse
-from math import cos, radians, sin, tau
+from math import copysign, cos, radians, sin, tau
 from pathlib import Path
 import sys
 
@@ -13,10 +13,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_a103_bowl_study import ceramic_vessel, material as ceramic_material
 from build_s003_bedroom import STAGES
-from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
-from build_s003_kitchen_props import lathe
 from build_s003_kitchen_soap import turned
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, RENDERS, own_collection, place_new, room_material, write_asset_package
@@ -149,19 +147,40 @@ def fluted_glass():
     return [ring_surface("玻璃杯_渐收竖纹与光口杯体", rows, [glass], caps=(True, True))]
 
 
-def teaspoon(metal):
-    bowl = lathe("茶匙_压制椭圆匙面", metal, [(0.005, 0), (0.012, 0.002), (0.017, 0.005),
-                (0.019, 0.009), (0.018, 0.011), (0.016, 0.010), (0.013, 0.006),
-                (0.009, 0.004), (0.005, 0.003)], 0, 0.003)
-    for vertex in bowl.data.vertices:
-        vertex.co.y *= 1.34
-    bowl.location.y = 0.045
-    stem = tube("茶匙_圆颈扁柄", [(0, -0.069, 0.0031), (0, -0.065, 0.0031), (0, -0.032, 0.0033),
-                                    (0, 0.005, 0.0052), (0, 0.025, 0.0086)], 0.0031, metal)
-    for vertex in stem.data.vertices:
-        vertex.co.x *= 1.37
-        vertex.co.z = max(0, vertex.co.z)
-    return [bowl, stem]
+def teaspoon():
+    metal = room_material("茶匙_食品接触亮抛不锈钢", (.63, .625, .613), .205, 1)
+    # 每道横截面同时经过握柄或匙腔的正背面，匙颈沿用同一片钢坯。
+    sections = (
+        (-.06935, .00176, .00014, .00009, 0), (-.06903, .00176, .00215, .00068, 0),
+        (-.0684, .00173, .00410, .00102, .00011), (-.0674, .00164, .00573, .00122, .00012),
+        (-.0657, .00156, .00702, .00136, .00013), (-.063, .00151, .00753, .00145, .00015),
+        (-.057, .00149, .00763, .00149, .00017), (-.050, .00149, .00749, .00149, .00019),
+        (-.041, .00174, .00711, .00146, .00019), (-.032, .00218, .00654, .00140, .00018),
+        (-.022, .00303, .00581, .00133, .00016), (-.013, .00431, .00508, .00120, .00013),
+        (-.005, .00574, .00458, .00108, .00012), (.001, .00680, .00441, .00096, .00016),
+        (.007, .00759, .00452, .00086, .00021), (.012, .00780, .00508, .00075, .00036),
+        (.0155, .00752, .00596, .00068, .00063), (.018, .00699, .00716, .00063, .00124),
+        (.0205, .00620, .00880, .00058, .00212), (.023, .00521, .01081, .00055, .00332),
+        (.026, .00400, .01301, .00053, .00468), (.029, .00293, .01487, .00052, .00596),
+        (.033, .00180, .01677, .00052, .00720), (.037, .00098, .01802, .00053, .00810),
+        (.041, .00057, .01849, .00055, .00873), (.0434, .00055, .01856, .00055, .00899),
+        (.0445, .00055, .01856, .00055, .00906), (.0456, .00056, .01853, .00055, .00910),
+        (.048, .00083, .01821, .00053, .00914), (.052, .00146, .01742, .00052, .00873),
+        (.056, .00253, .01606, .00051, .00777), (.0595, .00380, .01445, .00050, .00657),
+        (.0625, .00520, .01247, .00049, .00516), (.065, .00670, .01014, .00047, .00365),
+        (.067, .00803, .00756, .00045, .00248), (.0683, .00900, .00520, .00042, .00160),
+        (.069, .00955, .00305, .00037, .00105), (.06935, .00993, .00115, .00024, .00056),
+        (.06945, .01016, .00016, .00010, 0),
+    )
+    # 横截面按 +Y 排列，反向绕行让整个钢坯的外法线一致。
+    angles = [-tau * index / 96 for index in range(96)]
+    across = [(cos(a), copysign(abs(sin(a)) ** .72, sin(a))) for a in angles]
+    rows = [[(w * x, y, z + rise * abs(x)**2.2 + gauge * side) for x, side in across]
+            for y, z, w, gauge, rise in sections]
+    spoon = ring_surface("茶匙_连体冲压抛光钢坯", rows, [metal], caps=(True, True))
+    polish = spoon.modifiers.new("圆顺匙尖和柄尾", "SUBSURF")
+    polish.levels = polish.render_levels = 1
+    return [spoon]
 
 
 def table_mats(scene):
@@ -180,10 +199,13 @@ def main():
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--plate-candidate", type=Path, help="在正式库以外输出早餐盘候选")
     candidates.add_argument("--glass-candidate", type=Path, help="在正式库以外输出压纹玻璃杯候选")
+    candidates.add_argument("--spoon-candidate", type=Path, help="在正式库以外输出不锈钢茶匙候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.plate_candidate or args.glass_candidate:
-        asset, make, folder = ((PLATE, plate, args.plate_candidate) if args.plate_candidate
-                               else (GLASS, fluted_glass, args.glass_candidate))
+    options = ((PLATE, plate, args.plate_candidate), (GLASS, fluted_glass, args.glass_candidate),
+               (SPOON, teaspoon, args.spoon_candidate))
+    candidate = next((option for option in options if option[2] is not None), None)
+    if candidate:
+        asset, make, folder = candidate
         directory = folder.resolve()
         if directory.name != asset or directory.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
@@ -206,7 +228,7 @@ def main():
         plates.append((mat.location + Vector((-0.044, sign * 0.021, height)), mat.rotation_euler.z))
         teaspoons.append((mat.location + Vector((-0.169, sign * 0.013, height)), radians(sign * 6)))
     place_repeated(PLATE, plate(), plates)
-    place_repeated(SPOON, teaspoon(satin_steel(SPOON)), teaspoons)
+    place_repeated(SPOON, teaspoon(), teaspoons)
     place_new(GLASS, fluted_glass(), mat_objects[2].location + Vector((0.106, -0.062, height)))
     for name, view in VIEWS.items():
         scene_camera(scene, name, *view)

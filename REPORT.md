@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A148 不锈钢茶匙
+
+- 保留 139 mm 级长度与四处原餐位。改为单片亮抛不锈钢，匙腔经缓弯匙颈连续过渡到展宽的扁柄和圆尾。正式 BLEND 与 GLB 各一件网格，包围 37.1 × 138.8 × 10.7 mm。十处回导截面厚 0.98–2.97 mm，四个餐位各两处承托通过，最大误差 0.01 mm。累计 46/207 款，Tripo 实扣 0。[市售茶匙轮廓参考](https://www.amefa.com/en/products/paul-wirths-medium-tea-spoon-0082-rhodos) · [独立对照](renders/library/A148-comparison.jpg) · [匙颈形态](renders/library/A148-neck.png) · [餐桌实景](renders/S003/dining-teaspoon.png)
+
 ## 2026-12-01 · A147 烟灰压纹玻璃杯
 
 - 保留 Ø76.6 × 97 mm、杯底轴心和原餐垫位置。24 道模压外纹渐收至光口和承托环，内壁连续光滑。采用 1.51 折射率和体积吸收表现浅烟灰色，GLB 保留透光、折射率与体积吸收。正式 BLEND、GLB 各一件网格，四截面测得杯壁 2.00–3.77 mm，凹底、圆口及住宅餐垫十二点承托均通过。累计 45/207 款，Tripo 实扣 0。[压纹玻璃制造和尺度参考](https://fermliving.com/products/ripple-glasses-set-of-4-smoked-grey) · [独立对照](renders/library/A147-comparison.jpg) · [杯口与压纹](renders/library/A147-rim.png) · [餐桌实景](renders/S003/dining-fluted-glass.png)

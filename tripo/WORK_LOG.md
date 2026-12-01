@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A148 不锈钢茶匙
+
+- 用 Blender 重作一体冲压匙腔与扁柄。正式库复验薄壁及住宅四处餐位落座，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A147 烟灰压纹玻璃杯
 
 - 用 Blender 重作连续杯壁、渐收纹和凹底，GLB 保留体积吸收。正式回导和餐桌落座通过，Tripo 实扣 0。[复核](../REPORT.md)

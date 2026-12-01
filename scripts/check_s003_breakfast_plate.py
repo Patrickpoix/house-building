@@ -41,14 +41,24 @@ def inspect_body(objects, depsgraph):
     return shape
 
 
-def check_seats(roots, shape, radius, depsgraph):
-    mats = []
+def mat_surfaces(depsgraph):
+    surfaces = []
     for instance in depsgraph.object_instances:
         if instance.object.type != "MESH" or instance.parent is None:
             continue
         parent = instance.parent.original
         if parent.instance_collection and parent.instance_collection.name == MAT:
-            mats.append(tree(geometry(instance.object), instance.matrix_world))
+            surfaces.append(tree(geometry(instance.object), instance.matrix_world))
+    return surfaces
+
+
+def mat_height(surfaces, point):
+    hits = [surface.ray_cast(point + .008 * UP, -UP, .016)[0] for surface in surfaces]
+    return max((hit.z for hit in hits if hit is not None), default=None)
+
+
+def check_seats(roots, shape, radius, depsgraph):
+    mats = mat_surfaces(depsgraph)
     for root in roots:
         pose = root.matrix_world @ Matrix.Translation(-root.instance_collection.instance_offset)
         gaps = []
@@ -59,8 +69,7 @@ def check_seats(roots, shape, radius, depsgraph):
             if sole is None or abs(sole.z) > .00002:
                 raise ValueError(f"{root.name} 圈足未落在资产零面")
             ground = pose @ sole
-            hits = [surface.ray_cast(ground + .008 * UP, -UP, .016)[0] for surface in mats]
-            contact = max((hit.z for hit in hits if hit is not None), default=None)
+            contact = mat_height(mats, ground)
             if contact is None or abs(ground.z - contact) > .00016:
                 raise ValueError(f"{root.name} 在第 {tick + 1} 点未与餐垫贴合，接触标高 {contact}")
             gaps.append(ground.z - contact)
