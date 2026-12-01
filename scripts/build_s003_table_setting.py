@@ -1,12 +1,11 @@
 """制作餐桌陶杯、车线餐垫，并接续 S003 餐厨工程。"""
 
 import argparse
-from math import cos, pi, sin
+from math import cos, hypot, pi, sin
 from pathlib import Path
 import sys
-
+from tempfile import TemporaryDirectory
 import bpy
-import numpy as np
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,12 +13,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_a103_bowl_study import ceramic_vessel, material as glaze_material
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
-from build_s003_living import LIBRARY, mesh_object, place_new, room_material, textile
+from build_s003_living import LIBRARY, mesh_object, own_collection, place_new, room_material, write_asset_package
 import texture_a019_study as textures
 
 
 MUG = "A106"
 MAT = "A107"
+MAT_WIDTH, MAT_DEPTH = .420, .300
+MAT_SURFACE = .0036
+HEM_STITCH_OFFSET, HEM_STITCH_HEIGHT = .011, .00408
+MAT_BODY = "餐垫_双层亚麻主体"
+MAT_SEAM = "餐垫_四边锁线"
+MAT_HEM_WIDTH = .0138
+MUG_BODY = "马克杯_带圈足的空心杯身"
 MUG_PROFILE = (
     (0.026, 0.0035), (0.030, 0.0035), (0.031, 0.002), (0.032, 0),
     (0.035, 0), (0.036, 0.0011), (0.036, 0.004), (0.038, 0.006),
@@ -44,7 +50,7 @@ def mug():
             node.image.pack()
     clay = room_material("露胎圈足", (0.36, 0.26, 0.18), 0.65)
     cup = ceramic_vessel(
-        glaze, clay, MUG_PROFILE, name="马克杯_带圈足的空心杯身", underside_z=0.0035,
+        glaze, clay, MUG_PROFILE, name=MUG_BODY, underside_z=0.0035,
         inner_floor_z=0.014, foot_height=0.004, planar_inner_row=24,
         uv_size=(0.12, 0.125), uv_repeats=2,
     )
@@ -95,55 +101,76 @@ def mug():
     return [cup, handle]
 
 
-def placemat():
-    linen = textile("餐垫_亚麻平织", (0.40, 0.30, 0.20))
-    binding = textile("餐垫_加密锁边", (0.31, 0.21, 0.125))
-    nodes = linen.node_tree.nodes
-    diffuse = nodes.new("ShaderNodeTexImage")
-    # 0.16 m 纹理平铺 96 根经纬纱，相邻经纬纱交替压在表面。
-    threads = 96
-    coordinate = np.arange(textures.RESOLUTION, dtype=np.float32) * threads / textures.RESOLUTION
-    strand = np.sin(pi * (coordinate % 1)) ** 0.55
-    parity = coordinate.astype(np.int32) % 2
-    over = parity[:, None] == parity[None, :]
-    yarn = np.where(over, strand[None, :], strand[:, None])
-    dye = np.random.default_rng(107).uniform(0.92, 1.08, size=threads).astype(np.float32)
-    strand_dye = dye[coordinate.astype(np.int32)]
-    shade = (0.58 + 0.46 * yarn) * np.where(over, strand_dye[None, :], strand_dye[:, None])
-    colors = np.where(over[:, :, None], (0.72, 0.64, 0.49), (0.62, 0.52, 0.36))
-    textures.OUTPUT = LIBRARY / MAT
-    diffuse.image = textures.save_image("餐垫_亚麻经纬_BaseColor", shade[:, :, None] * colors, False)
-    diffuse.image.filepath = str(textures.OUTPUT / "textures" / bpy.path.basename(diffuse.image.filepath))
-    diffuse.image.pack()
-    cloth_shader = nodes.get("Principled BSDF")
-    linen.node_tree.links.new(diffuse.outputs["Color"], cloth_shader.inputs["Base Color"])
-    cloth_shader.inputs["Normal"].links[0].from_node.inputs["Strength"].default_value = 0.72
-    # 轻微隆起的锁边顶面连接外托边与平织主体，侧面保留织物厚度。
-    profile = (
-        (0.416, 0.296, 0.0000, 0.023),
-        (0.420, 0.300, 0.0016, 0.025),
-        (0.418, 0.298, 0.0043, 0.024),
-        (0.405, 0.285, 0.0044, 0.018),
-        (0.401, 0.281, 0.0036, 0.017),
-    )
-    corner_steps = 9
-    size = 4 * corner_steps
-    vertices = [point for ring in profile for point in rounded_rectangle(*ring, corner_steps)]
-    faces = [tuple(reversed(range(size)))]
-    for row in range(len(profile) - 1):
-        for col in range(size):
-            a = row * size + col
-            b = row * size + (col + 1) % size
-            faces.append((a, b, b + size, a + size))
-    faces.append(tuple(range(len(vertices) - size, len(vertices))))
-    obj = mesh_object("餐垫_平织芯与锁边", vertices, faces, [linen, binding])
-    uv = obj.data.uv_layers.new(name="WeaveUV")
+def mat_body(linen, tile):
+    from build_s003_lived_in import ring_surface
+
+    profile = ((.398, .278, 0, .004), (.402, .282, .0008, .005),
+               (.402, .282, .0027, .005), (.399, .279, MAT_SURFACE, .005))
+    rings = [list(rounded_rectangle(*section, 12)) for section in profile]
+    obj = ring_surface(MAT_BODY, rings, [linen], caps=(True, True))
+    uv = obj.data.uv_layers.active
     for face in obj.data.polygons:
-        face.material_index = int(len(face.vertices) == 4)
         for loop in face.loop_indices:
             x, y, _ = obj.data.vertices[obj.data.loops[loop].vertex_index].co
-            uv.data[loop].uv = (x / 0.16, y / 0.16)
+            uv.data[loop].uv = (x / tile, y / tile)
     return obj
+
+
+def mat_binding(linen, tile):
+    from build_s003_lived_in import ring_surface
+
+    # 四条包边在转角斜接。每条由桌面侧连续折返到上层压线处。
+    section = ((.0130, .00035), (.0034, .00010), (.0012, .00018), (.0003, .00074),
+               (0, .00148), (.00014, .00237), (.0011, .00330), (.0027, .00390),
+               (.0060, .00416), (HEM_STITCH_OFFSET, HEM_STITCH_HEIGHT), (.0130, .00385),
+               (MAT_HEM_WIDTH, .00348), (.0122, .00290), (.0034, .00269), (.0020, .00151),
+               (.0034, .00083), (.0122, .00078))
+    distance = [0.]
+    for a, b in zip(section, (*section[1:], section[0])):
+        distance.append(distance[-1] + hypot(b[0] - a[0], b[1] - a[1]))
+    sides = ((0, -1, MAT_DEPTH, MAT_WIDTH), (1, 0, MAT_WIDTH, MAT_DEPTH),
+             (0, 1, MAT_DEPTH, MAT_WIDTH), (-1, 0, MAT_WIDTH, MAT_DEPTH))
+    for index, (x, y, width, length) in enumerate(sides, 1):
+        outer, direction = Vector((x, y, 0)), Vector((y, -x, 0))
+        rings = [[outer * (width / 2 - inset) + direction * ((length / 2 - inset - .00012) * (step / 12 - 1))
+                  + Vector((0, 0, z)) for inset, z in section] for step in range(25)]
+        obj = ring_surface(f"餐垫_{index}边斜接折包", rings, [linen], caps=(True, True))
+        uv = obj.data.uv_layers.active
+        for face in obj.data.polygons:
+            for loop in face.loop_indices:
+                vertex_index = obj.data.loops[loop].vertex_index
+                vertex = obj.data.vertices[vertex_index].co
+                column = vertex_index % len(section)
+                if len(face.vertices) == 4:
+                    if column == 0 and face.index % len(section) == len(section) - 1:
+                        column = len(section)
+                    u, v = vertex.dot(direction), distance[column]
+                else:
+                    u, v = vertex.dot(outer), vertex.z
+                uv.data[loop].uv = (u / tile, v / tile)
+        yield obj
+
+
+def placemat():
+    from build_s003_kitchen_linen import fabric_lockstitch
+    from texture_s003_plain_weave import TILE, plain_weave_materials
+
+    with TemporaryDirectory(prefix="house-placemat-weave-") as temp:
+        linen, binding = plain_weave_materials(Path(temp), MAT, "餐垫", (
+            ("亚麻原色主体", (.48, .380, .269), (.529, .434, .332)),
+            ("剪裁斜接包条", (.437, .343, .240), (.479, .383, .282)),
+        ))
+    thread = room_material("餐垫_同色缝线", (.383, .296, .205), .82)
+    up, x_dir, y_dir = Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, 1, 0))
+
+    def stitch_point(x, y):
+        point = Vector((x, y, HEM_STITCH_HEIGHT))
+        return point, point, up, x_dir, y_dir
+
+    w, d = MAT_WIDTH / 2 - HEM_STITCH_OFFSET, MAT_DEPTH / 2 - HEM_STITCH_OFFSET
+    lines = (("x", -d, -w, w), ("x", d, -w, w), ("s", -w, -d, d), ("s", w, -d, d))
+    stitches = fabric_lockstitch(MAT_SEAM, thread, stitch_point, lines, .0031)
+    return [mat_body(linen, TILE), *mat_binding(binding, TILE), stitches]
 
 
 def place_repeated(asset, objects, positions):
@@ -158,12 +185,59 @@ def place_repeated(asset, objects, positions):
         instance.rotation_euler.z = angle
 
 
+def mug_foot_points(mug, depsgraph):
+    from build_s003_kitchen_utensil_rail import collection_space
+
+    obj = mug.instance_collection.objects[MUG_BODY].evaluated_get(depsgraph)
+    pose = collection_space(mug) @ obj.matrix_world
+    mesh = obj.to_mesh()
+    try:
+        points = [pose @ vertex.co for vertex in mesh.vertices]
+    finally:
+        obj.to_mesh_clear()
+    low = min(point.z for point in points)
+    return [point for point in points if point.z <= low + .00008]
+
+
+def align_mugs_to_mats(mugs, mats):
+    from build_s003_kitchen_utensil_rail import collection_space
+
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    for mug in mugs:
+        mat = min(mats, key=lambda obj: (obj.location.xy - mug.location.xy).length_squared)
+        pose = collection_space(mat)
+        inverse = pose.inverted()
+        footprint = [inverse @ point for point in mug_foot_points(mug, depsgraph)]
+        inset = MAT_HEM_WIDTH + .002
+        offset = Vector((0, 0, 0))
+        for axis, half in enumerate((MAT_WIDTH / 2 - inset, MAT_DEPTH / 2 - inset)):
+            minimum = min(point[axis] for point in footprint)
+            maximum = max(point[axis] for point in footprint)
+            offset[axis] = max(-half - minimum, 0) + min(half - maximum, 0)
+        shift = pose.to_3x3() @ offset
+        mug.location += shift
+        if shift.length > .00001:
+            print(f"{mug.name} 按圈足边界平移 {shift.x*1000:.2f}, {shift.y*1000:.2f} mm。", flush=True)
+    bpy.context.view_layer.update()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=ROOT / "stages/S003/dining-seating/house.blend")
     parser.add_argument("--output", type=Path, default=ROOT / "stages/S003/table-setting/house.blend")
     parser.add_argument("--renders", type=Path, default=ROOT / "renders/S003")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--mat-candidate", type=Path)
+    modes.add_argument("--fit-mat-cups", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    if args.mat_candidate:
+        folder = args.mat_candidate.resolve()
+        if folder.name != MAT or folder.is_relative_to(LIBRARY):
+            parser.error("请在正式资产库之外指定 A107 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(MAT, placemat(), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")
@@ -171,14 +245,22 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
+    if args.fit_mat_cups:
+        from check_s003_breakfast_plate import linked_asset_roots
+
+        mats, mugs = linked_asset_roots(MAT, None), linked_asset_roots(MUG, None)
+        if len(mats) != 4 or not mugs:
+            raise ValueError("餐垫和马克杯须安装在正式餐桌")
+        align_mugs_to_mats(mugs, mats)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+        return
     if not scene.objects.get("dining-chair") or scene.objects.get(MUG) or scene.objects.get(MAT):
         raise RuntimeError("输入工程须含正式餐椅，且餐桌新资产尚未安装")
     table = scene.objects["dining-table"]
     top = table.instance_collection.objects["餐桌_整板桌面"]
     table_top = max((table.matrix_world @ top.matrix_world @ Vector(corner)).z for corner in top.bound_box)
     mat = placemat()
-    # 最后一面是锁边围住的平织面，杯脚不按锁边顶点定位。
-    mat_top = mat.data.polygons[-1].center.z
     mats, mugs = [], []
     for row in (-1, 1):
         for col in (-1, 1):
@@ -186,9 +268,9 @@ def main():
             center.z = table_top
             mats.append((center, row * col * 0.013))
             if row == -1 or col == 1:
-                cups = center + Vector((0.085, -row * 0.056, mat_top))
+                cups = center + Vector((0.085, -row * 0.056, MAT_SURFACE))
                 mugs.append((cups, row * 0.27 + col * 0.23))
-    place_repeated(MAT, [mat], mats)
+    place_repeated(MAT, mat, mats)
     place_repeated(MUG, mug(), mugs)
     cameras = {name: scene_camera(scene, name, *view) for name, view in VIEWS.items()}
     output.parent.mkdir(parents=True, exist_ok=True)

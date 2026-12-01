@@ -21,9 +21,9 @@
 | [dining-table](dining-table/) 白橡餐桌 | 已正式验收 | 1.720 × 0.880 × 0.755 | [餐厨平面](../平面方案.md)内原创四足桌，白橡木皮 2K。餐区中央。 |
 | [dining-serving-tray](dining-serving-tray/) 木托盘 | 已正式验收 | 0.380 × 0.260 × 0.034 | 参考 [V004 的围边](video-evidence/frame_2340.png)，原创圆角浅托盘，白橡木皮 2K。北台面水槽右侧。 |
 | [A105](A105/) 双灶电磁炉 | 已正式验收 | 0.585 × 0.355 × 0.056 | 参考 [V011 的双加热区及面板](video-evidence/frame_0300.png)，原创台式机身、止滑脚、丝印和 2K 颜色贴图。东台面原灶位。 |
-| [dining-chair](dining-chair/) 白橡软包餐椅 | 已正式验收 | 0.441 × 0.455 × 0.811 | 按餐桌与座高制作木框及软包，使用白橡木皮和 Terlenka 2K，四把共用同一资产。餐桌南北侧。 |
+| [dining-chair](dining-chair/) 白橡软包餐椅 | 升级通过 | 0.434 × 0.4519 × 0.8074 | 餐桌南北四席共用。前缘垂弧、内弧腰背、两张弧长展开裁片及 2K 平织，配渐收木脚和连续后背柱。[独立回导](../renders/library/dining-chair-product.png) · [织纹](../renders/library/dining-chair-weave.png) · [餐区近景](../renders/S003/dining-chair-detail.png) |
 | [A106](A106/) 青灰釉面马克杯 | 已正式验收 | 0.124 × 0.091 × 0.095 | 参考 [V007 的杯身和单柄](video-evidence/frame_2340.png)，原创空心杯、贯通握孔、露胎圈足与 2K 釉面。餐桌上三只共用一个资产。 |
-| [A107](A107/) 亚麻平织餐垫 | 已正式验收 | 0.420 × 0.300 × 0.0044 | 参考 [V009 的织纹和贴桌方式](video-evidence/frame_2340.png)，原创经纬色图、织物法线和粗糙度。餐桌四席共用一个资产。 |
+| [A107](A107/) 亚麻平织餐垫 | 升级通过 | 0.420 × 0.300 × 0.0044 | 餐桌四席共用。双层亚麻、四边斜接折包、独立锁线及 2K 经/纬。[独立回导](../renders/library/A107-product.png) · [斜接特写](../renders/library/A107-mitre.png) · [餐桌实景](../renders/S003/table-setting-detail.png) |
 | [A108](A108/) 白橡软包双人床架 | 升级通过 | 1.640 × 2.137 × 0.859 | 主卧南窗下。原白橡框架与苔灰软包，增设床头包绳、围板角码、中心梁托片、可调脚和四只毡片。[独立回导](../renders/library/A108.png) · [托梁端部](../renders/library/A108-joinery.png) · [主卧实景](../renders/S003/bedroom-bed-frame-fitted.png) |
 | [A109](A109/) 双人床垫与床品 | 升级通过 | 1.7721 × 2.0741 × 0.3660 | 与 A108 共用床架轴心。保留床垫芯体，新增双车边、枕套合缝、带棉里和线迹的绗缝薄被。[独立回导](../renders/library/A109.png) · [针线特写](../renders/library/A109-stitch.png) · [主卧实景](../renders/S003/bedroom-bedding-fitted.png) |
 | [A110](A110/) 双轨移门衣柜 | 升级通过 | 1.730 × 0.684 × 2.245 | 主卧东墙。整幅白橡门面、嵌装尼龙承重轮、上导向、防撞端垫及独立滑动轴。左门沿本地 X 正向、右门沿负向各可移 0.807 m。[承重轮](../renders/library/A110-runner.png) · [主卧实景](../renders/S003/bedroom-wardrobe.png) |

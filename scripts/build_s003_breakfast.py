@@ -17,7 +17,7 @@ from build_s003_cooktop import scene_camera
 from build_s003_kitchen_soap import turned
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, RENDERS, own_collection, place_new, room_material, write_asset_package
-from build_s003_table_setting import place_repeated
+from build_s003_table_setting import MAT, MAT_BODY, place_repeated
 
 PITCHER, PLATE, GLASS, SPOON = "A104", "A146", "A147", "A148"
 PLATE_RADIUS, PLATE_HEIGHT = .1045, .0282
@@ -141,8 +141,9 @@ def teaspoon():
 
 
 def table_mats(scene):
-    mats = [obj for obj in scene.objects if obj.instance_collection and obj.instance_collection.name == "A107"]
-    source = mats[0].instance_collection.objects[0]
+    mats = [obj for obj in scene.objects if obj.instance_collection and obj.instance_collection.name == MAT]
+    collection = mats[0].instance_collection.objects
+    source = collection.get(MAT_BODY) or collection[0]
     textile_top = max(face.center.z for face in source.data.polygons if face.normal.z > 0.99 and len(face.vertices) > 4)
     return sorted(mats, key=lambda obj: (obj.location.y, obj.location.x)), textile_top
 

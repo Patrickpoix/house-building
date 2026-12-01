@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · 白橡软包餐椅与 A107 亚麻餐垫
+
+- Blender 精修软包裁片、白橡框、亚麻斜接折包和餐区接触，正式双格式及实景通过。两款 Tripo 实扣均为 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A260 椭圆提手藤篮
 
 - Blender 精修藤篾、编边、双藤芯与皮握把，正式双格式和玄关实景通过。Tripo 实扣 0。[复核](../REPORT.md)

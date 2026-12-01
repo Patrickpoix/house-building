@@ -10,13 +10,13 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_floor_study import OPEN_AREA_FLOOR, floor_contact_height
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, own_collection, room_material
 from refine_living_sofa_upholstery import cover, woven_upholstery
 
 
 ASSET = "reading-chair"
-FLOOR = "STUDY_起居餐厨木地板"
 SEAT_BASE = 0.246
 BACK_CENTER = (0, 0.232, 0.584)
 BACK_RAKE = 0.255
@@ -186,15 +186,9 @@ def seat_on_floor(source, output):
         raise ValueError("输出工程需与输入工程分开")
     bpy.ops.wm.open_mainfile(filepath=str(source))
     scene = bpy.context.scene
-    chair, floor = scene.objects[ASSET], scene.objects[FLOOR]
-    inverse = floor.matrix_world.inverted()
+    chair, floor = scene.objects[ASSET], scene.objects[OPEN_AREA_FLOOR]
     point = chair.matrix_world.translation
-    start = inverse @ (point + Vector((0, 0, 0.05)))
-    direction = inverse.to_3x3() @ Vector((0, 0, -1))
-    found, hit, _, _ = floor.ray_cast(start, direction)
-    if not found:
-        raise ValueError("阅读椅落位点下无起居木地板")
-    chair.location.z += (floor.matrix_world @ hit).z - point.z
+    chair.location.z += floor_contact_height(floor, point) - point.z
     bpy.context.preferences.filepaths.save_version = 0
     output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)

@@ -81,8 +81,21 @@ def outline(width, depth, radius, z):
     return points
 
 
-def cover(name, profile, seam_row, location, tilt, fabric, thread):
+def panel_uv(rings, rows, seam_row):
+    # 从平缓的裁片中心向缝线展开，边缘垂落的部分保留表面弧长。
+    radial = [Vector((point.x, point.y)).normalized() for point in rings[seam_row]]
+    start = rings[rows[0]]
+    uv = {rows[0]: [Vector((point.x, point.y)) for point in start]}
+    for before, after in zip(rows, rows[1:]):
+        uv[after] = [coord + (b - a).length * direction for coord, a, b, direction in
+                     zip(uv[before], rings[before], rings[after], radial, strict=True)]
+    return uv
+
+
+def cover(name, profile, seam_row, location, tilt, fabric, thread, *, shape=None, tile=TILE, follow_crown=False):
     rings = [outline(w, d, radius, z) for z, w, d, radius in profile]
+    if shape is not None:
+        rings = [[shape(point) for point in ring] for ring in rings]
     count = len(rings[0])
     vertices = [point for ring in rings for point in ring]
     faces = [tuple(reversed(range(count)))]
@@ -97,6 +110,9 @@ def cover(name, profile, seam_row, location, tilt, fabric, thread):
     along = [0.0]
     for start, end in zip(seam, seam[1:] + seam[:1]):
         along.append(along[-1] + (end - start).length)
+    if follow_crown:
+        lower_uv = panel_uv(rings, range(seam_row + 1), seam_row)
+        upper_uv = panel_uv(rings, range(len(rings) - 1, seam_row - 1, -1), seam_row)
     for polygon in shell.data.polygons:
         polygon.use_smooth = len(polygon.vertices) == 4
         for loop_index in polygon.loop_indices:
@@ -104,12 +120,16 @@ def cover(name, profile, seam_row, location, tilt, fabric, thread):
             edge = index % count
             point = vertices[index]
             # 幅宽与包边走向独立展开，侧带接头移至背边。
-            if len(polygon.vertices) == 4 and 2 <= (polygon.index - 1) // count < seam_row:
+            row = (polygon.index - 1) // count
+            if follow_crown:
+                panel = lower_uv if row < seam_row else upper_uv
+                u, v = panel[index // count][edge]
+            elif len(polygon.vertices) == 4 and 2 <= row < seam_row:
                 u = along[-1] if edge == 0 and polygon.index % count == 0 else along[edge]
                 v = point.z
             else:
                 u, v = point.x, point.y
-            cloth_uv.data[loop_index].uv = (u / TILE, v / TILE)
+            cloth_uv.data[loop_index].uv = (u / tile, v / tile)
     # 圆绳的接头在后侧，端部重合处位于包套背面。
     join = CORNERS + STRAIGHTS // 2
     path = seam[join:] + seam[:join]

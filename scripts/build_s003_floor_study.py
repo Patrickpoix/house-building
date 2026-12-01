@@ -3,11 +3,23 @@
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "stages" / "S003" / "house-baseline.blend"
 OUT = ROOT / "stages" / "S003" / "floor-study"
 TEXTURES = ROOT / "assets" / "materials" / "wood_floor"
+OPEN_AREA_FLOOR = "STUDY_起居餐厨木地板"
+
+
+def floor_contact_height(floor, point):
+    inverse = floor.matrix_world.inverted()
+    start = inverse @ (Vector(point) + Vector((0, 0, .05)))
+    down = inverse.to_3x3() @ Vector((0, 0, -1))
+    found, hit, _, _ = floor.ray_cast(start, down)
+    if not found:
+        raise ValueError(f"{floor.name} 未覆盖家具落点 {tuple(point)}")
+    return (floor.matrix_world @ hit).z
 
 
 def wood_floor_surface(name, bounds, material, z=0.002):
@@ -56,7 +68,7 @@ def main():
             tree.links.new(node.outputs["Color"], shader.inputs[channel])
     shader.inputs["Metallic"].default_value = 0.0
 
-    wood_floor_surface("STUDY_起居餐厨木地板", (0.2, 4.06, 9.8, 9.8), mat)
+    wood_floor_surface(OPEN_AREA_FLOOR, (0.2, 4.06, 9.8, 9.8), mat)
     scene = bpy.context.scene
     scene.render.filepath = str(OUT / "living-floor.png")
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "house-floor-study.blend"))

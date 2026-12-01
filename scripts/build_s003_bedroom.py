@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
-from build_s003_floor_study import wood_floor_surface
+from build_s003_floor_study import OPEN_AREA_FLOOR, wood_floor_surface
 from build_s003_living import mesh_object, place_new, textile, upholstered
 
 
@@ -24,7 +24,6 @@ MATTRESS_RADIUS = 0.059
 PILLOW_PLACEMENTS = ((-0.366, 0.392, -0.035), (0.366, 0.385, 0.026))
 QUILT_MESH = "薄被_沿床侧与床尾下垂"
 STAGES = ROOT / "stages/S003"
-OPEN_AREA_FLOOR = "STUDY_起居餐厨木地板"
 BEDROOM_FLOOR = "卧室_木地板"
 ROOM_BOUNDS = (0.20, 0.20, 3.94, 3.94)
 BED_CENTER = (1.60, 0.267)

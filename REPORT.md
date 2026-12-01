@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-02 · 白橡软包餐椅与 A107 亚麻餐垫
+
+- 餐椅保留四席布局，重做座包垂弧、凹形腰背、同色滚边和连续后脚背柱。两张软包裁片按表面弧长展开，2K 浅燕麦平织保持约 0.7 mm 织纹，实木腿沿长度排纹。BLEND 与 GLB 各 18 件网格，尺寸 434.0 × 451.9 × 807.4 mm。正式住宅重开后，四把椅子的 16 个脚垫最大贴地误差 0.001 mm，与餐桌无相交。已目视正背面、织纹与餐区原位。[旧版](renders/library/dining-chair-before.png) · [新版](renders/library/dining-chair-product.png) · [背面](renders/library/dining-chair-rear.png) · [织纹](renders/library/dining-chair-weave.png) · [餐椅近景](renders/S003/dining-chair-detail.png) · [餐区实景](renders/S003/dining-seating.png) · [HAY 实物曲面参考](https://www.hay.com/hay/furniture/seating/chair/soft-edge-chair/soft-edge-60)
+- A107 延用 420 × 300 mm 的轴心和 3.6 mm 主承托面，加入双层亚麻、四边斜接折包和独立锁线。BLEND 与 GLB 各 6 件网格，总高约 4.36 mm。正式重开实测四张餐垫各九点贴桌，最大误差 0.002 mm。四只盘、四把匙和三只杯均复验，三杯最大贴合误差 0.078 mm，与相邻餐具无相交。将一只原先离开承托面的 A106 杯按圈足移回餐垫。已目视独立回导、斜接角和正式桌面。累计 68/207 款，本批 Tripo 实扣 0。[旧版](renders/library/A107-before.png) · [新版](renders/library/A107-product.png) · [斜接特写](renders/library/A107-mitre.png) · [餐桌实景](renders/S003/table-setting-detail.png) · [Linen Notes 实物斜接参考](https://linennotes.com/products/beige-linen-placemat)
+
 ## 2026-12-02 · 庭院草地接边
 
 - 沿既有碎石铺面增加短草实体，叶片随距离减小密度和高度，过渡到实拍草面。筛除了伸入碎石边界的叶片。舍弃首版在入户两侧呈离散斑块的草簇。正式住宅重开后复看南入口和西北相机，踏板和碎石边仍清楚，檐边和既有植栽的遮光关系正常。住宅相对资产链接复核通过。[南入口对照](renders/S003/garden-arrival-lawn-before.png) · [正式南入口](renders/S003/garden-arrival.png) · [西北对照](renders/S003/garden-northwest-lawn-before.png) · [正式西北庭院](renders/S003/garden-northwest.png)

@@ -20,6 +20,7 @@ from build_s003_cooktop import scene_camera
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
 from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile
+from build_s003_table_setting import MUG, align_mugs_to_mats
 from build_s003_utility import FLOOR_TOP
 
 FORK, CHOPSTICKS, JAR, DETERGENT, BROOM, MOP = (f"A{i}" for i in range(176, 182))
@@ -183,7 +184,9 @@ def main():
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
     mats, height = table_mats(scene)
-    scene.objects["A106"].location.y += 0.073
+    mug = scene.objects[MUG]
+    mug.location.y += .073
+    align_mugs_to_mats([mug], mats)
     place_new(FORK, fork(), mats[0].location + Vector((0.125, -0.052, height)), radians(-3))
     place_new(CHOPSTICKS, chopsticks(), mats[1].location + Vector((0.183, 0, height)), radians(2))
     place_new(JAR, pantry_jar(), (9.53, 7.27, scene.objects["A123"].location.z))
