@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A160 帆布衣物篓
+
+- 保留家政原位与落地轴心。承托底和翻口撑住布身，帆布两者之间缓慢内收，底部受压处形成窄褶。两条棉织带随自重垂落并以双道回针接入篓壁，棉衬延续到底面。正式 BLEND、GLB 各 6 件网格，尺寸 373.5 × 417.7 × 418.0 mm，内嵌 2K 平织纹理。独立回导核对四个提带端头与空篓底。重开正式住宅后篓底九点贴地，最大误差 0.002 mm，篓体及提带与邻柜、洗衣机和除湿机无相交。A118 两扇滑门原行程各 57 个位置复验通过。同机位前后对照、回导全件与缝线特写已目视。累计 60/207 款，Tripo 实扣 0。[旧版家政图](renders/S003/utility-canvas-hamper-before.png) · [正式家政图](renders/S003/utility-canvas-hamper.png) · [回导全件](renders/library/A160-product.png) · [翻口与提带针线](renders/library/A160-sewing.png) · [L.L.Bean 帆布与双织带参考](https://www.llbean.com/llb/shop/122804)
+
 ## 2026-12-01 · A192 窗边豆瓣绿
 
 - 保留陶盆与接水托碟的轮廓、原陶釉和窗桌轴心。三条主茎承托 22 片肉质叶，以叶片成熟度控制匙形截面、叶缘厚度和曲率，幼叶在不同节位展开。正反叶面分材质，保留 2K 微凸叶脉和蜡质反射。正式 BLEND、GLB 各 46 件网格，尺寸 212.1 × 230.3 × 288.8 mm，双格式边界一致。叶片均接入柄或茎，叶片间无网格相交。正式住宅重开后五点托碟贴桌面，最大误差 0.002 mm，与相邻浇水壶无相交。已目视独立回导、叶脉特写和住宅原位。累计 59/207 款，Tripo 实扣 0。[旧版回导](renders/library/A192-before.png) · [正式回导](renders/library/A192-product.png) · [叶脉特写](renders/library/A192-leaf-detail.png) · [窗桌实景](renders/S003/dining-peperomia.png) · [北卡州立大学豆瓣绿形态资料](https://plants.ces.ncsu.edu/plants/peperomia-obtusifolia/)

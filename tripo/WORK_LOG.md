@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A160 帆布衣物篓
+
+- Blender 放样承托底和翻口之间的帆布压褶，增加平织带及针线。正式双格式、篓底和家政原位实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A192 窗边豆瓣绿
 
 - Blender 精修叶片厚度、错节梢叶及正背 PBR，复用原陶釉。正式双格式、叶片连接与窗桌实景通过。Tripo 实扣 0。[复核](../REPORT.md)

@@ -1,12 +1,11 @@
 """制作独立的洗漱、卫浴与家政日用资产，并用 S003 复核尺度。"""
 
 import argparse
-from math import cos, pi, radians, sin
+from math import pi, radians
 from pathlib import Path
 import sys
 
 import bpy
-import numpy as np
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,85 +14,20 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_s001_whitebox import WALLS
 from build_s003_bathroom_vanity import TOP
 from build_s003_bedroom import STAGES
+from build_s003_canvas_hamper import HAMPER, hamper
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
-from build_s003_dining import rounded_rectangle
 from build_s003_hand_towel import TOWEL, hand_towel
-from build_s003_kitchen_everyday import tube
-from build_s003_living import (LIBRARY, RENDERS, mesh_object, own_collection, place_new, room_material,
-                               textile, write_asset_package)
+from build_s003_living import LIBRARY, RENDERS, own_collection, place_new, write_asset_package
 from build_s003_paper_holder import PAPER, paper_holder
 from build_s003_soap_dish import SOAP, soap_bar
 from build_s003_toothbrush import BRUSH, toothbrush
 from build_s003_utility import FLOOR_TOP
-import texture_a019_study as maps
-
-HAMPER = "A160"
 VIEWS = {
     "bathroom-wash-items": ((5.19, 1.59, 1.26), (4.31, 1.95, 0.89), 39),
     "bathroom-drying-items": ((5.48, 1.43, 1.48), (6.58, 2.39, 1.08), 29),
     "utility-laundry-hamper": ((6.13, 3.53, 1.04), (6.07, 2.82, 0.25), 38),
 }
-
-
-def hamper():
-    canvas = textile("衣物篓_暖灰结构帆布", (0.42, 0.36, 0.27))
-    seam = textile("衣物篓_深麻翻折包边", (0.23, 0.184, 0.124))
-    source = bpy.data.images.load(str(LIBRARY / "materials/terlenka/terlenka_diff_2k.jpg"), check_existing=True)
-    width, height = source.size
-    pixels = np.empty(len(source.pixels), dtype=np.float32)
-    source.pixels.foreach_get(pixels)
-    inset_x, inset_y = (width - maps.RESOLUTION) // 2, (height - maps.RESOLUTION) // 2
-    color_sample = pixels.reshape(height, width, 4)[
-        inset_y:inset_y + maps.RESOLUTION, inset_x:inset_x + maps.RESOLUTION, :3
-    ]
-    shade = color_sample.mean(axis=2)
-    shade = np.clip(1 + 1.6 * (shade - shade.mean()), 0.56, 1.18)
-    maps.OUTPUT = LIBRARY / HAMPER
-    diffuse = maps.save_image("hamper_canvas_BaseColor", shade[:, :, None] * (0.53, 0.45, 0.33), False)
-    diffuse.filepath = str(maps.OUTPUT / "textures/hamper_canvas_BaseColor.png")
-    diffuse.pack()
-    tree = canvas.node_tree
-    yarn = tree.nodes.new("ShaderNodeTexImage")
-    yarn.image = diffuse
-    shader = tree.nodes["Principled BSDF"]
-    shader.inputs["Normal"].links[0].from_node.inputs["Strength"].default_value = 0.62
-    tree.links.new(yarn.outputs["Color"], shader.inputs["Base Color"])
-    corners = 16
-    rows = [
-        (0.30, 0.284, 0.000, 0.064), (0.329, 0.312, 0.011, 0.066),
-        (0.347, 0.319, 0.036, 0.067), (0.370, 0.340, 0.371, 0.075),
-        (0.376, 0.349, 0.408, 0.078), (0.370, 0.344, 0.421, 0.075),
-        (0.352, 0.327, 0.421, 0.070), (0.347, 0.323, 0.405, 0.068),
-        (0.330, 0.306, 0.034, 0.060), (0.309, 0.285, 0.026, 0.058),
-    ]
-    vertices = [point for shape in rows for point in rounded_rectangle(*shape, corners)]
-    size = corners * 4
-    faces = [tuple(reversed(range(size)))]
-    for row in range(len(rows) - 1):
-        for col in range(size):
-            a, b = row * size + col, row * size + (col + 1) % size
-            faces.append((a, b, b + size, a + size))
-    faces.append(tuple(range(len(vertices) - size, len(vertices))))
-    basket = mesh_object("衣物篓_连续内胆与独立承托底", vertices, faces, [canvas, seam])
-    uv = basket.data.uv_layers.new(name="帆布沿篓口排纹")
-    for face in basket.data.polygons:
-        row = (face.index - 1) // size
-        face.material_index = int(3 <= row <= 6)
-        face.use_smooth = len(face.vertices) == 4
-        for index in face.loop_indices:
-            vertex = basket.data.loops[index].vertex_index
-            x, _, z = vertices[vertex]
-            uv.data[index].uv = (x * 8, z * 8) if len(face.vertices) != 4 else ((vertex % size) * 0.17, z * 8)
-    handles = []
-    for side in (-1, 1):
-        path = [(0.083 * cos(pi * i / 28), side * (0.167 + 0.041 * sin(pi * i / 28)),
-                 0.373 - 0.030 * sin(pi * i / 28)) for i in range(29)]
-        grip = tube("衣物篓_独立棉织提把", path, 0.007, seam)
-        for vertex in grip.data.vertices:
-            vertex.co.z = 0.36 + (vertex.co.z - 0.36) * 0.86
-        handles.append(grip)
-    return [basket, *handles]
 
 
 def main():
@@ -108,9 +42,11 @@ def main():
     candidates.add_argument("--soap-candidate", type=Path, help="在正式库以外输出香皂与皂座候选")
     candidates.add_argument("--towel-candidate", type=Path, help="在正式库以外输出棉巾与横杆候选")
     candidates.add_argument("--paper-candidate", type=Path, help="在正式库以外输出开放卷纸架候选")
+    candidates.add_argument("--hamper-candidate", type=Path, help="在正式库以外输出帆布衣物篓候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     choices = ((BRUSH, toothbrush, args.brush_candidate), (SOAP, soap_bar, args.soap_candidate),
-               (TOWEL, hand_towel, args.towel_candidate), (PAPER, paper_holder, args.paper_candidate))
+               (TOWEL, hand_towel, args.towel_candidate), (PAPER, paper_holder, args.paper_candidate),
+               (HAMPER, hamper, args.hamper_candidate))
     for asset, make, folder in choices:
         if folder is None:
             continue
