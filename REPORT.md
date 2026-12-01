@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-02 · 白橡四足餐桌
+
+- 保留 1720 × 880 mm 平面与住宅 Z=755 mm 的桌面标高。五幅顺纹白橡木皮沿桌长铺排，实木封边过渡到圆口，渐收桌脚经围板连结并以毡垫落地。正式 BLEND、GLB 各 14 件网格，独立高度 753 mm，均内嵌白橡 2K 颜色、粗糙度、法线。已目视同机位前后、封边与围板特写。[旧版](renders/library/dining-table-before.png) · [新版](renders/library/dining-table-product.png) · [封边](renders/library/dining-table-edge.png) · [Ethnicraft 渐收腿与尺度参考](https://media.ethnicraft.com/sys-master/s3_product_medias/h5b/hca/8847853060126/51496_10151496_LD.pdf#page=1) · [IKEA 白橡木皮与封边参考](https://www.ikea.com/gb/en/p/moerbylanga-table-oak-veneer-brown-stained-50386245/)
+- 正式住宅重开后四脚落地，四把餐椅与桌无相交。以光线与实际桌面相交位置采样，四张餐垫各九点最大误差 0.001 mm，四只早餐盘和三只马克杯原位承托复验通过。已目视正式餐区及餐具近景。累计 71/207 款，Tripo 实扣 0。[餐区](renders/S003/dining-seating.png) · [桌面](renders/S003/table-setting-detail.png)
+
 ## 2026-12-02 · A135 餐桌吊灯与 A106 青灰釉马克杯
 
 - A135 保留 Ø409 × 994 mm、吊点和餐桌灯池，重做约 1.15 mm 薄壁的连续旋压罩、回折卷口、暖白内釉和内退乳白扩散片。正式 BLEND、GLB 各 7 件网格，复用 2K 拉丝钢。回导确认罩、压边、扩散片和吊线接合，扩散片与搪瓷罩无相交。正式吊杯贴顶误差低于 0.001 mm，房间面积光源位于扩散面下 4.0 mm。已目视独立罩口及同机位昼夜实景。[旧版](renders/library/A135-before.png) · [新版](renders/library/A135-product.png) · [罩口](renders/library/A135-shade.png) · [日光](renders/S003/dining-pendant-day.png) · [黄昏](renders/S003/dining-pendant-dusk.png) · [Louis Poulsen 旋压罩与扩散片资料](https://www.louispoulsen.com/en/c/indoor-lighting/pendants/toldbod-pendant?v=91319-5741944213-01)

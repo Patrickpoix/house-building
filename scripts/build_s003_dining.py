@@ -1,7 +1,7 @@
 """把餐厨新资产安装到已验收的 S003 工程并输出对应室内镜头。"""
 
 import argparse
-from math import cos, pi, sin
+from math import cos, dist, pi, sin
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -13,15 +13,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_floor_study import OPEN_AREA_FLOOR, floor_contact_height
-from build_s003_living import LIBRARY, own_collection, place_new, room_material, write_asset_package
+from build_s003_living import LIBRARY, mesh_object, own_collection, place_new, room_material, write_asset_package
 
 
 HOUSE = ROOT / "house.blend"
 RENDERS = ROOT / "renders/S003"
 CHAIR = "dining-chair"
+TABLE = "dining-table"
+TABLETOP = "餐桌_整板桌面"
+TABLETOP_HEIGHT = .753
 VIEWS = {
     "tray": ("dining-serving-tray", (7.72, 8.27, 1.61), (8.62, 9.45, 0.99), 56),
-    "table": ("dining-table", (4.65, 5.50, 1.55), (6.12, 7.40, 0.85), 28),
+    "table": (TABLE, (4.65, 5.50, 1.55), (6.12, 7.40, 0.85), 28),
     "chair": (CHAIR, (7.40, 6.03, 1.25), (6.19, 7.07, 0.59), 38),
 }
 
@@ -73,24 +76,93 @@ def tray(wood):
     return obj
 
 
+def tabletop(wood):
+    from itertools import pairwise
+    from build_s003_lived_in import ring_surface
+
+    # 连续木皮沿长边展开，五幅顺纹各取不同区段。四周叠层白橡承担碰触处的圆角。
+    cuts = (-.259, -.086, .088, .269)
+    outlines = []
+    for z in (.720, TABLETOP_HEIGHT):
+        perimeter = list(rounded_rectangle(1.689, .849, z, .018, 13))
+        extracted = []
+        for first, last in pairwise([*perimeter, perimeter[0]]):
+            extracted.append(first)
+            span = last[1] - first[1]
+            for y in cuts if span > 0 else reversed(cuts):
+                if min(first[1], last[1]) < y < max(first[1], last[1]):
+                    x = first[0] + (last[0] - first[0]) * (y - first[1]) / span
+                    extracted.append((x, y, z))
+        outlines.append(extracted)
+    count = len(outlines[0])
+    vertices = [*outlines[0], *outlines[1]]
+    faces, bands = [], []
+    for index in range(count):
+        following = (index + 1) % count
+        faces.append((index, following, count + following, count + index))
+        bands.append(None)
+    for start, order in ((0, -1), (count, 1)):
+        for band, (low, high) in enumerate(pairwise((-.425, *cuts, .425))):
+            cap = [start + index for index, (_, y, _) in enumerate(outlines[0]) if low <= y <= high]
+            faces.append(tuple(cap[::order]))
+            bands.append(band)
+    slab = mesh_object(TABLETOP, vertices, faces, [wood])
+    uv = slab.data.uv_layers.new(name="WoodUV")
+    across = (.10, .37, .66, .24, .79)
+    along = (.06, .38, .14, .62, .87)
+    for face, band in zip(slab.data.polygons, bands, strict=True):
+        for loop in face.loop_indices:
+            x, y, z = vertices[slab.data.loops[loop].vertex_index]
+            uv.data[loop].uv = ((y + z) / .58, x / 1.36) if band is None else (
+                across[band] + (y - (-.425, *cuts)[band]) / .57, along[band] + x / 1.64)
+
+    section = (
+        (1.688, .848, .7199, .0175), (1.701, .861, .7196, .024),
+        (1.707, .867, .7202, .027), (1.714, .874, .7228, .0305),
+        (1.718, .878, .7274, .0325), (1.720, .880, .731, .0335),
+        (1.720, .880, .747, .0335), (1.719, .879, .750, .033),
+        (1.716, .876, .7522, .0315), (1.711, .871, .753, .029),
+        (1.688, .848, .75295, .0175),
+    )
+    rings = [list(rounded_rectangle(*profile, 20)) for profile in section]
+    edge = ring_surface("餐桌_叠层实木挡边", rings, [wood], closed_rows=True)
+    uv = edge.data.uv_layers.active
+    uv.name = "WoodUV"
+    path = [0.]
+    for first, last in pairwise([*rings[5], rings[5][0]]):
+        path.append(path[-1] + dist(first, last))
+    columns = len(rings[0])
+    for face in edge.data.polygons:
+        # 相邻面沿环向共用累计长度，短边与长边都保持沿边木纹。
+        for loop in face.loop_indices:
+            row, col = divmod(edge.data.loops[loop].vertex_index, columns)
+            if col == 0 and face.index % columns == columns - 1:
+                col = columns
+            uv.data[loop].uv = (.36 + (section[row][2] - .720) / .37, path[col] / 1.66)
+    return [slab, edge]
+
+
 def table(wood):
-    objects = [board("餐桌_整板桌面", (0, 0, 0.735), (1.72, 0.88, 0.04), wood, 0, 0.25)]
-    objects[0].modifiers[0].width = 0.012
-    objects[0].modifiers[0].segments = 5
-    for x in (-0.75, 0.75):
-        for y in (-0.33, 0.33):
-            leg = board("餐桌_木脚", (x, y, 0.358), (0.063, 0.063, 0.716), wood, 2, x * 0.36 + y)
-            for vertex in leg.data.vertices:
-                if vertex.co.z < 0:
-                    vertex.co.x *= 0.69
-                    vertex.co.y *= 0.69
-                    vertex.co.x += 0.013 if x > 0 else -0.013
-                    vertex.co.y += 0.013 if y > 0 else -0.013
-            objects.append(leg)
-    for y in (-0.33, 0.33):
-        objects.append(board("餐桌_长围板", (0, y, 0.667), (1.453, 0.027, 0.098), wood, 0, 0.53))
-    for x in (-0.75, 0.75):
-        objects.append(board("餐桌_短围板", (x, 0, 0.667), (0.027, 0.615, 0.098), wood, 1, 0.13))
+    from refine_reading_chair import bent_rail
+
+    objects = tabletop(wood)
+    felt = room_material("餐桌_米褐耐压毡脚", (.153, .116, .080), .85)
+    for sign_x in (-1, 1):
+        x = sign_x * .75
+        for sign_y in (-1, 1):
+            y = sign_y * .33
+            floor_x, floor_y = x + sign_x * .013, y + sign_y * .012
+            span = (((floor_x, floor_y, .0020), (floor_x, floor_y, .197),
+                     (x, y, .526), (x, y, .722), (.041, .042), (.062, .061), 30),)
+            phase = sign_x * .23 + sign_y * .14
+            objects.append(bent_rail("餐桌_顺纹渐收木脚", span, wood, Vector((1, 0, 0)), phase))
+            pad = board("餐桌_耐压毡脚", (floor_x, floor_y, .00115), (.037, .038, .0023), felt, 2, 0)
+            pad.modifiers[0].width = .00045
+            objects.append(pad)
+    for y in (-.33, .33):
+        objects.append(board("餐桌_长围板", (0, y, .688), (1.453, .027, .068), wood, 0, .53 + y))
+    for x in (-.75, .75):
+        objects.append(board("餐桌_短围板", (x, 0, .688), (.027, .615, .068), wood, 1, .19 + x))
     return objects
 
 
@@ -203,29 +275,45 @@ def align_chairs(roots):
     bpy.context.view_layer.update()
 
 
+def align_table(root):
+    point = root.matrix_world.translation
+    floor = bpy.context.scene.objects[OPEN_AREA_FLOOR]
+    root.location.z += floor_contact_height(floor, point) - point.z
+    bpy.context.view_layer.update()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("item", choices=VIEWS, nargs="?")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--chair-candidate", type=Path)
+    modes.add_argument("--table-candidate", type=Path)
     modes.add_argument("--fit-chairs", nargs=2, type=Path, metavar=("输入", "输出"))
+    modes.add_argument("--fit-table", nargs=2, type=Path, metavar=("输入", "输出"))
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    if args.chair_candidate:
-        folder = args.chair_candidate.resolve()
-        if args.item or folder.name != CHAIR or folder.is_relative_to(LIBRARY):
-            parser.error("请单独指定正式库外的 dining-chair 候选目录")
+    candidate = args.chair_candidate or args.table_candidate
+    if candidate:
+        asset, build, name = (CHAIR, chair, "餐椅") if args.chair_candidate else (TABLE, table, "餐桌")
+        folder = candidate.resolve()
+        if args.item or folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f"请单独指定正式库外的 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        oak, _ = white_oak_material("餐椅_白橡木", "WoodUV")
-        write_asset_package(own_collection(CHAIR, chair(oak), (0, 0, 0)), folder)
+        oak, _ = white_oak_material(f"{name}_白橡木", "WoodUV")
+        write_asset_package(own_collection(asset, build(oak), (0, 0, 0)), folder)
         return
-    if args.fit_chairs:
+    fit = args.fit_chairs or args.fit_table
+    if fit:
         from check_s003_breakfast_plate import linked_asset_roots
 
-        source, output = (path.resolve() for path in args.fit_chairs)
+        source, output = (path.resolve() for path in fit)
         if args.item or source == output:
-            parser.error("请单独指定餐椅落位，且输出工程须与输入分开")
+            parser.error("请单独指定家具落位，且输出工程须与输入分开")
         bpy.ops.wm.open_mainfile(filepath=str(source))
-        align_chairs(linked_asset_roots(CHAIR, None))
+        if args.fit_chairs:
+            align_chairs(linked_asset_roots(CHAIR, None))
+        else:
+            root, = linked_asset_roots(TABLE, None)
+            align_table(root)
         bpy.context.preferences.filepaths.save_version = 0
         output.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
@@ -245,8 +333,9 @@ def main():
             for obj in list(scene.objects):
                 if obj.name == "STUDY_dining_top" or obj.name.startswith("STUDY_table_leg"):
                     bpy.data.objects.remove(obj, do_unlink=True)
-            position = Vector((6.05, 7.40, 0))
             bpy.context.view_layer.update()
+            position = Vector((6.05, 7.40, 0))
+            position.z = floor_contact_height(scene.objects[OPEN_AREA_FLOOR], position)
             place_new(asset, table(wood), position)
         else:
             install_chairs(asset, wood)

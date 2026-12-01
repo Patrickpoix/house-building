@@ -31,9 +31,9 @@ def geometry(evaluated):
         evaluated.to_mesh_clear()
 
 
-def tree(mesh, world):
+def tree(mesh, world, *, epsilon=0.000001):
     vertices, polygons = mesh
-    return BVHTree.FromPolygons([world @ point for point in vertices], polygons, epsilon=0.000001)
+    return BVHTree.FromPolygons([world @ point for point in vertices], polygons, epsilon=epsilon)
 
 
 def structure(obj):

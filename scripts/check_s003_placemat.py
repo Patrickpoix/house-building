@@ -32,7 +32,9 @@ def check_table(roots, depsgraph, *, mugs=None):
         raise ValueError(f"住宅应有四张餐垫，实际找到 {len(roots)} 张")
     table = bpy.context.scene.objects["dining-table"]
     part = table.instance_collection.objects["餐桌_整板桌面"]
-    table_top = tree(geometry(part.evaluated_get(depsgraph)), collection_space(table) @ part.matrix_world)
+    # 接触标高取实际三角面，避免带半径射线提前命中桌面三角形的内部边。
+    table_top = tree(geometry(part.evaluated_get(depsgraph)),
+                     collection_space(table) @ part.matrix_world, epsilon=0.)
     mats = mat_surfaces(depsgraph)
     errors = []
     for root in roots:

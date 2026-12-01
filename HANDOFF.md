@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-02 · 白橡四足餐桌
+
+- 正式回导、封边、四脚、四席承托和原位实图均通过，累计 71/207。餐垫采样改用实际桌面交点。继续北窗的室内倒影对照和 A182 弧背高脚椅。在 `$env:TEMP/house-dining-glazing-quality` 比较低反射中性透射，正式玻璃沿用现有材质。A182 的候选由 `build_s003_counter_seating_and_doors.py -- --stool-candidate <库外 A182 目录>` 生成。按 10 mm 压弯胶合壳与连续后腿构造测试背装、足踏和收椅净空，正式 A182 沿用旧包。[验收报告](REPORT.md)
+
 ## 2026-12-02 · A135 餐桌吊灯与 A106 青灰釉马克杯
 
 - 正式灯罩回导、贴顶与昼夜实景，并同批复验 A106 一体柄脚、矿物釉和三个餐位。累计 70/207。接续白橡餐桌，候选位于 `$env:TEMP/house-dining-table-quality/dining-table`。用 `scripts/build_s003_dining.py -- --table-candidate <库外 dining-table 目录>` 生成，候选四脚、围板、台面和实木挡边的回导接合通过。正式餐桌沿用旧包，候选需目视实景和封边，验收后通过 `--fit-table house.blend <同目录临时候选>` 校正桌脚标高，保留原住宅桌面标高。餐区白天窗面室内倒影偏重，独立材质对照目录 `$env:TEMP/house-dining-glazing-quality`，并发渲染耗尽显存后先保留既有玻璃。后续逐张渲染，比较低反射中性透射与原材质。[验收报告](REPORT.md)

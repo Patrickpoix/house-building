@@ -18,7 +18,7 @@
 | [A030](A030/) 帆布挂袋 | 升级通过 | 0.3555 × 0.1932 × 0.3970 | 玄关换鞋凳。松垂棉提带、内收双折口、开口贴袋和双层加固底，内嵌 2K 平织。[玄关实景](../renders/S003/entry-canvas-tote.png) · [独立回导](../renders/library/A030-product.png) · [车线近景](../renders/library/A030-sewing.png) |
 | [A031](A031/) 门挂式围裙 | 升级通过 | 0.4132 × 0.1209 × 1.1485 | 餐厨东墙挂钩。重力垂落裁片、松垂腰带、2K 亚麻棉经纬和双格贴袋。[厨房实景](../renders/S003/kitchen-hanging-apron.png) · [贴袋近景](../renders/S003/kitchen-apron-pocket.png) · [回导图](../renders/library/A031-product.png) |
 | [A019](A019/) 电饭煲 | 已正式验收 | 0.280 × 0.322 × 0.250 | [电饭煲参考](../references/experiments/A019-说明.md)，采用 [S002 纹理研究和铰接盖](../stages/S002/A019-study/)。餐厨东侧操作台。 |
-| [dining-table](dining-table/) 白橡餐桌 | 已正式验收 | 1.720 × 0.880 × 0.755 | [餐厨平面](../平面方案.md)内原创四足桌，白橡木皮 2K。餐区中央。 |
+| [dining-table](dining-table/) 白橡餐桌 | 升级通过 | 1.720 × 0.880 × 0.753 | 餐区中央。五幅顺纹白橡木皮、圆口实木封边、渐收桌脚与独立围板。住宅桌面标高 0.755 m。[独立回导](../renders/library/dining-table-product.png) · [封边](../renders/library/dining-table-edge.png) · [四席实景](../renders/S003/dining-seating.png) |
 | [dining-serving-tray](dining-serving-tray/) 木托盘 | 已正式验收 | 0.380 × 0.260 × 0.034 | 参考 [V004 的围边](video-evidence/frame_2340.png)，原创圆角浅托盘，白橡木皮 2K。北台面水槽右侧。 |
 | [A105](A105/) 双灶电磁炉 | 已正式验收 | 0.585 × 0.355 × 0.056 | 参考 [V011 的双加热区及面板](video-evidence/frame_0300.png)，原创台式机身、止滑脚、丝印和 2K 颜色贴图。东台面原灶位。 |
 | [dining-chair](dining-chair/) 白橡软包餐椅 | 升级通过 | 0.434 × 0.4519 × 0.8074 | 餐桌南北四席共用。前缘垂弧、内弧腰背、两张弧长展开裁片及 2K 平织，配渐收木脚和连续后背柱。[独立回导](../renders/library/dining-chair-product.png) · [织纹](../renders/library/dining-chair-weave.png) · [餐区近景](../renders/S003/dining-chair-detail.png) |
