@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A209 蜡棉帆布双肩包
+
+- 保留日用包的外形、轴心和换鞋凳位置。以 2K 平织帆布取代大片色斑，布身在底边和前袋周围形成承托褶，两条拉链沿实际布片布置。肩垫向调节框收薄，底角织带穿过横杠回垂。正式 BLEND、GLB 各 28 件网格，尺寸约 280 × 241 × 474 mm。回导确认提手、前袋、拉链底带及左右肩带接合。重开住宅，包底九点贴合误差最大 0.002 mm，与邻件网格无相交。已目视同机位前后、背带和帆布特写。累计 64/207 款，Tripo 实扣 0。[旧版玄关图](renders/S003/entry-daypack-before.png) · [正式玄关图](renders/S003/entry-daypack.png) · [正面](renders/library/A209-front.png) · [背带](renders/library/A209-rear.png) · [织纹](renders/library/A209-weave.png) · [Filson 蜡棉包构造](https://www.filson.com/products/journeyman-backpack-tan-2)
+
 ## 2026-12-01 · A166 低跟毛毡室内鞋
 
 - 保留左右鞋在玄关的摆位、外底尺度和防滑底纹。鞋面沿鞋楦过渡到薄后跟，整条鞋口封合内外毡，脚床按足底和后跟浅槽塑形。采用 64 mm 平铺的 2K 毡面与微凸贴图，另加不足 1 mm 的同色表层短纤维。正式 BLEND、GLB 各 48 件网格，一双的尺寸约 245.0 × 287.2 × 68.5 mm。回导后两只鞋各测鞋床 21 点，鞋床顶面高于外底至少 3.40 mm，开口无阻。重开住宅，两鞋橡胶底纹落地误差均为 0.001 mm。已目视同机位前后、鞋口和毛毡表面。累计 63/207 款，Tripo 实扣 0。[旧版玄关图](renders/S003/entry-felt-slippers-before.png) · [正式玄关图](renders/S003/entry-felt-slippers.png) · [回导图](renders/library/A166-product.png) · [毛毡特写](renders/library/A166-felt.png) · [Glerups 羊毛毡和橡胶外底参考](https://www.glerups.com/products/the-slip-on-with-natural-rubber-sole-honey-nature-brown)

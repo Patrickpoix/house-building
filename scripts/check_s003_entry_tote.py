@@ -43,7 +43,7 @@ def check_fabric(objects, depsgraph):
     print("中央开口贯通至棉衬底，贴袋和两个提带的四端接入帆布，织带未穿过内衬。", flush=True)
 
 
-def check_bench(root, depsgraph):
+def check_bench(root, depsgraph, body_name, label, xs, ys, base):
     pose = collection_space(root)
     bag = []
     points = []
@@ -53,7 +53,7 @@ def check_bench(root, depsgraph):
             transform = pose @ part.matrix_world
             points.extend(transform @ point for point in raw[0])
             bag.append((part.name, tree(raw, transform)))
-    shell = dict(bag)[BODY]
+    shell = dict(bag)[body_name]
     envelope = bounds(points)
     bench = None
     for inst in depsgraph.object_instances:
@@ -69,21 +69,21 @@ def check_bench(root, depsgraph):
             continue
         other = tree(geometry(obj), matrix)
         if hits := [name for name, mesh in bag if mesh.overlap(other)]:
-            raise ValueError(f"{obj.name} 与帆布袋分件 {hits} 相交")
+            raise ValueError(f"{obj.name} 与{label}分件 {hits} 相交")
     if bench is None:
         raise ValueError("正式玄关缺少换鞋凳面板")
     gaps = []
-    for x in (-.120, 0.0, .120):
-        for y in (-.028, 0.0, .028):
-            at = pose @ Vector((x, y, BASE))
+    for x in xs:
+        for y in ys:
+            at = pose @ Vector((x, y, base))
             bottom = shell.ray_cast(at - .008 * UP, UP, .016)[0]
             top = bench.ray_cast(at + .008 * UP, -UP, .016)[0]
             if bottom is None or top is None:
-                raise ValueError("袋底未落入换鞋凳的承托面")
+                raise ValueError(f"{label}底部未落入换鞋凳的承托面")
             gaps.append(bottom.z - top.z)
     if max(map(abs, gaps)) > .0002:
-        raise ValueError(f"换鞋凳与袋底的最大间隙为 {max(map(abs, gaps)) * 1000:.3f} mm")
-    print(f"袋底九点贴换鞋凳，最大误差 {max(map(abs, gaps)) * 1000:.3f} mm，与邻件网格无相交。", flush=True)
+        raise ValueError(f"换鞋凳与{label}底部的最大间隙为 {max(map(abs, gaps)) * 1000:.3f} mm")
+    print(f"{label}底部 {len(gaps)} 点贴换鞋凳，最大误差 {max(map(abs, gaps)) * 1000:.3f} mm，与邻件网格无相交。", flush=True)
 
 
 def main():
@@ -104,7 +104,7 @@ def main():
     if not args.baseline:
         depsgraph = bpy.context.evaluated_depsgraph_get()
         check_fabric(root.instance_collection.all_objects, depsgraph)
-        check_bench(root, depsgraph)
+        check_bench(root, depsgraph, BODY, "帆布袋", (-.120, 0.0, .120), (-.028, 0.0, .028), BASE)
     if args.render:
         pose = collection_space(root)
         scene = bpy.context.scene
