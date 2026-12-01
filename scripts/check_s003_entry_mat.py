@@ -19,8 +19,8 @@ from render_s003_review import main as render
 DOWN = Vector((0, 0, -1))
 
 
-def check_floor(root, space):
-    points = [space @ Vector((u * WIDTH, v * DEPTH, 0)) for u in (-.43, 0, .43) for v in (-.43, 0, .43)]
+def check_floor(root, space, width=WIDTH, depth=DEPTH):
+    points = [space @ Vector((u * width, v * depth, 0)) for u in (-.43, 0, .43) for v in (-.43, 0, .43)]
     hits = {}
     depsgraph = bpy.context.evaluated_depsgraph_get()
     for item in depsgraph.object_instances:
@@ -45,7 +45,7 @@ def check_floor(root, space):
                     up = (inverse.to_3x3().transposed() @ normal).normalized()
                     hits[index] = (level, up, item.object.name)
     if len(hits) != len(points) or any(normal.z < .95 for _, normal, _ in hits.values()):
-        raise ValueError("入户垫底部九点未全部命中平坦承托面")
+        raise ValueError(f"{root.name} 底部九点未全部命中平坦承托面")
     gaps = [(points[index].z - z) * 1000 for index, (z, _, _) in hits.items()]
     floors = {name for _, _, name in hits.values()}
     if max(map(abs, gaps)) > .2:

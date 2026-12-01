@@ -54,28 +54,16 @@ def loop_section(skew, crown, lean):
     return np.asarray(positions), unwrap, tuple(sides), radial, len(arch)
 
 
-def tuft_field(materials):
-    variants = [loop_section(radians(angle), height, lean)
-                for angle, height, lean in ((-19, -.29, -.52), (13, .12, .72), (4, .30, -.38), (26, -.10, .14))]
+def loop_mesh(name, variants, layout, materials):
     _, unwrap, topology, radial, stations = variants[0]
     vertices, faces, colorways = [], [], []
-    pitch_x, pitch_y = .00525, .00378
-    rows = int(PILE_Y / pitch_y) * 2 + 1
-    columns = int(PILE_X / pitch_x) * 2 + 1
-    for row in range(rows):
-        y = (row - rows // 2) * pitch_y
-        for col in range(columns):
-            x = (col - columns // 2 + .25 * (-1) ** row) * pitch_x
-            if (max(0, abs(x) - PILE_X + .010) ** 2 + max(0, abs(y) - PILE_Y + .010) ** 2) > .010 ** 2:
-                continue
-            offsets = variants[(row + 3 * col) % len(variants)][0]
-            start = len(vertices)
-            vertices.extend((offsets + (x, y, 0)).tolist())
-            faces.extend(tuple(start + k for k in face) for face in topology)
-            edge_stripe = .277 < abs(x) < .299 or .314 < abs(x) < .322
-            yarn = 2 + (row + col * 3) % 2 if edge_stripe else (row + 2 * col) % 3 == 1
-            colorways.append(yarn)
-    pile = mesh_object(LOOPS, vertices, faces, materials)
+    for x, y, variant, yarn in layout:
+        offsets = variants[variant][0]
+        start = len(vertices)
+        vertices.extend((offsets + (x, y, 0)).tolist())
+        faces.extend(tuple(start + k for k in face) for face in topology)
+        colorways.append(yarn)
+    pile = mesh_object(name, vertices, faces, materials)
     polygon_palette = np.repeat(np.asarray(colorways, dtype=np.int32), len(topology))
     pile.data.polygons.foreach_set("material_index", polygon_palette)
     smoothed = np.ones(len(topology), dtype=np.bool_)
@@ -95,11 +83,32 @@ def tuft_field(materials):
             else:
                 texture.extend((row / (stations - 1), col / radial))
     uv.data.foreach_set("uv", np.tile(np.asarray(texture, dtype=np.float32), len(colorways)))
-    print(f"入户垫：{len(colorways)} 簇独立成环。", flush=True)
+    print(f"{name}：{len(colorways)} 簇独立成环。", flush=True)
     return pile
 
 
-def yarn_normal():
+def doormat_layout(variant_count):
+    pitch_x, pitch_y = .00525, .00378
+    rows = int(PILE_Y / pitch_y) * 2 + 1
+    columns = int(PILE_X / pitch_x) * 2 + 1
+    for row in range(rows):
+        y = (row - rows // 2) * pitch_y
+        for col in range(columns):
+            x = (col - columns // 2 + .25 * (-1) ** row) * pitch_x
+            if (max(0, abs(x) - PILE_X + .010) ** 2 + max(0, abs(y) - PILE_Y + .010) ** 2) > .010 ** 2:
+                continue
+            edge_stripe = .277 < abs(x) < .299 or .314 < abs(x) < .322
+            yarn = 2 + (row + col * 3) % 2 if edge_stripe else (row + 2 * col) % 3 == 1
+            yield x, y, (row + 3 * col) % variant_count, yarn
+
+
+def tuft_field(materials):
+    variants = [loop_section(radians(angle), height, lean)
+                for angle, height, lean in ((-19, -.29, -.52), (13, .12, .72), (4, .30, -.38), (26, -.10, .14))]
+    return loop_mesh(LOOPS, variants, doormat_layout(len(variants)), materials)
+
+
+def yarn_normal(name="A153_三股纱捻向_NormalGL", intensity=1.):
     size = 2048
     axis = np.arange(size, dtype=np.float32) * (tau / size)
     u, v = axis[np.newaxis, :], axis[:, np.newaxis]
@@ -108,10 +117,10 @@ def yarn_normal():
     height = bundle + .13 * filaments
     dy, dx = np.gradient(height)
     pixels = np.ones((size, size, 4), dtype=np.float32)
-    normals = np.stack((-dx * 10, -dy * 14, np.ones_like(dx)), axis=-1)
+    normals = np.stack((-dx * (10 * intensity), -dy * (14 * intensity), np.ones_like(dx)), axis=-1)
     normals /= np.linalg.norm(normals, axis=-1, keepdims=True)
     pixels[:, :, :3] = .5 + .5 * normals
-    image = bpy.data.images.new("A153_三股纱捻向_NormalGL", width=size, height=size, alpha=False)
+    image = bpy.data.images.new(name, width=size, height=size, alpha=False)
     image.colorspace_settings.name = "Non-Color"
     image.pixels.foreach_set(pixels.ravel())
     image.pack()

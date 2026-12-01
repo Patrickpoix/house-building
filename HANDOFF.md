@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-02 · A193 棉毛圈浴垫
+
+- 正式双格式、回导和卫浴原位已复验，累计 80/207。接续 A219，已修改袖口、挂带及棉斜纹，正式包仍沿用旧版。用 `build_s003_entry_utility_items.py -- --mitt-candidate <库外 A219 目录>` 生成，候选位于 `$env:TEMP/house-oven-mitt-quality`。[验收报告](REPORT.md)
+
 ## 2026-12-02 · A186 石英转角台面
 
 - 正式包、石英微粒、配色拼缝、钢盆及龙头和东柜活动件均已复验，累计 79/207。接续 A193 浴垫与 A219 隔热手套。浴垫第二版的真实棉圈已回导，库外位于 `$env:TEMP/house-bath-mat-quality/refined/A193`，待住宅同机位裁决。手套首版候选位于 `$env:TEMP/house-oven-mitt-quality/A219`，已有上下裁片、绗线与通口，仍需精修袖口下垂和局部针线，正式 A193 和 A219 沿用旧包。[验收报告](REPORT.md)

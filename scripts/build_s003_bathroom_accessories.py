@@ -13,84 +13,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
 from build_a103_bowl_study import packed_glaze
+from build_s003_bath_mat import MAT, cotton_mat
 from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
-from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
-from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, place_new, room_material, textile
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 from build_s003_utility import FLOOR_TOP
-import texture_a019_study as maps
 
-MAT, TOILET_BRUSH, SQUEEGEE = "A193", "A194", "A195"
+TOILET_BRUSH, SQUEEGEE = "A194", "A195"
 VIEWS = {
     "bathroom-cotton-mat": ((5.73, 0.86, 1.34), (5.22, 1.13, 0.16), 29),
     "bathroom-toilet-brush": ((6.36, 1.70, 0.78), (5.88, 2.18, 0.29), 38),
     "bathroom-squeegee": ((4.92, 1.19, 1.55), (4.09, 0.94, 1.35), 43),
 }
-
-
-def cotton_pile():
-    fabric = room_material("浴垫_浅烟青棉毛圈", (0.21, 0.31, 0.266), 0.85)
-    fabric.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.18
-    maps.OUTPUT = LIBRARY / MAT
-    size = maps.RESOLUTION
-    grid = (np.arange(size, dtype=np.float32) + 0.5) / size
-    row = grid[:, None] * 126
-    col = grid[None, :] * 132 + 0.5 * (np.floor(row) % 2)
-    y = ((row % 1) - 0.5) / 0.45
-    x = ((col % 1) - 0.5 + 0.17 * y ** 2) / 0.49
-    rng = np.random.default_rng(193)
-    grain = rng.standard_normal((size, size), dtype=np.float32)
-    stitch = np.exp(-((np.sqrt(x ** 2 + y ** 2) - 0.63) / 0.29) ** 2)
-    fiber = 0.046 * grain + 0.060 * np.sin(18 * x + 8 * y)
-    du = np.maximum(np.abs((grid[None, :] - 0.5) * 0.61) - 0.258, 0)
-    dv = np.maximum(np.abs((grid[:, None] - 0.5) * 0.428) - 0.168, 0)
-    inset = 0.030 - np.hypot(du, dv)
-    border = np.exp(-((inset - 0.011) / 0.0015) ** 2) + np.exp(-((inset - 0.018) / 0.0015) ** 2)
-    height = stitch * (1 - 0.55 * border) + fiber
-    tint = 0.72 + 0.34 * stitch + 0.17 * fiber - 0.12 * border
-    dy, dx = np.gradient(height)
-    normal = np.clip(np.stack((0.5 - 0.76 * dx, 0.5 - 0.76 * dy, np.ones_like(height)), axis=-1), 0, 1)
-    textures = {name: maps.save_image("bath_mat_" + name, data, name != "BaseColor") for name, data in (
-        ("BaseColor", tint[..., None] * np.array((0.214, 0.312, 0.267), dtype=np.float32)),
-        ("Roughness", np.clip(0.83 + 0.06 * height, 0, 1)), ("Normal", normal), ("Metallic", np.zeros_like(height)),
-    )}
-    maps.connect_maps(fabric, textures)
-    for image in textures.values():
-        image.filepath = str(maps.OUTPUT / "textures" / bpy.path.basename(image.filepath))
-        image.pack()
-    return fabric
-
-
-def cotton_mat():
-    fabric = cotton_pile()
-    binding = textile("浴垫_烟青包边短织带", (0.225, 0.306, 0.268))
-    sole = room_material("浴垫_带微点的弹性防滑底", (0.088, 0.126, 0.103), 0.84)
-    stack = ((0.004, 0.586, 0.407, 0.026), (0.0078, 0.610, 0.428, 0.032),
-             (0.0109, 0.602, 0.422, 0.029), (0.0114, 0.574, 0.394, 0.021))
-    runs = 16
-    profile = [list(rounded_rectangle(w, d, z, radius, runs)) for z, w, d, radius in stack]
-    count = len(profile[0])
-    vertices = [point for row in profile for point in row]
-    faces = [tuple(reversed(range(count)))]
-    for layer in range(len(profile) - 1):
-        for i in range(count):
-            a, b = layer * count + i, layer * count + (i + 1) % count
-            faces.append((a, b, b + count, a + count))
-    faces.append(tuple(range((len(profile) - 1) * count, len(vertices))))
-    body = mesh_object("浴垫_棉面圆角曲边与连续包边", vertices, faces, [fabric, binding])
-    uv = body.data.uv_layers.new(name="棉织实尺UV")
-    for face in body.data.polygons:
-        face.material_index = int(face.index <= 2 * count)
-        for index in face.loop_indices:
-            x, y, z = vertices[body.data.loops[index].vertex_index]
-            if face.material_index:
-                uv.data[index].uv = (x * 9 + 0.2, y * 9 + z * 12)
-            else:
-                uv.data[index].uv = (x / 0.61 + 0.5, y / 0.428 + 0.5)
-    backing = rounded_box("浴垫_朝下弹性底层", (0, 0, 0.0027), (0.584, 0.407, 0.0054), 0.002, sole)
-    return [backing, body]
 
 
 def brush():
@@ -157,7 +93,15 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "window-plant/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "bathroom-accessories/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--mat-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.mat_candidate:
+        folder = args.mat_candidate.resolve()
+        if folder.name != MAT or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式资产库之外的 {MAT} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(MAT, cotton_mat(), Vector((0., 0., 0.))), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

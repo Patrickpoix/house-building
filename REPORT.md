@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A193 棉毛圈浴垫
+
+- 保留 610 × 428 mm 和淋浴屏外的轴心。以 18,074 簇有厚度的棉圈替换平面图案，搭配 2K 纱线捻向法线、连续平织边和乳胶背衬。BLEND、GLB 各 3 件网格，棉圈最高点 11.19 mm。正式住宅重开后，九点落地的最大误差小于 0.001 mm。已目视产品回导、棉圈和正式住宅同机位。累计 80/207，Tripo 实扣 0。[旧版近景](renders/S003/bathroom-cotton-hem-before.png) · [改后近景](renders/S003/bathroom-cotton-hem.png) · [Cotton 毛圈参考](https://www.coyuchi.com/products/classic-organic-bath-mat-alpine-white)
+
 ## 2026-12-02 · A186 石英转角台面
 
 - 延长旧台板的两个端边，在转角闭合原缺口，保留 2650 × 5100 × 60 mm 总尺度、轴心和两处开孔。两板在相邻柜侧板上齐平落座，五段实测 1.40 mm 配色树脂缝，胶面低于石板 0.40 mm。外露边轻倒角，暖象牙饰面使用实尺度石英粒与三张 2K PBR。正式 BLEND、GLB 各 3 件网格。重开住宅后复验水槽密封和四压爪、Ø35 mm 龙头孔和双轴、四扇东柜门、六只抽箱及洗碗机。已目视独立回导、转角特写和厨房同机位前后。累计 79/207，Tripo 实扣 0。[转角旧版](renders/S003/kitchen-quartz-corner-before.png) · [正式转角](renders/S003/kitchen-quartz-corner.png) · [水槽装配](renders/S003/kitchen-quartz-and-sink.png) · [独立回导](renders/library/A186-product.png) · [石粒与拼缝](renders/library/A186-edge.png) · [Cosentino 台板分件与承托资料](https://assetstools.cosentino.com/api/v1/bynder/doc/0B425745-8BAC-4A87-9D7B54DA7AC39A1D/silestone-installation-manual.pdf#page=10)

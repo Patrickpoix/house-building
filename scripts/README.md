@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 棉毛圈浴垫
+
+`build_s003_bathroom_accessories.py -- --mat-candidate <库外 A193 目录>` 重跑浴垫包。用 `check_s003_bath_mat.py -- --glb <A193.glb>` 核对织层与背衬。以 `-b house.blend` 打开住宅运行该脚本可复验落地，附 `-- --render <目录>` 出卫浴两张实图。
+
 ### 石英转角台面
 
 `build_s003_kitchen_modules.py -- --source house.blend --surface-candidate <库外 A186 目录>` 精修台板、树脂拼缝和 2K 饰面。以 `-b house.blend` 打开正式工程运行 `check_s003_quartz_surface.py`，复验台板承托、钢盆、龙头及东柜和洗碗机。附 `-- --render <输出目录>` 重跑转角与钢盆场景，候选可另传 `--candidate <A186.blend>`。
