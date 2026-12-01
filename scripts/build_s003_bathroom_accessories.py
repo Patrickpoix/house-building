@@ -12,8 +12,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
+from build_a103_bowl_study import packed_glaze
 from build_s003_bedroom import STAGES
-from build_s003_breakfast import glaze
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
@@ -94,7 +94,7 @@ def cotton_mat():
 
 
 def brush():
-    ceramic = glaze(TOILET_BRUSH, "马桶刷座_含砂乳白陶釉", (0.64, 0.59, 0.48), 0.36)
+    ceramic = packed_glaze(LIBRARY / TOILET_BRUSH, "马桶刷座_含砂乳白陶釉")
     steel = room_material("马桶刷_拉丝不锈钢", (0.57, 0.552, 0.52), 0.33, 0.82)
     rubber = room_material("马桶刷_暖灰软握套", (0.241, 0.236, 0.21), 0.71)
     bristle = room_material("马桶刷_深灰尼龙丝簇", (0.112, 0.111, 0.09), 0.71)

@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A192 窗边豆瓣绿
+
+- Blender 精修叶片厚度、错节梢叶及正背 PBR，复用原陶釉。正式双格式、叶片连接与窗桌实景通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A168 陶红亚麻靠垫
 
 - Blender 重塑受力裁片与连续滚边，复用同一平织生成器制作 2K 陶红经纬。正式双格式与沙发承托、起居实图通过。Tripo 实扣 0。[复核](../REPORT.md)

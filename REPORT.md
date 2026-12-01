@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A192 窗边豆瓣绿
+
+- 保留陶盆与接水托碟的轮廓、原陶釉和窗桌轴心。三条主茎承托 22 片肉质叶，以叶片成熟度控制匙形截面、叶缘厚度和曲率，幼叶在不同节位展开。正反叶面分材质，保留 2K 微凸叶脉和蜡质反射。正式 BLEND、GLB 各 46 件网格，尺寸 212.1 × 230.3 × 288.8 mm，双格式边界一致。叶片均接入柄或茎，叶片间无网格相交。正式住宅重开后五点托碟贴桌面，最大误差 0.002 mm，与相邻浇水壶无相交。已目视独立回导、叶脉特写和住宅原位。累计 59/207 款，Tripo 实扣 0。[旧版回导](renders/library/A192-before.png) · [正式回导](renders/library/A192-product.png) · [叶脉特写](renders/library/A192-leaf-detail.png) · [窗桌实景](renders/S003/dining-peperomia.png) · [北卡州立大学豆瓣绿形态资料](https://plants.ces.ncsu.edu/plants/peperomia-obtusifolia/)
+
 ## 2026-12-01 · A168 陶红亚麻靠垫
 
 - 以前后缝合裁片、共边滚绳和受压褶重塑靠垫。靠背一侧填充略扁，坐面处的褶向从底边逐步消散。暖陶红经纬按 0.70 mm 纱距铺设，2K 色图、粗糙度和法线内嵌。正式 BLEND、GLB 均为 2 件网格，尺寸 427.1 × 175.9 × 401.5 mm，双格式边界一致。住宅将靠垫沿本地 +Y 后靠 100.8 mm、升高 1.3 mm，重开后与坐垫和靠背最小间隔均为 0.35 mm，无网格相交。已目视独立回导、滚边经纬特写和正式起居同机位对照。累计 58/207 款，Tripo 实扣 0。[旧版起居图](renders/S003/living-linen-cushion-before.png) · [正式起居图](renders/S003/living-linen-cushion.png) · [回导产品图](renders/library/A168-product.png) · [经纬与滚边](renders/library/A168-linen-detail.png) · [LinenMe 亚麻裁片规格](https://www.linenme.com/bed-linen/linen-cushion-covers/linen-cushion-cover-natural-stone-washed-/0738907)

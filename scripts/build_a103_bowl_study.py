@@ -52,6 +52,20 @@ def material(name, color, roughness, seed):
     return mat
 
 
+def packed_glaze(folder, name):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    maps = {}
+    for key in ("BaseColor", "Roughness", "Metallic", "Normal"):
+        image = bpy.data.images.load(str(folder / "textures" / f"{name}_{key}.png"), check_existing=True)
+        image.colorspace_settings.name = "sRGB" if key == "BaseColor" else "Non-Color"
+        if not image.packed_file and not image.library:
+            image.pack()
+        maps[key] = image
+    textures.connect_maps(mat, maps)
+    return mat
+
+
 def ceramic_vessel(glaze, clay, profile, *, name, underside_z, inner_floor_z,
                    foot_height, planar_inner_row, uv_size, uv_repeats):
     sides = 128
