@@ -1,16 +1,14 @@
 """制作沿石英台边悬垂的亚麻棉台布与双折锁线。"""
 
-from functools import partial
 from math import cos, exp, pi, sin, sqrt, tau
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from mathutils import Vector
-import numpy as np
 
 from build_s003_living import mesh_object, room_material
 from refine_bedroom_bedding import boundary
-from texture_a019_study import RESOLUTION, save_image
+from texture_s003_plain_weave import TILE, plain_weave_materials
 
 
 LINEN_BODY = "台沿搭布_平织裁片与双折边"
@@ -19,8 +17,6 @@ SIZE_X, REAR_LENGTH, DROP_LENGTH = .235, .177, .156
 TOP_OFFSET, FABRIC, HEM = .0119, .00072, .0088
 BEND_RADIUS = .0029
 STRIPES = ((.0854, .0867), (.091, .095))
-YARN_PITCH, THREADS = .00070, 48
-TILE = YARN_PITCH * THREADS
 
 
 def linear_samples(low, high, count, extra):
@@ -175,58 +171,11 @@ def fabric_lockstitch(name, material, fabric_point, lines, pitch):
     return seam
 
 
-def woven_materials(output):
-    pack = partial(save_image, output=output, pack=True)
-
-    coordinate = np.arange(RESOLUTION, dtype=np.float32) * THREADS / RESOLUTION
-    yarn = np.floor(coordinate + .5).astype(np.int32)
-    across = (coordinate - yarn) / .493
-    # 两向纱线每隔一个交点换层，圆截面和遮蔽都来自同一个平织表面。
-    crest = np.sqrt(np.maximum(0, 1 - across**2))
-    parity = 1 - 2 * (yarn % 2)
-    curve = np.cos(pi * coordinate)
-    warp = crest[None, :] * (.000104 + .000044 * parity[None, :] * curve[:, None])
-    weft = crest[:, None] * (.000104 - .000044 * parity[:, None] * curve[None, :])
-    height = np.maximum(warp, weft).astype(np.float32)
-    brightness = .63 + .38 * np.clip(height / .000148, 0, 1)
-    step = 2 * TILE / RESOLUTION
-    dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) / step
-    dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) / step
-    normal = np.stack((-dx, -dy, np.ones_like(height)), axis=-1)
-    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
-    maps = {
-        "Roughness": pack("A142_亚麻棉_Roughness", .77 + .10 * (1 - brightness), True),
-        "Normal": pack("A142_亚麻棉_Normal", .5 + .5 * normal, True),
-    }
-    result = []
-    for name, warp_color, weft_color in (
-        ("原色亚麻棉", (.56, .463, .352), (.612, .526, .431)),
-        ("蓝灰染纱", (.078, .141, .145), (.106, .176, .183)),
-    ):
-        mat = room_material(f"台沿搭布_{name}", warp_color, .77)
-        nodes, links = mat.node_tree.nodes, mat.node_tree.links
-        shader = nodes["Principled BSDF"]
-        shader.inputs["Sheen Weight"].default_value = .16
-        shader.inputs["Specular IOR Level"].default_value = .28
-        dye = np.where((warp > weft)[:, :, None], np.asarray(warp_color, dtype=np.float32),
-                       np.asarray(weft_color, dtype=np.float32))
-        color = pack(f"A142_{name}_BaseColor", brightness[:, :, None] * dye, False)
-        for socket, image in {"Base Color": color, **maps}.items():
-            node = nodes.new("ShaderNodeTexImage")
-            node.image = image
-            value = node.outputs["Color"]
-            if socket == "Normal":
-                bump = nodes.new("ShaderNodeNormalMap")
-                bump.inputs["Strength"].default_value = .72
-                links.new(value, bump.inputs["Color"])
-                value = bump.outputs["Normal"]
-            links.new(value, shader.inputs[socket])
-        result.append(mat)
-    return result
-
-
 def countertop_towel():
     with TemporaryDirectory(prefix="house-counter-linen-pbr-") as source:
-        fabric, stripe = woven_materials(Path(source))
+        fabric, stripe = plain_weave_materials(Path(source), "A142", "台沿搭布", (
+            ("原色亚麻棉", (.56, .463, .352), (.612, .526, .431)),
+            ("蓝灰染纱", (.078, .141, .145), (.106, .176, .183)),
+        ))
     thread = room_material("台沿搭布_米灰棉质锁线", (.438, .354, .273), .79)
     return [linen_body(fabric, stripe), linen_seam(thread)]

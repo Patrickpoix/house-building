@@ -1,0 +1,60 @@
+"""米制平织亚麻棉纱线的可复用 PBR。"""
+
+from functools import partial
+from math import pi
+
+import numpy as np
+
+from build_s003_living import room_material
+from texture_a019_study import RESOLUTION, save_image
+
+
+YARN_PITCH, THREADS = .00070, 48
+TILE = YARN_PITCH * THREADS
+
+
+def plain_weave_materials(output, asset, label, colorways):
+    pack = partial(save_image, output=output, pack=True)
+
+    coordinate = np.arange(RESOLUTION, dtype=np.float32) * THREADS / RESOLUTION
+    yarn = np.floor(coordinate + .5).astype(np.int32)
+    across = (coordinate - yarn) / .493
+    # 两向纱线每隔一个交点换层，圆截面和遮蔽都来自同一个平织表面。
+    crest = np.sqrt(np.maximum(0, 1 - across**2))
+    parity = 1 - 2 * (yarn % 2)
+    curve = np.cos(pi * coordinate)
+    warp = crest[None, :] * (.000104 + .000044 * parity[None, :] * curve[:, None])
+    weft = crest[:, None] * (.000104 - .000044 * parity[:, None] * curve[None, :])
+    height = np.maximum(warp, weft).astype(np.float32)
+    brightness = .63 + .38 * np.clip(height / .000148, 0, 1)
+    step = 2 * TILE / RESOLUTION
+    dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) / step
+    dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) / step
+    normal = np.stack((-dx, -dy, np.ones_like(height)), axis=-1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    maps = {
+        "Roughness": pack(f"{asset}_亚麻棉_Roughness", .77 + .10 * (1 - brightness), True),
+        "Normal": pack(f"{asset}_亚麻棉_Normal", .5 + .5 * normal, True),
+    }
+    result = []
+    for name, warp_color, weft_color in colorways:
+        mat = room_material(f"{label}_{name}", warp_color, .77)
+        nodes, links = mat.node_tree.nodes, mat.node_tree.links
+        shader = nodes["Principled BSDF"]
+        shader.inputs["Sheen Weight"].default_value = .16
+        shader.inputs["Specular IOR Level"].default_value = .28
+        dye = np.where((warp > weft)[:, :, None], np.asarray(warp_color, dtype=np.float32),
+                       np.asarray(weft_color, dtype=np.float32))
+        color = pack(f"{asset}_{name}_BaseColor", brightness[:, :, None] * dye, False)
+        for socket, image in {"Base Color": color, **maps}.items():
+            node = nodes.new("ShaderNodeTexImage")
+            node.image = image
+            value = node.outputs["Color"]
+            if socket == "Normal":
+                bump = nodes.new("ShaderNodeNormalMap")
+                bump.inputs["Strength"].default_value = .72
+                links.new(value, bump.inputs["Color"])
+                value = bump.outputs["Normal"]
+            links.new(value, shader.inputs[socket])
+        result.append(mat)
+    return result

@@ -17,9 +17,10 @@ from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile
+from build_s003_linen_cushion import CUSHION, cushion, sofa_contact
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, write_asset_package
 
-SLIPPERS, BOOK, CUSHION, CLOCK = ("A166", "A167", "A168", "A169")
+SLIPPERS, BOOK, CLOCK = ("A166", "A167", "A169")
 VIEWS = {
     "entry-felt-slippers": ((8.32, 2.12, 0.72), (7.51, 2.61, 0.17), 39),
     "living-book-and-cushion": ((2.55, 5.12, 1.39), (1.52, 6.26, 0.47), 29),
@@ -199,40 +200,6 @@ def hardback():
     return parts
 
 
-def cushion():
-    fabric = textile("靠垫_烧陶红亚麻", (0.30, 0.080, 0.038))
-    welt = textile("靠垫_同色缝边", (0.20, 0.056, 0.028))
-    perimeter = [(0.214 * cos(a), 0.205 * sin(a)) for a in (tau * i / 128 for i in range(128))]
-    perimeter = [(0.214 * (1 if x >= 0 else -1) * abs(x / 0.214) ** 0.55,
-                  0.205 * (1 if z >= 0 else -1) * abs(z / 0.205) ** 0.55) for x, z in perimeter]
-    parts = []
-    for side in (-1, 1):
-        rings = []
-        for row in range(22):
-            r = 1 - row * 0.044
-            points = []
-            for x, z in perimeter:
-                bulge = max(0, 1 - r ** 3) ** 0.66
-                # 缝边只在局部收紧，填棉撑平中央的正反裁片。
-                seam_weight = sin(pi * max(0, (r - 0.68) / 0.32)) ** 2
-                wrinkle = 0.0022 * sin(99 * x + 0.8 * sin(130 * z)) * seam_weight
-                points.append((r * x + 0.006 * sin(r * z * 12), side * (0.002 + 0.077 * bulge + wrinkle),
-                               0.202 + r * z + 0.005 * cos(r * x * 15)))
-            rings.append(points if side < 0 else list(reversed(points)))
-        part = ring_surface("靠垫_裁片鼓面", rings, [fabric], (False, True))
-        for face in part.data.polygons:
-            for index in face.loop_indices:
-                x, _, z = part.data.vertices[part.data.loops[index].vertex_index].co
-                part.data.uv_layers.active.data[index].uv = ((x + 0.22) * 5.7, z * 5.7)
-        parts.append(part)
-    seam = [(x + 0.006 * sin(z * 12), 0, 0.202 + z + 0.005 * cos(x * 15)) for x, z in perimeter]
-    parts.append(tube("靠垫_拼缝滚边", seam + [seam[0]], 0.0026, welt))
-    rotation = Matrix.Rotation(radians(-14), 4, "X")
-    for part in parts:
-        part.matrix_world = rotation @ part.matrix_world
-    return parts
-
-
 def alarm_clock():
     shell = room_material("床头钟_米灰粉末涂层", (0.52, 0.46, 0.35), 0.46)
     white = room_material("床头钟_哑光面盘", (0.79, 0.75, 0.60), 0.71)
@@ -284,7 +251,15 @@ def main():
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--cushion-candidate", type=Path, help="在正式库以外输出亚麻靠垫候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.cushion_candidate:
+        directory = args.cushion_candidate.resolve()
+        if directory.name != CUSHION or directory.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {CUSHION} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(CUSHION, cushion(), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")
@@ -297,6 +272,7 @@ def main():
     place_new(BOOK, hardback(), (2.145, 6.505, top_z(table)), radians(-20))
     sofa = scene.objects["living-sofa"]
     place_new(CUSHION, cushion(), sofa.matrix_world @ Vector((-0.64, -0.075, 0.449)), pi / 2 + radians(9))
+    sofa_contact(scene.objects[CUSHION], settle=True)
     cabinet = scene.objects["A112"]
     place_new(CLOCK, alarm_clock(), (cabinet.location.x + 0.05, cabinet.location.y + 0.04, top_z(cabinet)), radians(105))
     for name, view in VIEWS.items():

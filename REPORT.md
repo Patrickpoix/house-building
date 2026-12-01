@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A168 陶红亚麻靠垫
+
+- 以前后缝合裁片、共边滚绳和受压褶重塑靠垫。靠背一侧填充略扁，坐面处的褶向从底边逐步消散。暖陶红经纬按 0.70 mm 纱距铺设，2K 色图、粗糙度和法线内嵌。正式 BLEND、GLB 均为 2 件网格，尺寸 427.1 × 175.9 × 401.5 mm，双格式边界一致。住宅将靠垫沿本地 +Y 后靠 100.8 mm、升高 1.3 mm，重开后与坐垫和靠背最小间隔均为 0.35 mm，无网格相交。已目视独立回导、滚边经纬特写和正式起居同机位对照。累计 58/207 款，Tripo 实扣 0。[旧版起居图](renders/S003/living-linen-cushion-before.png) · [正式起居图](renders/S003/living-linen-cushion.png) · [回导产品图](renders/library/A168-product.png) · [经纬与滚边](renders/library/A168-linen-detail.png) · [LinenMe 亚麻裁片规格](https://www.linenme.com/bed-linen/linen-cushion-covers/linen-cushion-cover-natural-stone-washed-/0738907)
+
 ## 2026-12-01 · A159 开口卷纸架与纸卷
 
 - 保留墙装轴心、105 mm 纸幅和 Ø42 mm 贯通纸芯。100 圈连续纸层在外圈沿切线自然垂落，裁口保留逐层细线，纸面内嵌 2K 压花纤维法线。换卷通过独立轴编辑，开放钢杆连续弯制。正式 BLEND、GLB 各 7 件网格。正式住宅四点贴墙，纸芯三点离杆 0.045–0.058 mm，抬升 4 mm 后取卷至 130 mm 的三个采样位置与横杆、坐便器和挂巾均无相交。独立全件、卷边特写和正式浴室实景已目视。累计 57/207 款，Tripo 实扣 0。[旧版](renders/library/A159-before.png) · [回导产品图](renders/library/A159-product.png) · [卷边及纤维压花](renders/library/A159-paper-edge.png) · [浴室实景](renders/S003/bathroom-embossed-paper-roll.png) · [Tork 纸卷参考](https://www.torkglobal.com/US/en/product/toilet-paper/refills/conventional-rolls/2461200) · [Kohler 单座安装参考](https://resources.kohler.com/onlinecatalog/pdf/113319_2.pdf#page=7)
