@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A152 双钥匙与开口圈
+
+- Blender 加工新版独立钥匙、握眼和扁钢双圈。正式回导、玄关承托和实图已通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A151 磁吸留言板
 
 - Blender 完成斜接框、折缘钢盘、暗挂耳与可换纸件，正式回导和实景通过。Tripo 实扣 0。[复核](../REPORT.md)

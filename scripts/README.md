@@ -386,6 +386,8 @@ A150 用 `scripts/build_s003_entry_details.py -- --hooks-candidate <库外的 A1
 
 A151 用 `scripts/build_s003_entry_details.py -- --memo-candidate <库外的 A151 目录>` 重跑。用 `scripts/check_s003_entry_memo.py -- --glb assets/A151/A151.glb` 核对钢盘厚度、独立拆卸轴和磁扣贴合。以 `-b house.blend` 打开工程运行检查脚本，可复验墙面接触，附加 `-- --render <目录>` 输出实景。
 
+A152 用 `scripts/build_s003_entry_details.py -- --keyring-candidate <库外的 A152 目录>` 重跑。用 `scripts/check_s003_entry_keyring.py -- --glb assets/A152/A152.glb` 复验两个握眼的穿圈关系和独立编辑轴。以 `-b house.blend` 打开工程后用同一检查脚本复核原位层板承托，附加 `-- --render <目录>` 输出玄关图。
+
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --python-exit-code 1 --python scripts/build_s003_sink.py
 ```

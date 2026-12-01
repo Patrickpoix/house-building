@@ -17,15 +17,14 @@ from build_s001_whitebox import WALLS
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooktop import scene_camera
-from build_s003_cooking_station import satin_steel
+from build_s003_entry_keyring import KEYS, keyring
 from build_s003_entry_memo import MEMO, message_board
-from build_s003_kitchen_everyday import tube
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, upholstered, write_asset_package
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, textile, upholstered, write_asset_package
 from build_s003_reusable_openings import cut_mortise
 from build_s003_sink_tap import turning
 
-HOOKS, KEYS, MAT, NOTEBOOK, MIRROR = "A150", "A152", "A153", "A154", "A155"
+HOOKS, MAT, NOTEBOOK, MIRROR = "A150", "A153", "A154", "A155"
 HOOK_X = (-.167, 0, .167)
 RECEIVER_X = (-.208, .208)
 RAIL_DEPTH = .020
@@ -153,38 +152,6 @@ def seat_hanging_objects(scene):
     bpy.context.view_layer.update()
 
 
-def keyring():
-    nickel = satin_steel(KEYS)
-    bow = room_material("钥匙_深绿护片", (0.067, 0.14, 0.12), 0.43)
-    ring = tube("钥匙串_双圈卷制钢环", [(0.016 * cos(t), 0.016 * sin(t), 0.0012 + 0.0022 * t / (2 * tau))
-               for t in (2 * tau * i / 100 for i in range(101))], 0.0009, nickel)
-    parts = [ring]
-    outline = [(-0.011, -0.0046), (0.024, -0.0046), (0.030, -0.0024), (0.026, 0.0031),
-               (0.021, 0.0031), (0.019, 0.0014), (0.017, 0.0014), (0.015, 0.0048),
-               (0.011, 0.0048), (0.009, 0.0025), (0.006, 0.0048), (-0.011, 0.0048)]
-    for angle, height in ((-18, 0.001), (45, 0.004)):
-        def rotate(x, y):
-            return (0.023 + x * cos(radians(angle)) - y * sin(radians(angle)),
-                    0.004 + x * sin(radians(angle)) + y * cos(radians(angle)))
-
-        points = [(*rotate(x, y), height + z) for z in (0, 0.0016) for x, y in outline]
-        size = len(outline)
-        faces = [tuple(reversed(range(size))), tuple(range(size, 2 * size))]
-        faces.extend((i, (i + 1) % size, (i + 1) % size + size, i + size) for i in range(size))
-        blade = mesh_object("钥匙_带细台阶的胚片", points, faces, [nickel])
-        uv = blade.data.uv_layers.new(name="钥匙金属UV")
-        for loop in blade.data.loops:
-            x, y = outline[loop.vertex_index % size]
-            uv.data[loop.index].uv = ((x + 0.011) / 0.041, (y + 0.0046) / 0.0094)
-        edge = blade.modifiers.new("胚片边缘倒圆", "BEVEL")
-        edge.width = 0.00055
-        edge.segments = 3
-        center = rotate(-0.014, 0)
-        eye = tube("钥匙_握片贯通眼", [(center[0] + 0.007 * cos(t), center[1] + 0.007 * sin(t), height + 0.002)
-                   for t in (tau * i / 36 for i in range(37))], 0.002, bow)
-        parts.extend((blade, eye))
-    return parts
-
 def doormat():
     center = textile("玄关落尘垫_苔褐粗织", (0.22, 0.19, 0.13))
     edge = textile("玄关落尘垫_深褐包缝", (0.095, 0.076, 0.052))
@@ -240,11 +207,14 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--hooks-candidate", type=Path, help="在正式库以外输出玄关三位挂钩候选")
     modes.add_argument("--memo-candidate", type=Path, help="在正式库以外输出玄关磁吸留言板候选")
+    modes.add_argument("--keyring-candidate", type=Path, help="在正式库以外输出玄关钥匙串候选")
     modes.add_argument("--reposition-hanging", action="store_true", help="更新正式玄关挂放位置")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.hooks_candidate or args.memo_candidate:
-        asset, make, folder = ((HOOKS, entry_hooks, args.hooks_candidate) if args.hooks_candidate else
-                               (MEMO, message_board, args.memo_candidate))
+    candidates = ((HOOKS, entry_hooks, args.hooks_candidate), (MEMO, message_board, args.memo_candidate),
+                  (KEYS, keyring, args.keyring_candidate))
+    for asset, make, folder in candidates:
+        if folder is None:
+            continue
         directory = folder.resolve()
         if directory.name != asset or directory.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")

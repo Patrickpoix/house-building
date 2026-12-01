@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A152 双钥匙与开口圈
+
+- 保留原住宅轴心和随手格位置。重作约 Ø33 mm 扁钢双卷圈、两枚带贯通握眼与铣槽的镍银通芯钥匙，其中一枚保留苔绿色包胶。两枚钥匙可单独编辑，齿形为原创装饰造型。整体 71.5 × 43.8 × 13.1 mm，正式 BLEND、GLB 各 4 件网格。两种格式均验证双握眼实际过圈，钢圈与钥匙、两枚钥匙互不相交。正式整屋复开后两枚钥匙与钢圈均落在原层板上，最大贴合误差 0.001 mm。累计 50/207 款，Tripo 实扣 0。[扁钢圈实物](https://www.riogrande.com/product/stainless-steel-flat-split-key-ring/628114GP/) · [镍银与包胶厂商资料](https://dvwi9lnoau63q.cloudfront.net/kabailco/pricebooks/Ilco_Key_Blanks_and_Automotive_Equipment_MSRP_PriceBook_Jan2018.pdf#page=2) · [独立对照](renders/library/A152-comparison.jpg) · [双握眼特写](renders/library/A152-threading.png) · [玄关原位](renders/S003/entry-keyring.png)
+
 ## 2026-12-01 · A151 磁吸留言板
 
 - 保留 461 × 22 × 322 mm 和玄关原墙面轴心。四段白橡 45° 斜接框夹住绿灰粉末涂层折缘钢盘，背面以木纤维板支承并设双钢丝暗挂耳。计划卡、折压信封和两只磁扣均有独立编辑轴。正式 BLEND 和 GLB 各 23 件网格，五处钢盘实测厚 0.75 mm。磁扣与纸件十点贴合误差均小于 0.01 mm，住宅重开后框背六处贴墙。累计 49/207 款，Tripo 实扣 0。[粉末涂层磁吸板厂商参考](https://www.blomus.com/en/article/66507/magnetic-board-koreo-colour-mourning-dove-size-75-x-115-cm) · [独立对照](renders/library/A151-comparison.jpg) · [木框接角](renders/library/A151-mitre.png) · [背面挂耳](renders/library/A151-hanger.png) · [玄关原位](renders/S003/entry-wood-magnetic-board.png)
