@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A290 燕麦色针织套热水袋
+
+- Blender 精修软袋、织物法线和被面落位，正式双格式与主卧实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A209 蜡棉帆布双肩包
 
 - Blender 精修帆布裁片、拉链接合和肩带回穿，正式双格式、独立正背与玄关通过。Tripo 实扣 0。[复核](../REPORT.md)

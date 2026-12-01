@@ -410,6 +410,8 @@ A166 通过 `scripts/build_s003_lived_in.py -- --slipper-candidate <库外的 A1
 
 A209 用 `scripts/build_s003_daypack.py -- --candidate <库外的 A209 目录>` 生成。用 `scripts/check_s003_daypack.py -- --glb assets/A209/A209.glb` 复验拉链、前袋、提手及肩带。以 `-b house.blend` 打开正式工程，向同一脚本传 `-- --render <目录>` 可复验换鞋凳承托和玄关实图。
 
+A290 用 `scripts/build_s003_hot_water_bottle.py -- --candidate <库外的 A290 目录>` 生成。对已有住宅传 `-- --fit-existing --source <输入工程> --output <另存工程>`，以实际被面坡度和最低净空重算落位。可加 `--candidate <库外的 A290 目录>` 试装。用 `scripts/check_asset_library.py -- --house house.blend A290` 检查正式库与链接，以 `scripts/render_s003_review.py` 的 `bedroom-knit-hot-water-bottle` 机位出图。
+
 A168 通过 `scripts/build_s003_lived_in.py -- --cushion-candidate <库外的 A168 目录>` 生成。打开住宅后用 `scripts/check_s003_linen_cushion.py -- --render <目录>` 复验坐面与靠背承托并出图。更换靠垫或沙发几何后可加 `--settle` 重求接触位置，需要保存时再加 `--write`。平织 2K 材质由 `scripts/texture_s003_plain_weave.py` 为 A142 与 A168 生成。
 
 A192 通过 `scripts/build_s003_window_plant.py -- --plant-candidate <库外的 A192 目录>` 生成。用 `scripts/check_s003_window_plant.py -- --glb assets/A192/A192.glb` 复核叶柄连接及叶片之间的交叠。以 `-b house.blend` 开正式工程，向同一脚本传 `-- --render <目录>` 核对北窗桌承托及相邻浇水壶净空并出图。

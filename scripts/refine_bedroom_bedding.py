@@ -224,7 +224,9 @@ def fit(source, output, candidate):
     bottle = scene.objects[BOTTLE]
     bpy.context.view_layer.update()
     parts = [part for part in bottle.instance_collection.all_objects if part.type == "MESH"]
-    bottle.location = quilt_placement(bedding, parts, bottle.location.xy, bottle.rotation_euler.z)
+    bottle.location, bottle.rotation_euler = quilt_placement(
+        bedding, parts, bottle.location.xy, bottle.rotation_euler.z
+    )
     scene_camera(scene, "bedroom-bedding-detail", (2.58, 2.65, 1.41), (1.47, 1.34, 0.52), 39)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)

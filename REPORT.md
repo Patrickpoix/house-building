@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-01 · A290 燕麦色针织套热水袋
+
+- 保留可拆针织套、橡胶内袋、旋塞和卧室朝向。重整充水后的袋腹、受压底面和颈肩过渡。连续纱路生成 2K 针织贴图，针柱间距 3.1 mm，针行间距 2.4 mm，正反纹理沿袋长。正式双格式各 6 件网格，约 185 × 292 × 54 mm。热水袋在原平面位置随薄被坡度调整俯仰和侧倾，落位计算中最低净空为 0.050 mm，351 个下部网格顶点距被面不足 1 mm。重开住宅核对正式相对库引用，已目视同机位前后、独立回导及针圈特写。累计 65/207 款，Tripo 实扣 0。[旧版主卧图](renders/S003/bedroom-knit-hot-water-bottle-before.png) · [正式主卧图](renders/S003/bedroom-knit-hot-water-bottle.png) · [独立回导](renders/library/A290-product.png) · [针圈特写](renders/library/A290-knit.png) · [Hugo Frosch 可拆针织套参考](https://hugo-frosch.de/en/waermflaschen/klassik-waermflaschen/)
+
 ## 2026-12-01 · A209 蜡棉帆布双肩包
 
 - 保留日用包的外形、轴心和换鞋凳位置。以 2K 平织帆布取代大片色斑，布身在底边和前袋周围形成承托褶，两条拉链沿实际布片布置。肩垫向调节框收薄，底角织带穿过横杠回垂。正式 BLEND、GLB 各 28 件网格，尺寸约 280 × 241 × 474 mm。回导确认提手、前袋、拉链底带及左右肩带接合。重开住宅，包底九点贴合误差最大 0.002 mm，与邻件网格无相交。已目视同机位前后、背带和帆布特写。累计 64/207 款，Tripo 实扣 0。[旧版玄关图](renders/S003/entry-daypack-before.png) · [正式玄关图](renders/S003/entry-daypack.png) · [正面](renders/library/A209-front.png) · [背带](renders/library/A209-rear.png) · [织纹](renders/library/A209-weave.png) · [Filson 蜡棉包构造](https://www.filson.com/products/journeyman-backpack-tan-2)

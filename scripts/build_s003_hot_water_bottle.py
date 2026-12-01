@@ -1,12 +1,12 @@
 """制作可分离针织套的热水袋，在主卧薄被验证平放接触。"""
 
 import argparse
-from math import cos, exp, pi, sin, tau
+from math import atan, cos, exp, pi, radians, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 from mathutils.bvhtree import BVHTree
 import numpy as np
 
@@ -17,13 +17,15 @@ from build_s003_bedroom import BEDDING, QUILT_MESH, STAGES
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, place_new, room_material
+from build_s003_living import LIBRARY, own_collection, place_new, room_material, write_asset_package
 import texture_a019_study as pbr
 
 
 ASSET = 'A290'
 LENGTH, HALF_THICKNESS = 0.291, 0.0265
-TILE_M = 0.096
+STITCHES = 64
+STITCH_WIDTH_MM, COURSE_HEIGHT_MM = 3.1, 2.4
+TILE_U, TILE_V = STITCHES * STITCH_WIDTH_MM / 1000, STITCHES * COURSE_HEIGHT_MM / 1000
 ANGLES = [tau * i / 128 for i in range(128)]
 # 剖面记录沿袋底向袋口的长度、半宽、半厚和截面圆滑程度。
 SECTION = ((0, 0.055, 0.004, 0.88), (0.003, 0.066, 0.009, 0.76), (0.009, 0.077, 0.015, 0.68),
@@ -35,55 +37,98 @@ SECTION = ((0, 0.055, 0.004, 0.88), (0.003, 0.066, 0.009, 0.76), (0.009, 0.077, 
            (0.247, 0.034, 0.0137, 0.89), (0.253, 0.0278, 0.0142, 0.95))
 
 
-def knit_material():
+def knit_material(output):
     oat = (0.62, 0.553, 0.438)
     knit = room_material('热水袋_燕麦棉毛平针织物', oat, 0.83)
     size = pbr.RESOLUTION
-    cell = np.arange(size, dtype=np.float32) * (64 / size)
-    x = (cell[None, :] % 1) - 0.5
-    y = cell[:, None] % 1
-    # 以圆线截面表现两股针圈，并叠入同尺度的纱线起伏。
-    legs = 0.095 + 0.22 * sin(pi * 0.38) * y
-    leg_distance = np.abs(np.abs(x) - legs)
-    loops = np.sqrt(np.maximum(0, 1 - (leg_distance / 0.133) ** 2))
-    connectors = np.exp(-((y - 0.86 + 0.55 * (x / 0.34) ** 2) / 0.105) ** 2)
-    connectors *= np.exp(-(x / 0.30) ** 6)
+    # 整根纱连续绕成针圈，针脚交会处以高低区分前后行。
+    path = np.array(((-.50, .12, .09), (-.34, .11, .10), (-.21, .23, .14), (-.26, .48, .28),
+                     (-.33, .79, .39), (-.23, 1.03, .34), (0., 1.13, .25), (.23, 1.03, .34),
+                     (.33, .79, .39), (.26, .48, .28), (.21, .23, .14), (.34, .11, .10), (.50, .12, .09)))
+    path *= np.array((STITCH_WIDTH_MM, COURSE_HEIGHT_MM, 1.))
+    shift = (STITCH_WIDTH_MM, 0, 0)
+    previous = np.vstack((path[-2] - shift, path[:-2]))
+    following = np.vstack((path[2:], path[1] + shift))
+    curve = []
+    for a, b, c, d in zip(previous, path[:-1], path[1:], following):
+        for t in (0., .25, .5, .75):
+            curve.append(b + .5 * ((-a + c) * t + (2*a - 5*b + 4*c - d) * t**2
+                                    + (-a + 3*b - 3*c + d) * t**3))
+    curve.append(path[-1])
+    texels = size // STITCHES
+    cell = np.arange(texels, dtype=np.float32) / texels
+    x = (cell[None, :] - .5) * STITCH_WIDTH_MM
+    y = cell[:, None] * COURSE_HEIGHT_MM
+    height = np.full((texels, texels), .13, dtype=np.float32)
+    radius = .43
+    for row in (-1, 0, 1):
+        for column in (-1, 0, 1):
+            stitch_x, stitch_y = x - STITCH_WIDTH_MM * column, y - COURSE_HEIGHT_MM * row
+            for start, end in zip(curve, curve[1:]):
+                dx, dy, dz = end - start
+                offset_x, offset_y = stitch_x - start[0], stitch_y - start[1]
+                t = np.clip((offset_x * dx + offset_y * dy) / (dx*dx + dy*dy), 0, 1)
+                distance_sq = (offset_x - t * dx)**2 + (offset_y - t * dy)**2
+                cap = np.sqrt(np.maximum(0, radius**2 - distance_sq))
+                surface = np.where(distance_sq < radius**2, start[2] + t * dz + cap, 0.)
+                height = np.maximum(height, surface)
+    height = np.tile(height, (STITCHES, STITCHES))
     rng = np.random.default_rng(290)
     fibers = rng.standard_normal((size, size), dtype=np.float32)
     fibers = (fibers + np.roll(fibers, 1, axis=0) + np.roll(fibers, 2, axis=0)) / 3
-    relief = np.maximum(0.76 * loops, 0.61 * connectors) + 0.045 * fibers
-    knitted_color = (0.82 + 0.22 * relief)[:, :, None] * np.asarray(oat, dtype=np.float32)
-    dy, dx = np.gradient(relief)
-    tangent_normal = np.stack((-dx * 3.2, -dy * 3.2, np.ones_like(dx)), axis=-1)
+    relief = height + .029 * fibers
+    knitted_color = (.83 + .23 * relief)[:, :, None] * np.asarray(oat, dtype=np.float32)
+    physical = .00054 * relief
+    dx = (np.roll(physical, -1, 1) - np.roll(physical, 1, 1)) / (2 * TILE_U / size)
+    dy = (np.roll(physical, -1, 0) - np.roll(physical, 1, 0)) / (2 * TILE_V / size)
+    tangent_normal = np.stack((-dx, -dy, np.ones_like(dx)), axis=-1)
     tangent_normal /= np.linalg.norm(tangent_normal, axis=-1, keepdims=True)
-    pbr.OUTPUT = LIBRARY / ASSET
-    maps = {channel: pbr.save_image(f'knit_{channel}', image, channel != 'BaseColor')
+    maps = {channel: pbr.save_image(f'knit_{channel}', image, channel != 'BaseColor', output=output, pack=True)
             for channel, image in (('BaseColor', knitted_color), ('Roughness', 0.85 - 0.07 * relief),
                                    ('Metallic', np.zeros_like(relief)), ('Normal', 0.5 + 0.5 * tangent_normal))}
     pbr.connect_maps(knit, maps)
     nodes = knit.node_tree.nodes
-    next(node for node in nodes if node.type == 'NORMAL_MAP').inputs['Strength'].default_value = 0.57
+    next(node for node in nodes if node.type == 'NORMAL_MAP').inputs['Strength'].default_value = .73
     shader = nodes['Principled BSDF']
     shader.inputs['Sheen Weight'].default_value = 0.23
     shader.inputs['Specular IOR Level'].default_value = 0.29
-    for image in maps.values():
-        image.filepath = str(pbr.OUTPUT / 'textures' / bpy.path.basename(image.filepath))
-        image.pack()
     return knit
 
 
-def cover_cross_section(height, width, depth, exponent):
+def cover_cross_section(height, width, depth, exponent, *, cloth=False):
     points = []
     for angle in ANGLES:
         c, s = cos(angle), sin(angle)
         x = width * np.copysign(abs(c) ** exponent, c)
         y = depth * np.copysign(abs(s) ** exponent, s)
-        # 平放后贴住支撑面，底面在受压区形成约 45 mm 宽接触带。
-        cushion_limit = HALF_THICKNESS - 0.0023 * exp(-((height - 0.085) / 0.045) ** 4)
+        # 平放后水向下方和袋腹扩散，织物在颈肩处向束口收量。
+        body = exp(-((height - .106) / .094)**4)
+        y += .0034 * body * max(0, -s)**2 * (x / .091 - .32)
+        cushion_limit = HALF_THICKNESS - .0021 + .0014 * min(1, (x / .065)**2)
         y = min(y, cushion_limit)
-        y *= 1 - 0.027 * sin(36 * height + 19 * x) * abs(c) ** 4
-        points.append((x, y, height))
+        if cloth and s < 0:
+            shoulder = exp(-((height - .213) / .028)**2)
+            fold = (exp(-((x + .029 + .37 * (.213 - height)) / .012)**2)
+                    - .70 * exp(-((x + .015 + .37 * (.213 - height)) / .014)**2))
+            y -= .0038 * shoulder * fold * s**2
+        points.append((x + .002 * body, y, height))
     return points
+
+
+def body_sections():
+    samples = np.asarray(SECTION)
+    heights = samples[:, 0]
+    values = samples[:, 1:]
+    slopes = np.gradient(values, heights, axis=0)
+    for index, (a, b) in enumerate(zip(heights, heights[1:])):
+        span = b - a
+        steps = max(3, int(span / .003))
+        for step in range(steps):
+            t = step / steps
+            shape = ((2*t**3 - 3*t**2 + 1) * values[index] + (t**3 - 2*t**2 + t) * span * slopes[index]
+                     + (-2*t**3 + 3*t**2) * values[index + 1] + (t**3 - t**2) * span * slopes[index + 1])
+            yield a + t * span, *shape
+    yield SECTION[-1]
 
 
 def fabric_uv(obj, rings, profile=None):
@@ -91,33 +136,41 @@ def fabric_uv(obj, rings, profile=None):
     lengths = [[0.0, *np.cumsum([np.linalg.norm(np.subtract(a, b))
                                 for a, b in zip(ring, ring[1:] + ring[:1])])] for ring in rings]
     for face in obj.data.polygons:
+        front = face.index % width >= width // 2
         for loop_id in face.loop_indices:
             vertex = obj.data.loops[loop_id].vertex_index
             row, column = divmod(vertex, width)
             uv = obj.data.uv_layers.active.data[loop_id].uv
             x, y, height = rings[row][column]
             if len(face.vertices) == width:
-                uv[:] = (x / TILE_M, y / TILE_M)
+                uv[:] = (x / TILE_U, y / TILE_V)
             else:
-                u = lengths[row][-1] if column == 0 and uv.x > 0.999 else lengths[row][column]
-                v = profile[-1] if profile is not None and row == 0 and uv.y > 0.999 else height if profile is None else profile[row]
-                uv[:] = (u / TILE_M, v / TILE_M)
+                arc = lengths[row][-1] if column == 0 and uv.x > .999 else lengths[row][column]
+                if profile is None:
+                    # 针柱沿袋长，两片织物从各自中央向侧缝量弧长。
+                    mid = 3 * width // 4 if front else width // 4
+                    u, v = arc - lengths[row][mid], height
+                else:
+                    u = arc
+                    v = profile[-1] if row == 0 and uv.y > .999 else profile[row]
+                uv[:] = (u / TILE_U, v / TILE_V)
 
 
-def bottle_parts():
-    knit = knit_material()
+def bottle_parts(output):
+    knit = knit_material(output)
     seal = room_material('热水袋_赤褐橡胶胎与封口', (0.20, 0.082, 0.052), 0.68)
     cap_mat = room_material('热水袋_哑棕止滑旋塞', (0.105, 0.090, 0.076), 0.44)
-    rings = [cover_cross_section(*measurements) for measurements in SECTION]
+    sections = tuple(body_sections())
+    rings = [cover_cross_section(*measurements, cloth=True) for measurements in sections]
     outer = ring_surface('热水袋_可分离针织袋套', rings, [knit], caps=(True, False))
     fabric_uv(outer, rings)
     cover_shell = outer.modifiers.new('织物实厚', 'SOLIDIFY')
     cover_shell.thickness, cover_shell.offset = 0.0015, -1
 
-    core_rings = [cover_cross_section(0.003 + h * 0.991, width - 0.0021, d - 0.0028, n)
-                  for h, width, d, n in SECTION]
-    cavity_rings = [cover_cross_section(0.006 + h * 0.972, width - 0.005, max(0.002, d - 0.0058), n)
-                    for h, width, d, n in reversed(SECTION)]
+    core_rings = [cover_cross_section(.003 + h * .991, width - .0021, d - .0035, n)
+                  for h, width, d, n in sections]
+    cavity_rings = [cover_cross_section(.006 + h * .972, width - .005, max(.002, d - .0065), n)
+                    for h, width, d, n in reversed(sections)]
     neck_transition = [[(r * cos(a), r * sin(a), z) for a in ANGLES]
                        for r, z in ((0.0125, 0.2548), (0.0109, 0.2548), (0.0105, 0.2524))]
     core = ring_surface('热水袋_独立橡胶内袋及内腔', [*core_rings, *neck_transition, *cavity_rings],
@@ -162,29 +215,53 @@ def quilt_placement(anchor, parts, position, angle):
     matrix = anchor.matrix_world @ blanket.matrix_world
     tree = BVHTree.FromPolygons([matrix @ point.co for point in mesh.vertices], [face.vertices[:] for face in mesh.polygons])
     blanket.to_mesh_clear()
-    rotation = Matrix.Rotation(angle, 4, 'Z')
     start = Vector((*position, 0))
+    up = Vector((0, 0, 1))
+
+    def surface_height(point):
+        hit, _, _, _ = tree.ray_cast(point + .8 * up, -up, .8)
+        if hit is None:
+            raise ValueError('热水袋超出被面的可支撑区域')
+        return hit.z
+
+    yaw = Matrix.Rotation(angle, 3, 'Z')
+    samples = [(x, y) for x in (-.042, 0., .042) for y in (-.083, -.048, -.013)]
+    heights = [surface_height(start + yaw @ Vector((x, y, 0))) for x, y in samples]
+    sx, sy, _ = np.linalg.lstsq([(x, y, 1.) for x, y in samples], heights, rcond=None)[0]
+    max_tilt = radians(5)
+    rotation = Euler((max(-max_tilt, min(max_tilt, atan(sy))),
+                      max(-max_tilt, min(max_tilt, -atan(sx))), angle), 'XYZ')
+    matrix = rotation.to_matrix()
     requires = []
     for part in parts:
         evaluated = part.evaluated_get(graph)
         mesh = evaluated.to_mesh()
         for vertex in mesh.vertices:
-            point = start + rotation @ (part.matrix_world @ vertex.co)
-            if point.z > 0.025:
-                continue
-            hit, _, _, _ = tree.ray_cast(point + Vector((0, 0, 0.8)), Vector((0, 0, -1)), 0.8)
-            if hit is None:
-                raise ValueError('热水袋超出被面的可支撑区域')
-            requires.append(hit.z - point.z)
+            point = start + matrix @ (part.matrix_world @ vertex.co)
+            if point.z < .025:
+                requires.append(surface_height(point) - point.z)
         evaluated.to_mesh_clear()
-    return (*position, max(requires) + 0.00005)
+    seat = max(requires) + .00005
+    contacts = sum(seat - needed < .001 for needed in requires)
+    print(f'被面承托：最低净空 {(seat - max(requires)) * 1000:.3f} mm，{contacts} 个下部顶点距被面不足 1 mm。')
+    return (*position, seat), rotation
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'entry-wall-calendar/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'quilt-hot-water-bottle/house.blend')
+    parser.add_argument('--candidate', type=Path, help='在正式库外生成热水袋候选')
+    parser.add_argument('--fit-existing', action='store_true', help='保留住宅内既有热水袋的平面位置和镜头')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    folder = args.candidate.resolve() if args.candidate else None
+    if folder:
+        if folder.name != ASSET or folder.is_relative_to(LIBRARY):
+            parser.error(f'请在正式资产库之外指定 {ASSET} 候选目录')
+    if folder and not args.fit_existing:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(ASSET, bottle_parts(folder), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')
@@ -192,13 +269,25 @@ def main():
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
     bedding = scene.objects[BEDDING]
-    position = (bedding.matrix_world @ Vector((-0.39, 1.43, 0))).xy
-    parts = bottle_parts()
-    angle = bedding.rotation_euler.z + 0.39
-    origin = quilt_placement(bedding, parts, position, angle)
-    place_new(ASSET, parts, origin, angle)
-    x, y, z = origin
-    scene_camera(scene, 'bedroom-knit-hot-water-bottle', (x + 0.40, y + 0.57, z + 0.48), (x, y, z + 0.015), 57)
+    if args.fit_existing:
+        bottle = scene.objects[ASSET]
+        if folder:
+            with bpy.data.libraries.load(str(folder / f'{ASSET}.blend'), link=True) as (_, loaded):
+                loaded.collections = [ASSET]
+            bottle.instance_collection = loaded.collections[0]
+        bpy.context.view_layer.update()
+        parts = [part for part in bottle.instance_collection.all_objects if part.type == 'MESH']
+        origin, rotation = quilt_placement(bedding, parts, bottle.location.xy, bottle.rotation_euler.z)
+        bottle.location, bottle.rotation_euler = origin, rotation
+    else:
+        position = (bedding.matrix_world @ Vector((-0.39, 1.43, 0))).xy
+        parts = bottle_parts(LIBRARY / ASSET)
+        angle = bedding.rotation_euler.z + 0.39
+        origin, rotation = quilt_placement(bedding, parts, position, angle)
+        place_new(ASSET, parts, origin, angle)
+        scene.objects[ASSET].rotation_euler = rotation
+        x, y, z = origin
+        scene_camera(scene, 'bedroom-knit-hot-water-bottle', (x + 0.40, y + 0.57, z + 0.48), (x, y, z + 0.015), 57)
     output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
     print('热水袋落位', tuple(round(axis, 6) for axis in origin))
