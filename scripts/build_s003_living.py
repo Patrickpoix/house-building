@@ -322,6 +322,7 @@ def stage_entry_and_kitchen(wood):
         APRON, HOOK_BASE_RADIUS, HOOK_END_RADIUS, HOOK_LENGTH, HOOK_NAME, HOOK_WORLD,
         INSTALL_ANGLE, INSTALL_ORIGIN, apron,
     )
+    from build_s003_entry_tote import TOTE, tote
 
     dark = room_material("五金_深青铜", (0.062, 0.049, 0.035), 0.39, 0.72)
     bench = [board("换鞋凳_面板", (7.30, 2.72, 0.447), (0.41, 1.08, 0.046), wood, 1, 0)]
@@ -329,8 +330,7 @@ def stage_entry_and_kitchen(wood):
         bench.append(board("换鞋凳_板脚", (7.30, y, 0.212), (0.36, 0.035, 0.424), wood, 2, 0))
     bench.append(board("换鞋凳_撑板", (7.18, 2.72, 0.274), (0.035, 0.88, 0.112), wood, 1, 0))
     publish_asset("entry-bench", bench, Vector((7.30, 2.72, 0)))
-    bag = load_study("stages/S002/A030-study/continuous-study.blend", "A030_")
-    place_new("A030", bag, Vector((7.30, 2.99, 0.467)), pi / 2)
+    place_new(TOTE, tote(), Vector((7.30, 2.99, 0.467)), pi / 2)
 
     place_new(APRON, apron(), Vector(INSTALL_ORIGIN), INSTALL_ANGLE)
     hook = cylinder(HOOK_NAME, HOOK_WORLD, HOOK_BASE_RADIUS, HOOK_LENGTH, dark, HOOK_END_RADIUS)

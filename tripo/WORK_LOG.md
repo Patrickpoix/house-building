@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-01 · A030 帆布挂袋
+
+- Blender 以落座袋底、松弛袋身和织带放样重整空袋形态，正式双格式与玄关实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-01 · A031 亚麻门挂围裙
 
 - Blender 求取布料重力垂褶并加入贴袋、锁线和 2K 平织。正式双格式、挂钩贴合及厨房画面通过，Tripo 实扣 0。[复核](../REPORT.md)
