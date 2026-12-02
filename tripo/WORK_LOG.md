@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · 起居座席与 A103 釉陶碗
+
+- Blender 调整座席与低机位，手工修薄旧陶碗的口沿并重做露胎圈足。正式双格式、茶几落位和实图已复验。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A109 浅纵绗床品
 
 - Blender 精修薄被头侧回折、纵缝和床沿垂边，重算热水袋落位。Tripo 实扣 0。[复核](../REPORT.md)

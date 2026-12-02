@@ -1,5 +1,6 @@
 """生成 A103 陶碗结构和 PBR 贴图研究稿；尚非验收资产。"""
 
+import argparse
 import math
 from pathlib import Path
 import sys
@@ -67,13 +68,13 @@ def packed_glaze(folder, name):
 
 
 def ceramic_vessel(glaze, clay, profile, *, name, underside_z, inner_floor_z,
-                   foot_height, planar_inner_row, uv_size, uv_repeats):
+                   foot_height, planar_inner_row, uv_size, uv_repeats, round_section=False):
     sides = 128
     vertices = [(0, 0, underside_z)]
     for radius, z in profile:
         for i in range(sides):
             angle = 2 * math.pi * i / sides
-            irregularity = 1 + 0.004 * math.sin(3 * angle + 0.6) + 0.002 * math.sin(7 * angle)
+            irregularity = 1 if round_section else 1 + 0.004 * math.sin(3 * angle + 0.6) + 0.002 * math.sin(7 * angle)
             vertices.append((radius * math.cos(angle) * irregularity, radius * math.sin(angle) * irregularity, z))
     top_center = len(vertices)
     vertices.append((0, 0, inner_floor_z))
@@ -131,7 +132,38 @@ def bowl(glaze, clay):
     )
 
 
+def build_candidate(directory):
+    from build_s003_living import LIBRARY, own_collection, write_asset_package
+
+    if directory.name != "A103" or directory.is_relative_to(LIBRARY):
+        raise ValueError("请在正式资产库之外指定 A103 候选目录")
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    glaze = packed_glaze(OUTPUT, "A103_glaze")
+    clay = packed_glaze(OUTPUT, "A103_foot_clay")
+    # 截面从悬空底心走到圈足承托面，再经腹部、薄口沿回到碗内。
+    profile = [
+        (.028, .0070), (.037, .0070), (.040, .0061), (.042, .0020), (.043, .0000),
+        (.046, .0000), (.049, .0000), (.050, .0012), (.052, .0056), (.056, .0092),
+        (.062, .0130), (.073, .0184), (.085, .0261), (.095, .0371), (.103, .0496),
+        (.109, .0646), (.113, .0800), (.114, .0856), (.114, .0879), (.113, .0895),
+        (.1115, .0900), (.110, .0896), (.109, .0879), (.1088, .0857), (.108, .0800),
+        (.104, .0650), (.099, .0526), (.092, .0418), (.083, .0327), (.071, .0251),
+        (.058, .0201), (.044, .0176), (.029, .0170),
+    ]
+    vessel = ceramic_vessel(
+        glaze, clay, profile, name="陶碗_薄口线与露胎圈足", underside_z=.007, inner_floor_z=.017,
+        foot_height=.0062, planar_inner_row=29, uv_size=(.25, .23), uv_repeats=3, round_section=True,
+    )
+    write_asset_package(own_collection("A103", [vessel], (0, 0, 0)), directory)
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", type=Path, help="在正式库外生成陶碗候选")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.candidate:
+        build_candidate(args.candidate.resolve())
+        return
     OUTPUT.mkdir(parents=True, exist_ok=True)
     textures.OUTPUT = OUTPUT
     bpy.ops.wm.read_factory_settings(use_empty=True)

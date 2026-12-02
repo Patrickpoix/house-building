@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-02 · 起居座席与 A103 陶碗
+
+- 阅读椅布置、起居低机位及 A103 薄口沿露胎圈足已并入正式住宅。累计 85/207。接续 A203 暖灰陶瓷抽纸盒，正式包仍为旧版。新包制作入口为 `build_s003_fixture_details.py -- --tissue-candidate <库外 A203 目录>`，候选在 `$env:TEMP/house-living-tissue-quality/refined/A203`。先看自然折面与压花近景，再核对纸从抽口的接合、两脚贴合和起居同机位。[验收报告](REPORT.md)
+
 ## 2026-12-02 · 主卧薄被与起居陈列
 
 - A109 浅纵绗薄被已入正式库，住宅重开确认 A290 被面承托，累计仍为 84/207。接续位于 `$env:TEMP/house-living-styling-quality` 的起居陈列，查看 `final-after/living-editorial.png` 的两侧余量并比较相同 `living` 机位的 `before`、`after`。运行 `refine_reading_chair.py -- --compose-living house.blend <候选工程>` 从正式根工程应用。A103 候选位于 `$env:TEMP/house-tea-table-bowl-quality/A103`，当前正式包仍为旧版。候选口沿、圈足和茶几承托已验，等待茶几同机位实图。[验收报告](REPORT.md)

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-02 · 起居座席、低机位与 A103 釉面陶碗
+
+- 将阅读椅向茶几移近并内转 17°，把沙发、地毯、茶几和阅读位收拢成一组。原相机同条件前后可见右侧空隙收窄，椅背与木扶手露出侧向曲线。另存低机位，用水平相机保留扶手、椅脚和窗框的完整构图。四只滑垫实际落在标高 2.000 mm 的木地板上，与灯、书架、茶几及沙发无相交。重新打开拟写入的正式住宅，0.70 m 通行包络到达八处目标区。[旧摆位](renders/S003/living-seating-before.png) · [同机位新摆位](renders/S003/living-seating.png) · [起居低机位](renders/S003/living-editorial.png) · [HAY 起居陈列](https://www.hay.com/inspiration/mags) · [Muuto 阅读椅](https://www.muuto.com/stories/product-stories/an-inviting-seat-cover-lounge-chair/)
+- A103 延用象牙色矿物细点釉与零点，收薄口沿，重塑下腹和下凹碗底，由一圈露胎足接地。独立与起居同机位可见口沿反光收细、下缘轮廓变轻。BLEND、GLB 各 1 件网格，227.8 × 227.8 × 89.9 mm，保留两组 2K PBR。GLB 焊合重合顶点后为闭合陶胎，口沿十二处均约 5.14 mm。正式住宅重开后圈足十二点贴合茶几，与书、纸盒及花瓶无相交。累计 85/207，Tripo 实扣 0。[旧版回导](renders/library/A103-product-before.png) · [独立成品](renders/library/A103-product.png) · [圈足底面](renders/library/A103-foot.png) · [茶几旧版](renders/S003/living-ceramic-bowl-before.png) · [茶几实景](renders/S003/living-ceramic-bowl.png) · [KINTO 口沿与矿物釉](https://kinto-usa.com/products/20464) · [Ferm Living 釉陶与露胎足](https://fermliving.com/products/serena-bowl-o18-off-white)
+
 ## 2026-12-02 · A109 主卧浅纵绗薄被
 
 - 原方格在主卧呈现厚软包般的沟槽。改为七道浅纵绗、头侧回折和顺着床缘的薄棉垂边，保留暖白枕套、床垫及床架接口。窗光下可辨认局部回折，床面留出大块平静的低饱和绿。独立回导可见随折面起伏的锁线。正式 BLEND、GLB 各 10 件网格，包围尺寸 1783.3 × 2079.2 × 369.3 mm。正式住宅重开后引用同名库，A290 最低净空 0.050 mm，217 个下部顶点距被面不足 1 mm。A109 已在通过清单内，本次累计仍为 84/207，Tripo 实扣 0。[旧方格](renders/S003/bedroom-channel-quilt-before.png) · [主卧同机位](renders/S003/bedroom-channel-quilt.png) · [枕被与热水袋](renders/S003/bedroom-channel-quilt-detail.png) · [独立回导](renders/library/A109-channel-quilt.png) · [缝线近景](renders/library/A109-channel-stitch.png) · [BOLIA 卧室陈列](https://www.bolia.com/en/new-collection/bedroom/) · [Zara Home 床罩垂边](https://www.zarahome.com/gb/plain-washed-linen-bedspread-l41170006)

@@ -1,7 +1,7 @@
 """重作阅读椅的弯木承架、承托和可拆盒式软垫。"""
 
 import argparse
-from math import cos, copysign, pi, sin, tan, tau
+from math import cos, copysign, pi, radians, sin, tan, tau
 from pathlib import Path
 import sys
 
@@ -10,9 +10,12 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_cooktop import scene_camera
 from build_s003_floor_study import OPEN_AREA_FLOOR, floor_contact_height
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, own_collection, room_material
+from check_s001_door_sweep import tree
+from check_s003_counter_stool import room_parts
 from refine_living_sofa_upholstery import cover, woven_upholstery
 
 
@@ -181,7 +184,45 @@ def interpolate_foam_profile(profile):
     yield points[-1]
 
 
-def seat_on_floor(source, output):
+def compose_living(scene, chair, floor):
+    chair.location.x, chair.location.y = 2.88, 8.65
+    chair.rotation_euler.z = radians(-17)
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    parts = room_parts(chair, depsgraph)
+    pads = [part for part in parts if part[0].endswith("脚尼龙滑垫")]
+    if len(pads) != 4:
+        raise ValueError(f"应有四只阅读椅滑垫，实际 {len(pads)}")
+    rug = [tree(mesh, pose) for _, mesh, pose in room_parts(scene.objects["living-rug"], depsgraph)]
+    floor = floor.evaluated_get(depsgraph)
+    up = Vector((0, 0, 1))
+    for name, mesh, pose in pads:
+        points = [pose @ point for point in mesh[0]]
+        bottom = min(point.z for point in points)
+        for point in points:
+            if point.z > bottom + .00005:
+                continue
+            if (abs(floor_contact_height(floor, point) - point.z) > .0001
+                    or any(layer.ray_cast(point + .03 * up, -up, .06)[0] is not None for layer in rug)):
+                raise ValueError(f"{name} 未平放在地毯之外的木地板上")
+        print(f"{name} 接触标高 {bottom*1000:.3f} mm", flush=True)
+
+    chair_shapes = [tree(mesh, pose) for _, mesh, pose in parts]
+    for asset in ("A245", "living-bookshelf", "living-coffee-table", "living-sofa"):
+        for name, mesh, pose in room_parts(scene.objects[asset], depsgraph):
+            neighbor = tree(mesh, pose)
+            if any(shape.overlap(neighbor) for shape in chair_shapes):
+                raise ValueError(f"阅读椅与 {asset}/{name} 相交")
+
+    name = "living-editorial"
+    camera = scene.objects.get(name)
+    if camera is None:
+        camera = scene_camera(scene, name, (4.67, 5.23, 1.27), (1.60, 7.46, 1.27), 26)
+    # 相机水平，移轴给地毯和椅脚留出边缘。
+    camera.data.shift_x, camera.data.shift_y = .025, -.067
+
+
+def seat_on_floor(source, output, *, compose=False):
     if source == output:
         raise ValueError("输出工程需与输入工程分开")
     bpy.ops.wm.open_mainfile(filepath=str(source))
@@ -189,6 +230,8 @@ def seat_on_floor(source, output):
     chair, floor = scene.objects[ASSET], scene.objects[OPEN_AREA_FLOOR]
     point = chair.matrix_world.translation
     chair.location.z += floor_contact_height(floor, point) - point.z
+    if compose:
+        compose_living(scene, chair, floor)
     bpy.context.preferences.filepaths.save_version = 0
     output.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
@@ -199,9 +242,11 @@ def main():
     targets = parser.add_mutually_exclusive_group(required=True)
     targets.add_argument("--output", type=Path)
     targets.add_argument("--seat-in-house", type=Path, nargs=2, metavar=("输入", "输出"))
+    targets.add_argument("--compose-living", type=Path, nargs=2, metavar=("输入", "输出"))
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    if args.seat_in_house:
-        seat_on_floor(*(path.resolve() for path in args.seat_in_house))
+    residence = args.compose_living or args.seat_in_house
+    if residence:
+        seat_on_floor(*(path.resolve() for path in residence), compose=args.compose_living is not None)
         return
     output = args.output.resolve()
     if output.name != ASSET or output == LIBRARY / ASSET:

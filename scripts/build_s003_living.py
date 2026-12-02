@@ -70,6 +70,19 @@ def write_asset_package(collection, folder):
     return blend_path
 
 
+def link_asset(asset, blend_path, placement, angle=0):
+    with bpy.data.libraries.load(str(blend_path), link=True, relative=True) as (source, target):
+        target.collections = [asset]
+    instance = bpy.data.objects.new(asset, None)
+    instance.instance_type = "COLLECTION"
+    instance.instance_collection = target.collections[0]
+    instance.empty_display_size = 0.2
+    instance.location = placement
+    instance.rotation_euler.z = angle
+    bpy.context.scene.collection.objects.link(instance)
+    return instance
+
+
 def publish_asset(asset, objects, origin, angle=0, placement=None):
     if not objects:
         raise RuntimeError(f"{asset} 缺少来源对象")
@@ -78,16 +91,7 @@ def publish_asset(asset, objects, origin, angle=0, placement=None):
     for obj in objects:
         bpy.data.objects.remove(obj, do_unlink=True)
     bpy.data.collections.remove(collection)
-    with bpy.data.libraries.load(str(blend_path), link=True, relative=True) as (source, target):
-        target.collections = [asset]
-    instance = bpy.data.objects.new(asset, None)
-    instance.instance_type = "COLLECTION"
-    instance.instance_collection = target.collections[0]
-    instance.empty_display_size = 0.2
-    instance.location = placement if placement is not None else origin
-    instance.rotation_euler.z = angle
-    bpy.context.scene.collection.objects.link(instance)
-    return instance
+    return link_asset(asset, blend_path, placement if placement is not None else origin, angle)
 
 
 def load_study(path, prefix, exclude=()):
@@ -284,8 +288,13 @@ def stage_living(wood):
     for x, y in ((0.164, -0.105), (-0.158, -0.10), (0, 0.184)):
         parts.append(cylinder("茶几木脚", (x, y, 0.165), 0.026, 0.33, wood, 0.038))
     place_new("living-coffee-table", parts, Vector((2.01, 6.68, 0.02)))
-    bowl = load_study("stages/S002/A103-study/study.blend", "A103_bowl")
-    place_new("A103", bowl, Vector((2.075, 6.73, 0.4135)))
+    bowl_origin = Vector((2.075, 6.73, 0.4135))
+    bowl_package = LIBRARY / "A103/A103.blend"
+    if bowl_package.is_file():
+        link_asset("A103", bowl_package, bowl_origin)
+    else:
+        bowl = load_study("stages/S002/A103-study/study.blend", "A103_bowl")
+        place_new("A103", bowl, bowl_origin)
 
     covers = [
         room_material("封面_铁锈红", (0.24, 0.095, 0.065), 0.62),

@@ -131,6 +131,19 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- garden-arrival garden-northwest --device CUDA --texture-limit 1024 --width 1520 --samples 36
 ```
 
+### 起居座席与 A103 釉陶碗
+
+从正式住宅应用座席位置和低机位，重开核对通行。陶碗在库外重打包，采用后由同名相对链接装入茶几。将下列最后一行的 `--candidate` 换为 `--former` 可对照已备份住宅中的旧包。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/refine_reading_chair.py -- --compose-living house.blend house-living-candidate.blend
+& $blender -b house-living-candidate.blend --python-exit-code 1 -P scripts/check_s003_circulation.py
+& $blender -b house-living-candidate.blend --python-exit-code 1 -P scripts/render_s003_review.py -- living-editorial --device CUDA --texture-limit 1024 --width 1560 --samples 48 --focus-zone -0.5 4.35 5.90 10.3
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/build_a103_bowl_study.py -- --candidate "$reviewDir/A103"
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/check_s003_tea_bowl.py -- --glb "$reviewDir/A103/A103.glb"
+& $blender -b house.blend --python-exit-code 1 -P scripts/check_s003_tea_bowl.py -- --candidate "$reviewDir/A103/A103.blend" --render "$reviewDir/living-bowl"
+```
+
 ### A109 主卧床品
 
 以当前正式住宅为装配输入。先在临时目录导出，候选工程采用 `--candidate` 引用。采用后安装正式包并省略该选项，保留根工程正式相对链接，同时按浅纵绗被面重新计算 A290 的位置。对照图以相同机位、曝光和采样渲染。
