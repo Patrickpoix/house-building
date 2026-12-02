@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A219 夹棉隔热手套
+
+- Blender 重做夹棉裁片、袖口、绗线和 2K 棉斜纹，正式双格式及备料台实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A193 棉毛圈浴垫
 
 - Blender 重做棉圈、双道织边和止滑背衬，正式回导及卫浴落地复验通过。Tripo 实扣 0。[复核](../REPORT.md)

@@ -1,5 +1,13 @@
 # 进度与验收报告
 
+## 2026-12-02 · A219 夹棉隔热手套
+
+- 保留东侧备料台轴心，重做内外双裁片、连续袖口和侧缝挂耳。裁片在台面承压，袖口无绗线区自然收低，外层 2K 二上二下斜纹与平织内衬各自展开。BLEND、GLB 各 5 件网格，袖口中心净高 17.36 mm。正式住宅重开后，1177 个下裁片采样点距石英台面 0.050 至 0.289 mm，与相邻网格无相交。独立同机位前后、袖口与正式实景已目视。累计 81/207，Tripo 实扣 0。[旧版](renders/library/A219-before.png) · [改后回导](renders/library/A219-product.png) · [袖口绗缝](renders/library/A219-cuff.png) · [备料台实景](renders/S003/kitchen-oven-mitt.png) · [绗缝棉斜纹商品参考](https://www.williams-sonoma.com/products/williams-sonoma-logo-oven-mitt/)
+
+## 2026-12-02 04:00 · 整屋交付状态
+
+- 北京时间 04:00 核对正式资产索引，80/207 款通过，127 款待复核。正式 `house.blend` 已为 A193 重开并验证，GitHub `main` 为 `084b0d5dea95b70bc2be78e726192e4ec15fefa6`。整屋最终通行、照明、主要房间与整屋成片及至少五件随机资产近景尚未完成，继续制作。
+
 ## 2026-12-02 · A193 棉毛圈浴垫
 
 - 保留 610 × 428 mm 和淋浴屏外的轴心。以 18,074 簇有厚度的棉圈替换平面图案，搭配 2K 纱线捻向法线、连续平织边和乳胶背衬。BLEND、GLB 各 3 件网格，棉圈最高点 11.19 mm。正式住宅重开后，九点落地的最大误差小于 0.001 mm。已目视产品回导、棉圈和正式住宅同机位。累计 80/207，Tripo 实扣 0。[旧版近景](renders/S003/bathroom-cotton-hem-before.png) · [改后近景](renders/S003/bathroom-cotton-hem.png) · [Cotton 毛圈参考](https://www.coyuchi.com/products/classic-organic-bath-mat-alpine-white)

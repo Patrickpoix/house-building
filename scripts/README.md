@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 夹棉隔热手套
+
+`build_s003_entry_utility_items.py -- --mitt-candidate <库外 A219 目录>` 重跑双格式。用 `check_s003_oven_mitt.py -- --glb <A219.glb>` 复验袖口与锁线。以 `-b house.blend` 打开住宅运行该脚本可检查台面及相邻网格，附 `-- --render <目录>` 重跑备料台两幅实图。
+
 ### 棉毛圈浴垫
 
 `build_s003_bathroom_accessories.py -- --mat-candidate <库外 A193 目录>` 重跑浴垫包。用 `check_s003_bath_mat.py -- --glb <A193.glb>` 核对织层与背衬。以 `-b house.blend` 打开住宅运行该脚本可复验落地，附 `-- --render <目录>` 出卫浴两张实图。

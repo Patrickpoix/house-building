@@ -8,7 +8,6 @@ import sys
 
 import bpy
 from mathutils import Matrix, Vector
-from mathutils.geometry import delaunay_2d_cdt, intersect_point_line
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -19,11 +18,12 @@ from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, write_asset_package
+from build_s003_oven_mitt import MITT, oven_mitt
 from build_s003_utility import FLOOR_TOP
 
 
-UMBRELLA, BUCKET, DUSTER, MITT = 'A216', 'A217', 'A218', 'A219'
+UMBRELLA, BUCKET, DUSTER = 'A216', 'A217', 'A218'
 BUCKET_LOCATION = (4.230, 3.700, FLOOR_TOP)
 BUCKET_VIEW = ((5.02, 3.46, .91), (*BUCKET_LOCATION[:2], .17), 50)
 
@@ -154,73 +154,14 @@ def microfiber_duster():
     return parts
 
 
-def oven_mitt():
-    canvas = textile('隔热手套_琥珀色棉麻', (0.38, 0.171, 0.075))
-    binding = textile('隔热手套_牛皮纸色包边', (0.47, 0.337, 0.174))
-    inner = textile('隔热手套_内里深色缝口', (0.20, 0.104, 0.056))
-    control = [(-0.053, -0.116), (0.049, -0.116), (0.056, -0.102), (0.067, -0.079),
-               (0.107, -0.057), (0.119, -0.032), (0.105, -0.012), (0.077, -0.019),
-               (0.055, -0.024), (0.058, 0.034), (0.051, 0.098), (0.025, 0.129),
-               (-0.011, 0.139), (-0.043, 0.123), (-0.056, 0.087), (-0.060, 0.019), (-0.056, -0.066)]
-    outline = []
-    points = [Vector(p) for p in control]
-    for i in range(len(points)):
-        a, b, c, d = (points[j % len(points)] for j in (i - 1, i, i + 1, i + 2))
-        for j in range(7):
-            t = j / 7
-            point = 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2
-                           + (-a + 3 * b - 3 * c + d) * t ** 3)
-            outline.append(Vector((point.x, point.y + 0.018)))
-    # 拇指凹口用受约束的裁片三角剖分，避免同心收缩在凹角造成交叠。
-    interior = [Vector((x * 0.007 + 0.0003, y * 0.007)) for x in range(-9, 18) for y in range(-14, 23)]
-    loops = list(range(len(outline)))
-    points, _, triangles, origins, _, _ = delaunay_2d_cdt(outline + interior, [], [loops], 1, 1e-7)
-    boundary = list(zip(outline, outline[1:] + outline[:1]))
-    vertices, upper, lower, cuff_side = [], {}, {}, {}
-    for i in sorted({index for face in triangles for index in face}):
-        point = points[i]
-        distance = float('inf')
-        for first, second in boundary:
-            on_line, factor = intersect_point_line(point, first, second)
-            target = first if factor < 0 else second if factor > 1 else on_line
-            distance = min(distance, (point - target).length)
-        swell = sin(min(distance / 0.047, 1) * pi / 2) ** 0.72
-        quilting = 0.0010 * (cos((point.x + point.y) * 210) + cos((point.x - point.y) * 210))
-        for index in origins[i]:
-            if index < len(outline):
-                cuff_side[index] = i
-        upper[i] = len(vertices)
-        vertices.append((point.x, point.y, 0.0236 + swell * (0.0214 + quilting)))
-        lower[i] = len(vertices)
-        vertices.append((point.x, point.y, 0.0224 - swell * 0.0184))
-    faces = [tuple(upper[i] for i in face) for face in triangles]
-    faces.extend(tuple(lower[i] for i in reversed(face)) for face in triangles)
-    sides = [cuff_side[i] for i in loops]
-    faces.extend((lower[a], lower[b], upper[b], upper[a]) for a, b in zip(sides, sides[1:] + sides[:1]))
-    body = mesh_object('隔热手套_带贴合拇指凹口的夹棉裁片', vertices, faces, [canvas])
-    uv = body.data.uv_layers.new(name='棉麻裁片UV')
-    for face in body.data.polygons:
-        face.use_smooth = True
-        for loop in face.loop_indices:
-            x, y, _ = vertices[body.data.loops[loop].vertex_index]
-            uv.data[loop].uv = (0.5 + x / 0.25, 0.5 + y / 0.29)
-    seam = [(point.x, point.y, 0.023) for point in outline]
-    parts = [body, tube('隔热手套_两裁片车缝包边', [*seam, seam[0]], 0.0016, binding, 10)]
-    cuff_profile = ((-0.091, 0.054, 0.015), (-0.106, 0.054, 0.014), (-0.135, 0.053, 0.012),
-                    (-0.147, 0.054, 0.011), (-0.151, 0.052, 0.010), (-0.151, 0.048, 0.0070),
-                    (-0.146, 0.048, 0.0070), (-0.112, 0.049, 0.011), (-0.092, 0.050, 0.012))
-    rings = [[(w * cos(a), y + 0.0015 * sin(a) * cos(a), 0.023 - h * sin(a))
-              for a in (tau * k / 64 for k in range(64))] for y, w, h in cuff_profile]
-    cuff = ring_surface('隔热手套_贯通袖筒与翻卷口', rings[::-1], [canvas, binding, inner], closed_rows=True)
-    for face in cuff.data.polygons:
-        row = face.index // 64
-        face.material_index = 2 if row <= 2 else 1 if row <= 4 else 0
-    parts.append(cuff)
-    y = -0.128
-    parts.append(tube('隔热手套_侧边环形挂耳', [(-0.047, y + 0.003, 0.019), (-0.064, y - 0.001, 0.012),
-                      (-0.072, y - 0.012, 0.004), (-0.062, y - 0.019, 0.004), (-0.048, y - 0.015, 0.012),
-                      (-0.043, y, 0.019)], 0.0021, binding, 10))
-    return parts
+def settle_at_origin(parts):
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    evaluated = [obj.evaluated_get(depsgraph) for obj in parts]
+    low = min((obj.matrix_world @ Vector(c)).z for obj in evaluated for c in obj.bound_box)
+    for obj in parts:
+        obj.location.z -= low
+    bpy.context.view_layer.update()
 
 
 def main():
@@ -229,7 +170,17 @@ def main():
     parser.add_argument('--output', type=Path, default=STAGES / 'entry-utility-items/house.blend')
     parser.add_argument('--build-only', action='store_true')
     parser.add_argument('--reposition-bucket', action='store_true', help='更新已装配住宅的水桶落位')
+    parser.add_argument('--mitt-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.mitt_candidate:
+        folder = args.mitt_candidate.resolve()
+        if folder.name != MITT or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式资产库之外的 {MITT} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        parts = oven_mitt()
+        settle_at_origin(parts)
+        write_asset_package(own_collection(MITT, parts, Vector((0., 0., 0.))), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output and not args.reposition_bucket:
         parser.error('输出工程需与输入工程分开')
@@ -261,12 +212,7 @@ def main():
     for asset, build, center, rotation, name, eye, aim, lens in positions:
         parts = build()
         if asset in {UMBRELLA, DUSTER, MITT}:
-            bpy.context.view_layer.update()
-            depsgraph = bpy.context.evaluated_depsgraph_get()
-            evaluated = [obj.evaluated_get(depsgraph) for obj in parts]
-            low = min((obj.matrix_world @ Vector(c)).z for obj in evaluated for c in obj.bound_box)
-            for obj in parts:
-                obj.location.z -= low
+            settle_at_origin(parts)
         place_new(asset, parts, center, rotation)
         scene_camera(scene, name, eye, aim, lens)
     output.parent.mkdir(parents=True, exist_ok=True)
