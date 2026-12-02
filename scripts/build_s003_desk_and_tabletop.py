@@ -21,13 +21,14 @@ from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, cylinder, own_collection, place_new, room_material, write_asset_package
 from build_s003_reusable_openings import parent_parts
 import texture_a019_study as textures
 
 
 CLIPBOARD, VASE, TRIVET = 'A261', 'A262', 'A263'
 TRIVET_HEIGHT = 0.025
+VASE_UV_LENGTH = .62
 
 
 def clipboard():
@@ -90,50 +91,49 @@ def clipboard():
     return parts
 
 
-def vase_glaze():
-    textures.OUTPUT = LIBRARY / VASE
+def vase_glaze(output):
     n = textures.RESOLUTION
     u = np.linspace(0, tau, n, endpoint=False, dtype=np.float32)[None, :]
-    v = np.linspace(0, tau, n, endpoint=False, dtype=np.float32)[:, None]
+    v = np.arange(n, dtype=np.float32)[:, None] / n
     rng = np.random.default_rng(262)
     grain = rng.standard_normal((n, n), dtype=np.float32)
-    freckles = (rng.random((n, n), dtype=np.float32) < 0.00065).astype(np.float32)
-    freckles = np.maximum(freckles, 0.6 * np.roll(freckles, 1, axis=0))
-    # 环向周期与 UV 接缝对齐，宽缓的色差表现釉料聚散。
-    pooling = (0.09 * np.sin(2 * u + 3 * v) + 0.058 * np.sin(5 * u - 7 * v)
-               + 0.026 * np.sin(46 * v + 0.55 * np.sin(3 * u)) + 0.012 * grain)
-    color = np.array([0.105, 0.224, 0.221], dtype=np.float32) * (1 + pooling[..., None])
-    color *= 1 - 0.55 * freckles[..., None]
-    rough = np.clip(0.329 + 0.27 * pooling + 0.07 * freckles, 0.27, 0.44)
-    dy, dx = np.gradient(pooling)
-    normal = np.stack((0.5 - dx * 0.36, 0.5 - dy * 0.36, np.ones_like(pooling)), axis=-1)
-    maps = {key: textures.save_image(f'mineral-glaze_{key}', pixels, key != 'BaseColor')
+    micro = (grain + np.roll(grain, 1, axis=0) + np.roll(grain, 1, axis=1)) / 3
+    # 釉层在接近口线处变薄，腹部下缘较厚。环向只留下微弱的流釉差异。
+    thin = np.exp(-((v - .466 - .004 * np.sin(2 * u)) / .049)**2)
+    pool = np.exp(-((v - .142 + .004 * np.sin(3 * u + .7)) / .073)**2)
+    tint = .055 * thin - .13 * pool + .020 * np.sin(2 * u + v * tau)
+    color = np.array([.094, .181, .169], dtype=np.float32) * (1 + tint[..., None])
+    color += (.021 * thin)[..., None] * np.array([1, .72, .29], dtype=np.float32)
+    color *= 1 + .007 * micro[..., None]
+    rough = np.clip(.376 + .055 * thin - .034 * pool + .006 * micro, .32, .46)
+    dy, dx = np.gradient(micro)
+    normal = np.stack((.5 - .075 * dx, .5 - .075 * dy, np.ones_like(micro)), axis=-1)
+    maps = {key: textures.save_image(f'mineral-glaze_{key}', pixels, key != 'BaseColor', output=output, pack=True)
             for key, pixels in (('BaseColor', color), ('Roughness', rough),
                                 ('Metallic', np.zeros_like(rough)), ('Normal', normal))}
-    for image in maps.values():
-        image.filepath = str(textures.OUTPUT / 'textures' / bpy.path.basename(image.filepath))
-        image.pack()
-    glaze = room_material('花瓶_蓝灰矿物釉', (0.105, 0.224, 0.221), 0.329)
+    glaze = room_material('花瓶_深青灰半哑矿物釉', (.094, .181, .169), .376)
     textures.connect_maps(glaze, maps)
+    glaze.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = .38
     return glaze
 
 
-def vase():
-    clay = room_material('花瓶_露胎圈足', (0.38, 0.245, 0.158), 0.73)
-    # 从凹入外底绕过圈足、厚口沿与内腹，再闭合于实际内底。
+def vase(output=LIBRARY / VASE):
+    clay = room_material('花瓶_暖灰露胎圈足', (.31, .231, .162), .72)
+    # 圈足外沿藏在腹部下缘，轮廓由下腹圆弧连续收至口线。
     contour = ((0.034, 0.005), (0.039, 0.005), (0.041, 0.002), (0.041, 0.000),
-               (0.046, 0.000), (0.047, 0.002), (0.048, 0.009), (0.055, 0.016),
-               (0.065, 0.030), (0.071, 0.047), (0.073, 0.067), (0.072, 0.087),
-               (0.067, 0.109), (0.057, 0.128), (0.042, 0.145), (0.030, 0.157),
-               (0.026, 0.170), (0.026, 0.189), (0.028, 0.202), (0.030, 0.206),
-               (0.030, 0.210), (0.0275, 0.212), (0.0247, 0.2118), (0.0230, 0.209),
-               (0.0220, 0.202), (0.0205, 0.188), (0.0206, 0.172), (0.024, 0.156),
-               (0.038, 0.140), (0.053, 0.124), (0.062, 0.105), (0.0665, 0.085),
-               (0.067, 0.068), (0.064, 0.049), (0.057, 0.034), (0.047, 0.022),
-               (0.035, 0.018), (0.024, 0.017))
-    vessel = ceramic_vessel(vase_glaze(), clay, contour, name='花瓶_连续厚壁陶胎和露胎圈足',
-                            underside_z=0.005, inner_floor_z=0.017, foot_height=0.007,
-                            planar_inner_row=len(contour) - 3, uv_size=(0.18, 0.44), uv_repeats=1)
+               (0.045, 0.000), (0.0465, 0.001), (0.047, 0.005), (0.054, 0.014),
+               (0.062, 0.024), (0.070, 0.042), (0.0730, 0.060), (0.0730, 0.073),
+               (0.070, 0.092), (0.064, 0.110), (0.055, 0.126), (0.044, 0.140),
+               (0.033, 0.153), (0.0254, 0.167), (0.0231, 0.183), (0.0238, 0.198),
+               (0.0253, 0.205), (0.0267, 0.208), (0.0265, 0.2101), (0.0256, 0.2115),
+               (0.0242, 0.212), (0.0228, 0.2115), (0.0217, 0.2100), (0.0214, 0.207),
+               (0.0204, 0.201), (0.0182, 0.183), (0.0200, 0.167), (0.0276, 0.152),
+               (0.0385, 0.138), (0.050, 0.125), (0.0587, 0.109), (0.0648, 0.092),
+               (0.0673, 0.072), (0.0668, 0.061), (0.0634, 0.044), (0.055, 0.029),
+               (0.045, 0.021), (0.034, 0.018), (0.024, 0.017))
+    vessel = ceramic_vessel(vase_glaze(output), clay, contour, name='花瓶_连续肩颈与内外釉陶胎',
+                            underside_z=.005, inner_floor_z=.017, foot_height=.0048, round_section=True,
+                            planar_inner_row=len(contour) - 3, uv_size=(.18, VASE_UV_LENGTH), uv_repeats=1)
     return [vessel]
 
 
@@ -163,7 +163,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'woven-basket/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'desk-and-tabletop/house.blend')
+    parser.add_argument('--vase-candidate', type=Path, help='在正式资产库之外生成窄口花瓶候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.vase_candidate:
+        directory = args.vase_candidate.resolve()
+        if directory.name != VASE or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式资产库之外指定 {VASE} 输出目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(VASE, vase(directory), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

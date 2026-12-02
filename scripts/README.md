@@ -131,6 +131,16 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- garden-arrival garden-northwest --device CUDA --texture-limit 1024 --width 1520 --samples 36
 ```
 
+### A262 深青灰窄口陶瓶
+
+在库外输出 BLEND、GLB 与四张 2K 釉面图，先核对开口和内壁，再在已有住宅机位对照。以 `--former` 代替 `--candidate` 可渲染旧正式包，采用后重开住宅并省略两项。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/build_s003_desk_and_tabletop.py -- --vase-candidate "$reviewDir/A262"
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/check_s003_stoneware_vase.py -- --glb "$reviewDir/A262/A262.glb"
+& $blender -b house.blend --python-exit-code 1 -P scripts/check_s003_stoneware_vase.py -- --candidate "$reviewDir/A262/A262.blend" --render "$reviewDir/vase-room"
+```
+
 ### A203 陶瓷抽纸盒
 
 在库外生成并回导。对现有住宅试装需同时传候选包与另存路径。安装正式包后省略 `--candidate`，仍用另存路径写入书架位置，重开时保留相对库链接。
