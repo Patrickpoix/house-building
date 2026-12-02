@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A218 微纤除尘掸
+
+- 保留雾绿握柄和家政台原位，重做可脱卸针织套、束口、伏倒雪尼尔绒束和 2K 纱线法线。独立同机位可见旧版露底的细直纤维已由连续绒层覆盖，家政台两幅实图可见近台面的绒束受压侧伏。正式 BLEND 与 GLB 各 6 件网格，实测 80.7 × 407.4 × 59.9 mm，回导后束口与底套接合。正式住宅重开后，四个握柄低点贴台，1448 个绒束低点距台面 0.047 至 0.287 mm，与邻件无相交。累计 82/207，Tripo 实扣 0。[旧版](renders/library/A218-before.png) · [改后回导](renders/library/A218-product.png) · [短纤特写](renders/library/A218-fibers.png) · [家政台原位](renders/S003/utility-duster.png) · [绒头近景](renders/S003/utility-duster-yarn.png) · [Leifheit 可拆微纤织套](https://www.leifheit.com/en-en/dusters/16246/duster-cover-for-superduster-xl/41252)
+
 ## 2026-12-02 · A219 夹棉隔热手套
 
 - 保留东侧备料台轴心，重做内外双裁片、连续袖口和侧缝挂耳。裁片在台面承压，袖口无绗线区自然收低，外层 2K 二上二下斜纹与平织内衬各自展开。BLEND、GLB 各 5 件网格，袖口中心净高 17.36 mm。正式住宅重开后，1177 个下裁片采样点距石英台面 0.050 至 0.289 mm，与相邻网格无相交。独立同机位前后、袖口与正式实景已目视。累计 81/207，Tripo 实扣 0。[旧版](renders/library/A219-before.png) · [改后回导](renders/library/A219-product.png) · [袖口绗缝](renders/library/A219-cuff.png) · [备料台实景](renders/S003/kitchen-oven-mitt.png) · [绗缝棉斜纹商品参考](https://www.williams-sonoma.com/products/williams-sonoma-logo-oven-mitt/)

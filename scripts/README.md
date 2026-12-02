@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 微纤除尘掸
+
+`build_s003_entry_utility_items.py -- --duster-candidate <库外 A218 目录>` 重跑双格式。用 `check_s003_duster.py -- --glb <A218.glb>` 检查针织套和绒层覆盖。以 `-b house.blend` 打开住宅运行该脚本，核对握柄和绒束的台面承托，附 `-- --render <目录>` 出家政台正图与绒头近景。
+
 ### 夹棉隔热手套
 
 `build_s003_entry_utility_items.py -- --mitt-candidate <库外 A219 目录>` 重跑双格式。用 `check_s003_oven_mitt.py -- --glb <A219.glb>` 复验袖口与锁线。以 `-b house.blend` 打开住宅运行该脚本可检查台面及相邻网格，附 `-- --render <目录>` 重跑备料台两幅实图。

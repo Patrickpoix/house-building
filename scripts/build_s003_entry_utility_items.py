@@ -3,7 +3,6 @@
 import argparse
 from math import cos, pi, sin, tau
 from pathlib import Path
-from random import Random
 import sys
 
 import bpy
@@ -15,6 +14,7 @@ from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
+from build_s003_duster import DUSTER, microfiber_duster
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
@@ -23,7 +23,7 @@ from build_s003_oven_mitt import MITT, oven_mitt
 from build_s003_utility import FLOOR_TOP
 
 
-UMBRELLA, BUCKET, DUSTER = 'A216', 'A217', 'A218'
+UMBRELLA, BUCKET = 'A216', 'A217'
 BUCKET_LOCATION = (4.230, 3.700, FLOOR_TOP)
 BUCKET_VIEW = ((5.02, 3.46, .91), (*BUCKET_LOCATION[:2], .17), 50)
 
@@ -108,52 +108,6 @@ def utility_bucket():
     return parts
 
 
-def microfiber_duster():
-    handle = room_material('除尘掸_雾灰绿磨砂手柄', (0.102, 0.225, 0.208), 0.51)
-    core = room_material('除尘掸_深灰植绒芯', (0.17, 0.197, 0.198), 0.75)
-    colors = [(0.23, 0.305, 0.338), (0.33, 0.411, 0.425), (0.435, 0.481, 0.480)]
-    fibers = [room_material(f'除尘掸_低亮度超细纤维{i}', color, 0.84) for i, color in enumerate(colors)]
-    parts = [rounded_box('除尘掸_独立握柄', (0, -0.151, 0.017), (0.026, 0.146, 0.025), 0.011, handle),
-             rod('除尘掸_换头连接杆', (0, -0.083, 0.019), (0, -0.041, 0.031), 0.0055, handle),
-             rod('除尘掸_内衬支芯', (0, -0.053, 0.032), (0, 0.156, 0.036), 0.010, core)]
-    parts.append(tube('除尘掸_尾端挂环', [(0, -0.218, 0.014), (-0.008, -0.230, 0.013),
-                       (-0.007, -0.238, 0.014), (0.005, -0.237, 0.014), (0.009, -0.228, 0.013), (0, -0.219, 0.014)],
-                      0.0019, handle))
-    rng = Random(218)
-    vertices, faces = [], []
-    sides = 5
-    for _ in range(2200):
-        t, angle = rng.random(), rng.random() * tau
-        axial = (0.68 + 0.34 * sin(pi * t) - 0.28 * t ** 6)
-        length = (0.020 + rng.random() * 0.015) * axial
-        sway = rng.uniform(-0.010, 0.011)
-        base = Vector((0.006 * cos(angle), -0.049 + 0.205 * t, 0.033 + 0.006 * sin(angle)))
-        along = Vector((cos(angle), 0, sin(angle)))
-        around = Vector((-sin(angle), 0, cos(angle)))
-        offset = len(vertices)
-        for section, radius in ((0, 0.00037), (0.50, 0.00028), (1, 0.000075)):
-            center = base + section * length * along + Vector((0, section ** 2 * sway, -0.0035 * section ** 2))
-            for side in range(sides):
-                a = tau * side / sides
-                point = center + radius * (around * cos(a) + Vector((0, sin(a), 0)))
-                vertices.append((point.x, point.y, max(0, point.z)))
-        for row in range(2):
-            for side in range(sides):
-                a = offset + row * sides + side
-                b = offset + row * sides + (side + 1) % sides
-                faces.append((a, b, b + sides, a + sides))
-    pile = mesh_object('除尘掸_弯曲超细纤维簇', vertices, faces, fibers)
-    uv = pile.data.uv_layers.new(name='纤维UV')
-    for face in pile.data.polygons:
-        face.material_index = (face.index // (2 * sides)) % len(fibers)
-        face.use_smooth = True
-        for index in face.loop_indices:
-            row, side = divmod(pile.data.loops[index].vertex_index % (3 * sides), sides)
-            uv.data[index].uv = (side / sides, row / 2)
-    parts.append(pile)
-    return parts
-
-
 def settle_at_origin(parts):
     bpy.context.view_layer.update()
     depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -170,16 +124,20 @@ def main():
     parser.add_argument('--output', type=Path, default=STAGES / 'entry-utility-items/house.blend')
     parser.add_argument('--build-only', action='store_true')
     parser.add_argument('--reposition-bucket', action='store_true', help='更新已装配住宅的水桶落位')
-    parser.add_argument('--mitt-candidate', type=Path)
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument('--mitt-candidate', type=Path)
+    candidates.add_argument('--duster-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.mitt_candidate:
-        folder = args.mitt_candidate.resolve()
-        if folder.name != MITT or folder.is_relative_to(LIBRARY):
-            parser.error(f"请指定正式资产库之外的 {MITT} 候选目录")
+    candidate = args.mitt_candidate or args.duster_candidate
+    if candidate:
+        asset, build = (MITT, oven_mitt) if args.mitt_candidate else (DUSTER, microfiber_duster)
+        folder = candidate.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式资产库之外的 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = oven_mitt()
+        parts = build()
         settle_at_origin(parts)
-        write_asset_package(own_collection(MITT, parts, Vector((0., 0., 0.))), folder)
+        write_asset_package(own_collection(asset, parts, Vector((0., 0., 0.))), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output and not args.reposition_bucket:
