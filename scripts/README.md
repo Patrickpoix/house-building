@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 木柄植物纤维扫帚
+
+`build_s003_table_and_cleaning.py -- --broom-candidate <库外 A180 目录>` 重跑带 2K 白橡贴图的双格式。用 `check_s003_broom.py -- --glb <A180.glb>` 核对刷丝与木座。以 `-b house.blend` 打开住宅运行该脚本可复验刷毛承托、柄端贴墙和拖把净空，附 `-- --render <目录>` 出家政整体及刷头近景。
+
 ### 墨蓝夹棉遮光眼罩
 
 `build_s003_sleep_mask.py -- --candidate <库外 A288 目录>` 重跑正式构造。用 `check_s003_sleep_mask.py -- --glb <A288.glb>` 验证面缝、滚边和弹力带接合。以 `-b house.blend` 打开住宅运行该脚本检查罩片承托和弹力带净空，附 `-- --render <目录>` 出床头柜原位与织纹实图。

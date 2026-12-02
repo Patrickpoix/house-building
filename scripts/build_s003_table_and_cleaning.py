@@ -13,13 +13,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_bookshelf_study import white_oak_material
 from build_s003_breakfast import table_mats
+from build_s003_broom import broom
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile
+from build_s003_living import (LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material,
+                               textile, write_asset_package)
 from build_s003_table_setting import MUG, align_mugs_to_mats
 from build_s003_utility import FLOOR_TOP
 
@@ -121,38 +123,6 @@ def detergent():
     return [bottle, top, *ridges]
 
 
-def broom():
-    oak, _ = white_oak_material("扫帚_油封白橡刷头及柄", "WoodUV")
-    bristles = room_material("扫帚_经修剪的深麦植物纤维", (0.37, 0.244, 0.105), 0.83)
-    sleeve = room_material("扫帚_深苔接头", (0.13, 0.17, 0.125), 0.66, 0.23)
-    bar = board("扫帚_圆头木底座", (0, 0, 0.071), (0.231, 0.047, 0.028), oak, 0, 0.26)
-    bar.modifiers[0].width = 0.012
-    shaft = rod("扫帚_长木圆柄", (0, 0, 0.081), (0, 0.11, 1.324), 0.013, oak)
-    shaft.data.uv_layers.active.name = "WoodUV"
-    ferrule = rod("扫帚_木座承力接头", (0, 0, 0.076), (0, 0.008, 0.168), 0.018, sleeve)
-    vertices, faces = [], []
-    for band in range(-2, 3):
-        for col in range(-22, 23):
-            for j in range(3):
-                x, y = col * 0.0045 + 0.0012 * sin(col + j * 2), band * 0.007 + 0.0013 * cos(col - j)
-                base = len(vertices)
-                rings = ((1.18 * x, 1.26 * y, 0.0006 * (1 + sin(col * 2 + j)), 0.00036),
-                         (x, y, 0.062 + 0.0010 * cos(col + j), 0.0006))
-                for px, py, pz, radius in rings:
-                    vertices.extend((px + radius * cos(tau * i / 5), py + radius * sin(tau * i / 5), pz)
-                                    for i in range(5))
-                for i in range(5):
-                    a, b = base + i, base + (i + 1) % 5
-                    faces.append((a, b, b + 5, a + 5))
-                faces.extend((tuple(reversed(range(base, base + 5))), tuple(range(base + 5, base + 10))))
-    brush = mesh_object("扫帚_连续排列的植物丝束", vertices, faces, [bristles])
-    uv = brush.data.uv_layers.new(name="扫帚丝束UV")
-    for loop in brush.data.loops:
-        index = loop.vertex_index % 10
-        uv.data[loop.index].uv = (index % 5 / 4, int(index >= 5))
-    return [bar, shaft, ferrule, brush]
-
-
 def flat_mop():
     microfiber = textile("平板拖把_深青可拆洗拖布", (0.116, 0.248, 0.237))
     body = room_material("平板拖把_米灰成型底板", (0.46, 0.46, 0.416), 0.47)
@@ -176,7 +146,15 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "reusable-openings/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "table-and-cleaning/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--broom-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.broom_candidate:
+        folder = args.broom_candidate.resolve()
+        if folder.name != BROOM or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式资产库外的 {BROOM} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(BROOM, broom(), Vector((0., 0., 0.))), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

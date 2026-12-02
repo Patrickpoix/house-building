@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A180 木柄植物纤维扫帚
+
+- Blender 重做三排坦皮科纤维及地面受压轮廓，校正柄端靠墙。双格式和家政实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A288 墨蓝夹棉遮光眼罩
 
 - Blender 重做夹棉厚度过渡、2K 织物和沿边等距针线。正式双格式及床头柜实图通过。Tripo 实扣 0。[复核](../REPORT.md)

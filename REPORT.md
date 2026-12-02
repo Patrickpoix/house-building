@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A180 木柄植物纤维扫帚
+
+- 保留白橡柄、刷头、深苔接头和入户侧家政间原位。以三排 46 束共 3542 根渐细坦皮科纤维取代直针，植孔处收拢，刷毛沿切修边舒展，贴地段有轻微弯曲。独立回导与家政近景均可辨认密植、细毛和木座过渡。正式 BLEND 与 GLB 各 4 件网格，236.1 × 145.5 × 1325 mm，木座沿宽度五段与刷丝接合。正式住宅重开后，五段各自最低刷丝贴砖，柄端至北墙 0.220 mm，与平板拖把无相交。累计 84/207，Tripo 实扣 0。[旧版刷头](renders/library/A180-head-before.png) · [回导刷头](renders/library/A180-head.png) · [贴地近景](renders/S003/utility-broom-bristles.png) · [家政原位](renders/S003/utility-floor-care-fitted.png) · [Redecker 木座结构](https://shop.redecker.de/en/indoor-broom-120628) · [坦皮科材料图谱](https://www.redecker.de/media/articles/pdf/Fibel_Buerstenkunde_GB.pdf#page=4)
+
 ## 2026-12-02 · A288 墨蓝夹棉遮光眼罩
 
 - 保留尺寸、鼻口外轮廓、弹力带和原落位。按裁片边界收薄夹棉，去除鼻梁通向罩片中央的硬折。将针路向内等距退 2.35 mm，并逐针投射到罩片表面，鼻口过渡、斜纹滚边和面缝在近景均连续。罩布用 2K 棉斜纹，贴肤衬与带面用平织。正式 BLEND 与 GLB 各 8 件网格，实测 241.1 × 176.3 × 27.6 mm，滚边、面缝和两带端接合通过。正式住宅重开后，罩片最低点贴床头柜层板，弹力带保留 0.600 mm 净空。累计 83/207，Tripo 实扣 0。[同机位旧版](renders/library/A288-before.png) · [改后回导](renders/library/A288-product.png) · [鼻梁近景](renders/library/A288-nose-seam.png) · [正式住宅](renders/S003/bedroom-ink-sleep-mask-fitted.png) · [HAY 棉面与包边参考](https://www.hay-japan.com/category/BDRM/HOME090017.html)
