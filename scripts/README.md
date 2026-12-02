@@ -131,6 +131,16 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- garden-arrival garden-northwest --device CUDA --texture-limit 1024 --width 1520 --samples 36
 ```
 
+### A203 陶瓷抽纸盒
+
+在库外生成并回导。对现有住宅试装需同时传候选包与另存路径。安装正式包后省略 `--candidate`，仍用另存路径写入书架位置，重开时保留相对库链接。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/build_s003_fixture_details.py -- --tissue-candidate "$reviewDir/A203"
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/check_s003_tissue_box.py -- --glb "$reviewDir/A203/A203.glb"
+& $blender -b house.blend --python-exit-code 1 -P scripts/check_s003_tissue_box.py -- --candidate "$reviewDir/A203/A203.blend" --arrange house-tissue-candidate.blend --render "$reviewDir/tissue-room"
+```
+
 ### 起居座席与 A103 釉陶碗
 
 从正式住宅应用座席位置和低机位，重开核对通行。陶碗在库外重打包，采用后由同名相对链接装入茶几。将下列最后一行的 `--candidate` 换为 `--former` 可对照已备份住宅中的旧包。

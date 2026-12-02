@@ -1,12 +1,14 @@
 """制作顶装排风口、吹风机、抽纸盒与长柄鞋拔。"""
 
 import argparse
-from math import cos, pi, sin, tau
+from math import cos, exp, pi, sin, tau
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
 from mathutils import Vector
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -19,9 +21,11 @@ from build_s003_entry_details import hanging_pose
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
+from texture_a019_study import RESOLUTION, save_image
 
 VENT, DRYER, TISSUE, SHOEHORN = "A201", "A202", "A203", "A204"
+PAPER_TILE = .032
 VIEWS = {
     "bathroom-exhaust-grille": ((6.47, 1.94, 1.65), (5.67, 1.46, 2.91), 36),
     "bathroom-hair-dryer": ((4.98, 2.13, 1.51), (4.21, 2.36, 1.28), 43),
@@ -108,31 +112,79 @@ def hair_dryer():
     return parts
 
 
+def tissue_paper():
+    paper = room_material("抽纸盒_暖白双层原生浆", (.83, .811, .745), .84)
+    nodes, links = paper.node_tree.nodes, paper.node_tree.links
+    shader = nodes["Principled BSDF"]
+    shader.inputs["Sheen Weight"].default_value = .22
+    shader.inputs["Specular IOR Level"].default_value = .21
+    # 约 1.6 mm 间距的压花只改变纸面微凸，纤维沿加工方向伸展。
+    axis = np.arange(RESOLUTION, dtype=np.float32) / RESOLUTION * 20
+    v = (axis + .5) % 1 - .5
+    u = (axis[None, :] + .5 * (axis.astype(int)[:, None] % 2) + .5) % 1 - .5
+    emboss = .000024 * np.exp(-((u / .125)**2 + (v[:, None] / .125)**2))
+    fiber = np.random.default_rng(203).standard_normal(emboss.shape, dtype=np.float32)
+    combed = sum(np.roll(fiber, offset, axis=1) for offset in range(-4, 5)) / 9
+    height = emboss + .0000009 * combed
+    spacing = 2 * PAPER_TILE / RESOLUTION
+    dx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) / spacing
+    dy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) / spacing
+    normal = np.stack((-dx, -dy, np.ones_like(height)), axis=-1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    with TemporaryDirectory(prefix="house-tissue-paper-") as folder:
+        image = save_image("A203_双层纸浆压花_Normal", normal * .5 + .5, True, output=Path(folder), pack=True)
+    texture = nodes.new("ShaderNodeTexImage")
+    texture.image = image
+    relief = nodes.new("ShaderNodeNormalMap")
+    relief.inputs["Strength"].default_value = .65
+    links.new(texture.outputs["Color"], relief.inputs["Color"])
+    links.new(relief.outputs["Normal"], shader.inputs["Normal"])
+    return paper
+
+
 def tissue_box():
-    outer = room_material("抽纸盒_微砂灰陶", (0.407, 0.339, 0.267), 0.61)
+    outer = room_material("抽纸盒_暖灰细砂釉", (0.335, 0.296, 0.241), 0.48)
+    shader = outer.node_tree.nodes["Principled BSDF"]
+    shader.inputs["Coat Weight"].default_value = 0.16
+    shader.inputs["Coat Roughness"].default_value = 0.40
     foot = room_material("抽纸盒_深色止滑胶条", (0.094, 0.085, 0.072), 0.80)
-    paper = room_material("抽纸盒_暖白薄绵纸", (0.82, 0.794, 0.69), 0.88)
-    paper.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0.14
+    paper = tissue_paper()
     rings = []
-    for w, d, z, radius in ((0.198, 0.109, 0.006, 0.020), (0.216, 0.128, 0.013, 0.026),
-                            (0.217, 0.128, 0.073, 0.026), (0.205, 0.118, 0.084, 0.025),
-                            (0.139, 0.027, 0.084, 0.013), (0.133, 0.020, 0.078, 0.009),
-                            (0.13, 0.022, 0.074, 0.009), (0.203, 0.116, 0.071, 0.024),
-                            (0.204, 0.117, 0.019, 0.024), (0.197, 0.108, 0.010, 0.020)):
+    section = (
+        (.200, .110, .0055, .018), (.204, .114, .0061, .019), (.210, .120, .010, .021),
+        (.216, .127, .025, .024), (.217, .128, .041, .025), (.215, .126, .056, .025),
+        (.211, .122, .064, .024), (.202, .114, .070, .022), (.189, .101, .072, .020),
+        (.151, .055, .072, .022), (.144, .030, .071, .0147), (.140, .024, .069, .0118),
+        (.137, .021, .066, .0101), (.139, .024, .0635, .0105), (.151, .054, .065, .020),
+        (.188, .101, .065, .018), (.201, .112, .062, .020), (.205, .116, .055, .021),
+        (.207, .118, .041, .021), (.206, .117, .024, .021), (.200, .111, .014, .018),
+        (.189, .099, .013, .016), (.189, .099, .0109, .016),
+        (.196, .106, .0109, .018), (.196, .106, .006, .018),
+    )
+    for w, d, z, radius in section:
         rings.append(list(rounded_rectangle(w, d, z, radius, 18)))
-    bezel = ring_surface("抽纸盒_连壁陶瓷壳和长出纸孔", rings, [outer], closed_rows=True)
-    parts = [bezel, rounded_box("抽纸盒_滑入式底板", (0, 0, 0.008), (0.194, 0.103, 0.010), 0.004, outer)]
+    bezel = ring_surface("抽纸盒_连续暖灰陶壳及内卷抽口", rings, [outer], closed_rows=True)
+    bezel.modifiers.new("模压壁和圆口连续过渡", "SUBSURF").levels = 2
+    base = rounded_box("抽纸盒_独立压入底板", (0, 0, .0073), (.193, .103, .0098), .004, outer)
+    parts = [bezel, base]
     for x in (-0.066, 0.066):
         parts.append(rounded_box("抽纸盒_独立接地止滑条", (x, 0, 0.003), (0.021, 0.077, 0.006), 0.0025, foot))
     vertices, faces = [], []
-    cols, rows = 28, 21
+    cols, rows = 74, 48
     for row in range(rows):
         t = row / (rows - 1)
         for col in range(cols):
             u = col / (cols - 1) - 0.5
-            x = 0.118 * u * (0.84 + 0.28 * t)
-            y = -0.005 - 0.038 * t ** 2 + 0.010 * t * sin(12 * u + 2 * t)
-            z = 0.077 + 0.043 * sin(t * 2.4) + 0.014 * t * sin(9 * u + 1.1)
+            # 纸先受抽口约束竖起，露出的裁边向前回落，留一侧可捏取。
+            x = .120 * u * (.69 + .31 * t) + .011 * t**2
+            left = exp(-((u + .23 + .16 * t) / .115)**2)
+            right = exp(-((u - .27 + .09 * t) / .17)**2)
+            bunch = sin(pi * t)**2 * (left - .83 * right)
+            # 同一条斜褶从夹口展开到自由边，纸尖沿褶两侧以不同幅度下垂。
+            rib = exp(-((u - .10 + .28 * t) / .085)**2)
+            y = -.003 - .053 * t**3 + .017 * t**2 * (abs(2 * u)**1.7 - .32) + .013 * bunch
+            z = (.059 + .054 * sin(2.43 * t) + .006 * u * t**2 + .007 * bunch
+                 + .010 * t**2 * rib - .013 * t**4 * left)
             vertices.append((x, y, z))
     for row in range(rows - 1):
         for col in range(cols - 1):
@@ -144,8 +196,8 @@ def tissue_box():
         polygon.use_smooth = True
         for index in polygon.loop_indices:
             row, col = divmod(sheet.data.loops[index].vertex_index, cols)
-            uv.data[index].uv = (col / (cols - 1), row / (rows - 1))
-    sheet.modifiers.new("纸页微薄厚度", "SOLIDIFY").thickness = 0.00024
+            uv.data[index].uv = (.120 * col / (cols - 1) / PAPER_TILE, .078 * row / (rows - 1) / PAPER_TILE)
+    sheet.modifiers.new("双层纸页薄厚", "SOLIDIFY").thickness = .00020
     parts.append(sheet)
     return parts
 
@@ -191,7 +243,15 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "home-devices/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "fixture-details/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--tissue-candidate", type=Path, help="在正式资产库之外生成纸盒候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.tissue_candidate:
+        output = args.tissue_candidate.resolve()
+        if output.name != TISSUE or output.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {TISSUE} 输出目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(TISSUE, tissue_box(), (0, 0, 0)), output)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

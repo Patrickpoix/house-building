@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A203 暖灰陶瓷抽纸盒
+
+- 降低陶壳肩线，圆滑内卷抽口，重作底部止口和两条止滑垫。薄纸沿抽口展开为一条斜褶，自由边局部回落。纸面使用 2K 微凸，保留等距压花和纤维方向。正式 BLEND、GLB 各 5 件网格，216.5 × 127.5 × 117.0 mm。回导抽口五处留有侧向余量，底板和两脚接合。把盒子从茶几移至起居书架，露出茶几木面并让纸盒留在座席边。正式工程重开后两脚贴合误差小于 0.001 mm，纸面上方净空 205.0 mm，无立书相交。累计 86/207，Tripo 实扣 0。[独立旧版](renders/library/A203-product-before.png) · [独立回导](renders/library/A203-product.png) · [纸面特写](renders/library/A203-paper.png) · [起居旧摆位](renders/S003/living-tissue-layout-before.png) · [起居同机位](renders/S003/living-tissue-layout.png) · [书架实景](renders/S003/living-tissue-shelf.png) · [无印良品取用与尺寸](https://www.muji.com/jp/ja/shop/046303/articles/muji-staff/1317606) · [Ferm Living 圆角盒体](https://fermliving.com/products/mist-tissue-box-emerald-off-white)
+
 ## 2026-12-02 · 起居座席、低机位与 A103 釉面陶碗
 
 - 将阅读椅向茶几移近并内转 17°，把沙发、地毯、茶几和阅读位收拢成一组。原相机同条件前后可见右侧空隙收窄，椅背与木扶手露出侧向曲线。另存低机位，用水平相机保留扶手、椅脚和窗框的完整构图。四只滑垫实际落在标高 2.000 mm 的木地板上，与灯、书架、茶几及沙发无相交。重新打开拟写入的正式住宅，0.70 m 通行包络到达八处目标区。[旧摆位](renders/S003/living-seating-before.png) · [同机位新摆位](renders/S003/living-seating.png) · [起居低机位](renders/S003/living-editorial.png) · [HAY 起居陈列](https://www.hay.com/inspiration/mags) · [Muuto 阅读椅](https://www.muuto.com/stories/product-stories/an-inviting-seat-cover-lounge-chair/)
