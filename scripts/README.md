@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 墨蓝夹棉遮光眼罩
+
+`build_s003_sleep_mask.py -- --candidate <库外 A288 目录>` 重跑正式构造。用 `check_s003_sleep_mask.py -- --glb <A288.glb>` 验证面缝、滚边和弹力带接合。以 `-b house.blend` 打开住宅运行该脚本检查罩片承托和弹力带净空，附 `-- --render <目录>` 出床头柜原位与织纹实图。
+
 ### 微纤除尘掸
 
 `build_s003_entry_utility_items.py -- --duster-candidate <库外 A218 目录>` 重跑双格式。用 `check_s003_duster.py -- --glb <A218.glb>` 检查针织套和绒层覆盖。以 `-b house.blend` 打开住宅运行该脚本，核对握柄和绒束的台面承托，附 `-- --render <目录>` 出家政台正图与绒头近景。

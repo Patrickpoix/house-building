@@ -204,7 +204,7 @@
 | [A285](A285/) 三米公制钢卷尺 | 已正式验收 | 0.0392 × 0.1531 × 0.0650 | 家政折叠台，尺带短伸状态。原创包胶壳、13 mm 弧形尺带、毫米刻线、零位尺钩和钢制腰夹。[Stanley 三米卷尺的结构和尺宽](https://www.stanleyoutillage.fr/fr-fr/produit/1-33-218/mesure-powerlock-classic-metal-stanley-3-m-x-127-mm) |
 | [A286](A286/) PH2 十字螺丝批 | 已正式验收 | 0.205 × 0.0366 × 0.0401 | 家政折叠台。原创双色防滚握柄、约 100 mm 钢杆、四槽十字端头和端盖规格印记，包围尺寸为平放姿态。[Wera PH2 × 100 mm 资料](https://hybris-media.wera.de/download/pdfgenerator-datasheets/en/05008720001.pdf) |
 | [A287](A287/) 橡胶楔形门挡 | 已正式验收 | 0.036 × 0.120 × 0.0285 | 家政门下。原创连续斜楔、八道止滑筋、双背部抓槽，尺寸按家政门底实际净空选定。[Trio 橡胶楔形门挡参考](https://www.trioaustralia.com.au/product/door-stop-rubber-wedge/) |
-| [A288](A288/) 墨蓝夹棉遮光眼罩 | 已正式验收 | 0.2411 × 0.1763 × 0.0265 | 包围尺寸含平放弹力带。鼻梁让位、连续滚边、两端回缝、18 mm 宽回穿弹力带。落在主卧床头柜开放下层。[四视参考](../references/A288/说明.md) |
+| [A288](A288/) 墨蓝夹棉遮光眼罩 | 升级通过 | 0.2411 × 0.1763 × 0.0276 | 主卧床头柜开放下层。双裁片夹棉、2K 斜纹与平织、鼻口等距面缝和 18 mm 回穿弹力带。[独立回导](../renders/library/A288-product.png) · [鼻梁过渡](../renders/library/A288-nose-seam.png) · [床头柜实景](../renders/S003/bedroom-ink-sleep-mask-fitted.png) |
 | [A289](A289/) 钢丝装订墙挂月历 | 已正式验收 | 0.2401 × 0.0179 × 0.3350 | 玄关通向收纳区的侧墙。独立牛皮背卡、12 张纸、19 孔装订和钢丝挂耳。首页显示 2027 年 1 月，采用原创套色山景。背面轴心与墙面齐平。 |
 | [A290](A290/) 燕麦色针织套热水袋 | 升级通过 | 0.1845 × 0.2917 × 0.0539 | 主卧薄被。充水袋腹、连续纱路的 2K 针织、罗纹口及独立橡胶袋和旋塞。[主卧实景](../renders/S003/bedroom-knit-hot-water-bottle.png) · [回导](../renders/library/A290-product.png) · [针圈](../renders/library/A290-knit.png) |
 | [A291](A291/) 杯口冲孔滤茶篮 | 已正式验收 | 0.1290 × 0.1034 × 0.0738 | 餐桌。独立硅胶指垫、贯穿式不锈钢滤孔及翻面接滴盖，拉丝钢 2K PBR。按 A106 杯内实测尺寸设计。[finum 尺度及翻盖](https://www.finum.com/permanent-filter/brewing-basket-m/) · [OXO 杯口承托](https://www.oxo.com/oxo-tea-infuser-basket.html) |

@@ -5,9 +5,12 @@ from bisect import bisect_right
 from math import atan2, cos, exp, pi, sin, sqrt, tau
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.geometry import interpolate_bezier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -18,13 +21,17 @@ from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
 from build_s003_home_essentials import top_of
 from build_s003_lived_in import ring_surface
-from build_s003_living import mesh_object, place_new, room_material, textile
+from build_s003_living import LIBRARY, mesh_object, own_collection, place_new, room_material, write_asset_package
+from texture_s003_plain_weave import TILE, plain_weave_materials
 
 
 ASSET = 'A288'
 STRAP_WIDTH = 0.018
 STRAP_HALF_THICKNESS = 0.00060
 STRAP_EDGE_RADIUS = 0.00024
+FACE_TILE = TILE * .72
+BINDING_TILE = TILE * .64
+STRAP_TILE = TILE * .74
 
 
 def sampled_path(segments, points_per_segment):
@@ -46,24 +53,31 @@ def mask_outline():
     return list(reversed([*side, *(Vector((-p.x, p.y)) for p in side[-2:0:-1])]))
 
 
-def padded_point(outline_point, draft, face):
+def padded_point(outline_point, draft, face, edges):
     x, y = outline_point * draft
-    rim = 0.008 + 0.0020 * (abs(x) / 0.105) ** 2 + 0.00045 * sin(46 * x - 29 * y)
+    rim = 0.008 + 0.0019 * (abs(x) / 0.105) ** 2 + 0.00045 * sin(46 * x - 29 * y)
     if face == 0:
         return Vector((x, y, rim))
-    loft = 0.62 * sqrt(max(0, 1 - draft ** 2)) + 0.38 * (1 - draft ** 3)
+    starts, tangents, lengths = edges
+    sample = (x, y) - starts
+    projection = np.clip(np.einsum('ij,ij->i', sample, tangents) / lengths, 0., 1.)
+    deltas = sample - tangents*projection[:, None]
+    distance = sqrt(float(np.min(np.einsum('ij,ij->i', deltas, deltas))))
+    # 夹棉的厚度沿实际裁片外缘收薄，鼻口的凹线不延伸到两片中央。
+    loft = 1 - exp(-(distance / .0105)**1.35)
     if face > 0:
-        crown = 0.0118 + 0.0050 * exp(-((abs(x) - 0.045) / 0.035) ** 2 - (y / 0.037) ** 2)
-        pull = 0.0009 * sin(260 * y + 68 * x) * exp(-((abs(x) - 0.083) / 0.018) ** 2)
-        z = rim + loft * crown + loft * pull
+        crown = 0.0099 + 0.0061 * exp(-((abs(x) - 0.047) / 0.033) ** 2 - ((y + .002) / 0.041) ** 2)
+        # 两端回缝牵住罩布，夹层填料在贴近边带处渐薄。
+        pull = exp(-((abs(x) - .085) / .020)**2 - ((y - .009) / .011)**2)
+        z = rim + loft * (crown - .00115*pull)
     else:
         cheek = exp(-((abs(x) - 0.048) / 0.046) ** 2 - ((y + 0.011) / 0.036) ** 2)
         z = rim - loft * (0.0063 + 0.0046 * cheek)
     return Vector((x, y, z))
 
 
-def seam_piping(outline, lift, material):
-    points = [padded_point(p, 1, 0) + Vector((0, 0, lift)) for p in outline]
+def seam_piping(outline, lift, material, edges):
+    points = [padded_point(p, 1, 0, edges) + Vector((0, 0, lift)) for p in outline]
     perimeter = [0.0]
     for a, b in zip(points, points[1:] + points[:1]):
         perimeter.append(perimeter[-1] + (b - a).length)
@@ -78,32 +92,53 @@ def seam_piping(outline, lift, material):
     for loop in pipe.data.loops:
         uv = pipe.data.uv_layers.active.data[loop.index].uv
         row = len(points) if uv.y > 0.9999 else loop.vertex_index // 12
-        uv.x *= 0.12
-        uv.y = perimeter[row] / 0.084
+        uv.x *= tau * .00134 / BINDING_TILE
+        uv.y = perimeter[row] / BINDING_TILE
     return pipe
 
 
-def top_stitches(outline, lift, material):
-    path = [padded_point(p, 0.962, 1) + Vector((0, 0, lift)) for p in outline]
+def top_stitches(outline, shell, material):
+    up = Vector((0., 0., 1.))
+    path = []
+    for i, point in enumerate(outline):
+        tangent = (outline[(i + 1) % len(outline)] - outline[i - 1]).normalized()
+        path.append(point + .00235 * Vector((-tangent.y, tangent.x)))
     path.append(path[0])
     arc = [0.0]
     for a, b in zip(path, path[1:]):
         arc.append(arc[-1] + (b - a).length)
 
-    def on_edge(distance):
+    surface = BVHTree.FromPolygons([vertex.co for vertex in shell.data.vertices],
+                                   [face.vertices[:] for face in shell.data.polygons])
+
+    def on_cloth(distance):
         i = bisect_right(arc, distance) - 1
-        return path[i].lerp(path[i + 1], (distance - arc[i]) / (arc[i + 1] - arc[i]))
+        x, y = path[i].lerp(path[i + 1], (distance - arc[i]) / (arc[i + 1] - arc[i]))
+        hit, _, _, _ = surface.ray_cast(Vector((x, y, .05)), -up, .05)
+        if hit is None:
+            raise ValueError(f'眼罩针路找不到面布，弧长 {distance:.4f} m')
+        return hit
 
     vertices, faces = [], []
     stitches = round(arc[-1] / 0.00205)
     for index in range(stitches):
         d = arc[-1] * (index + 0.10) / stitches
-        first, last = on_edge(d), on_edge(d + 0.00124)
-        normal = (last - first).cross(Vector((0, 0, 1))).normalized() * 0.00010
-        raised = Vector((0, 0, 0.00017))
-        faces.append(tuple(range(len(vertices), len(vertices) + 4)))
-        vertices.extend((first + normal + raised, last + normal + raised,
-                         last - normal + raised, first - normal + raised))
+        first, last = on_cloth(d), on_cloth(d + 0.00124)
+        cross = (last - first).cross(up).normalized()
+        offset = len(vertices)
+        middle = on_cloth(d + .00062)
+        for center, height, radius in ((first, -.00005, .000064), (middle, .000095, .000091),
+                                       (last, -.00005, .000064)):
+            for j in range(6):
+                angle = tau * j / 6
+                vertices.append(center + radius*cos(angle)*cross + (height + radius*sin(angle))*up)
+        for row in range(2):
+            start = offset + row * 6
+            for col in range(6):
+                nxt = (col + 1) % 6
+                faces.append((start + col, start + nxt, start + 6 + nxt, start + 6 + col))
+        faces.extend((tuple(offset + i for i in reversed(range(6))),
+                      tuple(offset + i for i in range(12, 18))))
     part = mesh_object('眼罩_间断面缝走线', vertices, faces, [material])
     uv = part.data.uv_layers.new(name='车线UV')
     for loop in part.data.loops:
@@ -125,7 +160,7 @@ def ribbon(path, material):
         track.append(track[-1] + (b - a).length)
     texture_u = [0.0]
     for a, b in zip(profile, profile[1:] + profile[:1]):
-        texture_u.append(texture_u[-1] + Vector((b[0] - a[0], b[1] - a[1])).length / 0.040)
+        texture_u.append(texture_u[-1] + Vector((b[0] - a[0], b[1] - a[1])).length / STRAP_TILE)
     rings = []
     for point, cross, up in path_frames(path):
         rings.append([point + cross * u + up * h for u, h in profile])
@@ -135,9 +170,9 @@ def ribbon(path, material):
     for face in band.data.polygons:
         for loop in face.loop_indices:
             row, col = divmod(band.data.loops[loop].vertex_index, columns)
-            u, v = texture_u[col], track[row] / 0.085
+            u, v = texture_u[col], track[row] / STRAP_TILE
             if face.index >= sides:
-                u, v = profile[col][0] / 0.040 + 0.25, v + profile[col][1] / 0.085
+                u, v = profile[col][0] / STRAP_TILE + .5, v + profile[col][1] / STRAP_TILE
             elif face.index % columns == columns - 1 and col == 0:
                 u = texture_u[-1]
             band.data.uv_layers.active.data[loop].uv = (u, v)
@@ -205,36 +240,47 @@ def elastic_strap(material, engineering_plastic, end_height):
 
 
 def sleep_mask():
-    front = textile('眼罩_墨蓝细织罩布', (0.027, 0.043, 0.074))
-    inside = textile('眼罩_贴面靛灰柔织里衬', (0.035, 0.046, 0.071))
-    bound = textile('眼罩_深蓝斜裁滚边', (0.019, 0.030, 0.048))
-    elastic = textile('眼罩_石炭色经编弹力织带', (0.030, 0.033, 0.033))
+    with TemporaryDirectory(prefix='house-sleep-mask-weave-') as source:
+        front, bound = plain_weave_materials(Path(source), ASSET + '_斜纹', '眼罩', (
+            ('墨蓝细织罩布', (.052, .079, .123), (.046, .067, .101)),
+            ('深蓝斜裁滚边', (.030, .044, .072), (.026, .039, .063)),
+        ), twill=True)
+        inside, elastic = plain_weave_materials(Path(source), ASSET + '_平织', '眼罩', (
+            ('贴面靛灰棉衬', (.066, .082, .118), (.056, .071, .109)),
+            ('石炭色弹力织带', (.032, .036, .044), (.026, .030, .037)),
+        ))
     plastic = room_material('眼罩_消光尼龙调节扣', (0.025, 0.029, 0.031), 0.49)
     thread = room_material('眼罩_蓝灰涤棉线', (0.077, 0.108, 0.154), 0.82)
-    for mat, sheen in ((front, 0.20), (inside, 0.17), (bound, 0.12), (elastic, 0.10)):
+    for mat, sheen, tint in ((front, .14, (.20, .27, .38)), (inside, .20, (.23, .30, .42)),
+                             (bound, .11, (.16, .21, .31)), (elastic, .10, (.13, .15, .19))):
         shader = mat.node_tree.nodes['Principled BSDF']
         shader.inputs['Sheen Weight'].default_value = sheen
+        shader.inputs['Sheen Tint'].default_value = (*tint, 1.)
         shader.inputs['Specular IOR Level'].default_value = 0.32
     outline = mask_outline()
+    starts = np.asarray([point[:] for point in outline])
+    tangents = np.roll(starts, -1, axis=0) - starts
+    edges = starts, tangents, np.einsum('ij,ij->i', tangents, tangents)
     draft = (0.045, 0.12, 0.23, 0.35, 0.47, 0.59, 0.70, 0.79, 0.87, 0.925, 0.962, 0.987)
-    back = [[padded_point(p, length, -1) for p in outline] for length in draft]
-    padding = [[padded_point(p, 1, 0) for p in outline]]
-    outside = [[padded_point(p, length, 1) for p in outline] for length in reversed(draft)]
+    back = [[padded_point(p, length, -1, edges) for p in outline] for length in draft]
+    padding = [[padded_point(p, 1, 0, edges) for p in outline]]
+    outside = [[padded_point(p, length, 1, edges) for p in outline] for length in reversed(draft)]
     lift = -min(p.z for row in back for p in row)
     rings = [[p + Vector((0, 0, lift)) for p in row] for row in [*back, *padding, *outside]]
     shell = ring_surface('眼罩_双层夹棉罩片', rings, [inside, front], caps=(True, True))
     for polygon in shell.data.polygons:
+        polygon.use_smooth = True
         polygon.material_index = int(polygon.index // len(outline) >= len(back) and polygon.index != len(shell.data.polygons) - 2)
         for loop in polygon.loop_indices:
             x, y, _ = shell.data.vertices[shell.data.loops[loop].vertex_index].co
-            shell.data.uv_layers.active.data[loop].uv = (0.5 + x / 0.085, 0.5 + y / 0.085)
+            shell.data.uv_layers.active.data[loop].uv = (x / FACE_TILE, y / FACE_TILE)
     tabs = []
     for side in (-1, 1):
         foot = rounded_box('眼罩_织带回缝加固片', (side * 0.098, 0.009, 0.006 + lift),
                            (0.018, 0.0212, 0.0024), 0.0011, bound)
         foot.rotation_euler.z = side * 0.09
         tabs.append(foot)
-    return [shell, seam_piping(outline, lift, bound), top_stitches(outline, lift, thread), *tabs,
+    return [shell, seam_piping(outline, lift, bound, edges), top_stitches(outline, shell, thread), *tabs,
             *elastic_strap(elastic, plastic, 0.0066 + lift)]
 
 
@@ -242,7 +288,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'household-tools/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'bedside-sleep-mask/house.blend')
+    parser.add_argument('--candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.candidate:
+        folder = args.candidate.resolve()
+        if folder.name != ASSET or folder.is_relative_to(LIBRARY):
+            parser.error(f'请指定正式资产库之外的 {ASSET} 候选目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(ASSET, sleep_mask(), Vector((0., 0., 0.))), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

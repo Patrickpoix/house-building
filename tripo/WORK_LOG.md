@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A288 墨蓝夹棉遮光眼罩
+
+- Blender 重做夹棉厚度过渡、2K 织物和沿边等距针线。正式双格式及床头柜实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A218 微纤除尘掸
 
 - Blender 重做针织套、雪尼尔绒束和微纤法线，正式双格式及家政台实图通过。Tripo 实扣 0。[复核](../REPORT.md)

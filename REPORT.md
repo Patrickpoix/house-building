@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A288 墨蓝夹棉遮光眼罩
+
+- 保留尺寸、鼻口外轮廓、弹力带和原落位。按裁片边界收薄夹棉，去除鼻梁通向罩片中央的硬折。将针路向内等距退 2.35 mm，并逐针投射到罩片表面，鼻口过渡、斜纹滚边和面缝在近景均连续。罩布用 2K 棉斜纹，贴肤衬与带面用平织。正式 BLEND 与 GLB 各 8 件网格，实测 241.1 × 176.3 × 27.6 mm，滚边、面缝和两带端接合通过。正式住宅重开后，罩片最低点贴床头柜层板，弹力带保留 0.600 mm 净空。累计 83/207，Tripo 实扣 0。[同机位旧版](renders/library/A288-before.png) · [改后回导](renders/library/A288-product.png) · [鼻梁近景](renders/library/A288-nose-seam.png) · [正式住宅](renders/S003/bedroom-ink-sleep-mask-fitted.png) · [HAY 棉面与包边参考](https://www.hay-japan.com/category/BDRM/HOME090017.html)
+
 ## 2026-12-02 · A218 微纤除尘掸
 
 - 保留雾绿握柄和家政台原位，重做可脱卸针织套、束口、伏倒雪尼尔绒束和 2K 纱线法线。独立同机位可见旧版露底的细直纤维已由连续绒层覆盖，家政台两幅实图可见近台面的绒束受压侧伏。正式 BLEND 与 GLB 各 6 件网格，实测 80.7 × 407.4 × 59.9 mm，回导后束口与底套接合。正式住宅重开后，四个握柄低点贴台，1448 个绒束低点距台面 0.047 至 0.287 mm，与邻件无相交。累计 82/207，Tripo 实扣 0。[旧版](renders/library/A218-before.png) · [改后回导](renders/library/A218-product.png) · [短纤特写](renders/library/A218-fibers.png) · [家政台原位](renders/S003/utility-duster.png) · [绒头近景](renders/S003/utility-duster-yarn.png) · [Leifheit 可拆微纤织套](https://www.leifheit.com/en-en/dusters/16246/duster-cover-for-superduster-xl/41252)
