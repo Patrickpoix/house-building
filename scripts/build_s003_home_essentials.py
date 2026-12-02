@@ -4,6 +4,7 @@ import argparse
 from math import cos, pi, sin, tau
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
 from mathutils import Matrix, Vector
@@ -13,11 +14,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_a019_study import rounded_box
 from build_s003_bedroom import OPEN_AREA_FLOOR, STAGES
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, textile, write_asset_package
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 from build_s003_watering_can import indoor_watering_can
+from texture_s003_plain_weave import TILE, plain_weave_materials
 
 
 ALARM, CAN, STRIP, ROUTER, TORCH, SPEAKER = ('A220', 'A221', 'A222', 'A223', 'A224', 'A225')
@@ -144,21 +147,80 @@ def flashlight():
     return parts
 
 
+def speaker_profile(name, profile, material, *, closed=False):
+    rings = [[(x, depth, .055 - z) for x, z, depth in rounded_rectangle(w, h, y, r, 18)]
+             for w, h, y, r in profile]
+    return ring_surface(name, rings, [material], caps=(not closed, not closed), closed_rows=closed)
+
+
+def speaker_back(housing, rubber, steel):
+    driver_cut = cylinder('音箱后腔切形', (.024, .046, .055), .0306, .012, rubber, vertices=112)
+    driver_cut.rotation_euler.x = pi / 2
+    usb_cut = rounded_box('音箱充电仓切形', (-.051, .046, .034), (.0135, .011, .0078), .00155, rubber)
+    bpy.context.view_layer.update()
+    for cutter in (driver_cut, usb_cut):
+        recess = housing.modifiers.new('音箱后部嵌件沉槽', 'BOOLEAN')
+        recess.object = cutter
+        bpy.context.view_layer.objects.active = housing
+        bpy.ops.object.modifier_apply(modifier=recess.name)
+        bpy.data.objects.remove(cutter, do_unlink=True)
+
+    angles = [tau * index / 112 for index in range(112)]
+    surround_profile = ((.0234, .0399), (.0304, .0399), (.0304, .0438), (.0290, .0440),
+                        (.0280, .0448), (.0267, .0451), (.0255, .0448), (.0244, .0440), (.0234, .0437))
+    surround = ring_surface('无线音箱_凹座内的弹性折环',
+                            [[(.024 + r * cos(a), y, .055 - r * sin(a)) for a in angles]
+                             for r, y in surround_profile], [rubber], closed_rows=True)
+    membrane = room_material('无线音箱_石墨色无源辐射膜', (.052, .065, .060), .58)
+    diaphragm = cylinder('无线音箱_哑光无源振膜', (.024, .0423, .055), .0240, .002, membrane, vertices=112)
+    diaphragm.rotation_euler.x = pi / 2
+    socket = speaker_profile('无线音箱_内沉 USB-C 镀镍套口',
+                              ((.0086, .0031, .0422, .00153), (.0097, .0040, .0422, .00198),
+                               (.0097, .0040, .0435, .00198), (.0086, .0031, .0435, .00153)),
+                              steel, closed=True)
+    socket.location.x, socket.location.z = -.051, -.021
+    tongue = rounded_box('无线音箱_USB-C 绝缘舌片', (-.051, .042, .034), (.0067, .0039, .00072), .00032, rubber)
+    return [surround, diaphragm, socket, tongue]
+
+
 def wireless_speaker():
-    case = room_material('无线音箱_苔灰粉末铝', (0.11, 0.203, 0.170), 0.53, 0.34)
-    cloth = textile('无线音箱_深石色防尘编织网布', (0.041, 0.062, 0.060))
+    case = room_material('无线音箱_浅苔灰细粉末涂层', (.093, .139, .116), .47)
+    cloth_colors = (('炭苔色', (.044, .059, .050), (.070, .084, .069)),)
+    with TemporaryDirectory(prefix='house-speaker-weave-') as folder:
+        cloth, = plain_weave_materials(Path(folder), SPEAKER, '无线音箱_涤纶声学面罩',
+                                      cloth_colors, map_label='声学平织')
     rubber = room_material('无线音箱_防震脚垫与背部橡胶', (0.045, 0.060, 0.054), 0.69)
     steel = room_material('无线音箱_插口镀镍边', (0.42, 0.44, 0.42), 0.26, 0.87)
-    parts = [rounded_box('无线音箱_圆角封闭外壳', (0, 0, 0.055), (0.176, 0.090, 0.105), 0.020, case),
-             rounded_box('无线音箱_前端织物面罩', (0, -0.043, 0.055), (0.166, 0.018, 0.094), 0.008, cloth),
+    # 壳口在最后 9 mm 逐渐收向面罩，凹肩给面料翻边和后方承托留位。
+    shell = ((.150, .078, -.024, .012), (.158, .085, -.040, .015),
+             (.160, .087, -.043, .015), (.164, .091, -.044, .016),
+             (.166, .093, -.046, .017), (.169, .096, -.050, .018),
+             (.172, .099, -.050, .019), (.174, .102, -.047, .019),
+             (.176, .105, -.039, .020), (.176, .105, .033, .020),
+             (.174, .103, .042, .019), (.170, .099, .045, .017))
+    insert = ((.160, .087, -.0508, .014), (.163, .090, -.0504, .0155),
+              (.1644, .0914, -.0489, .016), (.162, .089, -.0437, .0155),
+              (.159, .086, -.0427, .015))
+    gasket = ((.152, .079, -.0431, .013), (.161, .088, -.0431, .0150),
+              (.160, .087, -.0415, .0148), (.152, .079, -.0415, .013))
+    grille = speaker_profile('无线音箱_翻边声学织物面罩', insert, cloth)
+    uv = grille.data.uv_layers.active
+    for loop in grille.data.loops:
+        x, _, z = grille.data.vertices[loop.vertex_index].co
+        uv.data[loop.index].uv = (x / TILE, z / TILE)
+    housing = speaker_profile('无线音箱_连续收边外壳与沉入框座', shell, case)
+    parts = [housing, grille,
+             speaker_profile('无线音箱_承托面罩的弹性密封圈', gasket, rubber, closed=True),
              rounded_box('无线音箱_底部独立防滑脚带', (0, 0, 0.003), (0.139, 0.058, 0.006), 0.0027, rubber)]
-    for x in (-0.043, 0.0, 0.043):
-        parts.append(rounded_box('无线音箱_顶部触感胶键', (x, 0.005, 0.1075), (0.016, 0.013, 0.004), 0.0018, rubber))
-    parts.append(rod('无线音箱_背部独立无源辐射器', (0.024, 0.043, 0.055), (0.024, 0.050, 0.055), 0.030, rubber))
-    parts.append(rounded_box('无线音箱_USB插口暗底', (-0.050, 0.045, 0.035), (0.011, 0.004, 0.006), 0.0016, rubber))
-    for s in (-1, 1):
-        parts.append(rounded_box('无线音箱_USB插口横缘', (-0.050, 0.047, 0.035 + s * 0.0026), (0.011, 0.007, 0.001), 0.00045, steel))
-        parts.append(rounded_box('无线音箱_USB插口侧缘', (-0.050 + s * 0.0048, 0.047, 0.035), (0.0014, 0.007, 0.005), 0.00045, steel))
+    mark = room_material('无线音箱_暖灰模内字符', (.29, .32, .28), .67)
+    for x in (-.024, .0, .024):
+        parts.append(rounded_box('无线音箱_低位触感胶键', (x, .004, .1076), (.014, .011, .0028), .0012, rubber))
+    for x in (-.024, .024):
+        parts.append(rounded_box('无线音箱_音量短横', (x, .004, .10901), (.0041, .00066, .00016), .00007, mark))
+    parts.append(rounded_box('无线音箱_音量加号竖线', (.024, .004, .10902),
+                             (.00066, .0041, .00016), .00007, mark))
+    parts.append(cylinder('无线音箱_中心键圆点', (0, .004, .10901), .00084, .00016, mark, vertices=28))
+    parts.extend(speaker_back(housing, rubber, steel))
     return parts
 
 
@@ -171,14 +233,18 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'entry-utility-items/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'home-essentials/house.blend')
     parser.add_argument('--build-only', action='store_true')
-    parser.add_argument("--watering-can-candidate", type=Path)
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--watering-can-candidate", type=Path)
+    candidates.add_argument("--speaker-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.watering_can_candidate:
-        folder = args.watering_can_candidate.resolve()
-        if folder.name != CAN or folder.is_relative_to(LIBRARY):
-            parser.error(f"请指定正式库外的 {CAN} 候选目录")
+    candidate = args.watering_can_candidate or args.speaker_candidate
+    if candidate:
+        asset, build = (CAN, indoor_watering_can) if args.watering_can_candidate else (SPEAKER, wireless_speaker)
+        folder = candidate.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        collection = own_collection(CAN, indoor_watering_can(), (0, 0, 0))
+        collection = own_collection(asset, build(), (0, 0, 0))
         write_asset_package(collection, folder)
         return
     source, output = args.source.resolve(), args.output.resolve()

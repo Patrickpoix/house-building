@@ -131,6 +131,16 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 & $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- garden-arrival garden-northwest --device CUDA --texture-limit 1024 --width 1520 --samples 36
 ```
 
+### A225 苔灰布面无线音箱
+
+库外打包后检查网罩留缝和背板凹槽，再用书架原机位比较。换为 `--former` 可渲染旧正式包，采用后重开住宅并省略两项。
+
+```powershell
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/build_s003_home_essentials.py -- --speaker-candidate "$reviewDir/A225"
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/check_s003_wireless_speaker.py -- --glb "$reviewDir/A225/A225.glb"
+& $blender -b house.blend --python-exit-code 1 -P scripts/check_s003_wireless_speaker.py -- --candidate "$reviewDir/A225/A225.blend" --render "$reviewDir/speaker-room"
+```
+
 ### A262 深青灰窄口陶瓶
 
 在库外输出 BLEND、GLB 与四张 2K 釉面图，先核对开口和内壁，再在已有住宅机位对照。以 `--former` 代替 `--candidate` 可渲染旧正式包，采用后重开住宅并省略两项。

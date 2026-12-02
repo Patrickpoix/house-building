@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A225 苔灰布面无线音箱
+
+- 将突出的光滑面板改为嵌入式声学织网，使用 0.70 mm 经纬间距和三张 2K PBR，保留苔灰机壳和原书架位置。收低胶键，背面补装凹置振膜、弹性折环和内沉 USB-C。独立特写可辨网布翻边及壳口细缝，正式书架同机位确认收口和低光下的织纹。正式 BLEND、GLB 各 15 件网格，176.0 × 95.9 × 109.1 mm，独立回导核对接合与背槽。正式住宅重开后脚带接触误差小于 0.001 mm。累计 88/207，Tripo 实扣 0。[独立旧版](renders/library/A225-product-before.png) · [独立回导](renders/library/A225-product.png) · [网布近景](renders/library/A225-grille.png) · [背面](renders/library/A225-back.png) · [书架旧版](renders/S003/living-wireless-speaker-before.png) · [书架同机位](renders/S003/living-wireless-speaker-refined.png) · [Yamaha 声学布料参考](https://usa.yamaha.com/audio/home-audio/products/wireless-speakers/ws-b1a/) · [IKEA 面罩与陈列](https://www.ikea.com/pt/en/p/vappeby-front-for-bluetooth-speaker-black-40574402/)
+
 ## 2026-12-02 · A262 深青灰窄口陶瓶
 
 - 保留茶几原位及承托轴心。收细肩颈、瓶口和露胎圈足，重作 2K 矿物釉。旧版等距横纹消失，口线与肩部高光连续，釉色在口部稍浅、下腹稍深。白橡茶几上的深青灰与象牙色陶碗形成主次。正式 BLEND、GLB 各 1 件网格，145.7 × 145.7 × 211.8 mm。独立回导可沿瓶轴进入真实内腔，底厚 12.00 mm，颈腹二十四处壁厚 4.43 至 5.71 mm。正式住宅重开后圈足十二点最大接触误差 0.064 mm，与邻件无相交。累计 87/207，Tripo 实扣 0。[独立旧版](renders/library/A262-product-before.png) · [独立回导](renders/library/A262-product.png) · [口线特写](renders/library/A262-neck-refined.png) · [茶几旧版](renders/S003/living-stoneware-vase-before.png) · [茶几同机位](renders/S003/living-stoneware-vase-refined.png) · [KINTO SACCO 窄口陶器与陈列](https://kinto-usa.com/collections/sacco)

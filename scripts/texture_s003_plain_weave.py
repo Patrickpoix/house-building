@@ -13,7 +13,7 @@ YARN_PITCH, THREADS = .00070, 48
 TILE = YARN_PITCH * THREADS
 
 
-def plain_weave_materials(output, asset, label, colorways, *, twill=False):
+def plain_weave_materials(output, asset, label, colorways, *, twill=False, map_label="亚麻棉"):
     pack = partial(save_image, output=output, pack=True)
 
     coordinate = np.arange(RESOLUTION, dtype=np.float32) * THREADS / RESOLUTION
@@ -40,8 +40,8 @@ def plain_weave_materials(output, asset, label, colorways, *, twill=False):
     normal = np.stack((-dx, -dy, np.ones_like(height)), axis=-1)
     normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
     maps = {
-        "Roughness": pack(f"{asset}_亚麻棉_Roughness", .77 + .10 * (1 - brightness), True),
-        "Normal": pack(f"{asset}_亚麻棉_Normal", .5 + .5 * normal, True),
+        "Roughness": pack(f"{asset}_{map_label}_Roughness", .77 + .10 * (1 - brightness), True),
+        "Normal": pack(f"{asset}_{map_label}_Normal", .5 + .5 * normal, True),
     }
     result = []
     for name, warp_color, weft_color in colorways:
