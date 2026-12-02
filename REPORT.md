@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-02 · A109 主卧浅纵绗薄被
+
+- 原方格在主卧呈现厚软包般的沟槽。改为七道浅纵绗、头侧回折和顺着床缘的薄棉垂边，保留暖白枕套、床垫及床架接口。窗光下可辨认局部回折，床面留出大块平静的低饱和绿。独立回导可见随折面起伏的锁线。正式 BLEND、GLB 各 10 件网格，包围尺寸 1783.3 × 2079.2 × 369.3 mm。正式住宅重开后引用同名库，A290 最低净空 0.050 mm，217 个下部顶点距被面不足 1 mm。A109 已在通过清单内，本次累计仍为 84/207，Tripo 实扣 0。[旧方格](renders/S003/bedroom-channel-quilt-before.png) · [主卧同机位](renders/S003/bedroom-channel-quilt.png) · [枕被与热水袋](renders/S003/bedroom-channel-quilt-detail.png) · [独立回导](renders/library/A109-channel-quilt.png) · [缝线近景](renders/library/A109-channel-stitch.png) · [BOLIA 卧室陈列](https://www.bolia.com/en/new-collection/bedroom/) · [Zara Home 床罩垂边](https://www.zarahome.com/gb/plain-washed-linen-bedspread-l41170006)
+
 ## 2026-12-02 · A180 木柄植物纤维扫帚
 
 - 保留白橡柄、刷头、深苔接头和入户侧家政间原位。以三排 46 束共 3542 根渐细坦皮科纤维取代直针，植孔处收拢，刷毛沿切修边舒展，贴地段有轻微弯曲。独立回导与家政近景均可辨认密植、细毛和木座过渡。正式 BLEND 与 GLB 各 4 件网格，236.1 × 145.5 × 1325 mm，木座沿宽度五段与刷丝接合。正式住宅重开后，五段各自最低刷丝贴砖，柄端至北墙 0.220 mm，与平板拖把无相交。累计 84/207，Tripo 实扣 0。[旧版刷头](renders/library/A180-head-before.png) · [回导刷头](renders/library/A180-head.png) · [贴地近景](renders/S003/utility-broom-bristles.png) · [家政原位](renders/S003/utility-floor-care-fitted.png) · [Redecker 木座结构](https://shop.redecker.de/en/indoor-broom-120628) · [坦皮科材料图谱](https://www.redecker.de/media/articles/pdf/Fibel_Buerstenkunde_GB.pdf#page=4)

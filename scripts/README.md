@@ -133,13 +133,13 @@ A245 的隔离开灯图使用 `living-floor-lamp-fixture`，仅保留 `阅读落
 
 ### A109 主卧床品
 
-以 `4bea752` 的正式住宅为装配输入。先在临时目录导出，候选工程采用 `--candidate` 引用。采用后安装正式包并省略该选项，保留根工程正式相对链接，同时按被面重新计算 A290 的位置。
+以当前正式住宅为装配输入。先在临时目录导出，候选工程采用 `--candidate` 引用。采用后安装正式包并省略该选项，保留根工程正式相对链接，同时按浅纵绗被面重新计算 A290 的位置。对照图以相同机位、曝光和采样渲染。
 
 ```powershell
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_bedroom_bedding.py -- --output "$reviewDir/A109"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/refine_bedroom_bedding.py -- --fit-house house.blend house-bedding-candidate.blend --candidate "$reviewDir/A109/A109.blend"
 & $blender -b --factory-startup --python-exit-code 1 --python scripts/check_asset_library.py -- --house house.blend A109
-& $blender -b --factory-startup house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- bedroom-bed bedroom-bedding-detail bedroom-knit-hot-water-bottle --device CUDA --width 1440 --samples 40 --focus-zone -3 -4 4.6 4.6
+& $blender -b house.blend --python-exit-code 1 --python scripts/render_s003_review.py -- bedroom-bed bedroom-bedding-detail --device CUDA --texture-limit 1024 --width 1460 --samples 44
 ```
 
 ### A108 主卧床架

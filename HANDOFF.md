@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-02 · 主卧薄被与起居陈列
+
+- A109 浅纵绗薄被已入正式库，住宅重开确认 A290 被面承托，累计仍为 84/207。接续位于 `$env:TEMP/house-living-styling-quality` 的起居陈列，查看 `final-after/living-editorial.png` 的两侧余量并比较相同 `living` 机位的 `before`、`after`。运行 `refine_reading_chair.py -- --compose-living house.blend <候选工程>` 从正式根工程应用。A103 候选位于 `$env:TEMP/house-tea-table-bowl-quality/A103`，当前正式包仍为旧版。候选口沿、圈足和茶几承托已验，等待茶几同机位实图。[验收报告](REPORT.md)
+
 ## 2026-12-02 · A180 扫帚与家居画册审美
 
 - A180 双格式、刷丝接合、家政间靠墙和贴地通过，累计 84/207。既有规范加入品牌真实商品图与 Lookbook 对照，优先改动成片中可见的造型和陈列。接续 A109 床品的整屋艺术精修。正式包与住宅保持现行版本，临时包和包含 A290 热水袋重新落位的工程位于 `$env:TEMP/house-bedroom-styling-quality`。`refine_bedroom_bedding.py` 工作区改了七道纵向软升降绗道、床头低折与垂边。先对照 `before-room/bedroom-bed.png` 和 `after-room/bedroom-bed.png`，确认薄被体量、枕被层次和垂边改善后再复验文件与近景。[验收报告](REPORT.md)

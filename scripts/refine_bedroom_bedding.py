@@ -1,7 +1,7 @@
 """沿床垫支撑面精修 A109 的薄被、枕套和床垫车边。"""
 
 import argparse
-from math import copysign, cos, exp, hypot, sin
+from math import copysign, cos, exp, hypot, pi, sin
 from pathlib import Path
 import sys
 
@@ -24,7 +24,7 @@ QUILT_WIDTH, QUILT_LENGTH = 1.964, 1.498
 QUILT_HEAD = 0.747
 QUILT_FOOT = QUILT_HEAD + QUILT_LENGTH
 HALF_WIDTH = QUILT_WIDTH / 2
-COLUMNS, ROWS = 5, 6
+CHANNELS = 7
 
 
 def closed_tape(name, perimeter, radius, material):
@@ -118,36 +118,41 @@ def quilt_surface(x, y):
     u = 1 - (HALF_WIDTH - abs(x)) / 0.045
     v = 1 - min(y - QUILT_HEAD, QUILT_FOOT - y) / 0.045
     curl = max(0.0, u) ** 2 * max(0.0, v) ** 2
-    px = x - copysign(0.020 * curl, x)
     across = x / HALF_WIDTH
-    pull = 0.029 * across * (1 - 0.45 * (y - QUILT_HEAD) / QUILT_LENGTH)
+    length = (y - QUILT_HEAD) / QUILT_LENGTH
+    px = x - copysign(.021 * curl, x) + .013 * sin(pi * length) * (1 - .48 * across**2)
+    pull = .039 * across * (1 - .58 * length)
     py = y + pull - copysign(0.020 * curl, y - (QUILT_HEAD + QUILT_FOOT) / 2)
     base, normal = drape(px, py)
-    fill = sewn_relief(x, -HALF_WIDTH, HALF_WIDTH, COLUMNS) * sewn_relief(y, QUILT_HEAD, QUILT_FOOT, ROWS)
-    turnover = 0.013 * exp(-((y - QUILT_HEAD - 0.038) / 0.048) ** 2) * max(0, 1 - across**4)
-    base += normal * turnover
-    # 穿线处只留两层布，格心保留填充回弹。
-    return base + normal * (0.0045 + 0.021 * fill), base + normal * 0.0007, normal
+    hem = min(y - QUILT_HEAD, QUILT_FOOT - y)
+    fill = sewn_relief(x, -HALF_WIDTH, HALF_WIDTH, CHANNELS) * (1 - exp(-hem / .033))
+    # 被头拉回后多余的裁片向右逐渐放松，折面在左侧悬垂前消散。
+    fold_center = .085 + .067 * across + .030 * across**2
+    fold_offset = length - fold_center
+    fold_width = .026 if fold_offset > 0 else .080
+    lift = .037 * exp(-(fold_offset / fold_width)**2 - ((across + .22) / .53)**4)
+    side = max(0., (abs(across) - .78) / .22)
+    foot = max(0., (length - .83) / .17)
+    edge_ease = (.006 * side**2 * sin(2*pi * (2.6 * length + .17 * across))
+                 + .008 * foot**2 * sin(pi * (3.7 * across + .35)))
+    base += normal * (lift + edge_ease)
+    # 纵向连续锁线固定薄棉胎，包边处收薄，床面保持宽而浅的布面起伏。
+    loft = .0079 + .0032 * exp(-((across - .24) / .58)**2 - ((length - .32) / .37)**2)
+    return base + normal * (.0033 + loft * fill), base + normal * .0007, normal
 
 
 def quilting_thread(material):
     pitch = 0.0045
     vertices, faces, uvs = [], [], []
-    lines = [
-        *((True, -HALF_WIDTH + QUILT_WIDTH * i / COLUMNS, QUILT_HEAD, QUILT_FOOT)
-          for i in range(1, COLUMNS)),
-        *((False, QUILT_HEAD + QUILT_LENGTH * i / ROWS, -HALF_WIDTH, HALF_WIDTH)
-          for i in range(1, ROWS)),
-    ]
-    for along_y, across, start, end in lines:
-        for stitch in range(1, int((end - start) / pitch)):
-            center = start + stitch * pitch
+    grain = Vector((1, 0, 0))
+    for index in range(1, CHANNELS):
+        x = -HALF_WIDTH + QUILT_WIDTH * index / CHANNELS
+        for stitch in range(1, int(QUILT_LENGTH / pitch)):
+            center = QUILT_HEAD + stitch * pitch
             first = len(vertices)
             for lead, lift, width in ((-0.00145, -0.00006, 0.00007),
                                       (0, 0.00034, 0.00022), (0.00145, -0.00006, 0.00007)):
-                x, y = (across, center + lead) if along_y else (center + lead, across)
-                position, _, normal = quilt_surface(x, y)
-                grain = (Vector((1, 0, 0)) if along_y else Vector((0, -1, 0)))
+                position, _, normal = quilt_surface(x, center + lead)
                 side = (grain - normal * grain.dot(normal)).normalized()
                 vertices.extend((position - side * width + normal * lift,
                                  position + side * width + normal * lift,
@@ -158,7 +163,7 @@ def quilting_thread(material):
                 for side in range(3):
                     a, b = ring + side, ring + (side + 1) % 3
                     faces.append((b, a, a + 3, b + 3))
-    thread = mesh_object("薄被_双向贯穿锁式线迹", vertices, faces, [material])
+    thread = mesh_object("薄被_纵向贯穿锁式线迹", vertices, faces, [material])
     uv = thread.data.uv_layers.new(name="线迹位置")
     for loop in thread.data.loops:
         uv.data[loop.index].uv = uvs[loop.vertex_index]
@@ -174,9 +179,10 @@ def quilt_parts():
         shader = fabric.node_tree.nodes["Principled BSDF"]
         shader.inputs["Sheen Weight"].default_value = 0.20
         shader.inputs["Specular IOR Level"].default_value = 0.29
-        fabric.node_tree.nodes.get("Normal Map").inputs["Strength"].default_value = 0.45
-    columns = samples(-HALF_WIDTH, HALF_WIDTH, COLUMNS)
-    rows = samples(QUILT_HEAD, QUILT_FOOT, ROWS)
+        fabric.node_tree.nodes["Normal Map"].inputs["Strength"].default_value = 0.59
+    columns = samples(-HALF_WIDTH, HALF_WIDTH, CHANNELS)
+    rows = sorted(set(samples(QUILT_HEAD, QUILT_FOOT, 1)) |
+                  {round(QUILT_HEAD + QUILT_LENGTH * step / 128, 7) for step in range(129)})
     width, height = len(columns), len(rows)
     panel_size = width * height
     vertices, uvs, upper, lower = [], [], [], []

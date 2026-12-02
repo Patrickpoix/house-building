@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-02 · A109 浅纵绗床品
+
+- Blender 精修薄被头侧回折、纵缝和床沿垂边，重算热水袋落位。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A180 木柄植物纤维扫帚
 
 - Blender 重做三排坦皮科纤维及地面受压轮廓，校正柄端靠墙。双格式和家政实图通过。Tripo 实扣 0。[复核](../REPORT.md)
