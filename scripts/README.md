@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A212 雾橄榄铝壳遥控器
+
+`build_s003_kitchen_storage.py -- --remote-candidate <库外 A212 目录>` 重跑双格式。`check_s003_remote_control.py -- --glb <A212.glb>` 检查按键、丝印和两处嵌件。将同一脚本用于 `-b house.blend` 核对茶几承托及邻近物件，附 `-- --render <目录>` 出原位实图。
+
 ### A167 布封精装画册
 
 `build_s003_lived_in.py -- --book-candidate <库外 A167 目录>` 重跑双格式。用 `check_s003_coffee_table_book.py -- --glb <A167.glb>` 核对装订、裁口和箔字。以 `-b house.blend` 打开住宅运行同一检查脚本可检查茶几承托与相邻资产，附 `-- --render <目录>` 出原位实图。

@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A212 雾橄榄铝壳遥控器
+
+- Blender 重做整体握持轮廓、金属壳与配色，完成正背及茶几同机位对照。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A167 布封精装画册
 
 - Blender 精修薄硬封、连续圆脊、裁切纸帖及原创封面。正式包与起居茶几实图通过。Tripo 实扣 0。[复核](../REPORT.md)

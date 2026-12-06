@@ -16,7 +16,7 @@ from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 
 
 SCISSORS, CONTAINER, REMOTE = 'A210', 'A211', 'A212'
@@ -120,38 +120,73 @@ def print_mark(name, label, position, size, material):
     return obj
 
 
+def remote_case(name, rows, material, tapered=False):
+    rings = []
+    for width, depth, height, radius in rows:
+        outline = rounded_rectangle(width, depth, height, radius, 18)
+        # 发射端略宽，掌根端收窄，面板沿用同一条外轮廓。
+        rings.append([(x * (0.96 + 0.08 * y / depth) if tapered else x, y, z) for x, y, z in outline])
+    return ring_surface(name, rings, [material], caps=(True, True))
+
+
+def remote_recess(panel, cutter):
+    bpy.context.view_layer.update()
+    cut = panel.modifiers.new('嵌件沉位', 'BOOLEAN')
+    cut.object = cutter
+    bpy.context.view_layer.objects.active = panel
+    bpy.ops.object.modifier_apply(modifier=cut.name)
+    bpy.data.objects.remove(cutter, do_unlink=True)
+
+
 def remote_control():
-    shell = room_material('遥控器_消光墨绿壳', (0.035, 0.062, 0.055), 0.51)
-    edge = room_material('遥控器_底壳细砂面', (0.017, 0.027, 0.024), 0.58)
-    keys = room_material('遥控器_柔触胶键', (0.074, 0.103, 0.092), 0.67)
-    white = room_material('遥控器_暖灰印刷', (0.66, 0.72, 0.65), 0.73)
-    signal = room_material('遥控器_暗红红外窗', (0.069, 0.014, 0.018), 0.17)
-    power = room_material('遥控器_朱砂色待机键', (0.32, 0.072, 0.044), 0.59)
-    parts = [rounded_box('遥控器_下盖与握持弧', (0, 0, 0.005), (0.044, 0.176, 0.010), 0.0048, edge),
-             rounded_box('遥控器_上下壳分缝', (0, 0, 0.0092), (0.044, 0.176, 0.001), 0.00048, keys),
-             rounded_box('遥控器_上盖面板', (0, 0, 0.013), (0.044, 0.176, 0.0076), 0.0035, shell),
-             rounded_box('遥控器_独立换电池盖', (0, -0.040, 0.0010), (0.033, 0.066, 0.002), 0.0009, shell),
-             rounded_box('遥控器_红外透镜', (0, 0.087, 0.0104), (0.029, 0.0045, 0.010), 0.002, signal)]
+    metal = room_material('遥控器_雾橄榄阳极铝', (.19, .214, .159), .38, .88)
+    panel = room_material('遥控器_墨绿磨砂面板', (.019, .028, .024), .51)
+    keys = room_material('遥控器_深灰低行程胶键', (.052, .066, .058), .57)
+    white = room_material('遥控器_暖灰印刷', (.59, .63, .57), .71)
+    signal = room_material('遥控器_烟黑红外窗', (.015, .009, .010), .24)
+    power = room_material('遥控器_低饱和陶红待机键', (.13, .040, .028), .56)
+    base = remote_case('遥控器_收腰阳极铝握壳', (
+        (.0315, .1640, 0., .0073), (.0337, .1670, .0007, .0080),
+        (.0385, .1728, .0031, .0094), (.0418, .1764, .0072, .0104),
+        (.0422, .1770, .0097, .0105), (.0418, .1766, .0110, .0103),
+        (.0404, .1752, .01180, .0099)), metal, tapered=True)
+    top = remote_case('遥控器_内嵌控制面板', (
+        (.0390, .1736, .01140, .0092), (.0394, .1742, .01186, .0093),
+        (.0389, .1737, .01232, .0091), (.0378, .1726, .01255, .0087)), panel, tapered=True)
+    recess = remote_case('遥控器_电池盖沉位切形', (
+        (.0268, .0658, -.001, .0049), (.0268, .0658, .0029, .0049)), metal)
+    recess.location.y = -.037
+    remote_recess(base, recess)
+    lid = remote_case('遥控器_齐平阳极铝电池盖', (
+        (.0260, .0650, .00014, .0045), (.0264, .0654, .00049, .0047),
+        (.0264, .0654, .0030, .0047)), metal)
+    lid.location.y = -.037
+    recess = rounded_box('遥控器_红外窗切口', (0., .0870, .0074), (.0220, .0090, .0039), .0009, signal)
+    remote_recess(base, recess)
+    lens = rounded_box('遥控器_窄条嵌入式红外窗', (0., .0850, .0074), (.0216, .0065, .0035), .00075, signal)
+    parts = [base, top, lid, lens]
     pad_y = 0.027
-    pad = ((0.016, 0.0166), (0.0162, 0.0185), (0.0150, 0.0201), (0.0086, 0.0201),
-           (0.0080, 0.0186), (0.0080, 0.0166))
+    pad = ((.0140, .01236), (.0142, .01302), (.0138, .0140), (.0075, .0140),
+           (.0071, .01340), (.0071, .01236))
     rings = [[(r * cos(tau * i / 64), pad_y + r * sin(tau * i / 64), z) for i in range(64)] for r, z in pad]
     parts.append(ring_surface('遥控器_四向环形导航键', rings, [keys], closed_rows=True))
-    parts.append(cylinder('遥控器_独立确认键', (0, pad_y, 0.0186), 0.0066, 0.0035, edge))
-    parts.append(print_mark('遥控器_确认印刷', 'OK', (0, pad_y, 0.02038), 0.0049, white))
+    parts.append(cylinder('遥控器_独立确认键', (0, pad_y, .01306), .0062, .00152, panel, vertices=56))
+    parts.append(print_mark('遥控器_确认印刷', 'OK', (0, pad_y, .01384), .0038, white))
     for angle in (0, pi / 2, pi, 3 * pi / 2):
-        glyph = print_mark('遥控器_导航印刷', '^', (0.0118 * sin(angle), pad_y + 0.0118 * cos(angle), 0.02017), 0.0049, white)
+        glyph = print_mark('遥控器_导航印刷', '^', (.0106 * sin(angle), pad_y + .0106 * cos(angle), .01402),
+                           .0039, white)
         glyph.rotation_euler.z = -angle
         parts.append(glyph)
-    for x, y, key, mat in ((-0.012, 0.069, 'I', power), (0.012, 0.069, 'IN', keys),
-                            (-0.012, -0.002, '<', keys), (0.012, -0.002, 'HOME', keys),
-                            (-0.012, -0.019, '+', keys), (0.012, -0.019, 'CH', keys),
-                            (-0.012, -0.036, '-', keys), (0.012, -0.036, 'M', keys),
-                            (-0.012, -0.061, '1', keys), (0, -0.061, '2', keys), (0.012, -0.061, '3', keys)):
-        parts.append(rounded_box('遥控器_低行程胶键', (x, y, 0.0179), (0.0101, 0.010, 0.0042), 0.002, mat))
-        parts.append(print_mark('遥控器_胶键标识', key, (x, y, 0.02004), 0.0032 if len(key) > 2 else 0.0052, white))
-    for y in (-0.022, -0.026, -0.030):
-        parts.append(rounded_box('遥控器_电池盖推拉棱', (0, y, 0.00045), (0.012, 0.001, 0.0009), 0.00035, keys))
+    for x, y, key, mat in ((-.0105, .067, 'I', power), (.0105, .067, 'INPUT', keys),
+                            (-.0105, -.003, '<', keys), (.0105, -.003, 'HOME', keys),
+                            (-.0109, -.067, '<<', keys), (0., -.067, '>||', keys), (.0109, -.067, '>>', keys)):
+        parts.append(rounded_box('遥控器_独立胶键', (x, y, .01312), (.0088, .0072, .00156), .00067, mat))
+        parts.append(print_mark('遥控器_耐磨丝印', key, (x, y, .01392), .0028 if len(key) > 2 else .0036, white))
+    for x, label in ((-.0097, 'VOL'), (.0097, 'CH')):
+        parts.append(rounded_box('遥控器_双端连体摇键', (x, -.031, .01318), (.0088, .024, .00174), .00068, keys))
+        for dy, mark, size in ((.0074, '+', .0040), (0., label, .00265), (-.0074, '-', .0040)):
+            parts.append(print_mark('遥控器_摇键丝印', mark, (x, -.031 + dy, .01407), size, white))
+    bpy.context.view_layer.update()
     return parts
 
 
@@ -160,7 +195,15 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'entry-daypack/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'kitchen-storage/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--remote-candidate', type=Path, help='在正式库外输出遥控器候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
+    if args.remote_candidate:
+        directory = args.remote_candidate.resolve()
+        if directory.name != REMOTE or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式库之外指定 {REMOTE} 目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(REMOTE, remote_control(), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

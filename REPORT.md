@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A212 雾橄榄铝壳遥控器
+
+- 从 Beoremote One 的修长轮廓、金属外壳及深色控制区提炼设计方向。从整件产品改起，旧版 20.4 mm 的壳与键叠层收至 14.1 mm，形成掌根端略收的连续雾橄榄铝壳、内嵌墨绿面板及陶红待机键。原茶几同机位可见壳缘变薄，音量与频道摇键收拢成组，整体色彩与浅木及苔绿物件协调。齐平电池盖、烟色红外窗和带足够间距的独立按键已用独立正背图核对。BLEND、GLB 各 33 件网格，42.0 × 177.0 × 14.1 mm。丝印距键面的最大实测间隙为 0.058 mm。住屋茶几原位九点贴合误差显示为 0.000 mm，与邻近物件无相交。累计 90/207，Tripo 实扣 0。[原位旧版](renders/S003/living-remote-control-before.png) · [原位新版](renders/S003/living-remote-control-refined.png) · [斜视](renders/library/A212-product.png) · [背面](renders/library/A212-back.png) · [Bang & Olufsen 商品图](https://www.bang-olufsen.com/en/us/accessories/beoremote-one)
+
 ## 2026-12-06 · A167《Still Rooms》布封画册
 
 - 保留茶几原位和 178 × 240 × 36.5 mm 的合本尺寸。新版以深苔绿书布、低反光浅金箔字和细线构成封面，薄硬封与圆脊连续过渡。茶几同机位下，原先突出的线饰收进封面层次，可同时看清纸口和织布。正式 BLEND、GLB 各 24 件网格，带三张 2K PBR。192 叶裁口逐叶核对，正式住宅重开后底封九点贴合误差显示为 0.000 mm，与相邻物品无相交。累计 89/207，Tripo 实扣 0。[旧版原位](renders/S003/living-coffee-table-book-before.png) · [新版原位](renders/S003/living-coffee-table-book.png) · [独立回导](renders/library/A167-product.png) · [圆脊](renders/library/A167-spine.png) · [封面](renders/library/A167-cover.png) · [精装工艺参考](https://gestalten.com/products/the-touch-spaces-designed-for-the-senses-new-edition)
