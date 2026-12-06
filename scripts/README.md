@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A273 暖灰扁平洗衣网袋
+
+`build_s003_brewing_and_care.py -- --wash-bag-candidate <库外 A273 目录>` 重跑双格式及打包贴图。`check_s003_wash_bag.py -- --glb <A273.glb>` 验证双网包边和拉链。用同一脚本打开 `-b house.blend` 核对家政台，附 `-- --render <目录>` 出原位实图。
+
 ### A212 雾橄榄铝壳遥控器
 
 `build_s003_kitchen_storage.py -- --remote-candidate <库外 A212 目录>` 重跑双格式。`check_s003_remote_control.py -- --glb <A212.glb>` 检查按键、丝印和两处嵌件。将同一脚本用于 `-b house.blend` 核对茶几承托及邻近物件，附 `-- --render <目录>` 出原位实图。

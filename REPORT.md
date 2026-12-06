@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A273 暖灰扁平洗衣网袋
+
+- 从实物平型洗衣网的裁片和扁形轮廓出发，改成 218.9 × 226.9 × 8.9 mm 的台面静放状态。两片暖灰实孔聚酯网、窄幅石灰织带和浅折在家政实际光照下呈现出空袋的薄度。低位拉链与织物护袋用相近色调收口。正式 BLEND、GLB 各 7 件网格，三张 2K 织带贴图同时归档。正式住宅重开后，下片九处相对台面的高差为 −0.010 至 +0.025 mm，与邻件无相交。已查看独立回导和同机位前后。累计 91/207，Tripo 实扣 0。[回导](renders/library/A273-product.png) · [原位旧版](renders/S003/utility-washing-mesh-before.png) · [原位新版](renders/S003/utility-washing-mesh-refined.png) · [MUJI 平型实物图](https://www.muji.com/jp/ja/store/cmdty/detail/4550583932374) · [Brabantia 拉片护套](https://www.brabantia.com/int_en/bra-laundry-wash-bag-white/)
+
 ## 2026-12-06 · A212 雾橄榄铝壳遥控器
 
 - 从 Beoremote One 的修长轮廓、金属外壳及深色控制区提炼设计方向。从整件产品改起，旧版 20.4 mm 的壳与键叠层收至 14.1 mm，形成掌根端略收的连续雾橄榄铝壳、内嵌墨绿面板及陶红待机键。原茶几同机位可见壳缘变薄，音量与频道摇键收拢成组，整体色彩与浅木及苔绿物件协调。齐平电池盖、烟色红外窗和带足够间距的独立按键已用独立正背图核对。BLEND、GLB 各 33 件网格，42.0 × 177.0 × 14.1 mm。丝印距键面的最大实测间隙为 0.058 mm。住屋茶几原位九点贴合误差显示为 0.000 mm，与邻近物件无相交。累计 90/207，Tripo 实扣 0。[原位旧版](renders/S003/living-remote-control-before.png) · [原位新版](renders/S003/living-remote-control-refined.png) · [斜视](renders/library/A212-product.png) · [背面](renders/library/A212-back.png) · [Bang & Olufsen 商品图](https://www.bang-olufsen.com/en/us/accessories/beoremote-one)

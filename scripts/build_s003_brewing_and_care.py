@@ -20,9 +20,10 @@ from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_laundry_and_desk import bore
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, cylinder, own_collection, place_new, room_material, write_asset_package
 from build_s003_reusable_openings import parent_parts
 import texture_a019_study as pbr
+from texture_s003_plain_weave import TILE, plain_weave_materials
 
 
 PRESS, WASH_BAG, CABLE = 'A272', 'A273', 'A274'
@@ -107,24 +108,30 @@ def french_press():
     return [glass_body, cradle, sole, band, *supports, handle, assembly, *moving]
 
 
-def laundry_bag():
-    cloth = [room_material('洗衣袋_乳灰网丝', (0.67, 0.664, 0.604), 0.78),
-             room_material('洗衣袋_淡米网丝', (0.76, 0.737, 0.656), 0.79)]
-    seam = room_material('洗衣袋_蓝灰包边带', (0.205, 0.282, 0.310), 0.81)
-    chain = room_material('洗衣袋_雾蓝尼龙链齿', (0.135, 0.194, 0.224), 0.51)
-    clip = room_material('洗衣袋_哑光锌合金拉头', (0.43, 0.456, 0.446), 0.32, 0.8)
+def laundry_bag(output=LIBRARY / WASH_BAG):
+    mesh = room_material('洗衣袋_暖灰透水聚酯纱', (.48, .461, .415), .71)
+    seam, = plain_weave_materials(output, WASH_BAG, '洗衣袋', [
+        ('石灰织带', (.372, .354, .306), (.410, .392, .342)),
+    ], map_label='聚酯织带')
+    chain = room_material('洗衣袋_青灰闭口链', (.145, .177, .155), .55)
+    clip = room_material('洗衣袋_低光同色拉头', (.195, .204, .174), .37, .65)
+    yarn_radius, interlace = .00024, .00021
 
     def fabric(u, v, upper):
-        x = 0.107 * u * sqrt(1 - 0.24 * v**8)
-        y = 0.105 * v * sqrt(1 - 0.24 * u**8)
+        x = .108 * u * sqrt(1 - .27 * v**4) + .002 * v
+        y = .112 * v * sqrt(1 - .23 * u**4)
         edge = max(abs(u), abs(v))
-        lift = (1 - u**2) * (1 - v**2)
-        waviness = (0.0035 * sin(8 * u + 3.3 * v) + 0.0019 * sin(14 * v - 4 * u)) * lift
-        low = 0.00032 + 0.0072 * edge**2.5
-        high = 0.008 + (0.017 + waviness * 2.1 + 0.0038 * v) * lift
-        return Vector((x, y, high if upper else low))
+        low = .00044 + .0010 * edge**3
+        if not upper:
+            return Vector((x, y, low))
+        medial = u - .26 + .24 * v
+        ridge = .0081 * exp(-(medial / .24)**2)
+        return_fold = .0046 * exp(-((u + .53 - .14 * v) / .23)**2)
+        # 闭合处收紧，抬高集中在没有压在台面的两道回折。
+        relief = (1 - u*u) * (1 - v*v) * (.0017 + (ridge + return_fold) * (.72 + .28 * v))
+        return Vector((x, y, low + .00065 + relief))
 
-    spacing = np.linspace(-1, 1, 77)
+    spacing = np.linspace(-1, 1, 93)
     panels = []
     for upper in (False, True):
         threads = []
@@ -133,28 +140,47 @@ def laundry_bag():
                 samples = []
                 for stitch, t in enumerate(spacing):
                     position = fabric(t, k, upper) if swapped else fabric(k, t, upper)
-                    if upper:
-                        position.z += 0.00019 * (1 if (stitch + order + swapped) % 2 else -1)
+                    position.z += interlace * (1 if (stitch + order + swapped) % 2 else -1)
                     samples.append(position)
-                threads.append(tube('洗衣袋_独立经纬丝', samples, 0.00031, cloth[(order // 3) % 2], 6))
+                threads.append(tube('洗衣袋_真实经纬丝', samples, yarn_radius, mesh, 6))
         panels.append(merge_meshes('洗衣袋_上片透水网' if upper else '洗衣袋_下片透水网', threads))
-    rim = [*(fabric(t, -1, True) for t in spacing), *(fabric(1, t, True) for t in spacing[1:]),
-           *(fabric(t, 1, True) for t in spacing[-2::-1]), *(fabric(-1, t, True) for t in spacing[-2::-1])]
-    piping = tube('洗衣袋_闭合缝边', rim, 0.0024, seam, 12)
-    tape = []
-    for shift in (-0.0040, 0.0036):
-        tape.append(tube('洗衣袋_拉链布带', [fabric(t, -1, True) + Vector((0, shift, 0.0017))
-                                               for t in spacing[3:-3]], 0.0025, seam, 12))
-    teeth = [rounded_box('洗衣袋_细密螺旋齿', fabric(t, -1, True) + Vector((0, 0, 0.004)),
-                         (0.00155, 0.0037, 0.0018), 0.00050, chain)
-             for t in np.linspace(-0.91, 0.91, 90)]
-    tooth_strip = merge_meshes('洗衣袋_实际啮合拉链齿', teeth)
-    pos = fabric(0.75, -1, True)
-    slider = rounded_box('洗衣袋_独立拉链滑块', pos + Vector((0, 0, 0.006)),
-                         (0.012, 0.009, 0.0038), 0.0017, clip)
-    loop = tube('洗衣袋_软塑穿孔拉环', [pos + Vector((0.003 + 0.009 * cos(a), -0.012 + 0.006 * sin(a), 0.0057))
-                                        for a in np.linspace(0, tau, 49)], 0.0017, chain, 12)
-    return [*panels, piping, *tape, tooth_strip, slider, loop]
+    outline = ([(t, -1.) for t in spacing] + [(1., t) for t in spacing[1:]]
+               + [(t, 1.) for t in spacing[-2::-1]] + [(-1., t) for t in spacing[-2:0:-1]])
+    outline.reverse()
+    # 薄织带同时包住上下两层，外侧折返形成一条平整的边。
+    sections = ((.948, True, .00053), (.993, True, .00057), (1.008, True, -.00002),
+                (1.009, False, .00004), (.994, False, -.00049), (.956, False, -.00048))
+    rings = [[fabric(u * scale, v * scale, upper) + Vector((0, 0, z)) for u, v in outline]
+             for scale, upper, z in sections]
+    binding = ring_surface('洗衣袋_薄织带对折包边', rings, [seam], closed_rows=True)
+    distance = [0.]
+    for index, point in enumerate(rings[1]):
+        distance.append(distance[-1] + (point - rings[1][(index + 1) % len(outline)]).length)
+    for loop, uv in zip(binding.data.loops, binding.data.uv_layers.active.data):
+        row, index = divmod(loop.vertex_index, len(outline))
+        distance_index = len(outline) if index == 0 and uv.uv.x > .5 else index
+        uv.uv = (distance[distance_index] / TILE, row * .002 / TILE)
+
+    teeth = []
+    for t in np.linspace(-.83, .83, 82):
+        point = fabric(t, -1, True)
+        teeth.append(rounded_box('洗衣袋_低位螺旋齿', point + Vector((0, -.0007, .00076)),
+                                 (.00175, .0024, .00125), .00045, chain))
+    tooth_strip = merge_meshes('洗衣袋_闭合螺旋链', teeth)
+    end = fabric(.79, -1, True)
+    slider = rounded_box('洗衣袋_独立拉链滑块', end + Vector((0, -.0007, .00165)),
+                         (.009, .0051, .0024), .0011, clip)
+    pull = rounded_box('洗衣袋_柔性短拉片', end + Vector((.007, -.0011, .0022)),
+                       (.014, .0037, .0017), .00078, chain)
+    guard = rounded_box('洗衣袋_闭合端织物护袋', end + Vector((.0115, .00060, .00228)),
+                        (.016, .0074, .0037), .00135, seam)
+    for polygon in guard.data.polygons:
+        axis = max(range(3), key=lambda i: abs(polygon.normal[i]))
+        u, v = [(1, 2), (0, 2), (0, 1)][axis]
+        for loop in polygon.loop_indices:
+            coord = guard.data.vertices[guard.data.loops[loop].vertex_index].co
+            guard.data.uv_layers.active.data[loop].uv = (coord[u] / TILE, coord[v] / TILE)
+    return [*panels, binding, tooth_strip, slider, pull, guard]
 
 
 def braided_material():
@@ -242,7 +268,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'measuring-and-fastening/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'brewing-and-care/house.blend')
+    parser.add_argument('--wash-bag-candidate', type=Path, help='在正式库外输出洗衣袋候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.wash_bag_candidate:
+        directory = args.wash_bag_candidate.resolve()
+        if directory.name != WASH_BAG or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式库之外指定 {WASH_BAG} 目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(WASH_BAG, laundry_bag(directory), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

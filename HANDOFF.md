@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A273 暖灰扁平洗衣网袋
+
+- 正式双格式、透水网与拉链、家政台原位通过，累计 91/207。接续 A236 壁挂电视，旧包尚为正式版本。候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-wall-television-quality/final/A236`，已核对薄框、织布罩、挂轨、接口和独立回导。用 `check_s003_wall_television.py` 继续原墙面和同机位，目视后再决定换入。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A212 雾橄榄铝壳遥控器
 
 - 正式双格式、斜视、背面和茶几原位通过，累计 90/207。接续 A273 家政洗衣网袋，库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-flat-wash-net-quality`。双层灰网改为两道承重折线、平薄织带和低位拉链。正式 A273 仍沿用旧件，继续用 `check_s003_wash_bag.py` 核对承托及同机位。[验收报告](REPORT.md)
