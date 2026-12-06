@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A189 玄武灰台式微波炉
+
+- 对照 BALMUDA The Range S 和 Smeg 的实际商品图，重做外壳、门面和操作区的整体比例。玄武灰圆肩外壳衔接内收单列操作带，烟灰玻璃占门面主体，原创低位短横拉手与单枚缎面旋按盘保留清晰的握持点。在厨房同机位下，取消旧白壳和深门的硬分色，整机与暖白石英、低饱和绿柜门之间的明暗层次更稳定。正式尺寸 464 × 393.7 × 290.5 mm，BLEND、GLB 各 33 件网格，保留原 2K 拉丝钢 PBR 和左铰轴。拉手中段净空 22.3 mm，四脚贴台最大误差 0.000 mm，独立回导和正式厨房门扇从 0° 至 −96° 每 1° 复验通过。已目视独立开闭、正式原位开闭和原机位对照。累计 98/207，Tripo 实扣 0。[产品图](renders/library/A189-refined.png) · [独立开门](renders/library/A189-refined-open.png) · [旧版同机位](renders/S003/kitchen-microwave-before.png) · [新版同机位](renders/S003/kitchen-microwave-refined.png) · [厨房开门](renders/S003/kitchen-microwave-open.png) · [BALMUDA 商品照](https://www.balmuda.com/jp/range-s/design) · [Smeg 商品照](https://www.smeg.com/products/MOC02BLMEU)
+
 ## 2026-12-06 · A258 松烟灰手机
 
 - 从高端手机的实物正背与侧边照片提炼薄平机身、低对比配色和镜片层次。原创机型采用松烟灰雾面背盖、暖石墨金属边和短横双镜座。床头柜同机位下，横置手机低于雾青床头钟和石灰白温湿度计，三件的小面积色差保留了各自的轮廓。正式尺寸 74.6 × 148 × 10.7 mm，BLEND、GLB 各 17 件网格。两组镜片及充电口贯通均通过，原位五点贴合最大误差 0.000 mm，与相邻件无相交。已目视正式卧室两图和接口特写。累计 97/207，Tripo 实扣 0。[原位](renders/S003/bedroom-bedside-phone.png) · [同机位旧版](renders/S003/bedroom-humidity-meter-context.png) · [同机位新版](renders/S003/bedroom-phone-context.png) · [接口](renders/library/A258-charging-port.png) · [三星产品设计实拍](https://news.samsung.com/global/interview-the-story-behind-galaxy-s25-edge-designing-the-slimmest-galaxy-s-series-model-yet)

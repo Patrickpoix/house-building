@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A189 玄武灰台式微波炉
+
+`build_s003_kitchen_small_appliances.py -- --microwave-candidate <库外 A189 目录>` 重跑双格式。`check_s003_counter_microwave.py -- --glb <A189.glb>` 核对独立门体、拉手和操作带。以同一脚本打开 `-b house.blend` 复验台面承托与原位开门行程，附 `-- --render <目录>` 输出正式开闭两图。
+
 ### A258 松烟灰手机
 
 `build_s003_daily_carry_and_table.py -- --phone-candidate <库外 A258 目录>` 重跑双格式。`check_s003_bedside_phone.py -- --glb <A258.glb>` 核对薄框、镜片和接口。以同一脚本打开 `-b house.blend` 检查承托和相邻净空，附 `-- --render <目录>` 重出原位图。

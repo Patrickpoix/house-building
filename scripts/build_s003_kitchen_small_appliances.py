@@ -16,8 +16,13 @@ from build_s003_bedroom import STAGES
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_counter_seating_and_doors import hinge
+from build_s003_dining import rounded_rectangle
+from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material
+from build_s003_kitchen_storage import print_mark
+from build_s003_laundry_and_desk import bore
+from build_s003_lived_in import ring_surface
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 from build_s003_reusable_openings import parent_parts, rectangle
 from build_s003_table_setting import place_repeated
 
@@ -32,7 +37,7 @@ VIEWS = {
 
 
 def microwave_screen(material):
-    x_range, z_range, y = (-0.195, 0.104), (0.053, 0.252), -0.159
+    x_range, z_range, y = (-0.204, 0.112), (0.052, 0.254), -0.159
     vertices, faces = [], []
     for axis, steps in ((0, 125), (2, 84)):
         anchor = x_range if axis == 0 else z_range
@@ -49,26 +54,45 @@ def microwave_screen(material):
     uv = screen.data.uv_layers.new(name="屏蔽网UV")
     for loop in screen.data.loops:
         x, _, z = vertices[loop.vertex_index]
-        uv.data[loop.index].uv = ((x - x_range[0]) / 0.299, (z - z_range[0]) / 0.199)
+        uv.data[loop.index].uv = ((x - x_range[0]) / (x_range[1] - x_range[0]),
+                                  (z - z_range[0]) / (z_range[1] - z_range[0]))
     return screen
 
 
+def face_loft(name, x, z, sections, material, *, solid=False):
+    rings = [[(x + u, depth, z + v) for u, v, _ in rounded_rectangle(w, h, 0, radius, 18)]
+             for w, h, radius, depth in sections]
+    return ring_surface(name, rings, [material], caps=(solid, solid), closed_rows=not solid)
+
+
 def microwave():
-    finish = room_material("微波炉_骨白钢板涂层", (0.69, 0.665, 0.60), 0.41, 0.14)
+    finish = room_material("微波炉_玄武灰细砂钢板", (.077, .074, .064), .46, .16)
     interior = room_material("微波炉_暖灰易清洁内胆", (0.40, 0.41, 0.37), 0.42, 0.11)
-    charcoal = room_material("微波炉_石墨密封框和面板", (0.058, 0.060, 0.054), 0.36)
-    glass = room_material("微波炉_茶灰观察玻璃", (0.13, 0.145, 0.126), 0.13)
-    glass.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.50
+    charcoal = room_material("微波炉_暖煤灰面框和密封件", (.042, .040, .035), .42)
+    metal = room_material("微波炉_暗银缎面拉手与旋钮", (.19, .181, .159), .32, .78)
+    glass = room_material("微波炉_中性烟灰观察玻璃", (.027, .029, .028), .12)
+    glass.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = .45
     plate = room_material("微波炉_旋转盘钠钙玻璃", (0.80, 0.89, 0.83), 0.14)
     plate.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 1.0
-    steel = satin_steel(MICROWAVE)
-    panel_light = room_material("微波炉_浅灰键面符号", (0.50, 0.54, 0.53), 0.52)
-    shell = rectangle("微波炉_外壳折边围框", (0, 0.009, 0.154), 0.464, 0.273, 0.305, 0.012, finish)
-    shell.append(rounded_box("微波炉_独立背盖", (0, 0.165, 0.154), (0.462, 0.020, 0.271), 0.006, finish))
+    steel = satin_steel(MICROWAVE, keep_existing=True)
+    panel_light = room_material("微波炉_暖灰丝印", (.47, .455, .409), .57)
+    wrap_sections = ((.460, .269, .011, .164), (.464, .273, .013, .159),
+                     (.464, .273, .013, -.135), (.460, .269, .011, -.145),
+                     (.450, .259, .008, -.145), (.460, .269, .010, -.132),
+                     (.460, .269, .010, .153), (.453, .262, .008, .164))
+    wrap = face_loft("微波炉_连续圆肩外壳", 0, .154, wrap_sections, finish)
+    for index in range(7):
+        tool = rounded_box("侧面排风槽刀具", (.232, .074, .190 + index * .0065),
+                           (.014, .071, .0028), .00125, charcoal)
+        bore(wrap, tool)
+    for face in wrap.data.polygons:
+        if abs(face.normal.x) > .99999:
+            face.use_smooth = False
+    shell = [wrap, rounded_box("微波炉_独立嵌入背盖", (0, .163, .154), (.458, .024, .267), .006, finish)]
     shell.extend(rectangle("微波炉_五面连续加热舱", (-0.034, -0.003, 0.154), 0.349, 0.237, 0.287, 0.009, interior))
     shell.append(rounded_box("微波炉_内胆背面", (-0.034, 0.135, 0.154), (0.339, 0.014, 0.227), 0.008, interior))
     shell.append(rounded_box("微波炉_磁控管侧舱围护", (0.174, 0.011, 0.149), (0.097, 0.302, 0.247), 0.009, charcoal))
-    shell.extend(rectangle("微波炉_内腔前止口", (-0.036, -0.148, 0.152), 0.377, 0.262, 0.013, 0.022, charcoal))
+    shell.extend(rectangle("微波炉_内腔前止口", (-0.036, -0.139, 0.152), 0.377, 0.262, 0.013, 0.022, charcoal))
     shell.append(cylinder("微波炉_三角传动轴盖", (-0.034, -0.007, 0.050), 0.026, 0.019, charcoal, vertices=36))
     gl = lathe("微波炉_独立凸边玻璃转盘", plate, [(0.087, 0.060), (0.112, 0.060), (0.117, 0.063),
                  (0.117, 0.068), (0.112, 0.072), (0.109, 0.070), (0.103, 0.066), (0.077, 0.066)], 0.060, 0.066)
@@ -77,25 +101,36 @@ def microwave():
     for x in (-0.188, 0.183):
         for y in (-0.108, 0.128):
             shell.append(cylinder("微波炉_耐温防滑脚垫", (x, y, 0.011), 0.013, 0.022, charcoal, vertices=24))
-    shell.append(rounded_box("微波炉_操控盖板", (0.186, -0.152, 0.154), (0.091, 0.027, 0.271), 0.004, finish))
-    shell.append(rounded_box("微波炉_暗色待机显示窗", (0.185, -0.168, 0.231), (0.060, 0.004, 0.029), 0.0025, charcoal))
-    for z, radius in ((0.148, 0.0215), (0.078, 0.0157)):
-        dial = cylinder("微波炉_实体编码旋钮", (0.185, -0.175, z), radius, 0.023, steel, vertices=48)
-        dial.rotation_euler.x = pi / 2
-        shell.append(dial)
-        shell.append(rounded_box("微波炉_刻度定位线", (0.185, -0.187, z + radius * 0.53),
-                                 (0.002, 0.0015, 0.009), 0.0006, panel_light))
-    for i in range(8):
-        shell.append(rounded_box("微波炉_侧板散热百叶", (0.232, 0.056 + 0.010 * i, 0.213),
-                                 (0.003, 0.006, 0.063), 0.001, charcoal))
+    # 操作带在外壳圆肩内收尾，前盖与门面齐平，侧面不再有向外凸出的立棱。
+    console_sections = ((.087, .259, .008, -.133), (.091, .268, .011, -.143),
+                        (.091, .268, .011, -.156), (.089, .268, .010, -.174),
+                        (.086, .265, .009, -.178), (.082, .261, .007, -.180))
+    console = face_loft("微波炉_内收圆肩操作带", .184, .154, console_sections, charcoal, solid=True)
+    bore(console, rounded_box("待机窗切体", (.184, -.182, .221), (.060, .014, .025), .003, charcoal))
+    shell.extend((console, rounded_box("微波炉_嵌入待机窗", (.184, -.1755, .221), (.059, .006, .024), .002, glass)))
+    dial = rod("微波炉_单枚旋按式编码盘", (.184, -.178, .107), (.184, -.195, .107), .0235, metal)
+    shell.append(dial)
+    shell.append(rounded_box("微波炉_旋钮细索引", (.184, -.1952, .124), (.0013, .0006, .006),
+                             .00025, panel_light))
+    standby = rod("微波炉_平置取消键", (.184, -.1785, .161), (.184, -.182, .161), .0088, metal)
+    shell.append(standby)
+    for label, z in (("START", .066), ("STOP", .146)):
+        mark = print_mark(f"微波炉_{label}丝印", label, (.184, -.18004, z), .006, panel_light)
+        mark.rotation_euler.x = pi / 2
+        shell.append(mark)
     pivot = hinge("微波炉_门左铰轴", (-0.225, -0.166, 0))
-    closing = rectangle("微波炉_独立门扇边框", (-0.046, -0.164, 0.153), 0.366, 0.269, 0.031, 0.034, charcoal)
-    closing.append(rounded_box("微波炉_连续观察玻璃", (-0.046, -0.171, 0.154), (0.302, 0.008, 0.205), 0.004, glass))
+    edge_sections = ((.362, .263, .009, -.149), (.366, .269, .011, -.154),
+                     (.366, .269, .011, -.177), (.362, .265, .009, -.181),
+                     (.325, .209, .0075, -.181), (.322, .206, .006, -.177),
+                     (.318, .202, .005, -.155), (.322, .206, .007, -.149))
+    closing = [face_loft("微波炉_一体浅框门扇", -.046, .153, edge_sections, charcoal)]
+    closing.append(rounded_box("微波炉_内收烟灰观察玻璃", (-.046, -.173, .153), (.325, .007, .209), .003, glass))
     closing.append(microwave_screen(charcoal))
     closing.extend(rectangle("微波炉_内门屏蔽层止口", (-0.057, -0.154, 0.153), 0.290, 0.214, 0.006, 0.013, steel))
-    for y, z in ((-0.186, 0.072), (-0.186, 0.235)):
-        closing.append(rod("微波炉_竖握把端座", (0.104, y + 0.011, z), (0.104, y - 0.023, z), 0.0085, steel))
-    closing.append(rod("微波炉_独立圆杆握把", (0.104, -0.209, 0.064), (0.104, -0.209, 0.244), 0.009, steel))
+    grab = [(x, y, .041) for x, y in ((-.006, -.172), (-.004, -.187), (.003, -.202),
+                                     (.013, -.211), (.103, -.211), (.113, -.203),
+                                     (.121, -.187), (.123, -.172))]
+    closing.append(tube("微波炉_低位短横桥形把手", grab, .0077, metal, 20))
     return [*shell, parent_parts(pivot, closing), *closing]
 
 
@@ -163,7 +198,15 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "kitchen-modules/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "small-appliances/house.blend")
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--microwave-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.microwave_candidate:
+        folder = args.microwave_candidate.resolve()
+        if folder.name != MICROWAVE or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {MICROWAVE} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(MICROWAVE, microwave(), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

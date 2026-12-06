@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A189 玄武灰台式微波炉
+
+- 正式双格式、拉手净空、四脚承托、−96° 左门行程及厨房开闭实图通过，累计 98/207。接续 A190 双槽烤面包机，正式包仍为旧版。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-two-slot-toaster-quality`，采用灰米涂钢收肩、薄缎面冠板及同轴操作件，先消除开口周围的高光夹痕，再核对双槽、拨柄、脚垫与厨房同机位。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A258 松烟灰手机
 
 - 正式双格式、镜片与接口、床头柜五点承托和同机位通过，累计 97/207。接续 A189 台式微波炉，库外目录为 `LOCAL_PLATFORM_SCRATCH_ROOT/house-counter-microwave-quality`。参考 BALMUDA 和 Smeg 的实拍，采用玄武灰圆肩外壳、烟灰玻璃和低位短横拉手。候选重跑使用 `build_s003_kitchen_small_appliances.py -- --microwave-candidate <库外 A189 目录>`。正式包仍为旧件，需用独立回导、开门全行程和厨房原位图裁决。[验收报告](REPORT.md)
