@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A228 石灰白温湿度计
+
+- 参照 Stadler Form 的薄面屏、折撑和白壳实拍，将原来的 94 mm 高厚框改成 69.7 mm 高的石灰白扁壳、暖灰色反射屏与轻后倾架。原创横向双读数在床头柜上低于雾青床头钟，边框与浅木保持柔和明暗差。正式尺寸 82 × 39 × 69.7 mm，BLEND、GLB 各 13 件网格。正式回导验证液晶、背撑、三片止滑胶、独立电池盖和四道贯通槽。正式住宅重开后承托最大误差 0.000 mm，与床头钟、手机、线材无相交。独立正背、表示读数的实际光照近景和同机位陈列已目视。累计 96/207，Tripo 实扣 0。[正面](renders/library/A228-refined-front.png) · [背面](renders/library/A228-refined-rear.png) · [原位近景](renders/S003/bedroom-humidity-meter-refined.png) · [同机位旧版](renders/S003/bedroom-bedside-clock-refined.png) · [同机位新版](renders/S003/bedroom-humidity-meter-context.png) · [Stadler Form 商品照](https://www.stadlerform.com/en/thermometer-and-hygrometer/selina-little-white-s-080)
+
 ## 2026-12-06 · A257 淤蓝硬壳登机箱
 
 - 对照 Away 和 Monos 的商品图，将外挂硬筋、深色宽围边改成淤蓝缎面的连续收肩双壳、窄矿灰围边、齐平拉片和侧握把。保留原位、轴心、双轮支撑及 556.7 mm 总高，新增侧握处计入后的宽、深为 382.4 × 236.4 mm。正式 BLEND、GLB 各 44 件网格。回导检验两把、四组轮座和八片同轴轮侧盖，正式住宅重新打开后八轮落地最大误差 0.000 mm，与衣柜和落地扇无相交。独立正背、轮组特写和主卧同机位已目视。累计 95/207，Tripo 实扣 0。[独立正面](renders/library/A257-refined-front.png) · [独立背面](renders/library/A257-refined-rear.png) · [轮组](renders/library/A257-refined-wheel.png) · [原位旧版](renders/S003/bedroom-carry-on-before.png) · [原位新版](renders/S003/bedroom-carry-on-refined.png) · [Away 商品照](https://www.awaytravel.com/products/carry-on-coast-blue) · [Monos 商品照](https://monos.com/products/carry-on)

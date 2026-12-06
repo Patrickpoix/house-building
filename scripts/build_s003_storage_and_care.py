@@ -1,12 +1,12 @@
 """制作家用急救收纳、衣物护理、温湿度与便携供电资产。"""
 
 import argparse
-from math import cos, pi, sin
+from math import cos, pi, radians, sin
 from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -18,12 +18,15 @@ from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_kitchen_storage import print_mark
+from build_s003_laundry_and_desk import bore
 from build_s003_linen_bin import linen_bin
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 
 
 KIT, BIN, METER, CHARGER, STEP, ROLLER = ('A226', 'A227', 'A228', 'A229', 'A230', 'A231')
+METER_TILT = radians(-9)
+METER_VENTS = (-.0075, -.0025, .0025, .0075)
 
 
 def first_aid_case():
@@ -54,22 +57,88 @@ def first_aid_case():
     return parts
 
 
+def meter_readout(ink, depth):
+    segments = (
+        ((0, 1), (1, 1)), ((1, 1), (1, .5)), ((1, .5), (1, 0)),
+        ((0, 0), (1, 0)), ((0, .5), (0, 0)), ((0, 1), (0, .5)), ((0, .5), (1, .5)),
+    )
+    digit_segments = {'2': (0, 1, 6, 4, 3), '4': (5, 6, 1, 2), '8': tuple(range(7))}
+    vertices, faces = [], []
+    readout = (('22.4', -.028, .034, .0052, .0116), ('48', .0085, .034, .0062, .0116))
+    for number, x, z, width, height in readout:
+        for digit in number:
+            if digit == '.':
+                n = len(vertices)
+                vertices.extend((x + u * .0012, depth, z + v * .0012)
+                                for u, v in ((0, 0), (1, 0), (1, 1), (0, 1)))
+                faces.append(tuple(range(n, n + 4)))
+                x += .0029
+                continue
+            for index in digit_segments[digit]:
+                first, last = segments[index]
+                a = Vector((x + first[0] * width, z + first[1] * height))
+                b = Vector((x + last[0] * width, z + last[1] * height))
+                direction = (b - a).normalized()
+                cross = Vector((-direction.y, direction.x)) * .00042
+                ends = a + direction * .00072, b - direction * .00072
+                n = len(vertices)
+                outline = (a + direction * .00024, ends[0] - cross, ends[1] - cross,
+                           b - direction * .00024, ends[1] + cross, ends[0] + cross)
+                vertices.extend((point.x, depth, point.y) for point in outline)
+                faces.append(tuple(range(n, n + len(outline))))
+            x += width + .0021
+    display = mesh_object('温湿度计_液晶分段数字', vertices, faces, [ink])
+    uv = display.data.uv_layers.new(name='液晶平面UV')
+    for loop in display.data.loops:
+        x, _, z = vertices[loop.vertex_index]
+        uv.data[loop.index].uv = (x / .071 + .5, z / .051)
+    return display
+
+
 def humidity_meter():
-    shell = room_material('温湿度计_雾沙ABS', (0.68, 0.67, 0.58), 0.49)
-    mount = room_material('温湿度计_包胶脚和面屏框', (0.072, 0.092, 0.066), 0.53)
-    screen = room_material('温湿度计_浅灰绿反射液晶', (0.37, 0.50, 0.39), 0.45)
-    ink = room_material('温湿度计_石墨色计量笔画', (0.026, 0.041, 0.028), 0.68)
-    parts = [rounded_box('温湿度计_圆角双壳', (0, 0, 0.049), (0.094, 0.024, 0.094), 0.009, shell),
-             rounded_box('温湿度计_屏框', (0, -0.0115, 0.051), (0.079, 0.004, 0.067), 0.002, mount),
-             rounded_box('温湿度计_独立反射液晶面屏', (0, -0.0137, 0.051), (0.070, 0.002, 0.055), 0.0009, screen),
-             rounded_box('温湿度计_后侧电池舱盖', (0, 0.012, 0.030), (0.053, 0.004, 0.037), 0.0019, shell),
-             rounded_box('温湿度计_后侧折返支脚', (0, 0.018, 0.0035), (0.060, 0.042, 0.007), 0.003, mount)]
-    for name, caption, size, z in (('温度', '22.4 C', 0.016, 0.064), ('湿度', '48 %', 0.017, 0.038)):
-        mark = print_mark(f'温湿度计_{name}笔画', caption, (0, -0.01475, z), size, ink)
+    shell = room_material('温湿度计_石灰白细砂外壳', (.69, .668, .605), .45)
+    rear = room_material('温湿度计_浅暖灰背壳', (.365, .352, .315), .54)
+    foot = room_material('温湿度计_暖灰防滑胶', (.125, .118, .104), .77)
+    screen = room_material('温湿度计_暖灰反射液晶', (.288, .315, .280), .29)
+    ink = room_material('温湿度计_石墨液晶', (.019, .024, .018), .46)
+    profile = ((.079, .065, .0065, .0027), (.082, .068, .008, .0007),
+               (.082, .068, .008, -.0039), (.0807, .0667, .0074, -.0057),
+               (.0720, .0545, .0046, -.0057), (.0705, .0530, .0038, -.0047),
+               (.0705, .0530, .0038, .0004), (.077, .063, .006, .0027))
+    face_center = .036
+    rings = [[(x, depth, face_center + z) for x, z, _ in rounded_rectangle(w, h, 0, radius, 18)]
+             for w, h, radius, depth in profile]
+    bezel = ring_surface('温湿度计_窄边贯通前壳', rings, [shell], closed_rows=True)
+    back_profile = ((.075, .061, .0057, .0058), (.078, .064, .0064, .005),
+                    (.079, .065, .0065, .0033), (.079, .065, .0065, .0016))
+    back_rings = [[(x, depth, face_center + z) for x, z, _ in rounded_rectangle(w, h, 0, radius, 18)]
+                  for w, h, radius, depth in back_profile]
+    backing = ring_surface('温湿度计_后壳带贯通进气槽', back_rings, [rear], caps=(True, True))
+    for x in METER_VENTS:
+        cutter = rounded_box('进气槽切体', (x, .004, .054), (.0015, .016, .008), .00065, rear)
+        bore(backing, cutter)
+    display = rounded_box('温湿度计_内嵌反射屏', (0, -.00355, face_center), (.072, .003, .0545), .0015, screen)
+    cover = rounded_box('温湿度计_薄电池盖', (-.026, .00585, .028), (.022, .00125, .022), .00059, rear)
+    depth = -.005075
+    parts = [bezel, backing, display, cover, meter_readout(ink, depth)]
+    for label, x, z, size in (('°C', -.0003, .0365, .0055), ('%', .027, .0365, .0055),
+                               ('TEMP', -.0158, .024, .004), ('RH', .0173, .024, .004)):
+        mark = print_mark(f'温湿度计_{label}标记', label, (x, depth, z), size, ink)
         mark.rotation_euler.x = pi / 2
         parts.append(mark)
-    for x in (-0.024, -0.012, 0, 0.012, 0.024):
-        parts.append(rounded_box('温湿度计_背盖热湿交换孔', (x, 0.0121, 0.071), (0.0022, 0.0012, 0.012), 0.0005, mount))
+    tilt = Matrix.Rotation(METER_TILT, 4, 'X')
+    bpy.context.view_layer.update()
+    for part in parts:
+        part.matrix_world = tilt @ part.matrix_world
+
+    lower, upper = Vector((0, .030, .0043)), Vector((0, .0113, .030))
+    stand = rounded_box('温湿度计_背藏折撑', (lower + upper) / 2,
+                        (.028, .0042, (upper - lower).length + .004), .0016, rear)
+    stand.rotation_euler = (upper - lower).to_track_quat('Z', 'Y').to_euler()
+    parts.append(stand)
+    parts.append(rounded_box('温湿度计_折撑止滑片', (0, .0308, .00145), (.024, .006, .0029), .0012, foot))
+    for x in (-.026, .026):
+        parts.append(rounded_box('温湿度计_前沿止滑片', (x, .0001, .00145), (.013, .0065, .0029), .00115, foot))
     return parts
 
 
@@ -142,14 +211,18 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'home-essentials/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'storage-and-care/house.blend')
     parser.add_argument('--build-only', action='store_true')
-    parser.add_argument("--linen-bin-candidate", type=Path)
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--linen-bin-candidate", type=Path)
+    candidates.add_argument("--meter-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.linen_bin_candidate:
-        folder = args.linen_bin_candidate.resolve()
-        if folder.name != BIN or folder.is_relative_to(LIBRARY):
-            parser.error(f"请指定正式库外的 {BIN} 候选目录")
+    if args.linen_bin_candidate or args.meter_candidate:
+        asset, build, target = ((METER, humidity_meter, args.meter_candidate) if args.meter_candidate
+                                else (BIN, linen_bin, args.linen_bin_candidate))
+        folder = target.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(BIN, linen_bin(), (0, 0, 0)), folder)
+        write_asset_package(own_collection(asset, build(), (0, 0, 0)), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

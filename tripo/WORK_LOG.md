@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A228 石灰白温湿度计
+
+- Blender 重作石灰白扁壳、灰底液晶与后撑，正式正背、三点承托及同机位实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A257 淤蓝硬壳登机箱
 
 - Blender 重做双壳曲面、色材与提把。回导正背、轮组和主卧原位通过。Tripo 实扣 0。[复核](../REPORT.md)

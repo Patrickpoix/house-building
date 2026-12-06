@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A228 石灰白温湿度计
+
+- 正式双格式、后撑、通槽和卧室同机位已通过，累计 96/207。接续 A258 床头手机。正式仍用旧版，库外候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-bedside-phone-quality/A258`。使用 `build_s003_daily_carry_and_table.py -- --phone-candidate <库外 A258 目录>` 重跑。对照高端手机实拍的薄框、同色镜座和镜片层次，做松烟灰雾面背板与短横双镜。检查镜罩嵌入、底部接口与承托，再看床头柜同机位。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A257 淤蓝硬壳登机箱
 
 - 正式双格式、八片轮盖、衣柜旁落地和主卧同机位通过，累计 95/207。接续 A228 床头温湿度计。正式仍用旧件，候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-hygrometer-quality/A228`。以 Stadler Form 的薄面屏和后撑实物图为参照，采用石灰白扁壳和横向双读数，下一步核对内嵌屏、通风槽、三点承托及主卧同机位。[验收报告](REPORT.md)

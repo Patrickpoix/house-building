@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A228 石灰白温湿度计
+
+`build_s003_storage_and_care.py -- --meter-candidate <库外 A228 目录>` 重跑双格式。`check_s003_humidity_meter.py -- --glb <A228.glb>` 核对内嵌液晶、背撑、电池盖和进气槽。以同一脚本打开 `-b house.blend` 验证三点柜面承托，附 `-- --render <目录>` 输出床头陈列和近景。
+
 ### A257 淤蓝硬壳登机箱
 
 `build_s003_travel_storage.py -- --case-candidate <库外 A257 目录>` 打包双格式。`check_s003_carry_on.py -- --glb <A257.glb>` 校验提把、轮肩及同轴轮盖。以同一脚本打开 `-b house.blend` 校验八轮接地与相邻两件的净空，附 `-- --render <目录>` 出主卧原位图。
