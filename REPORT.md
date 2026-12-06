@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A258 松烟灰手机
+
+- 从高端手机的实物正背与侧边照片提炼薄平机身、低对比配色和镜片层次。原创机型采用松烟灰雾面背盖、暖石墨金属边和短横双镜座。床头柜同机位下，横置手机低于雾青床头钟和石灰白温湿度计，三件的小面积色差保留了各自的轮廓。正式尺寸 74.6 × 148 × 10.7 mm，BLEND、GLB 各 17 件网格。两组镜片及充电口贯通均通过，原位五点贴合最大误差 0.000 mm，与相邻件无相交。已目视正式卧室两图和接口特写。累计 97/207，Tripo 实扣 0。[原位](renders/S003/bedroom-bedside-phone.png) · [同机位旧版](renders/S003/bedroom-humidity-meter-context.png) · [同机位新版](renders/S003/bedroom-phone-context.png) · [接口](renders/library/A258-charging-port.png) · [三星产品设计实拍](https://news.samsung.com/global/interview-the-story-behind-galaxy-s25-edge-designing-the-slimmest-galaxy-s-series-model-yet)
+
 ## 2026-12-06 · A228 石灰白温湿度计
 
 - 参照 Stadler Form 的薄面屏、折撑和白壳实拍，将原来的 94 mm 高厚框改成 69.7 mm 高的石灰白扁壳、暖灰色反射屏与轻后倾架。原创横向双读数在床头柜上低于雾青床头钟，边框与浅木保持柔和明暗差。正式尺寸 82 × 39 × 69.7 mm，BLEND、GLB 各 13 件网格。正式回导验证液晶、背撑、三片止滑胶、独立电池盖和四道贯通槽。正式住宅重开后承托最大误差 0.000 mm，与床头钟、手机、线材无相交。独立正背、表示读数的实际光照近景和同机位陈列已目视。累计 96/207，Tripo 实扣 0。[正面](renders/library/A228-refined-front.png) · [背面](renders/library/A228-refined-rear.png) · [原位近景](renders/S003/bedroom-humidity-meter-refined.png) · [同机位旧版](renders/S003/bedroom-bedside-clock-refined.png) · [同机位新版](renders/S003/bedroom-humidity-meter-context.png) · [Stadler Form 商品照](https://www.stadlerform.com/en/thermometer-and-hygrometer/selina-little-white-s-080)

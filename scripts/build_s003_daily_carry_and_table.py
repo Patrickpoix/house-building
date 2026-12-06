@@ -17,38 +17,75 @@ from build_s003_dining import rounded_rectangle
 from build_s003_home_essentials import top_of
 from build_s003_laundry_and_desk import bore
 from build_s003_lived_in import ring_surface
-from build_s003_living import cylinder, place_new, room_material
+from build_s003_living import LIBRARY, cylinder, own_collection, place_new, room_material, write_asset_package
+
+
+PHONE = 'A258'
 
 
 def phone():
-    frame = room_material('手机_深铜灰阳极边框', (0.215, 0.185, 0.153), 0.39, 0.72)
-    back = room_material('手机_灰褐雾面背盖', (0.28, 0.247, 0.212), 0.44, 0.12)
-    glass = room_material('手机_熄屏玻璃', (0.026, 0.030, 0.036), 0.19, 0.16)
-    sapphire = room_material('手机_镜组蓝黑镀膜', (0.033, 0.052, 0.083), 0.16, 0.25)
-    seal = room_material('手机_黑色边封和接口内衬', (0.046, 0.041, 0.038), 0.61)
-    diode = room_material('手机_漫射闪光灯罩', (0.83, 0.79, 0.61), 0.36)
-    rim = ((0.072, 0.147, 0.011, 0.0010), (0.073, 0.148, 0.0115, 0.0018),
-           (0.073, 0.148, 0.0115, 0.0080), (0.072, 0.147, 0.0112, 0.0091),
-           (0.0695, 0.1445, 0.0097, 0.0091), (0.0695, 0.1445, 0.0097, 0.0007),
-           (0.0704, 0.1454, 0.0101, 0.0000), (0.0717, 0.1467, 0.0109, 0.0000))
-    edge = ring_surface('手机_连续金属边框', [tuple(rounded_rectangle(w, d, z, r, 15))
-                       for w, d, r, z in rim], [frame], closed_rows=True)
-    bore(edge, rounded_box('手机充电口切体', (0, -0.074, 0.0048), (0.0100, 0.006, 0.0035),
-                          0.0014, seal))
+    frame = room_material('手机_暖石墨细砂金属框', (.082, .093, .079), .37, .83)
+    back = room_material('手机_松烟灰雾面玻璃', (.082, .106, .092), .37)
+    bevel = room_material('手机_边缘与镜环缎磨金属', (.24, .265, .234), .27, .85)
+    glass = room_material('手机_熄屏玻璃', (.008, .011, .014), .15)
+    sapphire = room_material('手机_微弧镜头盖玻璃', (.94, .96, .98), .115)
+    cover_shader = sapphire.node_tree.nodes.get('Principled BSDF')
+    cover_shader.inputs['Transmission Weight'].default_value = 1
+    cover_shader.inputs['IOR'].default_value = 1.52
+    optics = room_material('手机_墨蓝镜头镀膜', (.006, .018, .030), .205, .18)
+    seal = room_material('手机_石墨色孔壁', (.017, .021, .018), .54)
+    diode = room_material('手机_淡象牙闪光灯罩', (.63, .605, .49), .37)
+
+    def panel(name, profile, material, *, center=(0, 0), closed=False):
+        rings = [[(x + center[0], y + center[1], z) for x, y, _ in rounded_rectangle(w, d, z, r, 24)]
+                 for w, d, z, r in profile]
+        return ring_surface(name, rings, [material], caps=(not closed, not closed), closed_rows=closed)
+
+    rim = ((.0710, .1460, .00020, .0093), (.0725, .1475, .00050, .0100),
+           (.0730, .1480, .00115, .0103), (.0730, .1480, .00615, .0103),
+           (.0725, .1475, .00680, .0100), (.0712, .1462, .00708, .0094),
+           (.0693, .1443, .00708, .0085), (.0693, .1443, .00080, .0085),
+           (.0704, .1454, .00020, .0090))
+    edge = panel('手机_连续薄金属边框', rim, frame, closed=True)
+    bore(edge, rounded_box('手机充电口切体', (0, -.074, .0037), (.0094, .006, .0033), .00135, seal))
+    # 端边的直面延续到开孔，不能把孔壁法线插值到整条端边。
+    for face in edge.data.polygons:
+        if abs(face.normal.y) > .99999:
+            face.use_smooth = False
     parts = [
         edge,
-        rounded_box('手机_独立防眩显示玻璃', (0, 0, 0.0010), (0.0697, 0.1447, 0.0014), 0.00065, glass),
-        rounded_box('手机_独立雾面背盖', (0, 0, 0.0088), (0.0700, 0.145, 0.0023), 0.0011, back),
-        rounded_box('手机_接口独立舌片', (0, -0.0717, 0.0048), (0.0061, 0.0036, 0.0009), 0.00035, seal),
-        rounded_box('手机_右侧电源键', (0.03655, 0.021, 0.005), (0.0023, 0.014, 0.0036), 0.0011, frame),
-        rounded_box('手机_左侧音量键', (-0.03655, 0.029, 0.005), (0.0023, 0.025, 0.0036), 0.0011, frame),
-        rounded_box('手机_椭圆双镜座', (-0.0187, 0.046, 0.01025), (0.023, 0.039, 0.0039), 0.0019, frame),
+        panel('手机_贴边熄屏玻璃', ((.0705, .1455, 0, .0090), (.0710, .1460, .00032, .0093),
+                                (.0700, .1450, .00134, .0089)), glass),
+        panel('手机_连续雾面背盖', ((.0708, .1458, .00602, .0091), (.0711, .1461, .00699, .0093),
+                                (.0707, .1457, .00740, .0091), (.0692, .1442, .00768, .0086)), back),
+        rounded_box('手机_接口独立舌片', (0, -.0714, .0037), (.0057, .0036, .0008), .00029, seal),
+        rounded_box('手机_接口内壁底座', (0, -.0697, .0037), (.0091, .0016, .0031), .00055, seal),
+        rounded_box('手机_右侧电源键', (.03654, .018, .004), (.0015, .013, .0021), .00066, frame),
+        rounded_box('手机_左侧音量键', (-.03654, .027, .004), (.0015, .020, .0021), .00066, frame),
     ]
-    for y in (0.0552, 0.0366):
-        parts.extend((cylinder('手机_抬高的镜片护圈', (-0.0187, y, 0.01250), 0.0081, 0.0030, frame, vertices=64),
-                      cylinder('手机_沉入的镜组玻璃', (-0.0187, y, 0.01403), 0.0066, 0.0009, sapphire, vertices=64),
-                      cylinder('手机_内部光学镜片反光面', (-0.0187, y, 0.01444), 0.0035, 0.00046, sapphire, vertices=48)))
-    parts.append(cylinder('手机_闪光灯扩散片', (-0.0028, 0.053, 0.0101), 0.0033, 0.0014, diode, vertices=48))
+    camera_y = .054
+    seat = panel('手机_同色短横双镜岛', ((.0456, .0181, .00747, .0080), (.0449, .0175, .00808, .0079),
+                                      (.0442, .0170, .00935, .0078), (.0433, .0160, .00978, .0076)),
+                 back, center=(-.0047, camera_y))
+    parts.append(seat)
+    angles = [step * tau / 64 for step in range(64)]
+    for x, radius in ((-.0180, .00638), (-.0018, .00572)):
+        bore(seat, cylinder('手机镜孔切体', (x, camera_y, .0098), radius * .88, .008, seal, vertices=64))
+        for name, profile, material, closed in (
+            ('手机_独立护镜环', ((.95, .00922), (1, .00979), (.96, .01061),
+                           (.87, .01072), (.83, .01053), (.83, .00922)), bevel, True),
+            ('手机_内退微弧盖玻璃', ((.845, .01010), (.855, .01033), (.83, .01041),
+                                 (.65, .01047), (.40, .01050), (.12, .01051)), sapphire, False),
+            ('手机_镜内弧面物镜', ((.57, .00954), (.60, .00973), (.48, .00990),
+                                (.30, .00997), (.09, .010)), optics, False),
+        ):
+            rows = [[(x + radius * r * cos(a), camera_y + radius * r * sin(a), z) for a in angles]
+                    for r, z in profile]
+            parts.append(ring_surface(name, rows, [material], caps=(not closed, not closed), closed_rows=closed))
+        parts.append(cylinder('手机_光阑黑底', (x, camera_y, .00938), radius * .843, .0005, seal, vertices=64))
+    flash_x = .0126
+    bore(seat, cylinder('闪光灯开孔切体', (flash_x, camera_y, .00972), .00244, .005, seal, vertices=40))
+    parts.append(cylinder('手机_内嵌闪光灯扩散片', (flash_x, camera_y, .00939), .00257, .00068, diode, vertices=48))
     return parts
 
 
@@ -96,7 +133,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'travel-storage/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'daily-carry-and-table/house.blend')
+    parser.add_argument('--phone-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.phone_candidate:
+        folder = args.phone_candidate.resolve()
+        if folder.name != PHONE or folder.is_relative_to(LIBRARY):
+            parser.error(f'请指定正式库外的 {PHONE} 候选目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(PHONE, phone(), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')
@@ -110,7 +155,7 @@ def main():
     # 杯底移到刀尖外侧，仍完整落在同一张餐垫上。
     glass = scene.objects['A147']
     glass.location.x, glass.location.y = 5.758, 7.55
-    place_new('A258', phone(), (0.588, 0.591, bedside), 0.08)
+    place_new(PHONE, phone(), (0.588, 0.591, bedside), 0.08)
     scene_camera(scene, 'bedroom-bedside-phone', (0.91, 0.89, bedside + 0.32),
                  (0.576, 0.62, bedside + 0.008), 52)
     place_new('A259', table_knife(), (5.685, 7.651, mat_level), pi)

@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A258 松烟灰手机
+
+- Blender 重做机身比例、薄边和短横双镜座。正式接口、床头柜承托和同机位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A228 石灰白温湿度计
 
 - Blender 重作石灰白扁壳、灰底液晶与后撑，正式正背、三点承托及同机位实图通过。Tripo 实扣 0。[复核](../REPORT.md)

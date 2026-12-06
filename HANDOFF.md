@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A258 松烟灰手机
+
+- 正式双格式、镜片与接口、床头柜五点承托和同机位通过，累计 97/207。接续 A189 台式微波炉，库外目录为 `LOCAL_PLATFORM_SCRATCH_ROOT/house-counter-microwave-quality`。参考 BALMUDA 和 Smeg 的实拍，采用玄武灰圆肩外壳、烟灰玻璃和低位短横拉手。候选重跑使用 `build_s003_kitchen_small_appliances.py -- --microwave-candidate <库外 A189 目录>`。正式包仍为旧件，需用独立回导、开门全行程和厨房原位图裁决。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A228 石灰白温湿度计
 
 - 正式双格式、后撑、通槽和卧室同机位已通过，累计 96/207。接续 A258 床头手机。正式仍用旧版，库外候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-bedside-phone-quality/A258`。使用 `build_s003_daily_carry_and_table.py -- --phone-candidate <库外 A258 目录>` 重跑。对照高端手机实拍的薄框、同色镜座和镜片层次，做松烟灰雾面背板与短横双镜。检查镜罩嵌入、底部接口与承托，再看床头柜同机位。[验收报告](REPORT.md)
