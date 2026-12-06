@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A236 暖石墨壁挂电视
+
+- Blender 重做薄机身、环形暖石墨框与织物声学带。双格式、独立正背与起居原位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A273 暖灰扁平洗衣网袋
 
 - Blender 精修薄网袋裁片、暖灰织带与拉链收口，双格式及家政台原位通过。Tripo 实扣 0。[复核](../REPORT.md)

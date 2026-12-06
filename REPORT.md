@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A236 暖石墨壁挂电视
+
+- 从品牌实物的嵌入式屏幕、环形铝框和一体声学底边提炼整体结构。住宅版用 962 × 54.2 × 561 mm 的浅机身、暖石墨框、低反射屏与 16 mm 炭苔织物收边，斜背电源舱集中在下半部。已目视独立正背和起居同机位前后。正式 BLEND、GLB 各 19 件网格、三张 2K 贴图，两格式包围盒无可测偏移。正式住宅重开确认四处壁挂面最大偏差 0.000 mm，三个向下接口贯通。累计 92/207，Tripo 实扣 0。[独立正面](renders/library/A236-refined-front.png) · [独立背面](renders/library/A236-refined-rear.png) · [原位旧版](renders/S003/living-television-before.png) · [原位新版](renders/S003/living-television-refined.png) · [B&O 商品实拍](https://www.bang-olufsen.com/en/int/televisions/beovision-contour-tv)
+
 ## 2026-12-06 · A273 暖灰扁平洗衣网袋
 
 - 从实物平型洗衣网的裁片和扁形轮廓出发，改成 218.9 × 226.9 × 8.9 mm 的台面静放状态。两片暖灰实孔聚酯网、窄幅石灰织带和浅折在家政实际光照下呈现出空袋的薄度。低位拉链与织物护袋用相近色调收口。正式 BLEND、GLB 各 7 件网格，三张 2K 织带贴图同时归档。正式住宅重开后，下片九处相对台面的高差为 −0.010 至 +0.025 mm，与邻件无相交。已查看独立回导和同机位前后。累计 91/207，Tripo 实扣 0。[回导](renders/library/A273-product.png) · [原位旧版](renders/S003/utility-washing-mesh-before.png) · [原位新版](renders/S003/utility-washing-mesh-refined.png) · [MUJI 平型实物图](https://www.muji.com/jp/ja/store/cmdty/detail/4550583932374) · [Brabantia 拉片护套](https://www.brabantia.com/int_en/bra-laundry-wash-bag-white/)

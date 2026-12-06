@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -19,8 +19,10 @@ from build_s003_dining import rounded_rectangle
 from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
+from build_s003_laundry_and_desk import bore
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
+from texture_s003_plain_weave import TILE, plain_weave_materials
 
 
 WHISK, GRATER, SPRAY, PLUNGER, TV = ('A232', 'A233', 'A234', 'A235', 'A236')
@@ -156,29 +158,64 @@ def plunger():
             rounded_box('皮搋_柄尾椭圆软握把', (0, 0, 0.393), (0.032, 0.029, 0.091), 0.014, grip)]
 
 
-def television():
-    rim = room_material('电视_煤灰阳极边框', (0.052, 0.064, 0.062), 0.36, 0.47)
-    back = room_material('电视_磨砂深灰后罩', (0.038, 0.047, 0.041), 0.57)
+def television(output=LIBRARY / TV):
+    rim = room_material('电视_暖石墨阳极铝框', (.108, .113, .091), .39, .88)
+    back = room_material('电视_磨砂深灰后罩', (.023, .028, .024), .59)
     socket = room_material('电视_接口内黑色树脂', (0.013, 0.017, 0.018), 0.68)
-    glass = room_material('电视_关机面板_半哑防眩', (0.014, 0.018, 0.021), 0.25, 0.08)
-    light = room_material('电视_右侧待机点', (0.51, 0.114, 0.060), 0.37)
-    parts = [rounded_box('电视_薄边连续前框', (0, -0.059, 0), (0.961, 0.016, 0.554), 0.0065, rim),
-             rounded_box('电视_独立齐平屏幕面板', (0, -0.068, 0.002), (0.945, 0.0038, 0.538), 0.0016, glass),
-             rounded_box('电视_浅弧背部电源舱', (0, -0.032, -0.065), (0.762, 0.045, 0.354), 0.021, back),
-             rounded_box('电视_下沿待机导光条', (0.409, -0.065, -0.272), (0.010, 0.004, 0.0026), 0.0011, light)]
+    glass = room_material('电视_关机中性低反射玻璃', (.011, .013, .014), .205)
+    glazing = glass.node_tree.nodes["Principled BSDF"]
+    glazing.inputs['IOR'].default_value = 1.47
+    glazing.inputs['Specular IOR Level'].default_value = .35
+    light = room_material('电视_暗陶红待机点', (.28, .051, .025), .39)
+    cloth, = plain_weave_materials(output, TV, '电视扬声器', [
+        ('炭苔声学织布', (.041, .044, .036), (.063, .062, .049)),
+    ], map_label='声学织布')
+
+    forward = Matrix.Rotation(pi / 2, 4, 'X')
+    # 浅框截面连续包边，仅在玻璃和织布前形成一道窄缝。
+    rows = ((.9560, .5550, .0398, .0048), (.9610, .5600, .0413, .0063),
+            (.9620, .5610, .0432, .0068), (.9620, .5610, .0526, .0068),
+            (.9601, .5591, .0542, .0060), (.9490, .5480, .0542, .0035),
+            (.9472, .5462, .0525, .0026), (.9472, .5462, .0492, .0026),
+            (.9520, .5510, .0398, .0041))
+    frame = ring_surface('电视_环形阳极铝薄框',
+                         [[forward @ Vector(point) for point in rounded_rectangle(*row, 18)] for row in rows],
+                         [rim], closed_rows=True)
+    panel = rounded_box('电视_独立低反射屏幕', (0, -.0516, .0087), (.9464, .0035, .5288), .00135, glass)
+    speaker = rounded_box('电视_底边内嵌织物声学罩', (0, -.0515, -.2641), (.9460, .0031, .0161), .0012, cloth)
+    speaker_uv = speaker.data.uv_layers.active
+    for loop in speaker.data.loops:
+        point = speaker.data.vertices[loop.vertex_index].co
+        speaker_uv.data[loop.index].uv = (point.x / TILE, point.z / TILE)
+    core = rounded_box('电视_玻璃与网布共用承板', (0, -.0457, 0), (.9484, .0116, .5474), .0030, back)
+    housing_sections = ((.656, .305, .0133, .013), (.685, .319, .0146, .017),
+                        (.715, .336, .0205, .022), (.737, .344, .0310, .024),
+                        (.747, .346, .0433, .024))
+    housing = ring_surface('电视_薄楔背部电源舱',
+                           [[forward @ Vector(point) + Vector((0, 0, -.060))
+                             for point in rounded_rectangle(*row, 18)] for row in housing_sections],
+                           [back], caps=(True, True))
+    indicator = rounded_box('电视_下沿细小待机点', (.435, -.0530, -.2642), (.0038, .0009, .0010), .00035, light)
+    parts = [frame, panel, speaker, core, housing, indicator]
     for x in (-0.10, 0.10):
-        parts.append(rounded_box('电视_背部壁挂导轨', (x, -0.011, -0.032), (0.039, 0.022, 0.252), 0.007, rim))
+        parts.append(rounded_box('电视_背部壁挂导轨', (x, -.0145, -.032), (.039, .017, .252), .0058, rim))
         for z in (-0.10, 0.10):
             parts.append(rod('电视_壁挂四点垫圈', (x, -0.023, z), (x, -0.010, z), 0.008, socket))
     parts.append(rounded_box('电视_背部壁装板', (0, -0.005, -0.031), (0.303, 0.010, 0.127), 0.004, rim))
-    for x in (-0.33, -0.30, -0.27, -0.24):
-        parts.append(rounded_box('电视_HDMI接口金属口圈', (x, -0.0095, -0.168), (0.017, 0.004, 0.0070), 0.0019, rim))
-        parts.append(rounded_box('电视_HDMI插口内衬', (x, -0.007, -0.168), (0.013, 0.002, 0.0048), 0.001, socket))
-    for side in (-1, 1):
-        for index in range(22):
-            x = side * (0.221 + index * 0.006)
-            parts.append(rounded_box('电视_下沿扬声器槽', (x, -0.055, -0.2764),
-                                     (0.0030, 0.0060, 0.0014), 0.00062, socket))
+    for x in (-.308, -.282, -.256):
+        # 插口朝下，接线可从机身后腔引出，装墙后仍有操作方向。
+        recess = rounded_box('电视_HDMI沉口', (x, -.0283, -.2284), (.0171, .0064, .015), .00135, back)
+        bpy.context.view_layer.update()
+        bore(housing, recess)
+        socket_rows = ((.0160, .0055, -.2317, .0011), (.0162, .0057, -.2313, .0012),
+                       (.0162, .0057, -.2240, .0012), (.0174, .0066, -.2228, .0013),
+                       (.0174, .0066, -.2219, .0013), (.0139, .0042, -.2219, .00086),
+                       (.0139, .0042, -.2315, .00086), (.0142, .0044, -.2317, .00090))
+        sleeve = ring_surface('电视_HDMI接口金属壳',
+                              [[(px + x, py - .0283, z) for px, py, z in rounded_rectangle(*row, 8)]
+                               for row in socket_rows], [rim], closed_rows=True)
+        tongue = rounded_box('电视_HDMI绝缘舌', (x, -.0280, -.2276), (.0118, .00080, .0066), .00028, socket)
+        parts.extend((sleeve, tongue))
     return parts
 
 
@@ -187,7 +224,15 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'storage-and-care/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'preparation-and-maintenance/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--tv-candidate', type=Path, help='在正式库外输出壁挂电视候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.tv_candidate:
+        directory = args.tv_candidate.resolve()
+        if directory.name != TV or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式库之外指定 {TV} 目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(TV, television(directory), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

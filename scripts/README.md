@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A236 暖石墨壁挂电视
+
+`build_s003_preparation_and_maintenance.py -- --tv-candidate <库外 A236 目录>` 打包双格式及 2K 声学织布。用 `check_s003_wall_television.py -- --glb <A236.glb>` 验证内嵌面板、挂轨和向下接口。用同一检查脚本打开 `-b house.blend` 核对壁板贴墙，附 `-- --render <目录>` 出原机位实图。
+
 ### A273 暖灰扁平洗衣网袋
 
 `build_s003_brewing_and_care.py -- --wash-bag-candidate <库外 A273 目录>` 重跑双格式及打包贴图。`check_s003_wash_bag.py -- --glb <A273.glb>` 验证双网包边和拉链。用同一脚本打开 `-b house.blend` 核对家政台，附 `-- --render <目录>` 出原位实图。
