@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A167 布封精装画册
+
+- Blender 精修薄硬封、连续圆脊、裁切纸帖及原创封面。正式包与起居茶几实图通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-02 · A225 苔灰布面无线音箱
 
 - Blender 重做收口网罩、2K 声学织物和凹置背面，正式双格式与书架同机位通过。Tripo 实扣 0。[复核](../REPORT.md)

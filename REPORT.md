@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A167《Still Rooms》布封画册
+
+- 保留茶几原位和 178 × 240 × 36.5 mm 的合本尺寸。新版以深苔绿书布、低反光浅金箔字和细线构成封面，薄硬封与圆脊连续过渡。茶几同机位下，原先突出的线饰收进封面层次，可同时看清纸口和织布。正式 BLEND、GLB 各 24 件网格，带三张 2K PBR。192 叶裁口逐叶核对，正式住宅重开后底封九点贴合误差显示为 0.000 mm，与相邻物品无相交。累计 89/207，Tripo 实扣 0。[旧版原位](renders/S003/living-coffee-table-book-before.png) · [新版原位](renders/S003/living-coffee-table-book.png) · [独立回导](renders/library/A167-product.png) · [圆脊](renders/library/A167-spine.png) · [封面](renders/library/A167-cover.png) · [精装工艺参考](https://gestalten.com/products/the-touch-spaces-designed-for-the-senses-new-edition)
+
 ## 2026-12-02 · A225 苔灰布面无线音箱
 
 - 将突出的光滑面板改为嵌入式声学织网，使用 0.70 mm 经纬间距和三张 2K PBR，保留苔灰机壳和原书架位置。收低胶键，背面补装凹置振膜、弹性折环和内沉 USB-C。独立特写可辨网布翻边及壳口细缝，正式书架同机位确认收口和低光下的织纹。正式 BLEND、GLB 各 15 件网格，176.0 × 95.9 × 109.1 mm，独立回导核对接合与背槽。正式住宅重开后脚带接触误差小于 0.001 mm。累计 88/207，Tripo 实扣 0。[独立旧版](renders/library/A225-product-before.png) · [独立回导](renders/library/A225-product.png) · [网布近景](renders/library/A225-grille.png) · [背面](renders/library/A225-back.png) · [书架旧版](renders/S003/living-wireless-speaker-before.png) · [书架同机位](renders/S003/living-wireless-speaker-refined.png) · [Yamaha 声学布料参考](https://usa.yamaha.com/audio/home-audio/products/wireless-speakers/ws-b1a/) · [IKEA 面罩与陈列](https://www.ikea.com/pt/en/p/vappeby-front-for-bluetooth-speaker-black-40574402/)

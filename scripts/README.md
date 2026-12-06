@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A167 布封精装画册
+
+`build_s003_lived_in.py -- --book-candidate <库外 A167 目录>` 重跑双格式。用 `check_s003_coffee_table_book.py -- --glb <A167.glb>` 核对装订、裁口和箔字。以 `-b house.blend` 打开住宅运行同一检查脚本可检查茶几承托与相邻资产，附 `-- --render <目录>` 出原位实图。
+
 ### 木柄植物纤维扫帚
 
 `build_s003_table_and_cleaning.py -- --broom-candidate <库外 A180 目录>` 重跑带 2K 白橡贴图的双格式。用 `check_s003_broom.py -- --glb <A180.glb>` 核对刷丝与木座。以 `-b house.blend` 打开住宅运行该脚本可复验刷毛承托、柄端贴墙和拖把净空，附 `-- --render <目录>` 出家政整体及刷头近景。

@@ -16,11 +16,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe
 from build_s003_linen_cushion import CUSHION, cushion, sofa_contact
-from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, write_asset_package
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 from texture_a019_study import RESOLUTION, save_image
+from texture_s003_plain_weave import TILE, plain_weave_materials
 
 SLIPPERS, BOOK, CLOCK = ("A166", "A167", "A169")
 VIEWS = {
@@ -266,27 +268,125 @@ def wool_nap(name, upper, material, *, seed):
     return fuzz
 
 
-def hardback():
-    cloth = textile("精装书_深墨青布面", (0.102, 0.207, 0.184))
-    paper = room_material("精装书_本白书页", (0.74, 0.66, 0.48), 0.86)
-    darker = room_material("精装书_书口薄层", (0.50, 0.435, 0.32), 0.88)
-    foil = room_material("精装书_浅金压印", (0.55, 0.38, 0.15), 0.52, 0.55)
-    parts = [rounded_box("精装书_布脊", (-0.080, 0, 0.018), (0.019, 0.236, 0.036), 0.008, cloth),
-             rounded_box("精装书_装订书页", (0.002, 0, 0.018), (0.159, 0.225, 0.029), 0.003, paper)]
-    for z in (0.002, 0.034):
-        parts.append(rounded_box("精装书_圆角书封硬板", (0.000, 0, z), (0.175, 0.240, 0.004), 0.0015, cloth))
-    for i in range(24):
-        z = 0.005 + i * 0.00111
-        parts.append(rounded_box("精装书_页边短纹", (0.0809, 0, z),
-                                 (0.0008, 0.218 - 0.008 * sin(i * 1.74), 0.00022), 0.0001, darker))
-    outline = [(-0.054, -0.087, 0.0362), (0.063, -0.087, 0.0362),
-               (0.063, 0.086, 0.0362), (-0.054, 0.086, 0.0362), (-0.054, -0.087, 0.0362)]
-    parts.append(tube("精装书_烫金边线", outline, 0.00047, foil))
-    for i in range(5):
-        y = -0.031 + i * 0.011
-        line = [(x, y + 0.014 * sin(i * 0.55 + x * 49), 0.0363) for x in np.linspace(-0.036, 0.047, 24)]
-        parts.append(tube("精装书_版画式波纹压印", line, 0.00063, foil))
+BOOK_COVER_HEIGHT = .0363
+BOOK_LEAF_PITCH = .000156
+BOOK_GUTTER = -.0743
+BOOK_BACK_CURVE = .0128
+
+
+def book_case(cloth):
+    parts = []
+    for name, base in (("背板", 0.), ("封面", BOOK_COVER_HEIGHT - .00345)):
+        profile = ((.0009, 0.), (.00028, .00022), (0., .00078), (0., .00266),
+                   (.00029, .00319), (.00083, .00345))
+        rows = [[(x + .006, y, z) for x, y, z in rounded_rectangle(.163 - 2*inset, .240 - 2*inset,
+                                                                  base + height, .0044 - inset, 14)]
+                for inset, height in profile]
+        board = ring_surface(f"精装画册_书布翻口{name}", rows, [cloth], caps=(True, True))
+        uv = board.data.uv_layers.active
+        for face in board.data.polygons:
+            for index in face.loop_indices:
+                x, y, z = board.data.vertices[board.data.loops[index].vertex_index].co
+                uv.data[index].uv = ((x + abs(face.normal.x) * (z - base)) / TILE,
+                                     (y + abs(face.normal.y) * (z - base)) / TILE)
+        parts.append(board)
+    angles = [pi * step / 48 for step in range(49)]
+    outline = [(rx, rz, a) for rx, rz, span in ((.0173, .01655, reversed(angles)), (.0163, .01555, angles))
+               for a in span]
+    # 圆脊沿两盖内侧收口，布套把封板与纸帖包在同一书脊中。
+    rings = [[(-.0732 - rx * sin(a), y, .01815 + rz * cos(a)) for rx, rz, a in outline]
+             for y in (-.1185, -.1166, .1166, .1185)]
+    spine = ring_surface("精装画册_连续圆脊与书布翻口", rings, [cloth], caps=(True, True))
+    uv = spine.data.uv_layers.active
+    for loop in spine.data.loops:
+        ray = outline[loop.vertex_index % len(outline)][2]
+        y = spine.data.vertices[loop.vertex_index].co.y
+        uv.data[loop.index].uv = ((-ray * .017 - .0732) / TILE, y / TILE)
+    parts.append(spine)
     return parts
+
+
+def book_signatures(paper, folded):
+    parts = []
+    for signature in range(12):
+        vertices, faces = [], []
+        for leaf in range(16):
+            index = signature * 16 + leaf
+            z = .00320 + index * BOOK_LEAF_PITCH
+            gutter = BOOK_GUTTER - BOOK_BACK_CURVE * sin(pi * (index + .5) / 192)
+            outline = list(rounded_rectangle(.081 - gutter, .227, 0, .00125, 4))
+            start, n = len(vertices), len(outline)
+            for height in (z, z + .000148):
+                vertices.extend((x + (.081 + gutter) / 2, y, height) for x, y, _ in outline)
+            faces.append(tuple(reversed(range(start, start + n))))
+            for edge in range(n):
+                a, b = start + edge, start + (edge + 1) % n
+                faces.append((a, b, b + n, a + n))
+            faces.append(tuple(range(start + n, start + 2*n)))
+        part = mesh_object(f"精装画册_十六叶切齐纸帖_{signature + 1:02d}", vertices, faces, [paper, folded])
+        uv = part.data.uv_layers.new(name="纸帖裁口")
+        for polygon in part.data.polygons:
+            axis = max(range(3), key=lambda i: abs(polygon.normal[i]))
+            if axis != 2 and polygon.index < len(faces) // 16:
+                polygon.material_index = 1
+            u, v = (i for i in range(3) if i != axis)
+            for position in polygon.loop_indices:
+                point = vertices[part.data.loops[position].vertex_index]
+                uv.data[position].uv = (point[u] / .24, point[v] / .24)
+        parts.append(part)
+    return parts
+
+
+def book_headbands(material):
+    parts = []
+    for sign, name in ((-1, "下口"), (1, "上口")):
+        points = []
+        for index in range(49):
+            t = index / 48
+            points.append((BOOK_GUTTER + .00014 - BOOK_BACK_CURVE * sin(pi * t),
+                           sign * .11368, .00385 + .02885 * t))
+        parts.append(tube(f"精装画册_暖白织脊带{name}", points, .00057, material, sides=10))
+    return parts
+
+
+def book_cover_art(foil):
+    parts = []
+    z = BOOK_COVER_HEIGHT + .000022
+    for title, y, size, spacing in (("S T I L L   R O O M S", .054, .0088, 1.06),
+                                    ("NOTES ON LIGHT AT HOME", .038, .0043, 1.12)):
+        font = bpy.data.curves.new(title, "FONT")
+        font.body, font.size, font.align_x, font.space_character = title, size, "CENTER", spacing
+        font.materials.append(foil)
+        stamp = bpy.data.objects.new(title, font)
+        bpy.context.collection.objects.link(stamp)
+        stamp.location = (.006, y, z)
+        bpy.context.view_layer.update()
+        mesh = bpy.data.meshes.new_from_object(stamp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        bpy.data.objects.remove(stamp, do_unlink=True)
+        bpy.data.curves.remove(font)
+        glyphs = bpy.data.objects.new(title, mesh)
+        bpy.context.collection.objects.link(glyphs)
+        glyphs.location = (.006, y, z)
+        parts.append(glyphs)
+    for index in range(5):
+        y = -.056 + index * .0088
+        line = [(x, y + (.016 + .001 * index) * sin(2.15 * (x + .048) / .098), z)
+                for x in np.linspace(-.048 + .003 * index, .049 + .002 * index, 40)]
+        parts.append(tube("精装画册_浅金日光线", line, .00013, foil, sides=8))
+    bpy.context.view_layer.update()
+    return parts
+
+
+def hardback():
+    with TemporaryDirectory(prefix="house-book-cloth-") as folder:
+        cloth, = plain_weave_materials(Path(folder), BOOK, "精装画册_书布",
+                                       (("灰松绿", (.082, .144, .126), (.108, .178, .154)),),
+                                       map_label="书布平织")
+    paper = room_material("精装画册_细纹暖白纸", (.77, .728, .600), .89)
+    folded = room_material("精装画册_书帖裁切间隙", (.59, .543, .449), .91)
+    binding = room_material("精装画册_棉线织脊带", (.40, .323, .215), .78)
+    foil = room_material("精装画册_柔金烫箔", (.46, .317, .132), .40, .69)
+    return [*book_case(cloth), *book_signatures(paper, folded), *book_headbands(binding), *book_cover_art(foil)]
 
 
 def alarm_clock():
@@ -343,10 +443,13 @@ def main():
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--cushion-candidate", type=Path, help="在正式库以外输出亚麻靠垫候选")
     candidates.add_argument("--slipper-candidate", type=Path, help="在正式库以外输出毛毡室内鞋候选")
+    candidates.add_argument("--book-candidate", type=Path, help="在正式库以外输出布封精装画册候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.cushion_candidate or args.slipper_candidate:
-        asset, build, output = ((CUSHION, cushion, args.cushion_candidate) if args.cushion_candidate
-                                else (SLIPPERS, slippers, args.slipper_candidate))
+    candidate = next(((asset, build, output) for asset, build, output in
+                      ((CUSHION, cushion, args.cushion_candidate), (SLIPPERS, slippers, args.slipper_candidate),
+                       (BOOK, hardback, args.book_candidate)) if output), None)
+    if candidate:
+        asset, build, output = candidate
         directory = output.resolve()
         if directory.name != asset or directory.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
