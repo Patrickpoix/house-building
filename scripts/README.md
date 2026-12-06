@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A242 暖白五叶落地扇
+
+`build_s003_grooming_and_ventilation.py -- --fan-candidate <库外 A242 目录>` 打包双格式。用 `check_s003_pedestal_fan.py -- --glb <A242.glb>` 检查前后护栅、叶轴和立柱接入。用同一检查脚本打开 `-b house.blend` 核对落地，附 `-- --render <目录>` 出原机位实图。门扇净空使用 `check_s001_door_sweep.py -- --assets A242 --step 1`。
+
 ### A236 暖石墨壁挂电视
 
 `build_s003_preparation_and_maintenance.py -- --tv-candidate <库外 A236 目录>` 打包双格式及 2K 声学织布。用 `check_s003_wall_television.py -- --glb <A236.glb>` 验证内嵌面板、挂轨和向下接口。用同一检查脚本打开 `-b house.blend` 核对壁板贴墙，附 `-- --render <目录>` 出原机位实图。

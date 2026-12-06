@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
 from build_s003_bedroom import BEDROOM_FLOOR, STAGES
+from build_s003_brewing_and_care import merge_meshes
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
@@ -19,10 +20,11 @@ from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 
 
 SHAMPOO, COMB, CLIPPER, PEELER, OPENER, FAN = ('A237', 'A238', 'A239', 'A240', 'A241', 'A242')
+FAN_HEAD_Z = .905
 
 
 def shampoo_bottle():
@@ -142,57 +144,91 @@ def can_opener():
     return parts
 
 
+def fan_head_profile(name, profile, material, *, closed=False):
+    angles = [-tau * index / 144 for index in range(144)]
+    rings = [[(radius * cos(a), depth, FAN_HEAD_Z + radius * sin(a)) for a in angles]
+             for radius, depth in profile]
+    return ring_surface(name, rings, [material], caps=(not closed, not closed), closed_rows=closed)
+
+
 def pedestal_fan():
-    ceramic = room_material('落地扇_骨白哑光ABS', (0.62, 0.626, 0.552), 0.47)
-    powder = room_material('落地扇_灰绿粉末钢护网', (0.132, 0.204, 0.168), 0.49, 0.40)
-    blade = room_material('落地扇_烟青色半透扇叶', (0.20, 0.32, 0.27), 0.43)
-    blade.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0.17
-    rubber = room_material('落地扇_异材热缩止滑脚', (0.044, 0.060, 0.050), 0.72)
-    head_z = 1.029
-    base_curve = ((0.131, 0.004), (0.162, 0.004), (0.175, 0.009), (0.179, 0.016),
-                  (0.177, 0.023), (0.154, 0.033), (0.100, 0.039), (0.042, 0.041), (0.023, 0.046))
-    parts = [lathe('落地扇_加重压圆底盘', ceramic, base_curve, 0.004, 0.046),
-             cylinder('落地扇_固定外立管', (0, 0, 0.32), 0.0220, 0.570, ceramic, vertices=80),
-             cylinder('落地扇_高度锁定套圈', (0, 0, 0.607), 0.0250, 0.037, powder, vertices=64),
-             cylinder('落地扇_内伸缩管', (0, 0, 0.771), 0.0165, 0.323, powder, vertices=72),
-             rounded_box('落地扇_弧侧仰俯支座', (0, 0.009, 0.937), (0.057, 0.068, 0.087), 0.019, ceramic),
-             rod('落地扇_俯仰两侧锁轴', (-0.033, 0.012, 0.950), (0.033, 0.012, 0.950), 0.0120, powder),
-             rod('落地扇_收腰回转电机舱', (0, 0.011, head_z), (0, 0.101, head_z), 0.062, ceramic),
-             rod('落地扇_罩外环形中心盖', (0, -0.086, head_z), (0, -0.079, head_z), 0.034, ceramic),
-             rod('落地扇_扇叶内中轴', (0, -0.046, head_z), (0, 0.018, head_z), 0.025, powder)]
-    rim = [(0.2040, -0.025), (0.208, -0.021), (0.208, 0.021), (0.2040, 0.025),
-           (0.2030, 0.021), (0.2030, -0.021)]
-    parts.append(ring_surface('落地扇_闭合防护外周压圈',
-                             [[(r * cos(tau * i / 144), y, head_z + r * sin(tau * i / 144))
-                               for i in range(143, -1, -1)] for r, y in rim], [powder], closed_rows=True))
-    for angle in (pi / 4, 3 * pi / 4, 5 * pi / 4, 7 * pi / 4):
-        parts.append(cylinder('落地扇_盘下防滑脚', (0.138 * cos(angle), 0.138 * sin(angle), 0.0025),
-                              0.015, 0.005, rubber, vertices=40))
+    chalk = room_material('落地扇_暖白细砂ABS', (.69, .65, .56), .39)
+    mineral = room_material('落地扇_雾灰褐注塑护栅', (.32, .303, .264), .42)
+    blade = room_material('落地扇_微透烟灰扇叶', (.27, .26, .228), .34)
+    blade.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = .22
+    foot = room_material('落地扇_深灰褐止滑橡胶', (.047, .042, .035), .74)
+    cord_material = room_material('落地扇_暖灰柔性电缆', (.25, .228, .19), .58)
+    head_z = FAN_HEAD_Z
+
+    lower = ((.141, .004), (.152, .004), (.160, .006), (.166, .012), (.166, .016), (.162, .018))
+    upper = ((.160, .0174), (.1665, .0183), (.169, .020), (.1688, .023), (.162, .026),
+             (.147, .030), (.128, .033), (.102, .035), (.026, .035), (.023, .036))
+    lower_pole = ((.019, .034), (.023, .036), (.023, .059), (.020, .13), (.0178, .55),
+                  (.0177, .594), (.0171, .595))
+    upper_pole = ((.0168, .5959, .029), (.0175, .597, .029), (.0174, .640, .029),
+                  (.0170, .663, .033), (.0166, .684, .042), (.0162, .707, .054),
+                  (.0159, .732, .065), (.0157, .760, .071), (.0155, .795, .073),
+                  (.0150, .829, .073), (.0120, .835, .073))
+    angles = [tau * index / 88 for index in range(88)]
+    stem = ring_surface('落地扇_可分段上立柱',
+                        [[(radius * cos(a), offset + radius * sin(a), z) for a in angles]
+                         for radius, z, offset in upper_pole], [chalk], caps=(True, True))
+    fixed = lathe('落地扇_收分下立柱', chalk, lower_pole, .034, .595)
+    fixed.location.y = .029
+    parts = [
+        lathe('落地扇_沉底配重盘', mineral, lower, .004, .018),
+        lathe('落地扇_薄盘暖白上壳', chalk, upper, .0174, .036),
+        fixed, stem,
+        cylinder('落地扇_内接立柱套口', (0, .029, .595), .0156, .048, chalk, vertices=72),
+        rounded_box('落地扇_短背转颈', (0, .084, .845), (.034, .060, .048), .015, chalk),
+        fan_head_profile('落地扇_连续收肩电机壳', ((.043, .037), (.047, .043), (.046, .058),
+                         (.041, .070), (.040, .117), (.037, .129), (.032, .132)), chalk),
+        fan_head_profile('落地扇_前置雾灰圆心', ((.027, -.061), (.033, -.059), (.035, -.056),
+                         (.034, -.046), (.031, -.043)), mineral),
+        rod('落地扇_五叶内轴', (0, -.036, head_z), (0, .044, head_z), .026, mineral),
+    ]
+    for direction in (-1, 1):
+        offsets = ((.176, .018), (.179, .017), (.181, .019), (.182, .023),
+                   (.182, .033), (.180, .036), (.176, .035), (.175, .031))
+        profile = [(radius, direction * depth) for radius, depth in offsets]
+        if direction < 0:
+            profile.reverse()
+        side = '前' if direction < 0 else '后'
+        parts.append(fan_head_profile('落地扇_' + side + '罩浅环壳', profile, chalk, closed=True))
+    for index in range(4):
+        angle = tau * (index + .5) / 4
+        parts.append(cylinder('落地扇_盘下防滑脚', (.132 * cos(angle), .132 * sin(angle), .0025),
+                              .012, .005, foot, vertices=40))
+    parts.append(fan_head_profile('落地扇_前后罩分件环',
+                 [(.1748, -.020), (.1798, -.020), (.1798, .020), (.1748, .020)], mineral, closed=True))
+
+    # 前后护栅沿同一方向轻弯，保留透气层次，同时减少正面交叉纹。
     for sign in (-1, 1):
-        for radius in (0.050, 0.082, 0.116, 0.154, 0.185, 0.205):
-            y = sign * (0.083 - 0.059 * (radius / 0.205) ** 2)
-            path = [(radius * cos(tau * i / 128), y, head_z + radius * sin(tau * i / 128)) for i in range(129)]
-            parts.append(tube('落地扇_同心钢丝护环', path, 0.0015 if radius < 0.205 else 0.0030, powder, 10))
-        for index in range(58):
-            angle = tau * index / 58
-            points = []
-            for i in range(19):
-                r = 0.033 + 0.172 * i / 18
-                a = angle + 0.26 * (1 - i / 18)
-                y = sign * (0.083 - 0.059 * (r / 0.205) ** 2)
-                points.append((r * cos(a), y, head_z + r * sin(a)))
-            parts.append(tube('落地扇_旋纹栅丝', points, 0.0010, powder, 8))
-    for z in (head_z - 0.205, head_z + 0.205):
-        parts.append(rounded_box('落地扇_前后网罩防脱锁扣', (0, 0, z), (0.018, 0.056, 0.013), 0.004, ceramic))
+        slats = []
+        inner = .033 if sign < 0 else .044
+        section = tuple(rounded_rectangle(.00145, .0038, 0, .00042, 3))[::-1]
+        for index in range(104):
+            angle = tau * index / 104
+            rings = []
+            for row in range(11):
+                t = row / 10
+                r = inner + (.178 - inner) * t
+                a = angle + .23 * (1 - t) ** 1.4
+                depth = sign * ((.048 if sign < 0 else .043) - (.021 if sign < 0 else .017) * t ** 1.9)
+                rings.append([(r * cos(a + u / r), depth + v, head_z + r * sin(a + u / r))
+                              for u, v, _ in section])
+            slats.append(ring_surface('落地扇_注塑栅条', rings, [mineral], caps=(True, True)))
+        side = '前' if sign < 0 else '后'
+        parts.append(merge_meshes('落地扇_' + side + '罩导风护栅', slats))
     for index in range(5):
         vertices, faces = [], []
         for row in range(21):
             t = row / 20
-            radius = 0.022 + 0.160 * t
+            radius = .024 + .141 * t
             for col in range(13):
                 u = col / 12 - 0.5
-                a = tau * index / 5 + t * 0.75 + u * (0.12 + 0.52 * sin(pi * t) ** 0.67)
-                y = -0.013 - 0.022 * u * sin(pi * t) - 0.004 * cos(pi * u) * sin(pi * t)
+                a = tau * index / 5 + t * .47 + u * (.13 + .51 * sin(pi * t) ** .67)
+                y = -.009 - .039 * u * sin(pi * t) - .006 * cos(pi * u) * sin(pi * t)
                 vertices.append((radius * cos(a), y, head_z + radius * sin(a)))
                 if row and col:
                     j = row * 13 + col
@@ -206,18 +242,21 @@ def pedestal_fan():
                 uv.data[loop].uv = (col / 12, row / 20)
         panel.modifiers.new('注塑叶片厚度', 'SOLIDIFY').thickness = 0.0021
         parts.append(panel)
+    for x in (-.022, .022):
+        parts.append(rounded_box('落地扇_底座低位触键', (x, -.084, .0354),
+                                 (.029, .013, .0030), .0013, mineral))
     for i in range(4):
-        parts.append(rounded_box('落地扇_低位独立档位键', ((i - 1.5) * 0.023, -0.109, 0.035),
-                                 (0.016, 0.023, 0.006), 0.0028, powder))
-    cord = [(0.012, 0.154, 0.012), (0.019, 0.179, 0.005), (0.019, 0.193, 0.0028)]
+        parts.append(cylinder('落地扇_底座休眠透光点', ((i - 1.5) * .006, -.065, .0352),
+                              .0008, .0011, mineral, vertices=24))
+    cord = [(.012, .159, .010), (.017, .175, .005), (.019, .193, .0028)]
     for i in range(181):
         t = i / 180
         a = pi - 4 * tau * t
         radius = 0.055 - 0.030 * t
         cord.append((0.075 + radius * cos(a), 0.192 + radius * sin(a), 0.0028))
     cord.extend(((0.069, 0.192, 0.0032), (0.064, 0.201, 0.0062)))
-    parts.append(tube('落地扇_收于底座背面的电源线', cord, 0.0026, rubber, 12))
-    parts.append(rounded_box('落地扇_两脚插头包胶外壳', (0.064, 0.207, 0.007), (0.027, 0.020, 0.014), 0.005, rubber))
+    parts.append(tube('落地扇_收于底座背面的电源线', cord, 0.0026, cord_material, 12))
+    parts.append(rounded_box('落地扇_两脚插头包胶外壳', (0.064, 0.207, 0.007), (0.027, 0.020, 0.014), 0.005, cord_material))
     prongs = room_material('落地扇_镀镍插片', (0.46, 0.48, 0.42), 0.35, 0.84)
     for x in (-0.0062, 0.0062):
         parts.append(rounded_box('落地扇_插头金属片', (0.064 + x, 0.209, 0.019),
@@ -230,7 +269,15 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'preparation-and-maintenance/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'grooming-and-ventilation/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--fan-candidate', type=Path, help='在正式库外输出主卧落地扇候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.fan_candidate:
+        directory = args.fan_candidate.resolve()
+        if directory.name != FAN or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式库之外指定 {FAN} 目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(FAN, pedestal_fan(), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

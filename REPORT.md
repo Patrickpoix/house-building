@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A242 暖白五叶落地扇
+
+- 对照 BALMUDA 正、侧、背商品照片，将 416 mm 的暗绿钢丝大扇头改为 364 mm 暖白双环护罩、烟灰五叶和向后收弯的同色立柱，整机从 1.241 m 降至 1.087 m。薄底盘、低位触键和收在后方的暖灰电源线减轻门侧体量。正式 BLEND、GLB 各 33 件网格，回导确认前后护栅与扇叶分离，后掠立柱在护栅外接入电机壳。正式住宅重开后四脚与收卷线最大接地误差 0.203 mm，纳入 A242 的四樘门 1° 扫掠通过。独立斜视、背颈特写及主卧同机位前后已目视。累计 93/207，Tripo 实扣 0。[独立回导](renders/library/A242-refined-front.png) · [背部连接](renders/library/A242-refined-neck.png) · [原位旧版](renders/S003/bedroom-pedestal-fan-before.png) · [原位新版](renders/S003/bedroom-pedestal-fan-refined.png) · [BALMUDA 三视商品实拍](https://www.balmuda.com/jp/greenfan/spec/design)
+
 ## 2026-12-06 · A236 暖石墨壁挂电视
 
 - 从品牌实物的嵌入式屏幕、环形铝框和一体声学底边提炼整体结构。住宅版用 962 × 54.2 × 561 mm 的浅机身、暖石墨框、低反射屏与 16 mm 炭苔织物收边，斜背电源舱集中在下半部。已目视独立正背和起居同机位前后。正式 BLEND、GLB 各 19 件网格、三张 2K 贴图，两格式包围盒无可测偏移。正式住宅重开确认四处壁挂面最大偏差 0.000 mm，三个向下接口贯通。累计 92/207，Tripo 实扣 0。[独立正面](renders/library/A236-refined-front.png) · [独立背面](renders/library/A236-refined-rear.png) · [原位旧版](renders/S003/living-television-before.png) · [原位新版](renders/S003/living-television-refined.png) · [B&O 商品实拍](https://www.bang-olufsen.com/en/int/televisions/beovision-contour-tv)
