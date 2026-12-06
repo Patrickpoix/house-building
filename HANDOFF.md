@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A169 雾青床头钟
+
+- 正式 BLEND、GLB、三针净空和主卧原位通过，累计 94/207。接续 A257 淤蓝登机箱，正式仍用旧包。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-carry-on-quality`，以 Away 和 Monos 的商品正侧背为参考。重出 `final/A257` 后核对八片轮侧盖、八轮贴地、与衣柜和落地扇的净空及同机位，凭实图决定是否入库。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A242 暖白五叶落地扇
 
 - 正式双格式、独立正背、卧室承托和四门扫掠通过，累计 93/207。接续 A169 雾青床头钟。候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-bedside-clock-quality/candidate/A169`。独立回导结构已通过，A169 正式包仍沿用旧版，等主卧同机位和独立正背实图裁决。[验收报告](REPORT.md)

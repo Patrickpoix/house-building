@@ -85,7 +85,7 @@
 | [A166](A166/) 低跟毛毡室内鞋 | 升级通过 | 0.2450 × 0.2872 × 0.0685 | 玄关换鞋凳前，一双的包围尺寸。连续内外毡、浅槽鞋床、2K 毡面和同色短纤维。[玄关实景](../renders/S003/entry-felt-slippers.png) · [回导图](../renders/library/A166-product.png) · [毡毛近景](../renders/library/A166-felt.png) |
 | [A167](A167/) 布封精装画册 | 升级通过 | 0.178 × 0.240 × 0.0365 | 起居茶几。深苔绿平织布、薄硬封、连续圆脊、十二组切齐纸帖及原创浅金版式。[回导](../renders/library/A167-product.png) · [圆脊](../renders/library/A167-spine.png) · [实景](../renders/S003/living-coffee-table-book.png) |
 | [A168](A168/) 陶红亚麻靠垫 | 升级通过 | 0.4271 × 0.1759 × 0.4015 | 起居沙发。前后裁片与细滚边，受压褶从底边舒展，2K 陶红经纬。与实际坐面及靠背贴合。[织纹与滚边](../renders/library/A168-linen-detail.png) · [起居实景](../renders/S003/living-linen-cushion.png) |
-| [A169](A169/) 指针式床头钟 | 已正式验收 | 0.1133 × 0.058 × 0.1235 | 主卧床头柜，含止闹按钮、实体罩面、指针和独立分度。 |
+| [A169](A169/) 雾青床头钟 | 升级通过 | 0.112 × 0.056 × 0.1111 | 主卧床头柜。雾青平底收肩壳、暖象牙盘、柔铜秒针和低位止闹键。[正面](../renders/library/A169-refined-front.png) · [背面](../renders/library/A169-refined-rear.png) · [原位](../renders/S003/bedroom-bedside-clock-refined.png) |
 | [A170](A170/) 搪瓷鹅颈细嘴壶 | 已正式验收 | 0.3193 × 0.1606 × 0.1666 | 参考 [V005](video-evidence/frame_2340.png) 的细嘴与木柄，原创渐缩中空壶嘴、隔热握柄和独立盖。餐厨东台。 |
 | [A171](A171/) 双门冷藏冷冻组合柜 | 升级通过 | 0.615 × 0.6185 × 1.800 | 餐厨北窗间。低光烤漆、折缘凹握、连续成型内胆与透光储物盒，保留票据夹定位。[开门回导](../renders/library/A171-open.png) · [住宅开门](../renders/S003/kitchen-refrigerator-open.png) |
 | [A172](A172/) 墙装五孔插座面板 | 已正式验收 | 0.086 × 0.012 × 0.086 | 起居侧桌后，5 个有真实深度的插口，墙面处为安装轴心。 |

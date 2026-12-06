@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A169 雾青床头钟
+
+- Blender 重作整体色形、平底壳及盘面。正式双格式、正背和主卧同机位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A242 暖白五叶落地扇
 
 - Blender 重做扇头体量、后掠立柱和薄底盘，正式双格式、卧室同机位及门扇扫掠通过。Tripo 实扣 0。[复核](../REPORT.md)

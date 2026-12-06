@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A169 雾青床头钟
+
+- 对照 Lemnos 的浅鼓轮廓及 Arne Jacobsen 的分度与色材，重作雾青平底收肩外壳、暖象牙盘面、低位止闹键与柔铜秒针。低矮外壳和隐藏式脚垫使其与主卧床品过渡自然。尺寸 112 × 56 × 111.1 mm，BLEND 和 GLB 双格式各 71 件网格，面罩、盘面、三针、止闹键及背盖已回导核对。正式住宅重开后两只脚垫最大贴合误差 0.000 mm。独立正背及主卧同机位前后已目视。累计 94/207，Tripo 实扣 0。[独立正面](renders/library/A169-refined-front.png) · [独立背面](renders/library/A169-refined-rear.png) · [原位旧版](renders/S003/bedroom-bedside-clock-before.png) · [原位新版](renders/S003/bedroom-bedside-clock-refined.png) · [Lemnos 商品照](https://www.lemnos.jp/en/designobjects/riki-alarm-clock/) · [Arne Jacobsen 商品照](https://www.rosendahl.com/en/intl/arne-jacobsen-clocks/products/aj-city-hall-table-clock-sandy-beige-oe11-cm-43693)
+
 ## 2026-12-06 · A242 暖白五叶落地扇
 
 - 对照 BALMUDA 正、侧、背商品照片，将 416 mm 的暗绿钢丝大扇头改为 364 mm 暖白双环护罩、烟灰五叶和向后收弯的同色立柱，整机从 1.241 m 降至 1.087 m。薄底盘、低位触键和收在后方的暖灰电源线减轻门侧体量。正式 BLEND、GLB 各 33 件网格，回导确认前后护栅与扇叶分离，后掠立柱在护栅外接入电机壳。正式住宅重开后四脚与收卷线最大接地误差 0.203 mm，纳入 A242 的四樘门 1° 扫掠通过。独立斜视、背颈特写及主卧同机位前后已目视。累计 93/207，Tripo 实扣 0。[独立回导](renders/library/A242-refined-front.png) · [背部连接](renders/library/A242-refined-neck.png) · [原位旧版](renders/S003/bedroom-pedestal-fan-before.png) · [原位新版](renders/S003/bedroom-pedestal-fan-refined.png) · [BALMUDA 三视商品实拍](https://www.balmuda.com/jp/greenfan/spec/design)

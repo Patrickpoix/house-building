@@ -1,7 +1,7 @@
 """制作玄关毛毡鞋、起居精装书和靠垫、主卧床头钟的可复用首款。"""
 
 import argparse
-from math import cos, pi, radians, sin, sqrt, tau
+from math import copysign, cos, pi, radians, sin, sqrt, tau
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -18,7 +18,6 @@ from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
-from build_s003_kitchen_props import lathe
 from build_s003_linen_cushion import CUSHION, cushion, sofa_contact
 from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 from texture_a019_study import RESOLUTION, save_image
@@ -390,40 +389,66 @@ def hardback():
 
 
 def alarm_clock():
-    shell = room_material("床头钟_米灰粉末涂层", (0.52, 0.46, 0.35), 0.46)
-    white = room_material("床头钟_哑光面盘", (0.79, 0.75, 0.60), 0.71)
-    ink = room_material("床头钟_石墨刻度", (0.043, 0.056, 0.049), 0.57)
-    amber = room_material("床头钟_朱砂秒针", (0.54, 0.14, 0.072), 0.48)
-    clear = room_material("床头钟_透明面罩", (0.97, 0.98, 0.97), 0.082)
-    clear.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 1
-    housing = lathe("床头钟_后壳和凹进表圈", shell,
-                    [(0.039, -0.028), (0.049, -0.025), (0.056, -0.016), (0.057, 0.017),
-                     (0.056, 0.022), (0.052, 0.023), (0.050, 0.020), (0.050, 0.004), (0.037, 0.004)],
-                    -0.028, 0.004)
-    parts = [housing, cylinder("床头钟_表盘", (0, 0, 0.007), 0.0495, 0.002, white),
-             cylinder("床头钟_独立玻璃面罩", (0, 0, 0.018), 0.0507, 0.0022, clear, vertices=96),
-             cylinder("床头钟_指针共轴帽", (0, 0, 0.012), 0.0028, 0.003, ink)]
+    shell = room_material("床头钟_雾青粉末涂层", (.177, .261, .246), .47, .10)
+    back = room_material("床头钟_深青灰后盖", (.104, .164, .154), .53)
+    white = room_material("床头钟_暖象牙哑光面盘", (.848, .829, .756), .69)
+    ink = room_material("床头钟_深石墨油墨", (.036, .044, .038), .64)
+    minute_ink = room_material("床头钟_细分钟灰墨", (.199, .224, .207), .70)
+    copper = room_material("床头钟_柔铜扫秒针", (.45, .199, .093), .39, .47)
+    foot = room_material("床头钟_硅胶止滑片", (.057, .077, .066), .70)
+    clear = room_material("床头钟_低反射透明面罩", (.995, .997, .996), .052)
+    optics = clear.node_tree.nodes["Principled BSDF"]
+    optics.inputs["Transmission Weight"].default_value = 1
+    optics.inputs["IOR"].default_value = 1.49
+    center_z = .054
+    directions = [(cos(tau * index / 144), sin(tau * index / 144)) for index in range(144)]
+    # 浅鼓壳沿深度收肩，底端的平面直接承重，正面保留圆形内座。
+    profiles = ((.043, .041, .028), (.050, .047, .025), (.054, .051, .020),
+                (.056, .054, .012), (.056, .054, -.010), (.054, .052, -.021),
+                (.0513, .0508, -.0265), (.0497, .0492, -.0271))
+    rings = []
+    for rx, rz, depth in profiles:
+        ring = []
+        for x, z in directions:
+            height = center_z + rz * copysign(abs(z) ** .84, z)
+            rise = height - .0017
+            bottom = .0017 + (rise + sqrt(rise * rise + .0019 ** 2)) / 2
+            ring.append((rx * copysign(abs(x) ** .84, x), depth, bottom))
+        rings.append(ring)
+    for radius, depth in ((.0476, -.026), (.0467, -.0241), (.0465, -.0209),
+                          (.0447, -.0200), (.0447, -.0138), (.0460, -.0128)):
+        rings.append([(radius * x, depth, center_z + radius * z) for x, z in directions])
+    housing = ring_surface("床头钟_带平底的连续收肩外壳", rings, [shell], caps=(True, True))
+    parts = [cylinder("床头钟_表盘", (0, 0, .0145), .0456, .0022, white, vertices=120),
+             cylinder("床头钟_独立玻璃面罩", (0, 0, .0226), .0471, .0019, clear, vertices=144),
+             cylinder("床头钟_指针共轴帽", (0, 0, .0177), .00265, .0042, ink, vertices=64)]
     for i in range(60):
         angle = tau * i / 60
-        length = 0.0063 if i % 5 == 0 else 0.0026
-        marker = rounded_box("床头钟_精细分度", (0.044 * sin(angle), 0.044 * cos(angle), 0.0081),
-                             (0.0013 if i % 5 == 0 else 0.0005, length, 0.00035), 0.00016, ink)
+        length = .0062 if i % 15 == 0 else .0042 if i % 5 == 0 else .00135
+        width = .00125 if i % 5 == 0 else .00044
+        radius = .04175 - length / 2
+        marker = rounded_box("床头钟_印刷分度", (radius * sin(angle), radius * cos(angle), .01562),
+                             (width, length, .00008), .000035, minute_ink if i % 5 else ink)
         marker.rotation_euler.z = -angle
         parts.append(marker)
-    for angle, length, width, z, material in ((300, 0.027, 0.0028, 0.0098, ink),
-                                               (57, 0.039, 0.0018, 0.0112, ink),
-                                               (190, 0.040, 0.0008, 0.0123, amber)):
+    for angle, length, width, z, material in ((305, .0300, .0032, .0167, ink),
+                                               (56, .0400, .00195, .0177, ink),
+                                               (185, .0430, .00075, .0188, copper)):
         spin = radians(angle)
-        hand = rounded_box("床头钟_独立指针", (0.43 * length * sin(spin), 0.43 * length * cos(spin), z),
-                           (width, length, 0.0005), 0.00022, material)
-        hand.rotation_euler.z = -spin
-        parts.append(hand)
-    turn = Matrix.Translation((0, 0, 0.062)) @ Matrix.Rotation(pi / 2, 4, "X")
+        rotation = Matrix.Rotation(-spin, 3, "Z")
+        stations = ((-.13, .62), (-.11, .96), (.10, 1.), (.61, .82), (.855, .65), (.87, .40))
+        rings = [[rotation @ Vector((x, t * length, z - v)) for x, v, _ in
+                  rounded_rectangle(width * taper, .00046, 0., .00014, 4)] for t, taper in stations]
+        parts.append(ring_surface("床头钟_独立收尖指针", rings, [material], caps=(True, True)))
+    turn = Matrix.Translation((0, 0, center_z)) @ Matrix.Rotation(pi / 2, 4, "X")
     bpy.context.view_layer.update()
     for part in parts:
         part.matrix_world = turn @ part.matrix_world
-    parts.extend((rounded_box("床头钟_低重心防滑底座", (0, 0.006, 0.005), (0.074, 0.058, 0.010), 0.004, shell),
-                  cylinder("床头钟_顶端止闹键", (0, 0.003, 0.120), 0.011, 0.007, ink)))
+    parts += [housing,
+              rounded_box("床头钟_低位后舱盖", (0, .0273, .044), (.058, .0031, .042), .0015, back),
+              rounded_box("床头钟_顶端止闹键", (0, .005, .1087), (.022, .0094, .0048), .0023, back)]
+    for x in (-.0125, .0125):
+        parts.append(rounded_box("床头钟_隐蔽止滑片", (x, .000, .0023), (.011, .034, .0046), .0014, foot))
     return parts
 
 
@@ -444,10 +469,11 @@ def main():
     candidates.add_argument("--cushion-candidate", type=Path, help="在正式库以外输出亚麻靠垫候选")
     candidates.add_argument("--slipper-candidate", type=Path, help="在正式库以外输出毛毡室内鞋候选")
     candidates.add_argument("--book-candidate", type=Path, help="在正式库以外输出布封精装画册候选")
+    candidates.add_argument("--clock-candidate", type=Path, help="在正式库以外输出主卧床头钟候选")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     candidate = next(((asset, build, output) for asset, build, output in
                       ((CUSHION, cushion, args.cushion_candidate), (SLIPPERS, slippers, args.slipper_candidate),
-                       (BOOK, hardback, args.book_candidate)) if output), None)
+                       (BOOK, hardback, args.book_candidate), (CLOCK, alarm_clock, args.clock_candidate)) if output), None)
     if candidate:
         asset, build, output = candidate
         directory = output.resolve()

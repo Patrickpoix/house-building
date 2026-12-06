@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A169 雾青床头钟
+
+`build_s003_lived_in.py -- --clock-candidate <库外 A169 目录>` 重跑双格式。`check_s003_bedside_clock.py -- --glb <A169.glb>` 核对盘面、指针和后盖。用同一脚本打开 `-b house.blend` 复验床头柜承托，附 `-- --render <目录>` 出原位实图。
+
 ### A242 暖白五叶落地扇
 
 `build_s003_grooming_and_ventilation.py -- --fan-candidate <库外 A242 目录>` 打包双格式。用 `check_s003_pedestal_fan.py -- --glb <A242.glb>` 检查前后护栅、叶轴和立柱接入。用同一检查脚本打开 `-b house.blend` 核对落地，附 `-- --render <目录>` 出原机位实图。门扇净空使用 `check_s001_door_sweep.py -- --assets A242 --step 1`。
