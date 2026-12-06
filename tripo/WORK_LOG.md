@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A257 淤蓝硬壳登机箱
+
+- Blender 重做双壳曲面、色材与提把。回导正背、轮组和主卧原位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A169 雾青床头钟
 
 - Blender 重作整体色形、平底壳及盘面。正式双格式、正背和主卧同机位通过。Tripo 实扣 0。[复核](../REPORT.md)

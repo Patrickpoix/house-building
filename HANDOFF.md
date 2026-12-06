@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A257 淤蓝硬壳登机箱
+
+- 正式双格式、八片轮盖、衣柜旁落地和主卧同机位通过，累计 95/207。接续 A228 床头温湿度计。正式仍用旧件，候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-hygrometer-quality/A228`。以 Stadler Form 的薄面屏和后撑实物图为参照，采用石灰白扁壳和横向双读数，下一步核对内嵌屏、通风槽、三点承托及主卧同机位。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A169 雾青床头钟
 
 - 正式 BLEND、GLB、三针净空和主卧原位通过，累计 94/207。接续 A257 淤蓝登机箱，正式仍用旧包。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-carry-on-quality`，以 Away 和 Monos 的商品正侧背为参考。重出 `final/A257` 后核对八片轮侧盖、八轮贴地、与衣柜和落地扇的净空及同机位，凭实图决定是否入库。[验收报告](REPORT.md)

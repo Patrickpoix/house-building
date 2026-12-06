@@ -39,6 +39,8 @@ def own_collection(asset, objects, origin, angle=0):
     collection = bpy.data.collections.new(asset)
     bpy.context.scene.collection.children.link(collection)
     inverse = (Matrix.Translation(origin) @ Matrix.Rotation(angle, 4, "Z")).inverted()
+    # 生成器最后设置的旋转可能尚未反映在 matrix_world 中。
+    bpy.context.view_layer.update()
     roots = {obj: obj.matrix_world.copy() for obj in objects if obj.parent not in objects}
     for obj in objects:
         for old in list(obj.users_collection):

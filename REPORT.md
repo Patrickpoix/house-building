@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A257 淤蓝硬壳登机箱
+
+- 对照 Away 和 Monos 的商品图，将外挂硬筋、深色宽围边改成淤蓝缎面的连续收肩双壳、窄矿灰围边、齐平拉片和侧握把。保留原位、轴心、双轮支撑及 556.7 mm 总高，新增侧握处计入后的宽、深为 382.4 × 236.4 mm。正式 BLEND、GLB 各 44 件网格。回导检验两把、四组轮座和八片同轴轮侧盖，正式住宅重新打开后八轮落地最大误差 0.000 mm，与衣柜和落地扇无相交。独立正背、轮组特写和主卧同机位已目视。累计 95/207，Tripo 实扣 0。[独立正面](renders/library/A257-refined-front.png) · [独立背面](renders/library/A257-refined-rear.png) · [轮组](renders/library/A257-refined-wheel.png) · [原位旧版](renders/S003/bedroom-carry-on-before.png) · [原位新版](renders/S003/bedroom-carry-on-refined.png) · [Away 商品照](https://www.awaytravel.com/products/carry-on-coast-blue) · [Monos 商品照](https://monos.com/products/carry-on)
+
 ## 2026-12-06 · A169 雾青床头钟
 
 - 对照 Lemnos 的浅鼓轮廓及 Arne Jacobsen 的分度与色材，重作雾青平底收肩外壳、暖象牙盘面、低位止闹键与柔铜秒针。低矮外壳和隐藏式脚垫使其与主卧床品过渡自然。尺寸 112 × 56 × 111.1 mm，BLEND 和 GLB 双格式各 71 件网格，面罩、盘面、三针、止闹键及背盖已回导核对。正式住宅重开后两只脚垫最大贴合误差 0.000 mm。独立正背及主卧同机位前后已目视。累计 94/207，Tripo 实扣 0。[独立正面](renders/library/A169-refined-front.png) · [独立背面](renders/library/A169-refined-rear.png) · [原位旧版](renders/S003/bedroom-bedside-clock-before.png) · [原位新版](renders/S003/bedroom-bedside-clock-refined.png) · [Lemnos 商品照](https://www.lemnos.jp/en/designobjects/riki-alarm-clock/) · [Arne Jacobsen 商品照](https://www.rosendahl.com/en/intl/arne-jacobsen-clocks/products/aj-city-hall-table-clock-sandy-beige-oe11-cm-43693)

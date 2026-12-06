@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A257 淤蓝硬壳登机箱
+
+`build_s003_travel_storage.py -- --case-candidate <库外 A257 目录>` 打包双格式。`check_s003_carry_on.py -- --glb <A257.glb>` 校验提把、轮肩及同轴轮盖。以同一脚本打开 `-b house.blend` 校验八轮接地与相邻两件的净空，附 `-- --render <目录>` 出主卧原位图。
+
 ### A169 雾青床头钟
 
 `build_s003_lived_in.py -- --clock-candidate <库外 A169 目录>` 重跑双格式。`check_s003_bedside_clock.py -- --glb <A169.glb>` 核对盘面、指针和后盖。用同一脚本打开 `-b house.blend` 复验床头柜承托，附 `-- --render <目录>` 出原位实图。
