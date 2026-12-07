@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A263 浅油饰白橡隔热垫
+
+- 参考 Warm Nordic 的油饰橡木开孔和 Superfolk 的连贯木轮廓。原七条方木改为圆角整片和四条错长的贯通铣槽，连续面纹沿长轴，两条内缩木轨以四点止滑脚架空。厨房同机位中，圆角露边和锅底曲率协调，减少了锅下锯齿状明暗。保留 222 × 204 × 25 mm，正式 BLEND、GLB 各 7 件网格，白橡 2K PBR 已打包。回导检查四槽、双轨和四脚接合，正式住宅重开后四脚最大贴台误差 0.001 mm，A250 锅底七点最大贴合误差 0.023 mm。累计 103/207，Tripo 实扣 0。[独立回导](renders/library/A263-refined.png) · [旧垫同机位](renders/S003/kitchen-enamel-braiser-refined.png) · [新垫同机位](renders/S003/kitchen-oak-trivet-refined.png) · [Warm Nordic](https://warmnordic.com/en-global/products/601225) · [Superfolk](https://www.superfolk.com/products/oak-trivet)
+
 ## 2026-12-06 · A250 灰苔绿双耳搪瓷炖锅
 
 - 从 Staub Eucalyptus 的整器绿釉和 Le Creuset Thyme 的宽矮锅身提炼比例与配色。原创锅体放宽上部、收短盖顶，铸耳围出弧形握孔，矮柄盖钮用暖银钢作小面积对比。厨房同机位中，低弧盖下的接缝更薄，灰苔绿与白橡隔热垫和浅台面的明度层次清楚。正式尺寸 325.7 × 241.9 × 124.9 mm，BLEND、GLB 各 4 件网格，搪瓷为 2K PBR。闭合与揭盖回导已目视，八点盖口间隙约 0.22 mm，双耳贯通。正式住宅重开后七处最大承托误差 0.002 mm，与水槽无相交。累计 102/207，Tripo 实扣 0。[产品图](renders/library/A250-refined.png) · [揭盖](renders/library/A250-refined-open.png) · [旧版同机位](renders/S003/kitchen-enamel-braiser-before.png) · [新版同机位](renders/S003/kitchen-enamel-braiser-refined.png) · [Staub Eucalyptus](https://www.zwilling.com/uk/staub-la-cocotte-24-cm-round-cast-iron-cocotte-eucalyptus/1025323.html) · [Le Creuset Thyme](https://www.lecreuset.com/signature-wide-round-oven-thyme-3-5-qt/21179024173051.html)

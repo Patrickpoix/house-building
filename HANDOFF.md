@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A263 浅油饰白橡隔热垫
+
+- 正式双格式、四槽、两轨、台面贴合、炖锅承托和厨房同机位通过，累计 103/207。接续 A267 厨房纸卷架。参考 HAY Porter 的浅木体块与 Ferm Living Curvature 的弧形金属，候选为收肩浅橡底、透空提环及自然卷尾。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-paper-roll-quality`。使用 `build_s003_serving_and_stationery.py -- --paper-roll-candidate <库外 A267 目录>` 重跑，正式包暂用旧版。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A250 灰苔绿双耳搪瓷炖锅
 
 - 正式双格式、独立揭盖、双耳贯通、白橡垫承托及厨房同机位通过，累计 102/207。接续 A263 白橡隔热垫，保持 222 × 204 mm 和 25 mm 承托标高。参考 Warm Nordic 实木开孔产品，优先验证圆角连贯外形、留空与浅橡色如何衬托新锅。必须同时重跑 A250 锅底承托复验。[验收报告](REPORT.md)

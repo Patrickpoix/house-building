@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A263 白橡隔热垫
+
+用 `build_s003_desk_and_tabletop.py -- --trivet-candidate <库外 A263 目录>` 重跑。`check_s003_enamel_braiser.py -- --trivet-glb <A263.glb>` 核对四条铣槽、两轨和四只脚垫。打开 `-b house.blend` 后传 `--check-trivet` 或 `--trivet-candidate <候选 BLEND>`，同时检查台面与 A250 承托，附 `--render <目录>` 出同机位。
+
 ### A250 灰苔绿双耳搪瓷炖锅
 
 用 `build_s003_pantry_and_window_desk.py -- --braiser-candidate <库外 A250 目录>` 重跑双格式。`check_s003_enamel_braiser.py -- --glb <A250.glb>` 复核盖口和双耳。住宅以 `-b house.blend` 打开，同一脚本可附 `--candidate <候选 BLEND>` 核对隔热垫承托和水槽净空，附 `--render <目录>` 出原机位。

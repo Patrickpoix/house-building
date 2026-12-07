@@ -28,6 +28,9 @@ import texture_a019_study as textures
 
 CLIPBOARD, VASE, TRIVET = 'A261', 'A262', 'A263'
 TRIVET_HEIGHT = 0.025
+TRIVET_DECK = '锅垫_圆角实木开孔面板'
+TRIVET_FOOT = '锅垫_耐热止滑脚'
+TRIVET_SLOTS = ((-.078, .133), (-.030, .164), (.030, .164), (.078, .133))
 VASE_UV_LENGTH = .62
 
 
@@ -138,24 +141,41 @@ def vase(output=LIBRARY / VASE):
 
 
 def trivet():
-    oak, _ = white_oak_material('锅垫_耐热白橡木条', 'WoodUV')
-    rubber = room_material('锅垫_暗棕耐热止滑脚', (0.076, 0.055, 0.034), 0.73)
-    steel = room_material('锅垫_沉头固定销', (0.31, 0.29, 0.25), 0.43, 0.85)
-    parts = []
-    for i in range(7):
-        slat = board('锅垫_倒圆顶木条', (0, (i - 3) * 0.030, 0.0188),
-                     (0.222, 0.024, 0.0124), oak, 0, i * 0.137)
-        slat.modifiers[0].width = 0.0023
-        parts.append(slat)
-    for x in (-0.077, 0.077):
-        rail = board('锅垫_横撑承托木轨', (x, 0, 0.0077), (0.019, 0.195, 0.010),
-                     oak, 1, 0.41 + x)
+    oak, _ = white_oak_material('锅垫_油饰白橡实木', 'WoodUV')
+    rubber = room_material('锅垫_暖炭色耐热止滑脚', (.050, .045, .037), .69)
+    deck = ring_surface(TRIVET_DECK,
+                        [list(rounded_rectangle(.222, .204, z, .032, 21)) for z in (.012, TRIVET_HEIGHT)],
+                        [oak], caps=(True, True))
+    # 四槽错开锅底主要承托面。孔口与外圈从同一块实木铣成，木纹连续。
+    for y, length in TRIVET_SLOTS:
+        tool = ring_surface('锅垫_贯穿铣槽刀体',
+                            [[(x, y + offset, z) for x, offset, z in rounded_rectangle(length, .018, h, .0088, 15)]
+                             for h in (.005, .035)], [oak], caps=(True, True))
+        cut = deck.modifiers.new('长圆铣槽', 'BOOLEAN')
+        cut.operation, cut.object = 'DIFFERENCE', tool
+        bpy.context.view_layer.objects.active = deck
+        bpy.ops.object.modifier_apply(modifier=cut.name)
+        bpy.data.objects.remove(tool, do_unlink=True)
+    deck.data.update()
+    uv = deck.data.uv_layers.active
+    uv.name = 'WoodUV'
+    for face in deck.data.polygons:
+        face.use_smooth = abs(face.normal.z) < .1
+        for loop_id in face.loop_indices:
+            x, y, z = deck.data.vertices[deck.data.loops[loop_id].vertex_index].co
+            # 面纹沿长轴，立边改用板厚方向，避免铣槽侧壁压缩纹理。
+            across = y if abs(face.normal.z) > .5 else y + (z - .012)
+            uv.data[loop_id].uv = (.52 + across / .42, .50 + x / .42)
+    edge = deck.modifiers.new('外圈与槽口圆滑握边', 'BEVEL')
+    edge.width, edge.segments, edge.angle_limit = .0022, 5, .5
+    deck.modifiers.new('台面平整法线', 'WEIGHTED_NORMAL')
+    parts = [deck]
+    for y in (-.060, .060):
+        rail = board('锅垫_内缩架空木轨', (0, y, .0083), (.178, .019, .010), oak, 0, .47 + y)
+        rail.modifiers[0].width = .0018
         parts.append(rail)
-        for y in (-0.076, 0.076):
-            parts.extend((cylinder('锅垫_薄止滑脚', (x, y, 0.0025), 0.0085, 0.005,
-                                   rubber, vertices=48),
-                          cylinder('锅垫_嵌入木轨的轴销', (x, y * 0.6, 0.0029), 0.0027, 0.001,
-                                   steel, vertices=32)))
+        for x in (-.071, .071):
+            parts.append(cylinder(TRIVET_FOOT, (x, y, .0019), .0075, .0038, rubber, vertices=48))
     return parts
 
 
@@ -163,14 +183,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'woven-basket/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'desk-and-tabletop/house.blend')
-    parser.add_argument('--vase-candidate', type=Path, help='在正式资产库之外生成窄口花瓶候选')
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument('--vase-candidate', type=Path, help='在正式资产库之外生成窄口花瓶候选')
+    candidate.add_argument('--trivet-candidate', type=Path, help='在正式资产库之外生成白橡隔热垫候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.vase_candidate:
-        directory = args.vase_candidate.resolve()
-        if directory.name != VASE or directory.is_relative_to(LIBRARY):
-            parser.error(f'请在正式资产库之外指定 {VASE} 输出目录')
+    if args.vase_candidate or args.trivet_candidate:
+        asset, folder = (VASE, args.vase_candidate) if args.vase_candidate else (TRIVET, args.trivet_candidate)
+        directory = folder.resolve()
+        if directory.name != asset or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式资产库之外指定 {asset} 输出目录')
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(VASE, vase(directory), (0, 0, 0)), directory)
+        parts = vase(directory) if asset == VASE else trivet()
+        write_asset_package(own_collection(asset, parts, (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
