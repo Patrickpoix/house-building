@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A265 砂岩米提环保温水瓶
+
+- 参考 KINTO Trail Tumbler 的同系砂色盖身和 Snow Peak Aurora 的简洁收肩。重做连续窄肩、平滑薄裙旋盖和宽圆提环，压低止滑底圈。玄关同机位中，砂岩米在棕帆布与石油蓝三折伞之间保持清楚的明度层次，提环开口从原机位可辨。正式尺寸 72.6 × 72.6 × 266.1 mm，BLEND、GLB 各 6 件网格，保温外胆附 2K 粉末漆贴图。独立开盖和闭合已目视，三处最小指孔 19.58 mm。正式住宅重开后底圈四点最大贴凳误差 0.001 mm，与邻件无相交。累计 109/207，Tripo 实扣 0。[独立闭合](renders/library/A265-refined.png) · [旋盖提离](renders/library/A265-open-refined.png) · [旧版原位](renders/S003/entry-insulated-bottle-before.png) · [新版原位](renders/S003/entry-insulated-bottle-refined.png) · [KINTO](https://kinto-usa.com/collections/best-sellers/products/20211?variant=40899381395504) · [Snow Peak](https://www.snowpeak.com/collections/drinkware/products/ti-aurora-bottle)
+
 ## 2026-12-06 · A216 石油蓝三折伞
 
 - 参考 BLUNT Metro 的软触短柄和束带，以及 Knirps T.200 的闭合长度与深蓝色系。将宽螺旋伞布改为收紧腰部的八片窄束，配石油蓝密织伞布、低对比叠带和沿凳面回落的扁手环。玄关同机位中，短椭圆握柄和薄织带形成清楚的材质分界，伞身轮廓收敛。正式尺寸 74.0 × 290.5 × 45.9 mm，BLEND、GLB 各 16 件网格，含四张 2K 贴图。回导核对叠带和手环接合，住宅正式重开后伞布和握柄贴凳误差分别为 0.005、0.004 mm，与邻件无相交。累计 108/207，Tripo 实扣 0。[独立回导](renders/library/A216-refined.png) · [旧版原位](renders/S003/entry-folded-umbrella-before.png) · [新版原位](renders/S003/entry-folded-umbrella-refined.png) · [BLUNT Metro](https://bluntumbrellas.com/products/blunt-metro?variant=40754995527777) · [Knirps T.200](https://knirps.com/953201-t-200-medium-duomatic-new.html)

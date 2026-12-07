@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A265 砂岩米提环保温水瓶
+
+- 正式双格式、提环、内胆开口、凳面承托和玄关同机位通过，累计 109/207。接续 A249 门边落地伞架。库外候选在 `LOCAL_PLATFORM_SCRATCH_ROOT/house-open-umbrella-stand-quality`，采用暖墨褐单柱、开敞导向框及独立炻器浅盘。正式 A249 暂用旧包，继续核对同机位、四脚和入户门行程。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A216 石油蓝三折伞
 
 - 正式双格式、束带、扁手环、换鞋凳承托和同机位通过，累计 108/207。接续 A265 保温水瓶，参考 KINTO Trail Tumbler 的砂色与 Snow Peak 的收肩。候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-bottle-form-quality`。正式 A265 暂用旧包，继续用同机位核对肩部、提环和凳面承托。[验收报告](REPORT.md)

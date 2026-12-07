@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A265 砂岩米提环保温水瓶
+
+- Blender 精修收肩、薄裙旋盖、双足提环与内缩缓冲底。正式开闭回导、换鞋凳承托及玄关同机位通过，Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A216 石油蓝三折伞
 
 - Blender 重做收束窄廓、短椭圆握柄和扁织带，双格式、凳面承托及玄关实图复验通过。Tripo 实扣 0。[复核](../REPORT.md)

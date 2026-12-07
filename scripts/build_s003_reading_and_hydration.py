@@ -7,6 +7,7 @@ import sys
 
 import bpy
 from mathutils import Vector
+from mathutils.geometry import interpolate_bezier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -19,12 +20,18 @@ from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_kitchen_utensil_rail import collection_space
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, cylinder, own_collection, place_new, room_material, write_asset_package
 from build_s003_reusable_openings import parent_parts
 import texture_a019_study as textures
 
 
 GLASSES, BOTTLE = 'A264', 'A265'
+BOTTLE_BODY = '水瓶_渐收肩保温外胆与连续内胆'
+BOTTLE_FOOT = '水瓶_内缩止滑底圈'
+BOTTLE_LID = '水瓶_薄裙内腔旋盖'
+BOTTLE_HANDLE = '水瓶_双足磨圆提环'
+BOTTLE_AXIS = '水瓶_旋盖装配轴心'
+BOTTLE_HANDLE_ANGLE = 1.05
 
 
 def eyeglasses():
@@ -94,53 +101,64 @@ def eyeglasses():
     return parts
 
 
-def insulated_bottle():
-    textures.OUTPUT = LIBRARY / BOTTLE
-    coat = room_material('水瓶_烟绿耐磨涂层', (0.127, 0.238, 0.218), 0.52)
-    maps = textures.create_maps('powder-coat', (0.127, 0.238, 0.218), 0, 0.52, 0.07, 265)
+def insulated_bottle(folder=None):
+    textures.OUTPUT = folder or LIBRARY / BOTTLE
+    color = (.53, .47, .355)
+    coat = room_material('水瓶_砂岩米粉末涂层', color, .57)
+    maps = textures.create_maps('powder-coat', color, 0, .57, .064, 265)
     for image in maps.values():
         image.filepath = str(textures.OUTPUT / 'textures' / bpy.path.basename(image.filepath))
         image.pack()
     textures.connect_maps(coat, maps)
     stainless = room_material('水瓶_口沿及内胆不锈钢', (0.54, 0.535, 0.51), 0.27, 0.83)
-    cap = room_material('水瓶_碳灰注塑盖', (0.054, 0.059, 0.054), 0.49)
-    gasket = room_material('水瓶_柔软密封硅胶', (0.082, 0.096, 0.087), 0.69)
-    profile = ((0.025, 0.005), (0.032, 0.005), (0.034, 0.006), (0.0354, 0.009), (0.036, 0.014),
-               (0.036, 0.181), (0.0358, 0.192), (0.0345, 0.198), (0.0305, 0.204), (0.0267, 0.208),
+    cap = room_material('水瓶_浅褐灰注塑盖', (.32, .296, .229), .52)
+    gasket = room_material('水瓶_暖石墨缓冲硅胶', (.120, .103, .078), .73)
+    profile = ((.025, .003), (.032, .003), (.0340, .0036), (.0350, .0047), (.0357, .0069),
+               (.0362, .010), (.03635, .017), (.03622, .075), (.03595, .140), (.03562, .172),
+               (.03533, .182), (.0347, .190), (.0334, .197), (.0316, .2025),
+               (.0289, .2070), (.0268, .2095),
                (0.0257, 0.212), (0.0257, 0.225), (0.0250, 0.228), (0.0231, 0.228),
                (0.0226, 0.225), (0.0226, 0.212), (0.0255, 0.204), (0.0306, 0.195),
                (0.0322, 0.180), (0.0322, 0.030), (0.031, 0.021), (0.027, 0.017), (0.016, 0.016))
-    vessel = lathe('水瓶_保温外胆与连续内胆', coat, profile, 0.005, 0.016)
+    vessel = lathe(BOTTLE_BODY, coat, profile, .003, .016)
     vessel.data.materials.append(stainless)
     columns = (len(vessel.data.vertices) - 2) // len(profile)
-    for face in vessel.data.polygons[11 * columns:]:
+    for face in vessel.data.polygons[17 * columns:]:
         face.material_index = 2
-    foot = lathe('水瓶_加厚凹面缓冲底圈', gasket,
-                 ((0.026, 0.002), (0.0305, 0.001), (0.034, 0), (0.036, 0.0015),
-                  (0.0364, 0.004), (0.0364, 0.012), (0.0347, 0.015), (0.030, 0.012)), 0.002, 0.006)
+    foot = lathe(BOTTLE_FOOT, gasket,
+                 ((.026, .0018), (.0300, .0006), (.0317, 0), (.0335, 0),
+                  (.0344, .0007), (.0347, .0020), (.0345, .0046), (.0337, .0050),
+                  (.030, .0043)), .0018, .0043)
     neck_thread = [(0.0254 * cos(tau * i / 64), 0.0254 * sin(tau * i / 64),
                     0.214 + 0.0040 * i / 64) for i in range(161)]
     parts = [vessel, foot, tube('水瓶_绕颈的真实旋扣螺纹', neck_thread, 0.0009, stainless, 12)]
-    lid_sections = ((0.025, 0.213, 0), (0.028, 0.213, 0), (0.0305, 0.215, 0.0008),
-                    (0.031, 0.219, 0.0010), (0.031, 0.235, 0.0010), (0.030, 0.239, 0.0008),
-                    (0.027, 0.242, 0), (0.021, 0.242, 0), (0.010, 0.242, 0))
-    angles = tuple(tau * i / 144 for i in range(144))
-    rings = [[((r + groove * cos(24 * a)) * cos(a), (r + groove * cos(24 * a)) * sin(a), z)
-              for a in angles] for r, z, groove in lid_sections]
-    rings.extend([[(0.010 * cos(a), 0.010 * sin(a), 0.230) for a in angles],
-                  [(0.0235 * cos(a), 0.0235 * sin(a), 0.230) for a in angles],
-                  [(0.0265 * cos(a), 0.0265 * sin(a), 0.218) for a in angles]])
-    lid = ring_surface('水瓶_有内腔的防滑旋盖', rings, [cap], closed_rows=True)
-    center = cylinder('水瓶_嵌入旋盖的顶部圆面', (0, 0, 0.2395), 0.01035, 0.005, cap, vertices=64)
+    lid_sections = ((.004, .2313), (.0215, .2313), (.0257, .2307), (.02725, .2289),
+                    (.02745, .214), (.0278, .2124), (.0284, .2119), (.0301, .2119),
+                    (.03125, .2126), (.03165, .2136), (.03175, .217), (.03130, .2295),
+                    (.03045, .2340), (.0293, .2361), (.0275, .23725), (.0250, .2379),
+                    (.0205, .2382), (.004, .2382))
+    angles = tuple(tau * i / 128 for i in range(128))
+    rings = [[(r * cos(a), r * sin(a), z) for a in angles] for r, z in lid_sections]
+    lid = ring_surface(BOTTLE_LID, rings, [cap], caps=(True, True))
     seal = lathe('水瓶_旋盖下方密封圈', gasket,
                  ((0.019, 0.228), (0.0215, 0.2277), (0.0231, 0.228),
                   (0.0234, 0.232), (0.020, 0.232)), 0.229, 0.2315)
-    grip = tube('水瓶_扁桥式提握环',
-                [(-0.021, 0, 0.241), (-0.019, 0, 0.253), (-0.015, 0, 0.260), (-0.008, 0, 0.263),
-                 (0.008, 0, 0.263), (0.015, 0, 0.260), (0.019, 0, 0.253), (0.021, 0, 0.241)],
-                0.0035, cap, 18)
-    moving = [lid, center, seal, grip]
-    closing = bpy.data.objects.new('水瓶_旋盖装配轴心', None)
+    # 两个宽根沿盖顶出模，扁截面沿提握方向连续，扩大放手指的开口。
+    span = Vector((cos(BOTTLE_HANDLE_ANGLE), sin(BOTTLE_HANDLE_ANGLE), 0))
+    depth = Vector((-span.y, span.x, 0))
+    controls = ((-.021, .2365), (-.0215, .251), (-.0175, .263), (0, .263),
+                (.0175, .263), (.0215, .251), (.021, .2365))
+    guides = [x * span + Vector((0, 0, z)) for x, z in controls]
+    path = interpolate_bezier(*guides[:4], 30)[:-1] + interpolate_bezier(*guides[3:], 30)
+    grip_rings = []
+    for index, point in enumerate(path):
+        tangent = (path[min(index + 1, len(path) - 1)] - path[max(0, index - 1)]).normalized()
+        across = depth.cross(tangent).normalized()
+        thick = .0031 + .0008 * abs(2 * index / (len(path) - 1) - 1)**4
+        grip_rings.append([point + thick * cos(a) * across + .0049 * sin(a) * depth for a in angles[::4]])
+    grip = ring_surface(BOTTLE_HANDLE, grip_rings, [cap], caps=(True, True))
+    moving = [lid, seal, grip]
+    closing = bpy.data.objects.new(BOTTLE_AXIS, None)
     bpy.context.scene.collection.objects.link(closing)
     closing.location.z = 0.217
     parts.extend((parent_parts(closing, moving), *moving))
@@ -178,7 +196,16 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'desk-and-tabletop/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'reading-and-hydration/house.blend')
     parser.add_argument('--settle-bottle', action='store_true', help='把已有 A265 对准正式换鞋凳承托面')
+    parser.add_argument('--bottle-candidate', type=Path, help='仅生成库外 A265 候选包')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.bottle_candidate:
+        folder = args.bottle_candidate.resolve()
+        if folder.name != BOTTLE or folder.is_relative_to(LIBRARY):
+            parser.error('请指定正式资产库之外的 A265 候选目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        parts = insulated_bottle(folder)
+        write_asset_package(own_collection(BOTTLE, parts, Vector((0, 0, 0))), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A265 砂岩米提环保温水瓶
+
+用 `build_s003_reading_and_hydration.py -- --bottle-candidate <库外 A265 目录>` 生成双格式。用 `check_s003_insulated_bottle.py -- --glb <A265.glb>` 核对提环和旋盖。更换正式包后以原生成脚本运行 `--settle-bottle` 将止滑底圈对准凳面，再在 `-b house.blend` 下运行检查脚本，附 `--render <目录>` 出玄关同机位。
+
 ### A216 石油蓝三折伞
 
 用 `build_s003_entry_utility_items.py -- --umbrella-candidate <库外 A216 目录>` 生成双格式。用 `check_s003_folded_umbrella.py -- --glb <A216.glb>` 检查束带和手环。在 `-b house.blend` 下运行同一脚本复验凳面承托，附 `--render <目录>` 出玄关同机位。
