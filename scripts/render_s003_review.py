@@ -94,6 +94,8 @@ def main():
                         help="仅限制本次渲染加载的贴图尺寸，适用于整屋外景")
     parser.add_argument("--focus-zone", type=float, nargs=4, metavar=("西", "南", "东", "北"),
                         help="局部验收取景区，单位为米")
+    parser.add_argument("--substitute", nargs=2, action="append", default=[], metavar=("原位对象", "独立 BLEND"),
+                        help="在本次住宅渲染中试装独立新款")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     scene = bpy.context.scene
     cameras = {view: scene.objects.get("camera_plan" if view == "house-plan" else view)
@@ -101,6 +103,17 @@ def main():
     invalid = [name for name, camera in cameras.items() if camera is None or camera.type != "CAMERA"]
     if invalid:
         parser.error("工程中找不到对应相机：" + "、".join(invalid))
+    for name, path in args.substitute:
+        root = scene.objects.get(name)
+        if root is None or root.instance_collection is None:
+            parser.error(f"工程中找不到可试装的资产实例 {name}")
+        package = Path(path).resolve()
+        with bpy.data.libraries.load(str(package), link=True) as (available, target):
+            if package.stem not in available.collections:
+                parser.error(f"{package} 缺少集合 {package.stem}")
+            target.collections = [package.stem]
+        root.instance_collection = target.collections[0]
+    bpy.context.view_layer.update()
     if args.focus_zone:
         west, south, east, north = args.focus_zone
         if west >= east or south >= north or "house-plan" in cameras:

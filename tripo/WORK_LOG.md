@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A297 暖灰沙发与 A298 石白除湿机
+
+- Blender 独立制作两款当代造型，正式双格式及住宅试装通过，旧款保留。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A230 白橡衣柜踏凳
 
 - Blender 重做圆肩白橡踏面、弯侧架与贯通提孔。正式双格式、移门净空和主卧同机位通过，Tripo 实扣 0。[复核](../REPORT.md)

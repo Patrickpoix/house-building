@@ -15,6 +15,7 @@ from build_s003_kitchen_everyday import tube
 from build_s003_living import mesh_object, room_material
 
 ASSET = "living-sofa"
+MODERN = "A297"
 FABRIC = ROOT / "assets/materials/terlenka"
 # 采用素材页的实际扫描宽度，每种裁片均按米制展开。
 TILE = 0.30
@@ -140,7 +141,7 @@ def cover(name, profile, seam_row, location, tilt, fabric, thread, *, shape=None
     return shell, welt
 
 
-def cushions(fabric, thread):
+def cushions(fabric, thread, *, modern=False):
     # 自下而上是底片、盒边、滚边和有薄棉包覆的上片。
     seat = (
         (0.000, 0.786, 0.564, 0.052),
@@ -178,20 +179,33 @@ def cushions(fabric, thread):
         (0.325, 0.076, 0.567, 0.031),
         (0.327, 0.030, 0.427, 0.013),
     )
+    back_height = .646
+    if modern:
+        back_height = .625
+        back = [(z, w, d * .94, r) for z, w, d, r in back]
+        arm_profile = []
+        for z, width, depth, radius in arm:
+            tapered = width - .026 * (z / .327) ** 2
+            arm_profile.append((z * .84, tapered, depth, min(radius, tapered * .44)))
+        arm = arm_profile
     for sign, side in ((-1, "左"), (1, "右")):
-        yield from cover("坐垫_" + side, seat, 5, (sign * 0.462, -0.105, DECK_HEIGHT), 0, fabric, thread)
-        yield from cover("背垫_" + side, back, 5, (sign * 0.462, 0.223, 0.646), pi / 2 - 0.18, fabric, thread)
-        yield from cover("扶手_" + side, arm, 6, (sign * 1.008, -0.032, 0.300), 0, fabric, thread)
+        yield from cover("坐垫_" + side, seat, 5, (sign * .462, -.105, DECK_HEIGHT), 0, fabric, thread)
+        yield from cover("背垫_" + side, back, 5, (sign * .462, .223, back_height), pi / 2 - .18, fabric, thread)
+        yield from cover("扶手_" + side, arm, 6, (sign * 1.008, -.032, .300), 0, fabric, thread)
+
+
+def set_vertical_envelope(obj, bottom, top):
+    # 在装配坐标系压低背框、抬高底围，同时保留坐高与四脚着地。
+    points = [obj.matrix_world @ vertex.co for vertex in obj.data.vertices]
+    low, high = min(point.z for point in points), max(point.z for point in points)
+    inverse = obj.matrix_world.inverted()
+    for vertex, point in zip(obj.data.vertices, points, strict=True):
+        point.z = bottom + (point.z - low) / (high - low) * (top - bottom)
+        vertex.co = inverse @ point
+    obj.data.update()
 
 
 def refinish_fixed_cover(obj, fabric):
-    if obj.name.startswith("软包底座"):
-        # 座垫落在承托面上，降低前围上口并保留原底面和木脚接口。
-        top = max(vertex.co.z for vertex in obj.data.vertices)
-        for vertex in obj.data.vertices:
-            if vertex.co.z == top:
-                vertex.co.z = DECK_HEIGHT - obj.location.z
-        obj.data.update()
     # 固定外壳按实际轴向展开，与可拆套共用同一种布。
     for face in obj.data.polygons:
         normal_axis = max(range(3), key=lambda axis: abs(face.normal[axis]))
@@ -207,11 +221,13 @@ def refinish_fixed_cover(obj, fabric):
 def main():
     cli = argparse.ArgumentParser()
     cli.add_argument("--source", type=Path, default=ROOT / "assets/living-sofa/living-sofa.blend")
-    cli.add_argument("--output", required=True, type=Path, help="独立输出目录，目录名为 living-sofa")
+    cli.add_argument("--output", required=True, type=Path, help="独立输出目录")
+    cli.add_argument("--modern", action="store_true", help=f"以原沙发为底，建立独立的新款 {MODERN}")
     args = cli.parse_args(sys.argv[sys.argv.index("--") + 1:])
     output = args.output.resolve()
-    if output.name != ASSET or output == args.source.resolve().parent:
-        cli.error("指定与输入不同的 living-sofa 输出目录")
+    asset = MODERN if args.modern else ASSET
+    if output.name != asset or output.is_relative_to(ROOT / "assets") or output == args.source.resolve().parent:
+        cli.error(f"请指定正式库之外的 {asset} 输出目录")
     output.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     with bpy.data.libraries.load(str(args.source.resolve())) as (available, loaded):
@@ -220,21 +236,49 @@ def main():
         loaded.collections = [ASSET]
     collection = loaded.collections[0]
     bpy.context.scene.collection.children.link(collection)
+    collection.name = asset
     existing_shapes = ("坐垫", "背垫", "扶手")
     for obj in list(collection.objects):
         if obj.name.startswith(existing_shapes):
             bpy.data.objects.remove(obj, do_unlink=True)
-    fabric, thread = woven_upholstery(output, "橄榄灰", (0.153, 0.177, 0.112), (0.105, 0.122, 0.077))
+    if args.modern:
+        fabric, thread = woven_upholstery(output, "砾石暖灰", (.36, .316, .271), (.264, .235, .204))
+        foot_finish = room_material("沙发_炭灰微砂粉末涂层", (.081, .079, .077), .44, .55)
+    else:
+        fabric, thread = woven_upholstery(output, "橄榄灰", (.153, .177, .112), (.105, .122, .077))
+    bpy.context.view_layer.update()
     for obj in collection.objects:
-        if obj.name.startswith(("软包底座", "连续背框")):
+        if obj.name.startswith("软包底座"):
+            if args.modern:
+                set_vertical_envelope(obj, .179, DECK_HEIGHT)
+            else:
+                top = max(vertex.co.z for vertex in obj.data.vertices)
+                for vertex in obj.data.vertices:
+                    if vertex.co.z == top:
+                        vertex.co.z = DECK_HEIGHT - obj.location.z
+                obj.data.update()
             refinish_fixed_cover(obj, fabric)
-    for part in cushions(fabric, thread):
+        elif obj.name.startswith("连续背框"):
+            if args.modern:
+                set_vertical_envelope(obj, .1734, .772)
+            refinish_fixed_cover(obj, fabric)
+        elif args.modern and obj.name.startswith("收分木脚"):
+            set_vertical_envelope(obj, 0, .199)
+            # 保持螺接位置，缩细为薄壁金属脚的截面。
+            for vertex in obj.data.vertices:
+                vertex.co.x *= .48
+                vertex.co.y *= .48
+            obj.data.update()
+            obj.modifiers["触边倒圆"].width *= .48
+            obj.data.materials[0] = foot_finish
+            obj.name = obj.name.replace("收分木脚", "收分承重脚")
+    for part in cushions(fabric, thread, modern=args.modern):
         bpy.context.scene.collection.objects.unlink(part)
         collection.objects.link(part)
     bpy.context.view_layer.update()
     bpy.ops.file.pack_all()
-    bpy.data.libraries.write(str(output / f"{ASSET}.blend"), {collection}, fake_user=True, compress=True)
-    bpy.ops.export_scene.gltf(filepath=str(output / f"{ASSET}.glb"), export_format="GLB", export_apply=True)
+    bpy.data.libraries.write(str(output / f"{asset}.blend"), {collection}, fake_user=True, compress=True)
+    bpy.ops.export_scene.gltf(filepath=str(output / f"{asset}.glb"), export_format="GLB", export_apply=True)
 
 
 if __name__ == "__main__":

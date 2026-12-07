@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A297 暖灰低轮廓沙发与 A298 石白除湿机
+
+用 `refine_living_sofa_upholstery.py -- --modern --output <库外 A297 目录>` 和 `build_s003_household_climate.py -- --compact-dryer-candidate <库外 A298 目录>` 生成独立双格式。用 `check_asset_library.py -- A297 A298` 复开正式包和 GLB。加载 `house.blend` 后运行 `render_s003_review.py`，对起居机位传 `--substitute living-sofa assets/A297/A297.blend`，对家政除湿机机位传 `--substitute A246 assets/A298/A298.blend`，保持原场景文件和已入库旧款。
+
 ### A230 白橡衣柜踏凳
 
 用 `build_s003_storage_and_care.py -- --step-candidate <库外 A230 目录>` 生成双格式。用 `check_s003_step_stool.py -- --glb <A230.glb>` 核对提握通孔、止滑槽与承架。以 `-b house.blend` 打开住宅运行同一脚本，复验四脚和衣柜移门，附 `--render <目录>` 输出主卧同机位。

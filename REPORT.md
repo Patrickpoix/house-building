@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-12-08 · A297 暖灰低轮廓沙发与 A298 石白除湿机
+
+- **A297** 参考 Muuto Outline 实拍中的薄底围、低扶手和架空底部，设计暖灰细织双座、嵌合双靠垫和炭灰收分脚。独立 BLEND、GLB 均为 18 件网格，尺寸 2200 × 912.1 × 831.3 mm，内嵌三张约 2K 的织物图。已目视正背及起居同机位。试装核对需抬高沙发 2 mm，靠垫竖向随动并向本地 +Y 调整 3.9 mm 后，坐面和靠背最小间隔各为 0.35 mm。[独立正面](renders/library/A297.png) · [独立背面](renders/library/A297-rear.png) · [原款](renders/S003/living-sofa-A297-original.png) · [住宅试装](renders/S003/living-sofa-A297-trial.png) · [Muuto Outline](https://www.muuto.com/sofa-experience/Outline/)
+- **A298** 参考 Theo 的收肩和 cado ROOT 的同色抽箱，使用一体石白外轮廓、暖灰顶控和窄烟色水位窗。独立 BLEND、GLB 均为 43 件网格，尺寸 332 × 217.3 × 494 mm。正式双格式外包尺寸一致，独立正背、抽箱和家政同机位已目视。住宅四轮落地误差低于 0.001 mm，抽箱 170 mm 行程按 5 mm 验证通过。[独立正面](renders/library/A298.png) · [独立背面](renders/library/A298-rear.png) · [抽出水箱](renders/library/A298-open.png) · [原款](renders/S003/utility-dehumidifier-A298-original.png) · [住宅试装](renders/S003/utility-dehumidifier-A298-trial.png) · [Stadler Form](https://www.stadlerform.com/en-de/dehumidifier/theo-white-t-002e) · [cado](https://cado.com/pages/root-7100)
+- 两套独立新款已入库。绿色原款及正式住宅链接保留。原 207 款累计仍为 111，Tripo 实扣 0。
+
 ## 2026-12-06 · A230 白橡衣柜踏凳
 
 - 参考 Fritz Hansen Dania 的白橡体块和 Hasegawa Lucano 的单阶比例，重做圆肩白橡踏面、弯折苔灰侧架、薄脚垫与两根踏面下横枨。卧室同机位中，木色衔接旁侧衣柜深浅，提孔、三道浅槽和弯腿在原位清楚可读。尺寸约 351 × 314 × 296 mm，正式双格式各 9 件网格和四张 2K 贴图。回导核对三点提孔、1.20 mm 槽深和承架接合。正式住宅重开，四脚最大贴地误差低于 0.001 mm，衣柜移门全程轮廓净距至少 277.0 mm。累计 111/207，Tripo 实扣 0。[独立回导](renders/library/A230-refined.png) · [旧版原位](renders/S003/bedroom-step-stool-before.png) · [新版原位](renders/S003/bedroom-step-stool-refined.png) · [Fritz Hansen](https://fritzhansen.com/products/dania-step-ladder-danstelad) · [Hasegawa](https://www.hasegawaladders.com/lucano/)

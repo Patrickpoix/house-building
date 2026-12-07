@@ -7,6 +7,8 @@ import sys
 
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.geometry import barycentric_transform
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -14,15 +16,21 @@ from build_a019_study import rounded_box
 from build_s001_whitebox import WALLS
 from build_s003_bedroom import OPEN_AREA_FLOOR, STAGES
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_kitchen_storage import print_mark
+from build_s003_laundry_and_desk import bore
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material, textile
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, textile, write_asset_package
 from build_s003_utility import FLOOR_TOP
 
 
 SPLIT, HEATER, LAMP, DRYER = ('A243', 'A244', 'A245', 'A246')
+COMPACT_DRYER = 'A298'
+DRYER_TANK_AXIS = '除湿机_水箱抽拉轴'
+DRYER_WHEEL = '除湿机_短轴万向轮胎'
+DRYER_TANK = '除湿机_独立注塑水箱'
 
 
 def split_unit():
@@ -176,12 +184,136 @@ def dehumidifier():
     return parts
 
 
+def dryer_loft(name, profile, material, *, y=0):
+    rings = [[(x, depth + y, z) for x, depth, z in rounded_rectangle(width, length, height, radius, 18)]
+             for height, width, length, radius in profile]
+    return ring_surface(name, rings, [material], caps=(True, True))
+
+
+def cut_dryer_loft(part, cutters):
+    # 在原有截面上插值外壳法线，保留新切出的孔壁自身法线。
+    mesh = part.data
+    mesh.calc_loop_triangles()
+    coords = [vertex.co.copy() for vertex in mesh.vertices]
+    triangles = [tuple(tri.vertices) for tri in mesh.loop_triangles]
+    sampled = [tuple(mesh.corner_normals[i].vector.copy() for i in tri.loops) for tri in mesh.loop_triangles]
+    surface = BVHTree.FromPolygons(coords, triangles, all_triangles=True)
+    for cutter in cutters:
+        bore(part, cutter)
+    mesh = part.data
+    normals = [(0, 0, 0)] * len(mesh.loops)
+    for face in mesh.polygons:
+        if not face.use_smooth:
+            continue
+        for index in face.loop_indices:
+            vertex = mesh.vertices[mesh.loops[index].vertex_index]
+            point, triangle_normal, triangle, _ = surface.find_nearest(vertex.co, .00001)
+            if point is not None and triangle_normal.dot(face.normal) > .985:
+                corners = [coords[i] for i in triangles[triangle]]
+                normals[index] = barycentric_transform(point, *corners, *sampled[triangle]).normalized()
+    mesh.normals_split_custom_set(normals)
+
+
+def dryer_reservoir(fascia, smoke):
+    # 上口与内壁沿同一截面收分，抽出后可见完整容器。
+    tank = dryer_loft(DRYER_TANK, (
+        (.061, .291, .137, .027), (.063, .306, .148, .032), (.070, .318, .158, .036),
+        (.087, .324, .161, .037), (.173, .324, .161, .037), (.176, .321, .158, .037),
+        (.181, .317, .154, .036), (.181, .310, .147, .033), (.178, .309, .146, .032),
+        (.074, .302, .143, .030), (.066, .285, .129, .025),
+    ), fascia, y=-.0285)
+    window_xyz = (.097, -.109, .114)
+    cut_dryer_loft(tank, (
+        rounded_box('水位窗通口切体', window_xyz, (.015, .026, .048), .0065, fascia),
+        rounded_box('抽箱握槽切体', (0, -.111, .163), (.104, .035, .021), .010, fascia),
+    ))
+    window = rounded_box('除湿机_内嵌烟灰水位窗', (.097, -.107, .114), (.0147, .005, .0477), .0063, smoke)
+    pocket = rounded_box('除湿机_封闭握槽背杯', (0, -.091, .164), (.110, .010, .028), .004, fascia)
+    pivot = bpy.data.objects.new(DRYER_TANK_AXIS, None)
+    bpy.context.scene.collection.objects.link(pivot)
+    for part in (tank, window, pocket):
+        part.parent = pivot
+    return [pivot, tank, window, pocket]
+
+
+def compact_dehumidifier():
+    shell = room_material('除湿机_暖石白缎面注塑', (.70, .680, .616), .35)
+    fascia = room_material('除湿机_同色水箱壳', (.650, .628, .561), .39)
+    graphite = room_material('除湿机_暖石墨色风道', (.102, .097, .081), .42)
+    dark = room_material('除湿机_内退风腔', (.032, .033, .029), .67)
+    smoke = room_material('除湿机_中性烟灰水位窗', (.101, .101, .100), .23)
+    smoke.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = .38
+    rubber = room_material('除湿机_轮面软胶', (.040, .039, .033), .67)
+    ink = room_material('除湿机_灰白面板印刷', (.69, .70, .63), .38)
+
+    # 肩线逐段收窄。外圈翻入顶盖承口，让低位顶盖与主壳共用柔和的剪影。
+    housing = dryer_loft('除湿机_连续收肩主壳', (
+        (.185, .319, .204, .039), (.188, .324, .210, .041), (.204, .330, .214, .045),
+        (.278, .332, .216, .047), (.400, .328, .212, .048), (.444, .320, .202, .047),
+        (.467, .312, .189, .044), (.481, .303, .180, .041), (.490, .296, .172, .039),
+        (.494, .289, .165, .036), (.494, .279, .155, .032), (.491, .274, .150, .031),
+        (.475, .270, .146, .029),
+    ), shell)
+    cut_dryer_loft(housing, (
+        rounded_box('背面进气腔切体', (0, .104, .320), (.245, .052, .177), .019, shell),
+        rounded_box('顶提握深槽切体', (-.067, -.043, .483), (.094, .029, .032), .011, graphite),
+        rounded_box('出风支腔切体', (0, .029, .478), (.216, .066, .033), .012, graphite),
+    ))
+
+    # 用与主壳承口一致的平面圆角，使顶盖在横截面上保持均匀缝隙。
+    deck = dryer_loft('除湿机_内沉窄边顶盖', (
+        (.476, .267, .143, .029), (.480, .269, .145, .030), (.490, .272, .148, .031),
+        (.492, .270, .146, .030),
+    ), graphite)
+    bore(deck, rounded_box('出风长口切体', (0, .029, .489), (.216, .066, .030), .012, graphite))
+    bore(deck, rounded_box('顶盖手指窝切体', (-.067, -.043, .493), (.093, .028, .036), .012, graphite))
+    grip = rounded_box('除湿机_封闭提握内杯', (-.067, -.043, .471), (.095, .031, .007), .003, dark)
+
+    parts = [housing, deck, grip,
+             rounded_box('除湿机_后壳下段承座', (0, .0765, .119), (.307, .047, .153), .020, shell),
+             rounded_box('除湿机_内缩暖灰底座', (0, 0, .042), (.302, .186, .024), .010, fascia),
+             rounded_box('除湿机_后滤芯暗衬', (0, .080, .320), (.239, .006, .170), .003, dark)]
+    parts.extend(dryer_reservoir(fascia, smoke))
+    for x in (-.104, .104):
+        parts.append(rounded_box('除湿机_抽箱滑托', (x, -.020, .056), (.020, .146, .010), .003, dark))
+    for index, width in enumerate((.197, .207, .211, .207, .197)):
+        blade = rounded_box('除湿机_后掠送风薄叶', (0, .007 + .011 * index, .485),
+                            (width, .0053, .009), .002, graphite)
+        blade.rotation_euler.x = -.27
+        parts.append(blade)
+    for x in (-.086, .086):
+        parts.append(rounded_box('除湿机_风叶内侧托片', (x, .029, .476), (.008, .059, .012), .002, dark))
+    for index in range(15):
+        z = .245 + .0107 * index
+        parts.append(rounded_box('除湿机_后滤盖细肋', (0, .096, z), (.233, .021, .0038), .0017, graphite))
+    for x in (-.114, .114):
+        parts.append(rounded_box('除湿机_后滤盖端框', (x, .091, .320), (.014, .021, .169), .005, graphite))
+    parts.extend((
+        rounded_box('除湿机_齐平烟灰读数窗', (.027, -.043, .4915), (.047, .023, .0016), .0007, dark),
+        print_mark('除湿机_湿度读数印记', '55%', (.027, -.043, .4924), .011, ink),
+        print_mark('除湿机_模式印记', 'MODE', (.093, -.043, .4922), .0077, ink),
+        cylinder('除湿机_齐平开关键', (.065, -.043, .4922), .006, .0013, fascia, vertices=48),
+    ))
+    for x in (-0.117, 0.117):
+        for y in (-0.064, 0.064):
+            parts.append(rod(DRYER_WHEEL, (x - .009, y, .017), (x + .009, y, .017), .017, rubber))
+    return parts
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'grooming-and-ventilation/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'household-climate/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--compact-dryer-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.compact_dryer_candidate:
+        folder = args.compact_dryer_candidate.resolve()
+        if folder.name != COMPACT_DRYER or folder.is_relative_to(LIBRARY):
+            parser.error(f'请指定正式库外的 {COMPACT_DRYER} 候选目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(COMPACT_DRYER, compact_dehumidifier(), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')
