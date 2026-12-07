@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A300 薄石英茶几
+
+- Blender 放样台面边口与折弯钢架，沿用既有 2K 石英饰面。独立双格式、地毯四脚和台面四件承托通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A299 炭灰定向阅读灯
 
 - Blender 制作薄罩、细立柱和双轴叉接头。独立双格式、窗边落位及开灯通过。Tripo 实扣 0。[复核](../REPORT.md)

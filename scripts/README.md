@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A300 薄石英茶几
+
+用 `build_s003_quartz_coffee_table.py -- --candidate <库外 A300 目录>` 生成双格式。打开 `house.blend` 后运行同一脚本，传 `-- --trial <A300.blend> living-editorial --output <目录>` 核对地毯和四件原有桌上物，再渲染同机位。保留原茶几及住宅场景。
+
 ### A299 炭灰定向阅读灯
 
 用 `build_s003_linear_reading_lamp.py -- --candidate <库外 A299 目录>` 生成双格式。打开正式 `house.blend` 后运行同一脚本，传 `-- --trial <A299.blend> living-editorial --output <目录>` 验证落位及日光；传 `-- --trial <A299.blend> --lit living-floor-lamp --output <目录>` 验证 3000 K 配光。试装沿用原位插线，正式住宅链接保留。

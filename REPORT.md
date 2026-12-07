@@ -1,8 +1,13 @@
 # 进度与验收报告
 
+## 2026-12-08 · A300 薄石英茶几
+
+- 从 Arper Ghia 的有机轮廓与 Muuto Couple 的矿物面和轻框比例出发，设计偏心石英桌面、底边收坡、烟褐折弯双架及内藏脚垫。正式 BLEND、GLB 各 9 件网格，约 768.1 × 680.7 × 393.5 mm，均内嵌三张 2K 石英贴图。独立斜上和底面已目视，住宅沿用原台面标高。四脚与毯面最大高差低于 0.001 mm，茶碗、画册、遥控器及陶瓶的承托复验通过，最大接触误差 0.064 mm。原白橡三足款和正式场景链接保留，Tripo 实扣 0。[独立回导](renders/library/A300.png) · [承架底面](renders/library/A300-under.png) · [起居同机位](renders/S003/living-coffee-table-A300-trial.png) · [Arper Ghia](https://www.arper.com/us_EN/collections/ghia.html) · [Muuto Couple](https://www.muuto.com/product/Couple-Coffee-Table/)
+- 同一机位、照明和取景范围对照 A297 沙发、A299 阅读灯与 A300 茶几。暖灰软包和浅色桌面提亮中景，细腿与薄灯头减少窗前和桌下遮挡。[原起居搭配](renders/S003/living-independent-original.png) · [三款合看](renders/S003/living-independent-trial.png)
+
 ## 2026-12-08 · A299 炭灰定向阅读灯
 
-- 参考 Flos Tab Floor 的低眩光扩散面与 Vibia Pin 的细立柱，设计薄形圆头、内凹乳白扩散片、双轴叉接头和炭灰配重底座。独立 BLEND、GLB 各 19 件网格，默认姿态约 293.0 × 346.6 × 1432.9 mm。正式双格式回读，独立全形及转轴特写已目视。住宅原位四脚最大贴地误差低于 0.001 mm，灯和阅读椅及北墙无相交。3000 K 开灯预览中，配光落在阅读椅靠背上缘、扶手和部分坐面。A245 原款及 `house.blend` 保留。Tripo 实扣 0。[独立回导](renders/library/A299.png) · [扩散片与轴座](renders/library/A299-optic.png) · [原款](renders/S003/living-sofa-A297-original.png) · [起居同机位](renders/S003/living-floor-lamp-A299-trial.png) · [开灯实景](renders/S003/living-floor-lamp-A299-lit.png) · [Flos Tab Floor](https://flos.com/en/us/tab-floor/M-tab-floor.html) · [Vibia Pin](https://vibia.com/en/int/collections/floor-table-lamps-pin-floor-table)
+- 参考 Flos Tab Floor 的低眩光扩散面与 Vibia Pin 的细立柱，设计薄形圆头、内凹乳白扩散片、双轴叉接头和炭灰配重底座。独立 BLEND、GLB 各 19 件网格，默认姿态约 293.0 × 346.6 × 1432.9 mm。正式双格式回读，独立全形及转轴特写已目视。住宅原位四脚最大贴地误差低于 0.001 mm，灯和阅读椅及北墙无相交。3000 K 开灯预览中，配光落在阅读椅靠背上缘、扶手和部分坐面。A245 原款及 `house.blend` 保留。Tripo 实扣 0。[独立回导](renders/library/A299.png) · [扩散片与轴座](renders/library/A299-optic.png) · [原款](renders/S003/living-independent-original.png) · [起居同机位](renders/S003/living-floor-lamp-A299-trial.png) · [开灯实景](renders/S003/living-floor-lamp-A299-lit.png) · [Flos Tab Floor](https://flos.com/en/us/tab-floor/M-tab-floor.html) · [Vibia Pin](https://vibia.com/en/int/collections/floor-table-lamps-pin-floor-table)
 
 ## 2026-12-08 · A297 暖灰低轮廓沙发与 A298 石白除湿机
 
