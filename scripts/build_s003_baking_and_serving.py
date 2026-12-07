@@ -19,7 +19,7 @@ from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, cylinder, own_collection, place_new, room_material, write_asset_package
 import texture_a019_study as pbr
 
 
@@ -211,23 +211,27 @@ def rounded_outline(width, depth, radius):
             for angle in np.linspace(corner * pi / 2, (corner + 1) * pi / 2, 18)]
 
 
-def baking_sheet():
-    metal = room_material('烤盘_无涂层轧制铝', (0.71, 0.72, 0.73), 0.40, 1.0)
-    pbr.OUTPUT = LIBRARY / SHEET
-    maps = pbr.create_maps('rolled-aluminum', (0.71, 0.72, 0.73), 1.0, 0.40, 0.037, 280)
+def baking_sheet(output=None):
+    # 新轧铝以浅银灰宽高光表现，统一盘底、拉深壁和连续回卷边的表面。
+    aluminum = (0.76, 0.745, 0.714)
+    metal = room_material('烤盘_缎面自然轧铝', aluminum, .50, 1.0)
+    pbr.OUTPUT = output or LIBRARY / SHEET
+    maps = pbr.create_maps('rolled-aluminum', aluminum, 1.0, .50, .021, int(SHEET[1:]))
     pbr.connect_maps(metal, maps)
     for image in maps.values():
         image.filepath = str(pbr.OUTPUT / 'textures' / bpy.path.basename(image.filepath))
         image.pack()
     # 从盘底到卷边再返回内底，保留连续的冲压铝壁、圆角与翻卷断面。
     sections = (
-        (0.290, 0.210, 0.016, 0), (0.296, 0.216, 0.017, 0.0007),
+        (0.272, 0.192, 0.014, 0.0021), (0.280, 0.200, 0.015, 0.0018),
+        (0.286, 0.206, 0.016, 0.0002), (0.290, 0.210, 0.016, 0),
+        (0.292, 0.212, 0.0165, 0), (0.296, 0.216, 0.017, 0.0007),
         (0.300, 0.220, 0.018, 0.0029), (0.303, 0.223, 0.018, 0.0062),
-        (0.307, 0.227, 0.019, 0.021), (0.310, 0.230, 0.019, 0.0240),
-        (0.323, 0.243, 0.022, 0.0228), (0.327, 0.247, 0.023, 0.0230),
-        (0.329, 0.249, 0.023, 0.0257), (0.327, 0.247, 0.023, 0.0283),
-        (0.323, 0.243, 0.022, 0.0290), (0.312, 0.232, 0.020, 0.0278),
-        (0.307, 0.227, 0.019, 0.0262), (0.304, 0.224, 0.018, 0.0230),
+        (0.308, 0.228, 0.020, 0.019), (0.311, 0.231, 0.021, 0.0225),
+        (0.319, 0.239, 0.022, 0.0242), (0.326, 0.246, 0.023, 0.0248),
+        (0.329, 0.249, 0.023, 0.0265), (0.328, 0.248, 0.023, 0.0282),
+        (0.324, 0.244, 0.022, 0.0290), (0.315, 0.235, 0.021, 0.0284),
+        (0.308, 0.228, 0.020, 0.0262), (0.304, 0.224, 0.019, 0.0230),
         (0.300, 0.220, 0.017, 0.0083), (0.298, 0.218, 0.0165, 0.0055),
         (0.294, 0.214, 0.016, SHEET_FLOOR), (0.289, 0.209, 0.0155, SHEET_FLOOR),
     )
@@ -241,31 +245,32 @@ def baking_sheet():
 
 
 def cooling_rack():
-    steel = room_material('冷却架_抛光不锈钢丝', (0.58, 0.60, 0.58), 0.31, 0.99)
-    weld = room_material('冷却架_焊点及底脚', (0.48, 0.51, 0.50), 0.37, 0.98)
+    steel = room_material('冷却架_缎面不锈钢丝', (.63, .62, .59), .37, .99)
     outline = rounded_outline(0.286, 0.205, 0.014)
     perimeter = []
     for index, (x, y) in enumerate(outline):
         previous = Vector(outline[index - 1])
         following = Vector(outline[(index + 1) % len(outline)])
         tangent = (following - previous).normalized()
-        perimeter.append([(x + 0.0021 * tangent.y * cos(a), y - 0.0021 * tangent.x * cos(a),
-                           0.0185 + 0.0021 * sin(a)) for a in ANGLES[::8]])
+        perimeter.append([(x + .00185 * tangent.y * cos(a), y - .00185 * tangent.x * cos(a),
+                           .0185 + .00185 * sin(a)) for a in ANGLES[::8]])
     rim = ring_surface('冷却架_连续弯制边框', perimeter, [steel], closed_rows=True)
     # 相交的钢丝分为上下两层，搭接约 0.3 mm，保留可透光的网孔。
     cross = [rod('冷却架_横向承托丝', (-0.142, y, 0.0172), (0.142, y, 0.0172), 0.00127, steel)
              for y in np.linspace(-0.087, 0.087, 12)]
-    cross.extend(rod('冷却架_纵向工作面钢丝', (x, -0.1015, 0.0195), (x, 0.1015, 0.0195), 0.00134, steel)
-                 for x in np.linspace(-0.127, 0.127, 17))
+    longitudinal = np.linspace(-0.127, 0.127, 17)
+    cross.extend(rod('冷却架_纵向工作面钢丝', (x, -0.1015, 0.0195), (x, 0.1015, 0.0195), 0.0013, steel)
+                 for x in longitudinal)
+    # 短压弯脚直接接入两道工作面钢丝，去掉遮挡网孔的通长斜撑。
     feet = []
-    for x in (-0.086, 0.086):
-        feet.append(tube('冷却架_跨接压弯底脚', [(x, y, z) for y, z in
-                         ((-0.089, 0.0179), (-0.073, 0.0173), (-0.066, 0.0147),
-                          (-0.060, 0.006), (-0.057, 0.002), (-0.051, 0.002),
-                          (-0.048, 0.005), (-0.043, 0.0135), (-0.038, 0.017),
-                          (0.038, 0.017), (0.043, 0.0135), (0.048, 0.005),
-                          (0.051, 0.002), (0.057, 0.002), (0.060, 0.006), (0.066, 0.0147),
-                          (0.073, 0.0173), (0.089, 0.0179))], 0.002, weld, 20))
+    foot_profile = ((0, .0187), (.06, .0164), (.16, .011), (.28, .0041),
+                    (.36, .0020), (.43, .0018), (.57, .0018), (.64, .0020),
+                    (.72, .0041), (.84, .011), (.94, .0164), (1, .0187))
+    for start in (2, 7, 12):
+        left, right = longitudinal[start], longitudinal[start + 2]
+        for y in (-.063, .063):
+            feet.append(tube('冷却架_短跨压弯底脚', [(left + span * (right - left), y, z)
+                              for span, z in foot_profile], .0018, steel, 24))
     return [rim, *cross, *feet]
 
 
@@ -273,7 +278,19 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'task-light-and-notes/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'baking-and-serving/house.blend')
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument('--sheet-candidate', type=Path)
+    candidate.add_argument('--rack-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.sheet_candidate or args.rack_candidate:
+        asset, folder = (SHEET, args.sheet_candidate) if args.sheet_candidate else (RACK, args.rack_candidate)
+        folder = folder.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f'请指定正式库外的 {asset} 候选目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        parts = baking_sheet(folder) if asset == SHEET else cooling_rack()
+        write_asset_package(own_collection(asset, parts, (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

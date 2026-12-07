@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A280 烤盘与 A281 冷却架
+
+用 `build_s003_baking_and_serving.py -- --sheet-candidate <库外 A280 目录>` 或 `--rack-candidate <库外 A281 目录>` 重跑双格式。`check_s003_baking_sheet_and_rack.py -- --glb <GLB>` 复验盘底或焊接。住宅复验以 `-b house.blend` 打开，按需传 `--sheet-candidate <BLEND>` 和 `--rack-candidate <BLEND>` 测候选，附 `--render <目录>` 出原位图。
+
 ### A190 灰米色双槽烤面包机
 
 `build_s003_kitchen_small_appliances.py -- --toaster-candidate <库外 A190 目录>` 重跑双格式。`check_s003_two_slot_toaster.py -- --glb <A190.glb>` 核对槽口、拨柄与底座。以同一脚本打开 `-b house.blend` 确认脚垫、相邻物及微波炉门行程，附 `-- --render <目录>` 输出同机位及近景。

@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A280 卷边铝烤盘与 A281 六脚冷却架
+
+- 两款正式双格式、回导、四处贴台、六脚套放和厨房同机位通过，累计 101/207。接续 A250 搪瓷炖锅。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-enamel-braiser-quality`。参考 Staub 与 Le Creuset 的多角度产品，改为灰苔绿矮锅、低弧盖和宽弧双耳。候选入口 `build_s003_pantry_and_window_desk.py -- --braiser-candidate <库外 A250 目录>`。核对独立渲染、盖口、隔热垫承托和厨房同机位后决定是否采用。[验收报告](REPORT.md)
+
 ## 2026-12-07 · A190 灰米色双槽烤面包机
 
 - 正式双格式、双槽、台面承托及住宅同机位通过，累计 99/207。接续 A280 卷边铝烤盘和 A281 冷却架，两件正式包仍为旧版。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-baking-sheet-quality`，候选为缎面薄壁烤盘和短跨六脚架，继续核对网丝焊接、脚盘套放与厨房同机位。[验收报告](REPORT.md)

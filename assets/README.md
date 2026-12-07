@@ -196,8 +196,8 @@
 | [A277](A277/) 白橡双柄擀面杖 | 已正式验收 | 0.430 × 0.060 × 0.060 | 水槽东侧台面。参考 [IKEA 43 cm 双柄通轴结构](https://www.ikea.com/jo/en/p/magasin-rolling-pin-76485605/)，原创白橡滚筒、钢通轴、两只曲面握柄和隔粉衬套。 |
 | [A278](A278/) 花岗岩研钵与研杵 | 已正式验收 | 0.1440 × 0.1400 × 0.1267 | 北窗下沥水架后。参考 [IKEA 14 cm 研钵](https://www.ikea.com/de/en/p/aedelsten-pestle-and-mortar-marble-black-60201251/)尺寸，原创花岗岩薄口厚底钵和独立研杵，包围尺寸含斜置研杵。 |
 | [A279](A279/) 双翼软木塞开瓶器 | 已正式验收 | 0.0800 × 0.1800 × 0.0495 | 厨房转角台面。参考 [OXO 双翼、定心螺旋和旋柄](https://www.oxo.com/oxo-steel-winged-corkscrew-with-removable-foil-cutter.html)，原创合翼静置姿态、通透螺旋、啮合齿和软质保护圈。 |
-| [A280](A280/) 卷边铝烤盘 | 已正式验收 | 0.329 × 0.249 × 0.029 | 厨房小家电之间。参考 [Nordic Ware 四分之一烤盘外形尺寸](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/)，原创连续拉深、圆角、回卷边和 2K 轧铝表面。 |
-| [A281](A281/) 不锈钢网格冷却架 | 已正式验收 | 0.2902 × 0.2092 × 0.0207 | 独立链接在 A280 盘内。参考 [Nordic Ware 冷却网架及入盘方式](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/)，原创连续边框、两层焊丝及压弯底脚。 |
+| [A280](A280/) 卷边铝烤盘 | 升级通过 | 0.329 × 0.249 × 0.029 | 暖银缎面 2K 轧铝、1.1 mm 拉深底、连续回卷边。[独立](../renders/library/A280-refined.png) · [原位](../renders/S003/kitchen-baking-sheet-and-rack-refined.png) |
+| [A281](A281/) 不锈钢网格冷却架 | 升级通过 | 0.2897 × 0.2087 × 0.0208 | 独立链接在 A280 盘内。细外围钢圈、两层焊丝和六只短跨压弯脚。[独立](../renders/library/A281-refined.png) · [原位](../renders/S003/kitchen-baking-sheet-and-rack-refined.png) |
 | [A282](A282/) 不锈钢灌装漏斗 | 已正式验收 | 0.1511 × 0.1222 × 0.112 | 水槽左侧倒扣。原创贯通薄壁、抛光卷口、钢丝挂耳及两条瓶口排气筋，尺寸含挂耳。[RÖSLE 12 cm 漏斗](https://www.roesle.com/en/hotel-funnel-oe-12-cm-47-in/) |
 | [A283](A283/) 公制切面刮板 | 已正式验收 | 0.152 × 0.1138 × 0.0262 | 厨房秤旁。原创薄钢片、椭圆包胶柄和 0–13 cm 刻度，最小分度 5 mm。[OXO 刮板构造](https://www.oxo.com/shop/kitchenware/utensils/multi-purpose-scraper-chopper.html) |
 | [A284](A284/) 台式厨房倒计时器 | 已正式验收 | 0.074 × 0.058 × 0.0358 | 东侧台面。原创楔壳、反射式 LCD、硅胶按键及滑动电池盖，静态显示 12:45。[ThermoWorks 台面计时器参考](https://www.thermoworks.com/products/timestack) |

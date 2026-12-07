@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A280 卷边铝烤盘与 A281 六脚冷却架
+
+- Nordic Ware 的商品图用来校准浅斜壁、卷边和盘架的留白，USA Pan 的六脚样式用来校准网底承托。A280 采用暖银缎面 2K 轧铝，统一盘底、斜壁和回卷边的色面，原有冷蓝色带明显减弱。A281 收细边圈，改为六只短跨压弯脚。厨房同机位中，架下留空连续，盘壁、网丝和卷边各有可辨高光。双格式分别各 1 件与 36 件网格，尺寸 329 × 249 × 29 mm 和 289.7 × 208.7 × 20.8 mm。回导确认铝底五点实厚约 1.1 mm，六脚各接两根网丝。正式住宅重开后烤盘四处贴台，六脚贴盘最大误差 0.001 mm，架与盘壁无相交。累计 101/207，Tripo 实扣 0。[空盘](renders/library/A280-refined.png) · [独立网架](renders/library/A281-refined.png) · [旧版同机位](renders/S003/kitchen-baking-sheet-and-rack-before.png) · [新版同机位](renders/S003/kitchen-baking-sheet-and-rack-refined.png) · [Nordic Ware](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/) · [USA Pan](https://www.usapan.com/quarter-sheet-cooling-rack-and-pan-set)
+
 ## 2026-12-07 · A190 灰米色双槽烤面包机
 
 - 参考 Smeg 香槟色双槽机和 ZWILLING Enfinigy 的实物外形。原直壁箱体改为有连续肩线的灰米涂钢机壳、薄缎面金属冠板和内缩暖炭底座。宽扁拨柄、旋钮和集屑盘沿端面中轴布置，双槽保留实际深度。厨房同机位里，暖浅机身与玄武灰微波炉构成深浅主次，和低饱和绿柜门保持区分。正式尺寸 331 × 171 × 171 mm，BLEND、GLB 各 43 件网格，保留槽内 2K 拉丝钢。独立回导已核对双槽、冠板、拨柄、旋钮和四脚；住宅重开后四脚最大贴台误差 0.000 mm，与烤盘及冷却架无相交，邻近微波炉门从 0° 到 −96° 仍可开启。累计 99/207，Tripo 实扣 0。[产品图](renders/library/A190-refined.png) · [原位细节](renders/S003/kitchen-two-slot-toaster.png) · [旧版同机位](renders/S003/kitchen-microwave-refined.png) · [新版同机位](renders/S003/kitchen-toaster-context.png) · [Smeg 商品照](https://www.smeg.com/products/TSF01CHMEU) · [ZWILLING 商品照](https://www.zwilling.com/ca/zwilling-enfinigy-2-short-slots-toaster---silver-53101-700/53101-700-0.html)
