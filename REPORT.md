@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A230 白橡衣柜踏凳
+
+- 参考 Fritz Hansen Dania 的白橡体块和 Hasegawa Lucano 的单阶比例，重做圆肩白橡踏面、弯折苔灰侧架、薄脚垫与两根踏面下横枨。卧室同机位中，木色衔接旁侧衣柜深浅，提孔、三道浅槽和弯腿在原位清楚可读。尺寸约 351 × 314 × 296 mm，正式双格式各 9 件网格和四张 2K 贴图。回导核对三点提孔、1.20 mm 槽深和承架接合。正式住宅重开，四脚最大贴地误差低于 0.001 mm，衣柜移门全程轮廓净距至少 277.0 mm。累计 111/207，Tripo 实扣 0。[独立回导](renders/library/A230-refined.png) · [旧版原位](renders/S003/bedroom-step-stool-before.png) · [新版原位](renders/S003/bedroom-step-stool-refined.png) · [Fritz Hansen](https://fritzhansen.com/products/dania-step-ladder-danstelad) · [Hasegawa](https://www.hasegawaladders.com/lucano/)
+
 ## 2026-12-06 · A249 开敞单柱落地伞架
 
 - 参考 Schönbuch 的开敞钢架、重底与独立接水件，以及 Yamazaki 的窄占地。删除环绕竖杆，将整体形态改为一根后掠收腰柱、深暖褐圆角导向框、薄配重底座和可提取的浅色炻器盘。玄关同机位中，墙角可透过框架，釉面与低光钢形成清晰分层。保留 252 × 191 mm 占地，高 480.5 mm。正式 BLEND、GLB 各 8 件网格，回导验证三点承托和托盘向前提取。正式住宅重开后四脚最大贴地误差 0.001 mm，邻墙无相交。四樘门以 1° 逐角复核，A249 与落尘垫均纳入障碍检查。累计 110/207，Tripo 实扣 0。[独立回导](renders/library/A249-refined.png) · [旧版原位](renders/S003/entry-umbrella-stand-before.png) · [新版原位](renders/S003/entry-umbrella-stand-refined.png) · [Schönbuch](https://www.schoenbuch.com/shop/accessories/umbrella-stands) · [Yamazaki](https://theyamazakihome-europe.com/collections/umbrella-storage/products/slim-umbrella-stand)

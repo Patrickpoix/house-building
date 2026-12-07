@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A230 白橡衣柜踏凳
+
+用 `build_s003_storage_and_care.py -- --step-candidate <库外 A230 目录>` 生成双格式。用 `check_s003_step_stool.py -- --glb <A230.glb>` 核对提握通孔、止滑槽与承架。以 `-b house.blend` 打开住宅运行同一脚本，复验四脚和衣柜移门，附 `--render <目录>` 输出主卧同机位。
+
 ### A249 开敞单柱落地伞架
 
 用 `build_s003_small_daily_fixtures.py -- --stand-candidate <库外 A249 目录>` 生成双格式。用 `check_s003_umbrella_stand.py -- --glb <A249.glb>` 核对接水盘承托和提取。以 `-b house.blend` 打开正式工程复验四脚和邻墙，附 `--render <目录>` 出玄关原位。另用 `check_s001_door_sweep.py -- --assets A249 A153 --step 1` 验证门扇行程。

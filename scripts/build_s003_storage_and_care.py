@@ -1,19 +1,22 @@
 """制作家用急救收纳、衣物护理、温湿度与便携供电资产。"""
 
 import argparse
-from math import cos, pi, radians, sin
+from math import copysign, cos, pi, radians, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.geometry import interpolate_bezier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
 from build_s003_bedroom import BEDROOM_FLOOR, STAGES
+from build_s003_bookshelf_study import white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
+from build_s003_entry_bench import END_TILE, oak_end_grain
 from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
@@ -25,6 +28,12 @@ from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_colle
 
 
 KIT, BIN, METER, CHARGER, STEP, ROLLER = ('A226', 'A227', 'A228', 'A229', 'A230', 'A231')
+STEP_TOP = '踏凳_白橡实木踏面与贯通提孔'
+STEP_FRAME = '踏凳_连续弯折承重侧架'
+STEP_FOOT = '踏凳_薄片止滑脚'
+STEP_STEP_HEIGHT = .296
+STEP_HANDLE_Y = .073
+STEP_GROOVE_ROWS = (-.060, -.044, -.028)
 METER_TILT = radians(-9)
 METER_VENTS = (-.0075, -.0025, .0025, .0075)
 
@@ -163,29 +172,63 @@ def usb_charger():
 
 
 def step_stool():
-    shell = room_material('踏凳_棉白压纹平台', (0.59, 0.61, 0.52), 0.51)
-    grip = room_material('踏凳_青灰止滑条', (0.086, 0.153, 0.132), 0.67)
-    metal = room_material('踏凳_石墨粉末框架与耳板', (0.058, 0.084, 0.076), 0.45, 0.42)
-    pin = room_material('踏凳_镀镍活动轴', (0.45, 0.46, 0.40), 0.39, 0.76)
-    top = rounded_box('踏凳_贯通提手的承重面', (0, 0, 0.279), (0.351, 0.260, 0.030), 0.011, shell)
-    cutter = rounded_box('踏凳_提手开孔刀体', (0, 0.088, 0.279), (0.072, 0.021, 0.050), 0.009, grip)
-    mod = top.modifiers.new('踏凳一体提手孔', 'BOOLEAN')
-    mod.operation, mod.object = 'DIFFERENCE', cutter
-    bpy.context.view_layer.objects.active = top
-    bpy.ops.object.modifier_apply(modifier=mod.name)
-    bpy.data.objects.remove(cutter, do_unlink=True)
+    wood, _ = white_oak_material('踏凳_浅油饰白橡', 'WoodUV')
+    end_grain = oak_end_grain()
+    end_grain.name = '踏凳_浅油白橡横截面'
+    metal = room_material('踏凳_苔灰粉末涂层铝', (.119, .154, .113), .50)
+    grip = room_material('踏凳_深苔灰防滑胶', (.067, .081, .061), .77)
+    outside = ((.317, .224, .264, .034), (.328, .235, .2655, .039), (.344, .252, .271, .047),
+               (.350, .259, .278, .050), (.351, .260, .286, .051), (.348, .257, .2915, .0495),
+               (.3435, .2526, .2955, .047),
+               (.341, .250, STEP_STEP_HEIGHT, .046))
+    opening = ((.106, .040, STEP_STEP_HEIGHT, .0185), (.1048, .0388, .2958, .018),
+               (.102, .036, .2948, .0165),
+               (.098, .032, .2920, .0145), (.096, .030, .2875, .0135),
+               (.096, .030, .2725, .0135), (.101, .035, .266, .016), (.108, .042, .264, .0195))
+    rings = [list(rounded_rectangle(*s, 18)) for s in outside]
+    rings.extend([(x, y + STEP_HANDLE_Y, z) for x, y, z in rounded_rectangle(*s, 18)] for s in opening)
+    top = ring_surface(STEP_TOP, rings, [wood, end_grain], closed_rows=True)
+    # 把三条止滑浅槽铣进木面，面纹沿整块踏面贯通。
+    for y in STEP_GROOVE_ROWS:
+        cutter = rounded_box('止滑浅槽刀体', (0, y, .2973), (.225, .0036, .0050), .00155, wood)
+        bore(top, cutter)
+    uv = top.data.uv_layers.active
+    uv.name = 'WoodUV'
+    for face in top.data.polygons:
+        n = face.normal
+        face.use_smooth = abs(n.z) < .999
+        end = abs(n.x) > .78
+        face.material_index = int(end)
+        across = 1 if abs(n.z) > .50 else 2
+        for index in face.loop_indices:
+            point = top.data.vertices[top.data.loops[index].vertex_index].co
+            if end:
+                uv.data[index].uv = (.47 + point.y / END_TILE, .61 + (point.z - .28) / END_TILE)
+            else:
+                uv.data[index].uv = (.47 + point[across] / .57, .61 + point.x / 1.25)
     parts = [top]
-    for i in range(7):
-        y = -0.083 + i * 0.020
-        parts.append(rounded_box('踏凳_嵌入式脚踏止滑条', (0, y, 0.2945), (0.302, 0.0080, 0.0027), 0.0013, grip))
-    for y in (-0.143, 0.143):
-        for x in (-0.141, 0.141):
-            parts.append(rod('踏凳_四根外张承重管', (x, y, 0.014), (x * 0.91, y * 0.45, 0.269), 0.0112, metal))
-            parts.append(cylinder('踏凳_四只止滑脚套', (x, y, 0.010), 0.015, 0.020, grip, vertices=36))
-        parts.append(rod('踏凳_前后侧横向防摆撑杆', (-0.138, y * 0.76, 0.132), (0.138, y * 0.76, 0.132), 0.0070, metal))
-        parts.append(rod('踏凳_顶面下折叠主铰轴', (-0.146, y * 0.45, 0.260), (0.146, y * 0.45, 0.260), 0.0054, pin))
-    for x in (-0.128, 0.128):
-        parts.append(rod('踏凳_低位止开限位撑片', (x, -0.093, 0.160), (x, 0.093, 0.160), 0.005, metal))
+    # 两个侧架从外张脚端弯过踏面底部，横枨藏在木面投影内。
+    controls = ((-.143, .006), (-.143, .087), (-.099, .269), (-.069, .271),
+                (-.027, .274), (.027, .274), (.069, .271),
+                (.099, .269), (.143, .087), (.143, .006))
+    guide = [Vector((0, y, z)) for y, z in controls]
+    path = [point for start in (0, 3, 6) for point in interpolate_bezier(*guide[start:start + 4], 23)[:-1]]
+    path.append(guide[-1])
+    around = [tau * i / 32 for i in range(32)]
+    for side in (-1, 1):
+        axis = Vector((side, 0, 0))
+        profiles = []
+        for index, point in enumerate(path):
+            tangent = (path[min(index + 1, len(path) - 1)] - path[max(0, index - 1)]).normalized()
+            across = tangent.cross(axis)
+            center = point + (.140 - .015 * point.z / STEP_STEP_HEIGHT) * axis
+            profiles.append([center + .014 * copysign(abs(cos(a))**.64, cos(a)) * axis
+                             + .010 * copysign(abs(sin(a))**.64, sin(a)) * across for a in around])
+        parts.append(ring_surface(STEP_FRAME, profiles, [metal], caps=(True, True)))
+        for y in (-.143, .143):
+            parts.append(rounded_box(STEP_FOOT, (side * .140, y, .004), (.031, .028, .008), .003, grip))
+    for y in (-.081, .081):
+        parts.append(rod('踏凳_木面下的横向系梁', (-.132, y, .252), (.132, y, .252), .008, metal))
     return parts
 
 
@@ -214,10 +257,12 @@ def main():
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--linen-bin-candidate", type=Path)
     candidates.add_argument("--meter-candidate", type=Path)
+    candidates.add_argument("--step-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.linen_bin_candidate or args.meter_candidate:
-        asset, build, target = ((METER, humidity_meter, args.meter_candidate) if args.meter_candidate
-                                else (BIN, linen_bin, args.linen_bin_candidate))
+    for asset, build, target in ((METER, humidity_meter, args.meter_candidate), (BIN, linen_bin, args.linen_bin_candidate),
+                                 (STEP, step_stool, args.step_candidate)):
+        if target is None:
+            continue
         folder = target.resolve()
         if folder.name != asset or folder.is_relative_to(LIBRARY):
             parser.error(f"请指定正式库外的 {asset} 候选目录")
