@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A299 炭灰定向阅读灯
+
+用 `build_s003_linear_reading_lamp.py -- --candidate <库外 A299 目录>` 生成双格式。打开正式 `house.blend` 后运行同一脚本，传 `-- --trial <A299.blend> living-editorial --output <目录>` 验证落位及日光；传 `-- --trial <A299.blend> --lit living-floor-lamp --output <目录>` 验证 3000 K 配光。试装沿用原位插线，正式住宅链接保留。
+
 ### A297 暖灰低轮廓沙发与 A298 石白除湿机
 
 用 `refine_living_sofa_upholstery.py -- --modern --output <库外 A297 目录>` 和 `build_s003_household_climate.py -- --compact-dryer-candidate <库外 A298 目录>` 生成独立双格式。用 `check_asset_library.py -- A297 A298` 复开正式包和 GLB。加载 `house.blend` 后运行 `render_s003_review.py`，对起居机位传 `--substitute living-sofa assets/A297/A297.blend`，对家政除湿机机位传 `--substitute A246 assets/A298/A298.blend`，保持原场景文件和已入库旧款。

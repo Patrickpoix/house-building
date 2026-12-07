@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A299 炭灰定向阅读灯
+
+- Blender 制作薄罩、细立柱和双轴叉接头。独立双格式、窗边落位及开灯通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A297 暖灰沙发与 A298 石白除湿机
 
 - Blender 独立制作两款当代造型，正式双格式及住宅试装通过，旧款保留。Tripo 实扣 0。[复核](../REPORT.md)
