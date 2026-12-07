@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A269 矮身玻璃量杯
+
+用 `build_s003_measuring_and_fastening.py -- --jug-candidate <库外 A269 目录>` 生成双格式。用 `check_s003_measuring_jug.py -- --glb <A269.glb>` 核对刻度、握把与杯壁。打开 `-b house.blend` 后运行同一脚本核对圈足和水槽净空，附 `--render <目录>` 出原位图。
+
 ### A267 白橡台式纸卷架
 
 用 `build_s003_serving_and_stationery.py -- --paper-roll-candidate <库外 A267 目录>` 生成双格式。用 `check_s003_paper_roll.py -- --glb <A267.glb>` 核对换卷和纸尾，打开 `-b house.blend` 后运行同一脚本核对台面承托，附 `--render <目录>` 出原位图。

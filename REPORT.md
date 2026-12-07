@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A269 灰橄榄刻度矮身玻璃量杯
+
+- 参考 HARIO 量杯的短注嘴和握持比例，以及 KINTO OCT 的轻薄杯口与低对比标记。将旧外撇高杯调整为低身、微收口和薄圈足，改用灰橄榄烧结刻度。腕弧握把直接放样接入杯壁，连续玻璃边界在同机位消除了旧版直切接缝。正式 BLEND、GLB 各 17 件网格，166.9 × 115.0 × 106.7 mm。回导十条刻线最大容积偏差 0.14 mL，三处最小握持开口 30.82 mm，杯壁 2.76–2.83 mm。正式住宅重开后圈足八点最大贴台误差 0.002 mm，与水槽无相交。独立正背和厨房同机位已目视。累计 105/207，Tripo 实扣 0。[独立回导](renders/library/A269-refined.png) · [注嘴与握把](renders/library/A269-pour-and-grip.png) · [旧版原位](renders/S003/kitchen-measuring-jug-before.png) · [新版原位](renders/S003/kitchen-measuring-jug-refined.png) · [HARIO](https://www.hario-europe.com/products/hario-measure-cup-500ml) · [KINTO OCT](https://kinto-europe.com/products/28888)
+
 ## 2026-12-06 · A267 白橡台式纸卷架
 
 - 参考 HAY Porter 的浅木底座和 Ferm Living Curvature 的连续弧线。原厚深绿底和实心顶钮改为收肩白橡浅座与暖银透空提环，柔弧纸尾与低对比 2K 压花保留新纸的干净质感。正式 BLEND、GLB 各 8 件网格，144 × 158.3 × 282.2 mm。回导测得纸芯上提净空 5.90 mm、纸端离卷 18.62 mm，正式住宅重开后止滑底五点最大贴台误差 0.002 mm。独立图及厨房同机位已目视。累计 104/207，Tripo 实扣 0。[独立回导](renders/library/A267-refined.png) · [旧版原位](renders/S003/kitchen-paper-towel-before.png) · [新版原位](renders/S003/kitchen-paper-towel-refined.png) · [HAY Porter](https://www.hay.com/hay/accessories/kitchen--dining/cleaning/porter) · [Ferm Living Curvature](https://fermliving.com/products/curvature-paper-towel-holder-brass)
