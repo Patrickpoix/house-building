@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A301 深砂锡横向餐吊灯
+
+用 `build_s003_dining_linear_pendant.py -- --candidate <库外 A301 目录>` 生成双格式。打开 `house.blend` 后运行同一脚本，传 `-- --trial <A301.blend> dining-pendant-day --output <目录>` 核对贴顶、桌面净空和日光同机位。黄昏改用 `--dusk dining-pendant-dusk`，启用扩散片发光和 3000 K 长条配光。试装在内存中进行。
+
 ### A300 薄石英茶几
 
 用 `build_s003_quartz_coffee_table.py -- --candidate <库外 A300 目录>` 生成双格式。打开 `house.blend` 后运行同一脚本，传 `-- --trial <A300.blend> living-editorial --output <目录>` 核对地毯和四件原有桌上物，再渲染同机位。保留原茶几及住宅场景。

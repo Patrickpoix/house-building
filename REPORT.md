@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A301 深砂锡横向餐吊灯
+
+- 从 Audo 的柔和发光面和 Vibia 的横向照明实景提取低眩光、轻体量与顺桌长布光的做法。原创圆头铝型材、内退乳白扩散条和双细吊线让餐桌上方更开敞。正式 BLEND、GLB 各 9 件网格，1050 × 110 × 1155 mm。独立回导和扩散条底面已目视。[独立回导](renders/library/A301.png) · [扩散条](renders/library/A301-optic.png) · [Audo Hashira](https://audocph.com/collections/hashira-collection) · [Vibia Sticks 实景](https://vibia.com/en/personalise-residential-spaces-with-the-sticks-lighting-toolkit/)
+- 住宅试装沿用餐桌中心及原吊点，吊盘贴顶误差低于 0.001 mm，灯体至桌面 1090 mm。黄昏实图中，3000 K 长条配光覆盖四席，发光面保留轮廓。原 A135 与正式住宅文件保留，独立新款累计五件，原清单仍为 111/207。Tripo 实扣 0。[原款同机位](renders/S003/dining-pendant-A301-original.png) · [日光试装](renders/S003/dining-pendant-A301-day.png) · [黄昏试装](renders/S003/dining-pendant-A301-dusk.png)
+
 ## 2026-12-08 · A300 薄石英茶几
 
 - 从 Arper Ghia 的有机轮廓与 Muuto Couple 的矿物面和轻框比例出发，设计偏心石英桌面、底边收坡、烟褐折弯双架及内藏脚垫。正式 BLEND、GLB 各 9 件网格，约 768.1 × 680.7 × 393.5 mm，均内嵌三张 2K 石英贴图。独立斜上和底面已目视，住宅沿用原台面标高。四脚与毯面最大高差低于 0.001 mm，茶碗、画册、遥控器及陶瓶的承托复验通过，最大接触误差 0.064 mm。原白橡三足款和正式场景链接保留，Tripo 实扣 0。[独立回导](renders/library/A300.png) · [承架底面](renders/library/A300-under.png) · [起居同机位](renders/S003/living-coffee-table-A300-trial.png) · [Arper Ghia](https://www.arper.com/us_EN/collections/ghia.html) · [Muuto Couple](https://www.muuto.com/product/Couple-Coffee-Table/)
