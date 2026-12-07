@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A302 暖砾灰薄弧餐椅
+
+用 `build_s003_dining_arc_chair.py -- --candidate <库外 A302 目录>` 生成双格式，使用 `--glb <A302.glb>` 核对包套、钢架和内退背柱。打开 `house.blend` 后传 `-- --trial <A302.blend> --pendant <A301.blend> dining-pendant-day --output <目录>` 核对四席及同机位。省略 `--pendant` 可沿用原吊灯。
+
 ### A301 深砂锡横向餐吊灯
 
 用 `build_s003_dining_linear_pendant.py -- --candidate <库外 A301 目录>` 生成双格式。打开 `house.blend` 后运行同一脚本，传 `-- --trial <A301.blend> dining-pendant-day --output <目录>` 核对贴顶、桌面净空和日光同机位。黄昏改用 `--dusk dining-pendant-dusk`，启用扩散片发光和 3000 K 长条配光。试装在内存中进行。

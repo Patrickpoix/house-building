@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A302 暖砾灰薄弧餐椅
+
+- 对照 Muuto Fiber 的轻量管脚和 Minotti Yoko 的软包比例，原创浅翼腰背、前缘下卷坐面和暖石墨钢架。靠背的金属承托退至软包背侧，正面维持连续的织物接触面。正式 BLEND、GLB 各 15 件，462 × 462.5 × 781.1 mm，内嵌三张 2K 经纬贴图。[正面回导](renders/library/A302.png) · [背架](renders/library/A302-rear.png) · [织面与滚边](renders/library/A302-weave.png) · [Muuto Fiber](https://www.muuto.com/product/Fiber-Side-Chair-Tube-Base) · [Minotti Yoko](https://www.minotti.com/en/yoko-dining)
+- 乳白偏暖的织面和细钢腿降低了四把椅子对餐桌的遮挡，原桌仍有原来的木色层次。四席 16 个脚垫最大落地误差 0.001 mm，椅与桌无相交。旧白橡餐椅、绿色款及正式住宅保留，独立新款累计六件，原清单仍为 111/207。Tripo 实扣 0。[原椅同机位](renders/S003/dining-pendant-A301-day.png) · [A302 四席试装](renders/S003/dining-chair-A302-trial.png)
+
 ## 2026-12-08 · A301 深砂锡横向餐吊灯
 
 - 从 Audo 的柔和发光面和 Vibia 的横向照明实景提取低眩光、轻体量与顺桌长布光的做法。原创圆头铝型材、内退乳白扩散条和双细吊线让餐桌上方更开敞。正式 BLEND、GLB 各 9 件网格，1050 × 110 × 1155 mm。独立回导和扩散条底面已目视。[独立回导](renders/library/A301.png) · [扩散条](renders/library/A301-optic.png) · [Audo Hashira](https://audocph.com/collections/hashira-collection) · [Vibia Sticks 实景](https://vibia.com/en/personalise-residential-spaces-with-the-sticks-lighting-toolkit/)
