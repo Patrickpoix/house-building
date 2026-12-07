@@ -780,7 +780,7 @@ $project = 'stages/S003/measuring-and-fastening/house.blend'
 & $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --device CUDA --prefix '' --width 1320 --samples 40 --focus-zone 6.7 7.7 9.82 9.82 kitchen-measuring-jug kitchen-citrus-juicer
 & $blender -b -t 4 --factory-startup $project --python-exit-code 1 --python scripts/render_s003_review.py -- --prefix '' --width 1320 --samples 36 --focus-zone 5.40 8.8 7 9.82 dining-window-stapler
 & $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A270/A270.glb renders/library/A270-open.png --preserve-materials --rotate-x '订书机_压柄轴心' -42
-& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A271/A271.glb renders/library/A271-lifted.png --preserve-materials --translate-z '榨汁器_滤盘总成' 0.033
+& $blender -b -t 4 --factory-startup --python-exit-code 1 --python scripts/render_geometry_check.py -- assets/A271/A271.glb renders/library/A271-lifted-refined.png --preserve-materials --translate-z '柑橘榨汁器_滤件提取轴' 0.044
 ```
 
 A272–A276 从 `measuring-and-fastening` 接续，先制作咖啡器具、洗衣网袋与充电线，再从 `brewing-and-care` 制作工作照明和便签。住宅的工作灯另有矩形光源，独立模型的扩散罩保留 PBR 发光参数。

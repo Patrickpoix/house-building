@@ -2,7 +2,7 @@
 
 ## 2026-12-06 · A271 暖白与青瓷手动榨汁器
 
-- 参考 KAI SELECT100 的低压头、放射筋与导流嘴，以及 Kihara Sitaku 的紧凑瓷器轮廓。将高锥与厚塑料滤盘改成可拆的浅青瓷六瓣件，两个拇指缘抬过碗口，露出暖白接汁碗的薄导流嘴。正式 BLEND、GLB 各 2 件网格，127.0 × 121.2 × 75.6 mm。十道槽贯通，七点最大承插误差 0.005 mm，滤件四段上提无相交。正式住宅重开后圈足八点贴台，最大误差 0.002 mm。已目视独立组装、揭开和厨房同机位。累计 106/207，Tripo 实扣 0。[独立回导](renders/library/A271-refined.png) · [滤件揭开](renders/library/A271-lifted.png) · [旧版原位](renders/S003/kitchen-citrus-juicer-before.png) · [新版原位](renders/S003/kitchen-citrus-juicer-refined.png) · [KAI 产品图册](https://kai-europe.com/wp-content/uploads/2023/07/KAI_kitchen_knives_catalogue_2023_en.pdf#page=108) · [Kihara Sitaku](https://ameico.com/products/sitaku-lemon-squeezer)
+- 参考 KAI SELECT100 的低压头、放射筋与导流嘴，以及 Kihara Sitaku 的紧凑瓷器轮廓。将高锥与厚塑料滤盘改成可拆的浅青瓷六瓣件，两个拇指缘抬过碗口，露出暖白接汁碗的薄导流嘴。正式 BLEND、GLB 各 2 件网格，127.0 × 121.2 × 75.6 mm。十道槽贯通，七点最大承插误差 0.005 mm，滤件四段上提无相交。正式住宅重开后圈足八点贴台，最大误差 0.002 mm。已目视独立组装、揭开和厨房同机位。累计 106/207，Tripo 实扣 0。[独立回导](renders/library/A271-refined.png) · [滤件揭开](renders/library/A271-lifted-refined.png) · [旧版原位](renders/S003/kitchen-citrus-juicer-before.png) · [新版原位](renders/S003/kitchen-citrus-juicer-refined.png) · [KAI 产品图册](https://kai-europe.com/wp-content/uploads/2023/07/KAI_kitchen_knives_catalogue_2023_en.pdf#page=108) · [Kihara Sitaku](https://ameico.com/products/sitaku-lemon-squeezer)
 
 ## 2026-12-06 · A269 灰橄榄刻度矮身玻璃量杯
 
