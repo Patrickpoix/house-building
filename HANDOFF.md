@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A267 白橡台式纸卷架
+
+- 正式双格式、换卷净空、纸尾及厨房同机位通过，累计 104/207。接续 A269 硼硅玻璃量杯，对照 HARIO 量杯与 KINTO OCT 的商品实拍。优先解决旧把手的熔接暗边、重底和红刻度，保留 500 mL 刻度与正式厨房轴心。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A263 浅油饰白橡隔热垫
 
 - 正式双格式、四槽、两轨、台面贴合、炖锅承托和厨房同机位通过，累计 103/207。接续 A267 厨房纸卷架。参考 HAY Porter 的浅木体块与 Ferm Living Curvature 的弧形金属，候选为收肩浅橡底、透空提环及自然卷尾。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-paper-roll-quality`。使用 `build_s003_serving_and_stationery.py -- --paper-roll-candidate <库外 A267 目录>` 重跑，正式包暂用旧版。[验收报告](REPORT.md)

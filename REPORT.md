@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A267 白橡台式纸卷架
+
+- 参考 HAY Porter 的浅木底座和 Ferm Living Curvature 的连续弧线。原厚深绿底和实心顶钮改为收肩白橡浅座与暖银透空提环，柔弧纸尾与低对比 2K 压花保留新纸的干净质感。正式 BLEND、GLB 各 8 件网格，144 × 158.3 × 282.2 mm。回导测得纸芯上提净空 5.90 mm、纸端离卷 18.62 mm，正式住宅重开后止滑底五点最大贴台误差 0.002 mm。独立图及厨房同机位已目视。累计 104/207，Tripo 实扣 0。[独立回导](renders/library/A267-refined.png) · [旧版原位](renders/S003/kitchen-paper-towel-before.png) · [新版原位](renders/S003/kitchen-paper-towel-refined.png) · [HAY Porter](https://www.hay.com/hay/accessories/kitchen--dining/cleaning/porter) · [Ferm Living Curvature](https://fermliving.com/products/curvature-paper-towel-holder-brass)
+
 ## 2026-12-06 · A263 浅油饰白橡隔热垫
 
 - 参考 Warm Nordic 的油饰橡木开孔和 Superfolk 的连贯木轮廓。原七条方木改为圆角整片和四条错长的贯通铣槽，连续面纹沿长轴，两条内缩木轨以四点止滑脚架空。厨房同机位中，圆角露边和锅底曲率协调，减少了锅下锯齿状明暗。保留 222 × 204 × 25 mm，正式 BLEND、GLB 各 7 件网格，白橡 2K PBR 已打包。回导检查四槽、双轨和四脚接合，正式住宅重开后四脚最大贴台误差 0.001 mm，A250 锅底七点最大贴合误差 0.023 mm。累计 103/207，Tripo 实扣 0。[独立回导](renders/library/A263-refined.png) · [旧垫同机位](renders/S003/kitchen-enamel-braiser-refined.png) · [新垫同机位](renders/S003/kitchen-oak-trivet-refined.png) · [Warm Nordic](https://warmnordic.com/en-global/products/601225) · [Superfolk](https://www.superfolk.com/products/oak-trivet)

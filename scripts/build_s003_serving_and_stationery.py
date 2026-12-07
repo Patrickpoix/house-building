@@ -1,7 +1,7 @@
 """补齐盛饭、厨房擦拭和胶带裁切的首款资产。"""
 
 import argparse
-from math import cos, sin, tau
+from math import cos, pi, sin, tau
 from pathlib import Path
 import sys
 
@@ -16,10 +16,11 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooktop import scene_camera
 from build_s003_home_essentials import top_of
-from build_s003_kitchen_props import lathe, rod
+from build_s003_kitchen_everyday import tube
+from build_s003_kitchen_props import rod
 from build_s003_laundry_and_desk import bore
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, cylinder, mesh_object, place_new, room_material
+from build_s003_living import LIBRARY, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 import texture_a019_study as textures
 
 
@@ -77,59 +78,122 @@ def rice_paddle():
     return [body, dots, foot]
 
 
-def kitchen_roll():
-    paper = room_material('擦手纸_自然白压纹纸', (0.82, 0.78, 0.68), 0.78)
-    textures.OUTPUT = LIBRARY / PAPER_TOWEL
+ROLL_BASE = .016
+ROLL_TOP = .250
+ROLL_RADIUS = .0614
+CORE_INNER = .0215
+
+
+def kitchen_paper_material(folder):
+    paper = room_material('擦手纸_暖白细点压花纸', (.86, .837, .779), .78)
     n = textures.RESOLUTION
-    coord = np.linspace(0, tau, n, endpoint=False, dtype=np.float32)
-    u, v = coord[None, :] * 25, coord[:, None] * 29
-    embossed = 0.25 * np.cos(u + v) + 0.25 * np.cos(u - v)
+    coord = np.linspace(0, 1, n, endpoint=False, dtype=np.float32)
+    u, v = coord[None, :] * 50, coord[:, None] * 30
+    # 每 7.8 mm 一组交错细点，压花起伏限于纸材厚度。
+    centered = ((u % 1) - .5)**2 + ((v % 1) - .5)**2
+    offset = (((u + .5) % 1) - .5)**2 + (((v + .5) % 1) - .5)**2
+    embossed = np.exp(-26 * centered) + np.exp(-26 * offset)
     dy, dx = np.gradient(embossed)
-    normal = np.stack((0.5 + dx * 1.8, 0.5 + dy * 1.8, np.ones_like(embossed)), axis=-1)
-    pattern = textures.save_image('paper-emboss_Normal', normal, True)
-    pattern.filepath = str(textures.OUTPUT / 'textures/paper-emboss_Normal.png')
-    pattern.pack()
+    normal = np.stack((.5 + dx * .96, .5 + dy * 1.58, np.ones_like(embossed)), axis=-1)
+    pattern = textures.save_image('paper-emboss_Normal', normal, True, output=folder, pack=True)
     graph = paper.node_tree
     image = graph.nodes.new('ShaderNodeTexImage')
     image.image = pattern
     bump = graph.nodes.new('ShaderNodeNormalMap')
-    bump.inputs['Strength'].default_value = 0.48
+    bump.inputs['Strength'].default_value = .49
     graph.links.new(image.outputs['Color'], bump.inputs['Color'])
     graph.links.new(bump.outputs['Normal'], graph.nodes['Principled BSDF'].inputs['Normal'])
-    edge = room_material('擦手纸_露层纤维切边', (0.87, 0.83, 0.737), 0.83)
-    core = room_material('擦手纸_牛皮纸内芯', (0.42, 0.30, 0.178), 0.87)
-    dark = room_material('擦手纸_墨绿色立架', (0.085, 0.117, 0.082), 0.48, 0.31)
-    pads = room_material('擦手纸_底座止滑硅胶', (0.045, 0.043, 0.035), 0.73)
-    angles = [tau * i / 128 for i in range(128)]
-    section = ((0.0235, 0.019), (0.060, 0.019), (0.0614, 0.021), (0.0614, 0.252),
-               (0.060, 0.254), (0.0238, 0.254), (0.0235, 0.252))
-    roll = ring_surface('擦手纸_层叠卷边和贯通内芯',
-                        [[(r * cos(a), r * sin(a), h) for a in angles] for r, h in section],
-                        [paper, edge, core], closed_rows=True)
-    for p in roll.data.polygons:
-        row = p.index // len(angles)
-        p.material_index = 2 if row == len(section) - 1 else (0 if row == 2 else 1)
-    loose = []
-    for height in (0.021, 0.248, 0.252):
-        loose.append([(0.0615 * cos(a), 0.0615 * sin(a), height) for a in angles[:27]] +
-                     [(0.013, 0.060, height), (0.003, 0.064, height), (-0.009, 0.074, height),
-                      (-0.019, 0.085, height)])
-    outer = [(x, y, z) for row in loose for x, y, z in row]
-    ncols = len(loose[0])
-    tail = mesh_object('擦手纸_外层起撕尾纸', outer,
-                       [(i, i+1, i+1+ncols, i+ncols) for i in range(2*ncols) if i % ncols < ncols - 1],
-                       [paper])
+    return paper
+
+
+def paper_tail(paper):
+    detach = pi * 1.28
+    radial = Vector((cos(detach), sin(detach)))
+    tangent = Vector((-sin(detach), cos(detach)))
+    # 起始端压进下层纸卷，露出的边从切线方向自然张开。
+    wrap = []
+    for step in range(26):
+        t = step / 26
+        angle = detach - .64 * (1 - t)
+        radius = .06115 + .00040 * t*t*(3 - 2*t)
+        wrap.append(Vector((radius * cos(angle), radius * sin(angle))))
+    peel = [radial * (.06155 + .017*t**2 - .003*t**7) + tangent * (.041*t)
+            for t in np.linspace(0, 1, 30)]
+    path = [*wrap, *peel]
+    distances = [0]
+    for prev, point in zip(path, path[1:]):
+        distances.append(distances[-1] + (point - prev).length)
+    vertices = []
+    height_rows = np.linspace(0, 1, 22)
+    for v in height_rows:
+        for i, point in enumerate(path):
+            free = max(0, (i - len(wrap)) / (len(peel) - 1))
+            offset = free**2 * (.0025 * (2*v - 1)**2)
+            x, y = point + radial * offset
+            z = ROLL_BASE + .0012 + v * (ROLL_TOP - ROLL_BASE - .0024) - free**2 * v * .0018
+            vertices.append((x, y, z))
+    count = len(path)
+    faces = [(i, i+1, i+1+count, i+count) for i in range(count * (len(height_rows) - 1)) if i % count < count - 1]
+    tail = mesh_object('擦手纸_连续卷出的柔弧纸端', vertices, faces, [paper])
     uv = tail.data.uv_layers.new(name='尾纸')
-    for loop in tail.data.loops:
-        col = loop.vertex_index % ncols
-        uv.data[loop.index].uv = (col / 112, (outer[loop.vertex_index][2] - 0.021) / 0.231)
-    thick = tail.modifiers.new('尾纸真实厚度', 'SOLIDIFY')
-    thick.thickness = 0.00038
-    base = cylinder('擦手纸_加重金属底座', (0, 0, 0.0105), 0.073, 0.0175, dark, vertices=96)
-    sole = cylinder('擦手纸_防滑底片', (0, 0, 0.002), 0.067, 0.004, pads, vertices=96)
-    spindle = cylinder('擦手纸_穿入纸芯的直立杆', (0, 0, 0.146), 0.012, 0.254, dark, vertices=64)
-    cap = cylinder('擦手纸_独立顶端握钮', (0, 0, 0.273), 0.019, 0.016, dark, vertices=64)
-    return [roll, tail, base, sole, spindle, cap]
+    for face in tail.data.polygons:
+        face.use_smooth = True
+        for loop_id in face.loop_indices:
+            row, col = divmod(tail.data.loops[loop_id].vertex_index, count)
+            uv.data[loop_id].uv = (distances[col] / (tau * ROLL_RADIUS) + (detach - .64) / tau, height_rows[row])
+    tail.modifiers.new('纸端薄边', 'SOLIDIFY').thickness = .00028
+    return tail
+
+
+def kitchen_roll(folder=None):
+    paper = kitchen_paper_material(folder or LIBRARY / PAPER_TOWEL)
+    edge = room_material('擦手纸_层叠纸纤维断面', (.88, .852, .790), .88)
+    kraft = room_material('擦手纸_原色牛皮纸芯', (.52, .395, .260), .86)
+    oak, _ = white_oak_material('擦手纸架_浅油饰橡木', 'WoodUV')
+    steel = room_material('擦手纸架_缎面暖灰不锈钢', (.53, .47, .38), .37, .92)
+    pads = room_material('擦手纸架_内缩暖灰止滑底', (.06, .051, .042), .72)
+    angles = [tau * i / 128 for i in range(128)]
+
+    def rings(section):
+        return [[(r * cos(angle), r * sin(angle), z) for angle in angles] for r, z in section]
+
+    shoulder = ((.0237, ROLL_BASE), (.0598, ROLL_BASE), (.0612, ROLL_BASE + .0007),
+                (ROLL_RADIUS, ROLL_BASE + .0018), (ROLL_RADIUS, ROLL_TOP - .0015), (.0611, ROLL_TOP - .0004),
+                (.0604, ROLL_TOP))
+    # 压缩纸层每约 .28 mm 出现一条细环，切面起伏仅微米级。
+    layers = [(r, ROLL_TOP - .00007 * (i % 2)) for i, r in enumerate(np.linspace(.0601, .0238, 259))]
+    section = (*shoulder, *layers)
+    roll = ring_surface('擦手纸_细层纸卷', rings(section), [edge, paper], closed_rows=True)
+    for face in roll.data.polygons:
+        row = face.index // len(angles)
+        if row == 3:
+            face.material_index = 1
+            for loop_id in face.loop_indices:
+                uv = roll.data.uv_layers.active.data[loop_id].uv
+                uv.y = float(roll.data.loops[loop_id].vertex_index // len(angles) == 4)
+        elif row >= len(shoulder):
+            face.use_smooth = False
+    core = ring_surface('擦手纸_独立牛皮纸贯通芯', rings(((CORE_INNER, ROLL_BASE), (.0238, ROLL_BASE),
+                        (.0238, ROLL_TOP), (CORE_INNER, ROLL_TOP))), [kraft], closed_rows=True)
+    base_profile = ((.055, .0024), (.062, .0024), (.067, .0031), (.071, .0054),
+                    (.072, .008), (.072, .0118), (.0710, .0140), (.068, .0156), (.064, ROLL_BASE))
+    base = ring_surface('擦手纸架_收肩实木浅座', rings(base_profile), [oak], caps=(True, True))
+    uv = base.data.uv_layers.active
+    uv.name = 'WoodUV'
+    for face in base.data.polygons:
+        for loop_id in face.loop_indices:
+            x, y, z = base.data.vertices[base.data.loops[loop_id].vertex_index].co
+            across = y if len(face.vertices) > 4 else y + z
+            uv.data[loop_id].uv = (.39 + across / .31, .68 + x / .31)
+    sole = cylinder('擦手纸架_内缩整圈止滑底', (0, 0, .0015), .062, .003, pads, vertices=96)
+    spindle = cylinder('擦手纸架_内置留隙立杆', (0, 0, .134), .010, .240, oak, vertices=96)
+    spindle.data.uv_layers.active.name = 'WoodUV'
+    # 提环两端伸入压套，外宽通过纸芯，换卷时直接向上提。
+    loop_path = [(.0129 * cos(a), 0, .2645 + .015 * sin(a))
+                 for a in np.linspace(-pi/2 + .18, 3*pi/2 - .18, 96)]
+    grip = tube('擦手纸架_圆弧金属提环', loop_path, .0027, steel, 24)
+    sleeve = cylinder('擦手纸架_立杆顶端压入基座', (0, 0, .251), .0053, .009, steel, vertices=56)
+    return [roll, core, paper_tail(paper), base, sole, spindle, grip, sleeve]
 
 
 def tape_dispenser():
@@ -179,7 +243,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'reading-and-hydration/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'serving-and-stationery/house.blend')
+    parser.add_argument('--paper-roll-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.paper_roll_candidate:
+        folder = args.paper_roll_candidate.resolve()
+        if folder.name != PAPER_TOWEL or folder.is_relative_to(LIBRARY):
+            parser.error(f'请在正式资产库之外指定 {PAPER_TOWEL} 输出目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(PAPER_TOWEL, kitchen_roll(folder), (0, 0, 0)), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

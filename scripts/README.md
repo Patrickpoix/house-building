@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A267 白橡台式纸卷架
+
+用 `build_s003_serving_and_stationery.py -- --paper-roll-candidate <库外 A267 目录>` 生成双格式。用 `check_s003_paper_roll.py -- --glb <A267.glb>` 核对换卷和纸尾，打开 `-b house.blend` 后运行同一脚本核对台面承托，附 `--render <目录>` 出原位图。
+
 ### A263 白橡隔热垫
 
 用 `build_s003_desk_and_tabletop.py -- --trivet-candidate <库外 A263 目录>` 重跑。`check_s003_enamel_braiser.py -- --trivet-glb <A263.glb>` 核对四条铣槽、两轨和四只脚垫。打开 `-b house.blend` 后传 `--check-trivet` 或 `--trivet-candidate <候选 BLEND>`，同时检查台面与 A250 承托，附 `--render <目录>` 出同机位。
