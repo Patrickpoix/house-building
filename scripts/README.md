@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A304 浅砾亚麻床品
+
+用 `build_s003_bedroom_linen_set.py -- --candidate <库外 A304 目录>` 求解裁片并生成双格式。打开 `house.blend` 后传 `-- --trial <A304.blend> bedroom-bed --device CUDA --width 1440 --samples 36 --focus-zone -6 -9 4 4.5 --output <目录>`，核对床架和薄被净空，重算热水袋支撑并渲染卧室。用 `render_s003_review.py` 传相同渲染参数可出原款对照。试装只写渲染图。
+
 ### A303 双翼矿物面餐桌
 
 用 `build_s003_dining_mineral_table.py -- --candidate <库外 A303 目录>` 生成双格式，使用 `--glb <A303.glb>` 核对桌脚、肩座与台面接合。打开 `house.blend` 后传 `-- --trial <A303.blend> --chair <A302.blend> --pendant <A301.blend> dining-pendant-day --output <目录>` 核对餐桌与新款的原位搭配。省略 `--chair` 和 `--pendant` 可核对原餐椅及原照明下的配合。

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A304 浅砾亚麻床品
+
+- 参考 BOLIA Soft Sleep 的中性色和床边垂坠，设计浅砾色无绗缝薄被，搭配两只暖白睡枕。保留床垫尺寸和安装轴心，以重力求解床面，结合圆角裁片、床头松褶和连续放样的垂边。两道锁线随同裁片收圆，亚麻经纬、粗糙度和法线为内嵌 2K 贴图。BLEND、GLB 各 9 件网格，约 1768 × 2065 × 425 mm，边角和织纹已目视。[独立回导](renders/library/A304.png) · [圆角与双针线](renders/library/A304-hem.png) · [BOLIA Soft Sleep](https://www.bolia.com/en/products/25-001-02_00004/) · [BOLIA 实景图册](https://www.bolia.com/globalassets/media/8.-collaborations/8.5-press/en/2022/soft-collection-by-bolia.pdf)
+- 同机位试装中，连续亚麻面与原绿色软包床头搭配，床沿从整齐的分格改为连贯的软垂边。薄被与床架、床垫通过相交检查，A290 热水袋最低净空 0.050 mm。原绿色 A109 及正式住宅保留，独立新款累计八件，原清单仍为 111/207。Tripo 实扣 0。[原绿色床品](renders/S003/bedroom-linen-A304-original.png) · [浅砾亚麻试装](renders/S003/bedroom-linen-A304-trial.png)
+
 ## 2026-12-08 · A303 双翼矿物面餐桌
 
 - 从 Molteni&C Lise 的实物比例和倒圆桌面出发，原创石白退坡台面、雾岩灰弧脚、双端肩座和中央抗弯梁。沿用原桌 1720 × 880 × 753 mm，正式 BLEND、GLB 各 12 件网格，内嵌三张 2K 细粒石英贴图。已目视桌面、底架和装配边线。[独立回导](renders/library/A303.png) · [底架](renders/library/A303-underside.png) · [Molteni&C Lise](https://www.molteni.it/en/deat/product/lise)
