@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A250 灰苔绿双耳搪瓷炖锅
+
+用 `build_s003_pantry_and_window_desk.py -- --braiser-candidate <库外 A250 目录>` 重跑双格式。`check_s003_enamel_braiser.py -- --glb <A250.glb>` 复核盖口和双耳。住宅以 `-b house.blend` 打开，同一脚本可附 `--candidate <候选 BLEND>` 核对隔热垫承托和水槽净空，附 `--render <目录>` 出原机位。
+
 ### A280 烤盘与 A281 冷却架
 
 用 `build_s003_baking_and_serving.py -- --sheet-candidate <库外 A280 目录>` 或 `--rack-candidate <库外 A281 目录>` 重跑双格式。`check_s003_baking_sheet_and_rack.py -- --glb <GLB>` 复验盘底或焊接。住宅复验以 `-b house.blend` 打开，按需传 `--sheet-candidate <BLEND>` 和 `--rack-candidate <BLEND>` 测候选，附 `--render <目录>` 出原位图。

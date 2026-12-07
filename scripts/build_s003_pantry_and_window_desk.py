@@ -1,7 +1,7 @@
 """制作日常焖炖、食品袋封口及窗边办公首款。"""
 
 import argparse
-from math import pi
+from math import cos, pi, sin, tau
 from pathlib import Path
 import sys
 
@@ -10,65 +10,138 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
-from build_a103_bowl_study import material as enamel_material
+from build_a103_bowl_study import ceramic_vessel
 from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
-from build_s003_dining import rounded_rectangle
 from build_s003_home_essentials import top_of
-from build_s003_kitchen_props import lathe, rod
+from build_s003_kitchen_props import rod
 from build_s003_kitchen_storage import print_mark
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 from build_s003_reusable_openings import parent_parts
 import texture_a019_study as textures
 
 
 BRAISER, BAG_CLIP, LAPTOP = 'A250', 'A251', 'A252'
+BRAISER_BODY = '炖锅_圆肩铸铁锅身'
+BRAISER_LID = '炖锅_独立低弧锅盖'
+BRAISER_KNOB = '炖锅_短柄暖银盖钮'
+BRAISER_BASE = '炖锅_平磨导热底'
+BRAISER_LIFT = '炖锅_揭盖控制'
+BRAISER_SEAT_RADIUS = 0.116
+BRAISER_FOOT_RADIUS = 0.094
+EAR_CENTER = 0.126
 
 
-def braiser():
-    textures.OUTPUT = LIBRARY / BRAISER
-    enamel = enamel_material('red-ochre-enamel', (0.33, 0.104, 0.058), 0.30, 250)
-    for node in enamel.node_tree.nodes:
-        if node.type == 'TEX_IMAGE':
-            node.image.filepath = str(textures.OUTPUT / 'textures' / bpy.path.basename(node.image.filepath))
-            node.image.pack()
-    dark = room_material('炖锅_石墨色搪瓷内层', (0.067, 0.057, 0.050), 0.55)
-    iron = room_material('炖锅_露胎铸铁与接触底', (0.053, 0.049, 0.044), 0.61, 0.22)
-    steel = room_material('炖锅_隔热旋钮拉丝钢', (0.45, 0.43, 0.38), 0.35, 0.83)
-    outside = ((0.087, 0.005), (0.096, 0.005), (0.102, 0.009), (0.106, 0.017),
-               (0.110, 0.033), (0.116, 0.059), (0.119, 0.084), (0.119, 0.091),
-               (0.118, 0.094), (0.114, 0.094), (0.113, 0.091), (0.113, 0.084))
-    inside = ((0.109, 0.059), (0.104, 0.032), (0.099, 0.023), (0.090, 0.018), (0.073, 0.018))
-    profile = (*outside, *inside)
-    pot = lathe('炖锅_连续厚壁铸铁锅身', enamel, profile, 0.005, 0.018)
-    pot.data.materials.append(dark)
-    ring_size = (len(pot.data.vertices) - 2) // len(profile)
-    first_inside_face = len(outside) * ring_size
-    for face in pot.data.polygons[first_inside_face:]:
-        face.material_index = 2
-    lid = ((0.015, 0.106), (0.044, 0.105), (0.077, 0.101), (0.106, 0.093),
-           (0.109, 0.089), (0.112, 0.088), (0.114, 0.091), (0.119, 0.094),
-           (0.120, 0.096), (0.118, 0.098), (0.112, 0.100), (0.081, 0.109),
-           (0.048, 0.113), (0.019, 0.114))
-    lid_parts = [lathe('炖锅_独立压合穹盖', enamel, lid, 0.106, 0.114),
-                 cylinder('炖锅_铸钢盖钮隔热座', (0, 0, 0.119), 0.012, 0.011, iron, vertices=64),
-                 lathe('炖锅_独立旋钮', steel,
-                       ((0.014, 0.123), (0.016, 0.124), (0.019, 0.129),
-                        (0.021, 0.137), (0.021, 0.140), (0.018, 0.142)), 0.123, 0.142)]
-    handle = bpy.data.objects.new('炖锅_揭盖控制', None)
-    bpy.context.scene.collection.objects.link(handle)
-    handle.location.z = 0.095
-    parts = [pot, cylinder('炖锅_平磨导热锅底', (0, 0, 0.003), 0.094, 0.006, iron, vertices=128),
-             parent_parts(handle, lid_parts), *lid_parts]
+def braiser_ears(enamel):
+    # 外缘向握持端收窄，内孔向两侧张开，给隔热手套留出抓握宽度。
+    section = ((.035, .049, .071), (.037, .051, .073), (.037, .051, .076),
+               (.035, .049, .079), (.031, .044, .0805), (.024, .036, .0805),
+               (.021, .032, .079), (.020, .030, .077), (.020, .030, .0735),
+               (.022, .032, .0715), (.026, .037, .070), (.033, .046, .070))
+    ears = []
+    angles = [tau * i / 96 for i in range(96)]
     for side in (-1, 1):
-        # 内外轮廓沿用同一截面拓扑，握孔贯通，耳柄两端嵌入锅壁。
-        contour = ((0.051, 0.069, 0.079, 0.013), (0.052, 0.070, 0.083, 0.014),
-                   (0.049, 0.067, 0.089, 0.013), (0.025, 0.043, 0.089, 0.008),
-                   (0.024, 0.041, 0.085, 0.007), (0.026, 0.044, 0.079, 0.008))
-        rows = [[(side * 0.130 + x, y, z) for x, y, z in rounded_rectangle(*row, 15)] for row in contour]
-        parts.append(ring_surface('炖锅_带贯通握孔的铸耳', rows, [enamel], closed_rows=True))
-    return parts
+        rings = []
+        for radius, span, z in section:
+            ring = []
+            for angle in angles:
+                radial = cos(angle)
+                across = span * sin(angle) * (1 - .23 * radial)
+                reach = EAR_CENTER + radius * radial - .015 * sin(angle)**2
+                ring.append((side * reach, across, z - .0035 * radial))
+            rings.append(ring if side > 0 else list(reversed(ring)))
+        ears.append(ring_surface('炖锅_宽弧握耳', rings, [enamel], closed_rows=True))
+    return ears
+
+
+def cast_ears(pot, enamel):
+    # 耳根在锅壁厚度内截断，合成连续铸件，锅内仍保留完整搪瓷表面。
+    bpy.context.view_layer.objects.active = pot
+    smoothing = pot.modifiers[0]
+    smoothing.levels = 1
+    bpy.ops.object.modifier_apply(modifier=smoothing.name)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=192, radius=.116, depth=.034, location=(0, 0, .075))
+    core = bpy.context.object
+    core.data.materials.append(enamel)
+    for ear in braiser_ears(enamel):
+        bpy.context.view_layer.objects.active = ear
+        rounded = ear.modifiers.new('握耳圆滑过渡', 'SUBSURF')
+        rounded.levels = 2
+        bpy.ops.object.modifier_apply(modifier=rounded.name)
+        inner = ear.modifiers.new('耳根止于锅壁', 'BOOLEAN')
+        inner.operation, inner.object = 'DIFFERENCE', core
+        bpy.ops.object.modifier_apply(modifier=inner.name)
+        bpy.context.view_layer.objects.active = pot
+        joint = pot.modifiers.new('同体铸造成形', 'BOOLEAN')
+        joint.operation, joint.object = 'UNION', ear
+        bpy.ops.object.modifier_apply(modifier=joint.name)
+        bpy.data.objects.remove(ear, do_unlink=True)
+    bpy.data.objects.remove(core, do_unlink=True)
+    for face in pot.data.polygons:
+        face.use_smooth = True
+    fillet = pot.modifiers.new('铸耳根部圆角', 'BEVEL')
+    fillet.width, fillet.segments = .0012, 3
+    fillet.angle_limit = .40
+
+
+def braiser(folder=None):
+    textures.OUTPUT = folder or LIBRARY / BRAISER
+    green = (.155, .200, .154)
+    enamel = room_material('炖锅_灰苔绿玻璃质搪瓷', green, .28)
+    maps = textures.create_maps('moss-enamel', green, 0, .28, .012, int(BRAISER[1:]))
+    textures.connect_maps(enamel, maps)
+    for image in maps.values():
+        image.filepath = str(textures.OUTPUT / 'textures' / bpy.path.basename(image.filepath))
+        image.pack()
+        image.filepath = f'//textures/{bpy.path.basename(image.filepath)}'
+    shader = enamel.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['IOR'].default_value = 1.50
+    shader.inputs['Coat Weight'].default_value = .14
+    shader.inputs['Coat Roughness'].default_value = .23
+    dark = room_material('炖锅_石墨哑釉内壁', (.035, .038, .034), .47)
+    iron = room_material('炖锅_深灰平磨铸铁', (.046, .046, .041), .55, .32)
+    steel = room_material('炖锅_缎面暖银不锈钢', (.48, .42, .34), .35, .93)
+
+    outside = ((.072, .0054), (.092, .0054), (.096, .0058), (.100, .0074),
+               (.105, .0114), (.110, .0178), (.114, .027), (.117, .038),
+               (.119, .050), (.120, .063), (.120, .077), (.120, .084),
+               (.1198, .0865), (.119, .088), (.1182, .088), (.1146, .088))
+    inside = ((.1138, .088), (.1132, .0872), (.1129, .085), (.1129, .079),
+              (.1135, .064), (.1123, .050), (.1095, .036), (.1057, .026),
+              (.1004, .019), (.0945, .015), (.086, .013), (.073, .0126), (.051, .0126))
+    pot = ceramic_vessel(enamel, dark, (*outside, *inside), name=BRAISER_BODY,
+                         underside_z=.0054, inner_floor_z=.0126, foot_height=0,
+                         planar_inner_row=len(outside) + 9, uv_size=(.25, .24), uv_repeats=3,
+                         round_section=True)
+    sides = (len(pot.data.vertices) - 2) // (len(outside) + len(inside))
+    for face in pot.data.polygons[(len(outside) + 1) * sides:]:
+        face.material_index = 1
+    cast_ears(pot, enamel)
+
+    # 内扣负责定位，平边在锅口上承托。低盖从外沿缓升至短柄钮座。
+    lid_section = ((.018, .096), (.050, .095), (.081, .092), (.099, .0885),
+                   (.108, .0855), (.110, .0848), (.111, .0848), (.112, .0853),
+                   (.112, .0873), (.1127, .08822), (.114, .08822), (.1184, .08822),
+                   (.1194, .08822), (.1204, .0887), (.1210, .0897), (.1210, .0907),
+                   (.1205, .0917), (.1195, .0925), (.117, .0932), (.113, .094),
+                   (.106, .096), (.093, .0987), (.075, .1013), (.054, .1033),
+                   (.033, .1043), (.018, .1046), (.009, .1046))
+    lid = ceramic_vessel(enamel, dark, lid_section, name=BRAISER_LID, underside_z=.096,
+                         inner_floor_z=.1046, foot_height=0, planar_inner_row=15,
+                         uv_size=(.25, .24), uv_repeats=3, round_section=True)
+    knob_section = ((.009, .1043), (.011, .1043), (.0116, .1052), (.0116, .109),
+                    (.0127, .111), (.0153, .1126), (.0188, .114), (.022, .1162),
+                    (.0234, .1186), (.0237, .1214), (.0228, .1234), (.0204, .1247),
+                    (.0175, .1249), (.008, .1249))
+    knob = ceramic_vessel(steel, steel, knob_section, name=BRAISER_KNOB, underside_z=.1043,
+                          inner_floor_z=.1249, foot_height=0, planar_inner_row=10,
+                          uv_size=(.05, .06), uv_repeats=1, round_section=True)
+    lift = bpy.data.objects.new(BRAISER_LIFT, None)
+    bpy.context.scene.collection.objects.link(lift)
+    lift.location.z = .088
+    base = cylinder(BRAISER_BASE, (0, 0, .0029), BRAISER_FOOT_RADIUS, .0058, iron, vertices=128)
+    return [pot, base, parent_parts(lift, [lid, knob]), lid, knob]
 
 
 def bag_clip():
@@ -160,7 +233,15 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'small-daily-fixtures/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'pantry-and-window-desk/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--braiser-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.braiser_candidate:
+        directory = args.braiser_candidate.resolve()
+        if directory.name != BRAISER or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式资产库之外指定 {BRAISER} 输出目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(BRAISER, braiser(directory), (0, 0, 0)), directory)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')

@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A250 灰苔绿双耳搪瓷炖锅
+
+- 从 Staub Eucalyptus 的整器绿釉和 Le Creuset Thyme 的宽矮锅身提炼比例与配色。原创锅体放宽上部、收短盖顶，铸耳围出弧形握孔，矮柄盖钮用暖银钢作小面积对比。厨房同机位中，低弧盖下的接缝更薄，灰苔绿与白橡隔热垫和浅台面的明度层次清楚。正式尺寸 325.7 × 241.9 × 124.9 mm，BLEND、GLB 各 4 件网格，搪瓷为 2K PBR。闭合与揭盖回导已目视，八点盖口间隙约 0.22 mm，双耳贯通。正式住宅重开后七处最大承托误差 0.002 mm，与水槽无相交。累计 102/207，Tripo 实扣 0。[产品图](renders/library/A250-refined.png) · [揭盖](renders/library/A250-refined-open.png) · [旧版同机位](renders/S003/kitchen-enamel-braiser-before.png) · [新版同机位](renders/S003/kitchen-enamel-braiser-refined.png) · [Staub Eucalyptus](https://www.zwilling.com/uk/staub-la-cocotte-24-cm-round-cast-iron-cocotte-eucalyptus/1025323.html) · [Le Creuset Thyme](https://www.lecreuset.com/signature-wide-round-oven-thyme-3-5-qt/21179024173051.html)
+
 ## 2026-12-06 · A280 卷边铝烤盘与 A281 六脚冷却架
 
 - Nordic Ware 的商品图用来校准浅斜壁、卷边和盘架的留白，USA Pan 的六脚样式用来校准网底承托。A280 采用暖银缎面 2K 轧铝，统一盘底、斜壁和回卷边的色面，原有冷蓝色带明显减弱。A281 收细边圈，改为六只短跨压弯脚。厨房同机位中，架下留空连续，盘壁、网丝和卷边各有可辨高光。双格式分别各 1 件与 36 件网格，尺寸 329 × 249 × 29 mm 和 289.7 × 208.7 × 20.8 mm。回导确认铝底五点实厚约 1.1 mm，六脚各接两根网丝。正式住宅重开后烤盘四处贴台，六脚贴盘最大误差 0.001 mm，架与盘壁无相交。累计 101/207，Tripo 实扣 0。[空盘](renders/library/A280-refined.png) · [独立网架](renders/library/A281-refined.png) · [旧版同机位](renders/S003/kitchen-baking-sheet-and-rack-before.png) · [新版同机位](renders/S003/kitchen-baking-sheet-and-rack-refined.png) · [Nordic Ware](https://www.nordicware.com/products/naturals-quarter-sheet-with-multi-task-oven-cooling-rack/) · [USA Pan](https://www.usapan.com/quarter-sheet-cooling-rack-and-pan-set)
