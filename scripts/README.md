@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A216 石油蓝三折伞
+
+用 `build_s003_entry_utility_items.py -- --umbrella-candidate <库外 A216 目录>` 生成双格式。用 `check_s003_folded_umbrella.py -- --glb <A216.glb>` 检查束带和手环。在 `-b house.blend` 下运行同一脚本复验凳面承托，附 `--render <目录>` 出玄关同机位。
+
 ### A270 深苔灰桌面订书机
 
 用 `build_s003_measuring_and_fastening.py -- --stapler-candidate <库外 A270 目录>` 生成双格式。用 `check_s003_desk_stapler.py -- --glb <A270.glb>` 核对纸口和压柄，打开 `-b house.blend` 后运行同一脚本核对止滑脚及窗桌承托，附 `--render <目录>` 出原位图。

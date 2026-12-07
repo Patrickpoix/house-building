@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A216 石油蓝三折伞
+
+- 参考 BLUNT Metro 的软触短柄和束带，以及 Knirps T.200 的闭合长度与深蓝色系。将宽螺旋伞布改为收紧腰部的八片窄束，配石油蓝密织伞布、低对比叠带和沿凳面回落的扁手环。玄关同机位中，短椭圆握柄和薄织带形成清楚的材质分界，伞身轮廓收敛。正式尺寸 74.0 × 290.5 × 45.9 mm，BLEND、GLB 各 16 件网格，含四张 2K 贴图。回导核对叠带和手环接合，住宅正式重开后伞布和握柄贴凳误差分别为 0.005、0.004 mm，与邻件无相交。累计 108/207，Tripo 实扣 0。[独立回导](renders/library/A216-refined.png) · [旧版原位](renders/S003/entry-folded-umbrella-before.png) · [新版原位](renders/S003/entry-folded-umbrella-refined.png) · [BLUNT Metro](https://bluntumbrellas.com/products/blunt-metro?variant=40754995527777) · [Knirps T.200](https://knirps.com/953201-t-200-medium-duomatic-new.html)
+
 ## 2026-12-06 · A270 深苔灰桌面订书机
 
 - 参考 Leitz Cosy 的连续握压面和 El Casco 的漆壳与金属层次。以窄长薄壁压柄、深橄榄底座和缎面钢轨取代砖红鼓面和粗亮外露弹匣，保留窗桌位置及 35 × 124 mm 占地。正式 BLEND、GLB 各 46 件网格，高 46.8 mm，保留砧板 2K 拉丝。纸口三点最小净空 5.70 mm，压柄 0° 至开启 55° 每 5° 核对与砧板和底座净空。正式住宅重开后两脚六点最大贴台误差 0.002 mm。已目视独立开闭和窗桌同机位。累计 107/207，Tripo 实扣 0。[独立闭合](renders/library/A270-refined.png) · [打开压柄](renders/library/A270-open-refined.png) · [旧版原位](renders/S003/dining-window-stapler-before.png) · [新版原位](renders/S003/dining-window-stapler-refined.png) · [Leitz Cosy](https://www.updesignstudio.de/en/projects/cosy) · [El Casco](https://el-casco.com/produkt/stapler-m10-cg/?lang=en)

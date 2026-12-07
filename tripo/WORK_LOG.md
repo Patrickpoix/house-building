@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-06 · A216 石油蓝三折伞
+
+- Blender 重做收束窄廓、短椭圆握柄和扁织带，双格式、凳面承托及玄关实图复验通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-06 · A270 深苔灰桌面订书机
 
 - Blender 精修薄压柄、苔灰涂层和缎面轨。正式双格式、纸口、开启和窗桌同机位通过。Tripo 实扣 0。[复核](../REPORT.md)

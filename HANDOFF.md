@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A216 石油蓝三折伞
+
+- 正式双格式、束带、扁手环、换鞋凳承托和同机位通过，累计 108/207。接续 A265 保温水瓶，参考 KINTO Trail Tumbler 的砂色与 Snow Peak 的收肩。候选位于 `LOCAL_PLATFORM_SCRATCH_ROOT/house-bottle-form-quality`。正式 A265 暂用旧包，继续用同机位核对肩部、提环和凳面承托。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A270 深苔灰桌面订书机
 
 - 正式双格式、纸口、压柄开启和窗桌同机位通过，累计 107/207。接续 A216 三折伞，参考 BLUNT Metro 和 Knirps 的闭合收束形态。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-folded-umbrella-quality`，入口 `build_s003_entry_utility_items.py -- --umbrella-candidate <库外 A216 目录>`。正式三折伞仍沿用旧包，继续目视候选的窄束、短握柄、软手环及凳面接触。[验收报告](REPORT.md)

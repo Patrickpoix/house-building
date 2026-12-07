@@ -1,12 +1,13 @@
 """制作折叠伞、家政水桶、除尘掸和隔热手套，验收日常使用尺度。"""
 
 import argparse
-from math import cos, pi, sin, tau
+from math import cos, exp, pi, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.geometry import interpolate_bezier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -18,61 +19,128 @@ from build_s003_duster import DUSTER, microfiber_duster
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
-from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, write_asset_package
+from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 from build_s003_oven_mitt import MITT, oven_mitt
 from build_s003_utility import FLOOR_TOP
+from texture_s003_plain_weave import TILE, plain_weave_materials
 
 
 UMBRELLA, BUCKET = 'A216', 'A217'
+UMBRELLA_TIE = '折叠伞_叠搭式细织束带'
+UMBRELLA_LOOP = '折叠伞_随凳面下垂的扁织手环'
+UMBRELLA_GRIP = '折叠伞_短椭圆软触握柄'
+UMBRELLA_PANEL = '折叠伞_顺向收束的伞片'
+TIE_HEIGHT = .116
+SHELL_TILE = .26 * TILE
+WEBBING_TILE = .58 * TILE
 BUCKET_LOCATION = (4.230, 3.700, FLOOR_TOP)
 BUCKET_VIEW = ((5.02, 3.46, .91), (*BUCKET_LOCATION[:2], .17), 50)
 
 
-def folded_umbrella():
-    nylon = textile('折叠伞_暗靛色防撕织布', (0.035, 0.058, 0.101))
-    braid = textile('折叠伞_蓝灰织带', (0.029, 0.044, 0.066))
-    grip = room_material('折叠伞_炭灰手柄', (0.039, 0.052, 0.053), 0.55)
-    snap = room_material('折叠伞_消光按扣', (0.12, 0.14, 0.15), 0.37, 0.54)
-    parts = [rod('折叠伞_闭合状态中心轴', (0, 0, 0.027), (0, 0, 0.251), 0.011, snap),
-             cylinder('折叠伞_顶帽和包头', (0, 0, 0.260), 0.0125, 0.010, grip)]
-    handle_profile = ((0.0164, 0.0), (0.0175, 0.003), (0.0171, 0.008), (0.0155, 0.020),
-                      (0.0157, 0.039), (0.0174, 0.053), (0.0165, 0.058))
-    rings = [[(r * cos(a), r * sin(a), z) for a in (tau * i / 48 for i in range(48))] for r, z in handle_profile]
-    parts.append(ring_surface('折叠伞_内收式软触握柄', rings, [grip], caps=(True, True)))
-    parts.append(rod('折叠伞_释放键环', (0.014, 0, 0.041), (0.0165, 0, 0.041), 0.0065, snap))
-    parts.append(rod('折叠伞_凹陷释放键', (0.0155, 0, 0.041), (0.0167, 0, 0.041), 0.0055, grip))
+def folded_point(radius, angle, height):
+    # 平放的伞束由凳面和收纳带约束，下面的折片压得更平。
+    y = radius * sin(angle)
+    if y < -.0204:
+        y = -.0204 + .24 * (y + .0204)
+    return radius * cos(angle), y, height
+
+
+def wrist_webbing(material):
+    segments = (
+        ((.008, -.010, .003), (.014, -.014, -.006), (.025, -.0204, -.027), (.040, -.0208, -.024)),
+        ((.040, -.0208, -.024), (.051, -.0208, -.021), (.049, -.0202, -.012), (.039, -.0192, -.008)),
+        ((.039, -.0192, -.008), (.027, -.019, -.004), (.021, -.008, -.002), (.009, -.004, .003)),
+    )
+    points = [point for segment in segments
+              for point in interpolate_bezier(*(Vector(v) for v in segment), 15)[:-1]]
+    points.append(Vector(segments[-1][-1]))
+    up = Vector((0, 1, 0))
+    detail = [tau * i / 12 for i in range(12)]
+    rings = []
+    for i, point in enumerate(points):
+        tangent = (points[min(i + 1, len(points) - 1)] - points[max(i - 1, 0)]).normalized()
+        across = tangent.cross(up).normalized()
+        rings.append([point + .0022 * cos(a) * across + .00055 * sin(a) * up for a in detail])
+    loop = ring_surface(UMBRELLA_LOOP, rings, [material], caps=(True, True))
+    for uv in loop.data.uv_layers.active.data:
+        uv.uv.x *= .010 / WEBBING_TILE
+        uv.uv.y *= .127 / WEBBING_TILE
+    return loop
+
+
+def folded_umbrella(folder=None):
+    nylon, braid = plain_weave_materials(folder or LIBRARY / UMBRELLA, UMBRELLA, '折叠伞', (
+        ('深石油蓝致密伞布', (.066, .122, .163), (.073, .132, .174)),
+        ('深蓝灰平纹织带', (.048, .068, .088), (.053, .076, .098)),
+    ), map_label='致密纤维')
+    for material, strength, specular in ((nylon, .23, .18), (braid, .34, .15)):
+        nodes = material.node_tree.nodes
+        nodes['Normal Map'].inputs['Strength'].default_value = strength
+        shader = nodes['Principled BSDF']
+        shader.inputs['Sheen Weight'].default_value = .025
+        shader.inputs['Specular IOR Level'].default_value = specular
+    grip = room_material('折叠伞_暗炭灰包胶', (.032, .043, .041), .50)
+    bezel = room_material('折叠伞_烟黑树脂键圈', (.060, .074, .073), .40)
+    parts = [rod('折叠伞_闭合中心轴', (0, 0, .028), (0, 0, .259), .0105, bezel),
+             cylinder('折叠伞_低矮端帽', (0, 0, .260), .0125, .008, grip)]
+    handle_profile = ((.015, 0), (.0172, .0018), (.0182, .004), (.0184, .009),
+                      (.0181, .019), (.0171, .037), (.0168, .047), (.0172, .052),
+                      (.017, .055), (.015, .057))
+    angles = [tau * i / 64 for i in range(64)]
+    rings = [[(r * cos(a), 1.04 * r * sin(a) - .00225, z) for a in angles] for r, z in handle_profile]
+    parts.append(ring_surface(UMBRELLA_GRIP, rings, [grip], caps=(True, True)))
+    parts.append(rounded_box('折叠伞_椭圆释放键座', (.0160, -.0015, .039), (.0040, .0100, .0170), .0019, bezel))
+    parts.append(rounded_box('折叠伞_包胶释放键', (.0177, -.0015, .039), (.0023, .0068, .0134), .0010, grip))
     for gore in range(8):
-        rows, cols = 49, 13
+        rows, cols = 61, 15
         vertices, faces = [], []
         for row in range(rows):
             t = row / (rows - 1)
             for col in range(cols):
                 u = col / (cols - 1)
-                a = tau * gore / 8 + 3.1 * t + 0.89 * u + 0.055 * sin(tau * t + gore) * sin(pi * u)
-                end = 0.058 + 0.020 * (1 - u) ** 1.5 + 0.006 * ((gore % 4) / 3)
-                height = end + (0.258 - end) * t
-                radius = (0.0182 + 0.0052 * sin(pi * t) ** 0.7 + 0.0024 * (1 - u) ** 1.7
-                          + 0.0007 * sin(28 * t + gore) * sin(pi * u) - 0.0050 * t ** 9)
-                vertices.append((radius * cos(a), radius * sin(a), height))
+                a = tau * gore / 8 + .49 * t + .43 * t ** 2 + .89 * u
+                cuff = .058 + .012 * (1 - u)**1.6 + .002 * (gore % 2)
+                height = cuff + (.259 - cuff) * t
+                clamped = exp(-((height - TIE_HEIGHT) / .021)**2)
+                fullness = .0060 * sin(pi * t)**.76 - .0027 * clamped
+                edge = (.0012 * (1 - u)**2 + .0012 * sin(pi * u)**2) * (1 - .75 * clamped)
+                radius = .017 + fullness + edge - .0050 * t**9
+                vertices.append(folded_point(radius, a, height))
                 if row and col:
                     i = row * cols + col
                     faces.append((i - cols - 1, i - cols, i, i - 1))
-        panel = mesh_object('折叠伞_受束带约束的伞布折片', vertices, faces, [nylon])
-        uv = panel.data.uv_layers.new(name='防撕布纹UV')
+        panel = mesh_object(UMBRELLA_PANEL, vertices, faces, [nylon])
+        uv = panel.data.uv_layers.new(name='伞布同裁向展开')
         for face in panel.data.polygons:
             face.use_smooth = True
             for loop in face.loop_indices:
                 row, col = divmod(panel.data.loops[loop].vertex_index, cols)
-                uv.data[loop].uv = (col * 0.023 / (cols - 1), row * 0.20 / (rows - 1))
-        panel.modifiers.new('伞布实体厚度', 'SOLIDIFY').thickness = 0.00048
+                uv.data[loop].uv = (.024 * col / (cols - 1) / SHELL_TILE,
+                                    .199 * row / (rows - 1) / SHELL_TILE)
+        panel.modifiers.new('伞布实体厚度', 'SOLIDIFY').thickness = .00020
         parts.append(panel)
-    belt = ((0.0240, 0.110), (0.0254, 0.110), (0.0254, 0.125), (0.0240, 0.125))
-    rings = [[(r * cos(a), r * sin(a), z) for a in (tau * i / 64 for i in range(64))] for r, z in belt]
-    parts.append(ring_surface('折叠伞_环向束带', rings, [braid], closed_rows=True))
-    parts.append(rod('折叠伞_束带金属按扣', (0.024, 0, 0.118), (0.027, 0, 0.118), 0.0054, snap))
-    parts.append(tube('折叠伞_闭合手绳', [(0.011, 0.009, 0.003), (0.017, 0.009, -0.002),
-                       (0.028, 0.011, -0.015), (0.042, 0.008, -0.022), (0.048, 0.003, -0.021),
-                       (0.044, -0.003, -0.015), (0.029, -0.006, -0.005), (0.013, 0.004, 0.004)], 0.0018, braid, 14))
+    belt = ((.0189, .1075), (.02045, .1075), (.021, .1245), (.0197, .1245))
+    rings = [[folded_point(r, a, z) for a in angles] for r, z in belt]
+    tie = ring_surface(UMBRELLA_TIE, rings, [braid], closed_rows=True)
+    for uv in tie.data.uv_layers.active.data:
+        uv.uv.x *= .128 / WEBBING_TILE
+        uv.uv.y *= .035 / WEBBING_TILE
+    tab = []
+    for i in range(27):
+        a = -.67 + 1.04 * i / 26
+        curve = .00055 * (i / 26)**4
+        for z in (.1083, .1237):
+            tab.append(folded_point(.02071 + .00055 * (z - .1083) / .0154 + curve, a, z))
+    hem = mesh_object('折叠伞_束带叠口与提角', tab,
+                      [(i, i + 2, i + 3, i + 1) for i in range(0, len(tab) - 2, 2)], [braid])
+    uv = hem.data.uv_layers.new(name='束带提角展开')
+    for face in hem.data.polygons:
+        face.use_smooth = True
+        for loop in face.loop_indices:
+            row, col = divmod(hem.data.loops[loop].vertex_index, 2)
+            uv.data[loop].uv = (.022 * row / 26 / WEBBING_TILE, .0154 * col / WEBBING_TILE)
+    hem.modifiers.new('织带厚度', 'SOLIDIFY').thickness = .00065
+    parts.extend((tie, hem, wrist_webbing(braid)))
     # 收纳时平放，同一套坐标也用于 GLB 落地原点。
     transform = Matrix.Translation((0, 0.123, 0.025825)) @ Matrix.Rotation(pi / 2, 4, 'X')
     bpy.context.view_layer.update()
@@ -127,15 +195,18 @@ def main():
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument('--mitt-candidate', type=Path)
     candidates.add_argument('--duster-candidate', type=Path)
+    candidates.add_argument('--umbrella-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    candidate = args.mitt_candidate or args.duster_candidate
-    if candidate:
-        asset, build = (MITT, oven_mitt) if args.mitt_candidate else (DUSTER, microfiber_duster)
+    for asset, build, candidate in ((MITT, oven_mitt, args.mitt_candidate),
+                                    (DUSTER, microfiber_duster, args.duster_candidate),
+                                    (UMBRELLA, folded_umbrella, args.umbrella_candidate)):
+        if candidate is None:
+            continue
         folder = candidate.resolve()
         if folder.name != asset or folder.is_relative_to(LIBRARY):
             parser.error(f"请指定正式资产库之外的 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = build()
+        parts = build(folder) if asset == UMBRELLA else build()
         settle_at_origin(parts)
         write_asset_package(own_collection(asset, parts, Vector((0., 0., 0.))), folder)
         return
