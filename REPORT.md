@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A249 开敞单柱落地伞架
+
+- 参考 Schönbuch 的开敞钢架、重底与独立接水件，以及 Yamazaki 的窄占地。删除环绕竖杆，将整体形态改为一根后掠收腰柱、深暖褐圆角导向框、薄配重底座和可提取的浅色炻器盘。玄关同机位中，墙角可透过框架，釉面与低光钢形成清晰分层。保留 252 × 191 mm 占地，高 480.5 mm。正式 BLEND、GLB 各 8 件网格，回导验证三点承托和托盘向前提取。正式住宅重开后四脚最大贴地误差 0.001 mm，邻墙无相交。四樘门以 1° 逐角复核，A249 与落尘垫均纳入障碍检查。累计 110/207，Tripo 实扣 0。[独立回导](renders/library/A249-refined.png) · [旧版原位](renders/S003/entry-umbrella-stand-before.png) · [新版原位](renders/S003/entry-umbrella-stand-refined.png) · [Schönbuch](https://www.schoenbuch.com/shop/accessories/umbrella-stands) · [Yamazaki](https://theyamazakihome-europe.com/collections/umbrella-storage/products/slim-umbrella-stand)
+
 ## 2026-12-06 · A265 砂岩米提环保温水瓶
 
 - 参考 KINTO Trail Tumbler 的同系砂色盖身和 Snow Peak Aurora 的简洁收肩。重做连续窄肩、平滑薄裙旋盖和宽圆提环，压低止滑底圈。玄关同机位中，砂岩米在棕帆布与石油蓝三折伞之间保持清楚的明度层次，提环开口从原机位可辨。正式尺寸 72.6 × 72.6 × 266.1 mm，BLEND、GLB 各 6 件网格，保温外胆附 2K 粉末漆贴图。独立开盖和闭合已目视，三处最小指孔 19.58 mm。正式住宅重开后底圈四点最大贴凳误差 0.001 mm，与邻件无相交。累计 109/207，Tripo 实扣 0。[独立闭合](renders/library/A265-refined.png) · [旋盖提离](renders/library/A265-open-refined.png) · [旧版原位](renders/S003/entry-insulated-bottle-before.png) · [新版原位](renders/S003/entry-insulated-bottle-refined.png) · [KINTO](https://kinto-usa.com/collections/best-sellers/products/20211?variant=40899381395504) · [Snow Peak](https://www.snowpeak.com/collections/drinkware/products/ti-aurora-bottle)

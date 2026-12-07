@@ -19,10 +19,15 @@ from build_s003_home_essentials import top_of
 from build_s003_kitchen_props import rod
 from build_s003_kitchen_storage import print_mark
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
 
 
 SCALE, SHARPENER, UMBRELLA_STAND = 'A247', 'A248', 'A249'
+STAND_LOOP = '伞架_闭合椭圆导向框'
+STAND_SPINE = '伞架_后掠成型单柱'
+STAND_BASE = '伞架_低轮廓配重钢底'
+STAND_TRAY = '伞架_可提起的暖石色接水盘'
+STAND_FOOT = '伞架_底圈下止滑脚'
 
 
 def bathroom_scale():
@@ -93,40 +98,37 @@ def knife_sharpener():
 
 
 def umbrella_stand():
-    metal = room_material('伞架_焦茶色粉末涂层钢', (0.165, 0.107, 0.077), 0.48, 0.11)
-    stone = room_material('伞架_盐釉接水陶盘', (0.260, 0.205, 0.145), 0.37)
-    rubber = room_material('伞架_防滑软脚', (0.065, 0.060, 0.049), 0.74)
-    top = ((0.252, 0.189, 0.464, 0.044), (0.252, 0.189, 0.477, 0.044),
-           (0.247, 0.184, 0.481, 0.042), (0.238, 0.175, 0.481, 0.038),
-           (0.235, 0.172, 0.478, 0.036), (0.235, 0.172, 0.464, 0.036))
-    base = ((0.200, 0.140, 0.006, 0.022), (0.218, 0.158, 0.011, 0.024),
-            (0.235, 0.175, 0.021, 0.030), (0.239, 0.179, 0.044, 0.031),
-            (0.236, 0.176, 0.049, 0.029), (0.218, 0.158, 0.049, 0.025),
-            (0.213, 0.153, 0.044, 0.024), (0.204, 0.144, 0.023, 0.020),
-            (0.192, 0.132, 0.019, 0.017))
-    lower_frame = ((0.248, 0.185, 0.004, 0.035), (0.250, 0.190, 0.010, 0.036),
-                   (0.250, 0.190, 0.034, 0.036), (0.242, 0.181, 0.034, 0.032),
-                   (0.242, 0.181, 0.010, 0.032), (0.197, 0.137, 0.006, 0.021),
-                   (0.197, 0.137, 0.004, 0.021))
+    metal = room_material('伞架_暖墨褐粉末涂层钢', (.091, .073, .056), .51)
+    stone = room_material('伞架_暖石色细釉炻器', (.38, .346, .281), .32)
+    rubber = room_material('伞架_暖石墨止滑胶', (.063, .057, .049), .78)
+    top = ((.234, .170, .466, .051), (.237, .173, .4635, .0525), (.243, .179, .463, .0555),
+           (.250, .186, .4655, .059), (.252, .188, .469, .060), (.252, .188, .475, .060),
+           (.249, .185, .4788, .0585), (.244, .180, .4805, .056), (.239, .175, .4800, .0535),
+           (.235, .171, .4775, .0515), (.234, .170, .473, .051))
+    plinth = ((.232, .176, .004, .049), (.243, .185, .004, .053), (.250, .191, .006, .056),
+              (.252, .191, .0095, .057), (.251, .190, .013, .0565), (.247, .186, .016, .055),
+              (.239, .181, .017, .0525))
+    # 后柱的截面和中心逐段收放，正面留空，湿伞从两侧通风。
+    back = ((.082, .019, .0135, -.072), (.086, .019, .020, -.073), (.081, .016, .037, -.0735),
+            (.072, .0135, .075, -.074), (.061, .0105, .140, -.0755), (.055, .0095, .245, -.078),
+            (.054, .0095, .338, -.0805), (.056, .0098, .408, -.083), (.059, .0102, .446, -.085),
+            (.064, .0100, .465, -.0878), (.068, .0088, .473, -.0892))
+    basin = ((.189, .110, .017, .041), (.201, .120, .017, .046), (.208, .126, .0185, .049),
+             (.214, .130, .023, .051), (.220, .136, .037, .054), (.222, .138, .044, .055),
+             (.221, .137, .048, .0545), (.217, .133, .050, .0525), (.211, .127, .0495, .0495),
+             (.207, .123, .0468, .0475), (.202, .118, .038, .045), (.195, .111, .029, .0415),
+             (.186, .102, .026, .037), (.176, .092, .0255, .033))
     parts = [
-        ring_surface('伞架_有厚度的卷口防刮框', [list(rounded_rectangle(*p, 18)) for p in top],
-                     [metal], closed_rows=True),
-        ring_surface('伞架_焊接下圈与托盘承托边', [list(rounded_rectangle(*p, 18)) for p in lower_frame],
-                     [metal], closed_rows=True),
-        ring_surface('伞架_独立连续接水陶盘', [list(rounded_rectangle(*p, 18)) for p in base],
-                     [stone], caps=(True, True)),
+        ring_surface(STAND_LOOP, [list(rounded_rectangle(*p, 24)) for p in top], [metal], closed_rows=True),
+        ring_surface(STAND_BASE, [list(rounded_rectangle(*p, 24)) for p in plinth], [metal], caps=(True, True)),
+        ring_surface(STAND_SPINE, [[(x, y + shift, z) for x, y, z in rounded_rectangle(w, d, h, .0039, 12)]
+                                  for w, d, h, shift in back], [metal], caps=(True, True)),
+        ring_surface(STAND_TRAY, [[(x, y + .011, z) for x, y, z in rounded_rectangle(*p, 24)]
+                                  for p in basin], [stone], caps=(True, True)),
     ]
-    # 焊点分布在圆角框的直边上，四角留出清理空间。
     for side in (-1, 1):
-        for x in (-0.075, -0.045, -0.015, 0.015, 0.045, 0.075):
-            parts.append(rod('伞架_前后通风立杆', (x, side * 0.0925, 0.028),
-                             (x * 1.07, side * 0.091, 0.472), 0.0030, metal))
-        for y in (-0.047, -0.016, 0.016, 0.047):
-            parts.append(rod('伞架_两侧通风立杆', (side * 0.123, y, 0.028),
-                             (side * 0.122, y * 1.07, 0.472), 0.0030, metal))
         for y in (-0.046, 0.046):
-            parts.append(cylinder('伞架_底圈下止滑脚', (side * 0.109, y, 0.003),
-                                  0.010, 0.006, rubber, vertices=36))
+            parts.append(cylinder(STAND_FOOT, (side * .086, y, .003), .010, .006, rubber, vertices=36))
     return parts
 
 
@@ -135,7 +137,15 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'household-climate/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'small-daily-fixtures/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--stand-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.stand_candidate:
+        folder = args.stand_candidate.resolve()
+        if folder.name != UMBRELLA_STAND or folder.is_relative_to(LIBRARY):
+            parser.error('请指定正式资产库之外的 A249 候选目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(UMBRELLA_STAND, umbrella_stand(), Vector((0, 0, 0))), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')
