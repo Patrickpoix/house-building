@@ -186,7 +186,7 @@
 | [A267](A267/) 白橡台式纸卷架 | 升级通过 | 0.144 × 0.1583 × 0.2822 | 水槽旁北侧台面。收肩浅橡底、暖银透空提环、贯通纸芯、柔弧纸尾与 2K 压花。[独立](../renders/library/A267-refined.png) · [原位](../renders/S003/kitchen-paper-towel-refined.png) |
 | [A268](A268/) 白橡木台式胶带座 | 已正式验收 | 0.055 × 0.148 × 0.067 | 餐区窗桌右端。可单独选取的钢轴、纸芯胶带、透明引头、实际短锯齿和止滑底，使用白橡木皮 2K PBR。 |
 | [A269](A269/) 灰橄榄刻度矮身玻璃量杯 | 升级通过 | 0.1669 × 0.1150 × 0.1067 | 厨房水槽前。500 mL 实容刻度、短注嘴、薄圈足与连续玻璃握把。[独立](../renders/library/A269-refined.png) · [原位](../renders/S003/kitchen-measuring-jug-refined.png) |
-| [A270](A270/) 桌面订书机 | 已正式验收 | 0.035 × 0.124 × 0.0532 | 餐区窗桌。参考 [Leitz 5501 的尺度及装钉结构](https://www.leitz.com/en-ie/products/stapling--punching/desktop-staplers/leitz-nexxt-small-stapler/)，原创掌压壳、分离的压柄轴、带簧弹匣和 2K 拉丝钢砧板。 |
+| [A270](A270/) 深苔灰桌面订书机 | 升级通过 | 0.035 × 0.124 × 0.0468 | 餐区窗桌。窄长薄壁压柄、缎面钢导轨、独立轴和 2K 拉丝砧板。[开盖](../renders/library/A270-open-refined.png) · [原位](../renders/S003/dining-window-stapler-refined.png) |
 | [A271](A271/) 暖白与青瓷手动榨汁器 | 升级通过 | 0.1270 × 0.1212 × 0.0756 | 厨房备料台。薄导流碗嘴、双拇指缘、六瓣青瓷压头与十道贯通滤槽。[独立](../renders/library/A271-refined.png) · [原位](../renders/S003/kitchen-citrus-juicer-refined.png) |
 | [A272](A272/) 350 mL 法压壶 | 已正式验收 | 0.1316 × 0.088 × 0.154 | 厨房木托盘。参考 [Bodum 350 mL 手压冲煮结构](https://www.bodum.com/us/en/10948-04bus-brazil)，原创硼硅玻璃杯、带实孔的双向钢丝滤网、独立壶盖和白橡 2K 压钮。 |
 | [A273](A273/) 拉链洗衣网袋 | 升级通过 | 0.2189 × 0.2269 × 0.0089 | 家政折叠台。暖灰扁平双层经纬网、薄织带包边、低位螺旋链和拉片护套。[回导](../renders/library/A273-product.png) · [原位](../renders/S003/utility-washing-mesh-refined.png) |

@@ -17,6 +17,7 @@ from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
 from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import rod
@@ -30,6 +31,9 @@ from build_s003_reusable_openings import parent_parts
 JUG, STAPLER, JUICER = 'A269', 'A270', 'A271'
 JUG_BODY = '量杯_短注嘴杯胎与连续玻璃握把'
 JUG_FOOT_RADIUS = .049
+STAPLER_CAP = '订书机_弧面薄壁压柄'
+STAPLER_PIVOT = '订书机_压柄轴心'
+STAPLER_FEET = '订书机_横置止滑脚'
 ANGLES = [tau * i / 144 for i in range(144)]
 JUICER_BOWL = '柑橘榨汁器_暖白瓷接汁碗与导流嘴'
 JUICER_FILTER = '柑橘榨汁器_六瓣青瓷可提滤件'
@@ -166,16 +170,35 @@ def measuring_jug():
     return marks
 
 
+def stapler_cover(material):
+    # 先沿内顶与翻边走一周，再返回外顶，压柄下方保留弹匣空间。
+    section = [(.019, .079, .0419, .007), (.024, .096, .0418, .008),
+               (.027, .106, .0406, .008), (.0284, .111, .038, .0085),
+               (.0291, .112, .0330, .0087), (.0300, .114, .0310, .009),
+               (.0320, .116, .0310, .0097), (.0345, .118, .0328, .0105),
+               (.0350, .1185, .0370, .0108), (.0346, .1180, .0408, .011),
+               (.0318, .1150, .0440, .0115), (.0262, .1088, .0454, .012),
+               (.0203, .0980, .0457, .0094)]
+    rings = []
+    for width, depth, height, corner in section:
+        rings.append([(x, y - .001, z - .026 * y - .0013 * (x / .018)**2)
+                      for x, y, z in rounded_rectangle(width, depth, height, corner, 12)])
+    cover = ring_surface(STAPLER_CAP, rings, [material], caps=(True, True))
+    cover.modifiers.new('细圆角连续压铸面', 'SUBSURF').levels = 2
+    return cover
+
+
 def stapler():
-    steel = satin_steel(STAPLER)
-    top = room_material('订书机_砖红细砂压柄', (0.40, 0.102, 0.061), 0.43)
-    base = room_material('订书机_暖炭灰底壳', (0.057, 0.049, 0.042), 0.52)
+    plate = satin_steel(STAPLER)
+    steel = room_material('订书机_窄边缎面不锈钢', (.43, .432, .40), .35, .93)
+    top = room_material('订书机_深苔灰细纹涂层', (.195, .239, .194), .36)
+    base = room_material('订书机_深橄榄灰底座', (.059, .077, .061), .42)
     rubber = room_material('订书机_防滑底脚', (0.028, 0.024, 0.021), 0.78)
     parts = [rounded_box('订书机_承重底座', (0, 0, 0.0073), (0.035, 0.124, 0.0105), 0.0042, base)]
     for y in (-0.044, 0.045):
-        parts.append(rounded_box('订书机_横置止滑脚', (0, y, 0.0016), (0.025, 0.014, 0.0032), 0.0015, rubber))
+        parts.append(rounded_box(STAPLER_FEET, (0, y, 0.0016), (0.025, 0.014, 0.0032), 0.0015, rubber))
     discharge_y = -0.048
-    anvil = rounded_box('订书机_双导槽砧板', (0, discharge_y, 0.0140), (0.020, 0.020, 0.0038), 0.0017, steel)
+    anvil = rounded_box('订书机_双导槽砧板', (0, discharge_y, 0.0140), (0.020, 0.020, 0.0038), 0.0017, plate)
     for x in (-0.0046, 0.0046):
         cutter = rounded_box('订书机_弯脚槽切体', (x, discharge_y, 0.0162), (0.0051, 0.0020, 0.0036), 0.00085, steel)
         bore(anvil, cutter)
@@ -198,16 +221,9 @@ def stapler():
         magazine.append(tube('订书机_成排订针', [(-0.006, y, 0.024), (-0.006, y, 0.030),
                                                 (0.006, y, 0.030), (0.006, y, 0.024)], 0.00036, steel, 8))
 
-    profile = [(-0.060, 0.006, 0.041, 0.004), (-0.057, 0.013, 0.043, 0.0064),
-               (-0.050, 0.016, 0.0449, 0.0080), (-0.037, 0.0168, 0.0445, 0.0094),
-               (-0.015, 0.0158, 0.0387, 0.0085), (0.015, 0.0148, 0.0340, 0.0079),
-               (0.038, 0.0148, 0.0326, 0.0098), (0.053, 0.0142, 0.0325, 0.0096),
-               (0.060, 0.0118, 0.0334, 0.0079), (0.061, 0.006, 0.0334, 0.0048)]
-    cover = ring_surface('订书机_掌压弧面上盖', [[(width * cos(a), y, middle - rise * sin(a))
-                          for a in ANGLES[::3]] for y, width, middle, rise in profile], [top], caps=(True, True))
-    cover.modifiers.new('连续注塑收边', 'SUBSURF').levels = 2
-    blade = rounded_box('订书机_冲针推片', (0, discharge_y, 0.034), (0.013, 0.00155, 0.009), 0.00045, steel)
-    hinge = bpy.data.objects.new('订书机_压柄轴心', None)
+    cover = stapler_cover(top)
+    blade = rounded_box('订书机_冲针推片', (0, discharge_y, 0.0375), (0.013, 0.00155, 0.016), 0.00045, steel)
+    hinge = bpy.data.objects.new(STAPLER_PIVOT, None)
     bpy.context.scene.collection.objects.link(hinge)
     hinge.location = pivot
     parent_parts(hinge, [cover, blade])
@@ -307,10 +323,13 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--jug-candidate', type=Path)
     mode.add_argument('--juicer-candidate', type=Path)
+    mode.add_argument('--stapler-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.jug_candidate or args.juicer_candidate:
-        asset, build, destination = ((JUG, measuring_jug, args.jug_candidate) if args.jug_candidate
-                                     else (JUICER, citrus_juicer, args.juicer_candidate))
+    for asset, build, destination in ((JUG, measuring_jug, args.jug_candidate),
+                                      (JUICER, citrus_juicer, args.juicer_candidate),
+                                      (STAPLER, stapler, args.stapler_candidate)):
+        if destination is None:
+            continue
         folder = destination.resolve()
         if folder.name != asset or folder.is_relative_to(LIBRARY):
             parser.error(f'请在正式资产库之外指定 {asset} 输出目录')

@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A270 深苔灰桌面订书机
+
+- 参考 Leitz Cosy 的连续握压面和 El Casco 的漆壳与金属层次。以窄长薄壁压柄、深橄榄底座和缎面钢轨取代砖红鼓面和粗亮外露弹匣，保留窗桌位置及 35 × 124 mm 占地。正式 BLEND、GLB 各 46 件网格，高 46.8 mm，保留砧板 2K 拉丝。纸口三点最小净空 5.70 mm，压柄 0° 至开启 55° 每 5° 核对与砧板和底座净空。正式住宅重开后两脚六点最大贴台误差 0.002 mm。已目视独立开闭和窗桌同机位。累计 107/207，Tripo 实扣 0。[独立闭合](renders/library/A270-refined.png) · [打开压柄](renders/library/A270-open-refined.png) · [旧版原位](renders/S003/dining-window-stapler-before.png) · [新版原位](renders/S003/dining-window-stapler-refined.png) · [Leitz Cosy](https://www.updesignstudio.de/en/projects/cosy) · [El Casco](https://el-casco.com/produkt/stapler-m10-cg/?lang=en)
+
 ## 2026-12-06 · A271 暖白与青瓷手动榨汁器
 
 - 参考 KAI SELECT100 的低压头、放射筋与导流嘴，以及 Kihara Sitaku 的紧凑瓷器轮廓。将高锥与厚塑料滤盘改成可拆的浅青瓷六瓣件，两个拇指缘抬过碗口，露出暖白接汁碗的薄导流嘴。正式 BLEND、GLB 各 2 件网格，127.0 × 121.2 × 75.6 mm。十道槽贯通，七点最大承插误差 0.005 mm，滤件四段上提无相交。正式住宅重开后圈足八点贴台，最大误差 0.002 mm。已目视独立组装、揭开和厨房同机位。累计 106/207，Tripo 实扣 0。[独立回导](renders/library/A271-refined.png) · [滤件揭开](renders/library/A271-lifted-refined.png) · [旧版原位](renders/S003/kitchen-citrus-juicer-before.png) · [新版原位](renders/S003/kitchen-citrus-juicer-refined.png) · [KAI 产品图册](https://kai-europe.com/wp-content/uploads/2023/07/KAI_kitchen_knives_catalogue_2023_en.pdf#page=108) · [Kihara Sitaku](https://ameico.com/products/sitaku-lemon-squeezer)

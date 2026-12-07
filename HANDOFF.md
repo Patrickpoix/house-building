@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A270 深苔灰桌面订书机
+
+- 正式双格式、纸口、压柄开启和窗桌同机位通过，累计 107/207。接续 A216 三折伞，参考 BLUNT Metro 和 Knirps 的闭合收束形态。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-folded-umbrella-quality`，入口 `build_s003_entry_utility_items.py -- --umbrella-candidate <库外 A216 目录>`。正式三折伞仍沿用旧包，继续目视候选的窄束、短握柄、软手环及凳面接触。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A271 暖白与青瓷手动榨汁器
 
 - 正式双格式、通槽、承插、滤件上提和厨房同机位通过，累计 106/207。接续 A270 桌面订书机，参考 Leitz Cosy 的盘形握压面和 El Casco 的窄金属层次。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-desk-stapler-quality`，用 `build_s003_measuring_and_fastening.py -- --stapler-candidate <库外 A270 目录>` 重跑试制。正式订书机仍为旧版。[验收报告](REPORT.md)
