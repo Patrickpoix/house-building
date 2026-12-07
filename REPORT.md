@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-06 · A271 暖白与青瓷手动榨汁器
+
+- 参考 KAI SELECT100 的低压头、放射筋与导流嘴，以及 Kihara Sitaku 的紧凑瓷器轮廓。将高锥与厚塑料滤盘改成可拆的浅青瓷六瓣件，两个拇指缘抬过碗口，露出暖白接汁碗的薄导流嘴。正式 BLEND、GLB 各 2 件网格，127.0 × 121.2 × 75.6 mm。十道槽贯通，七点最大承插误差 0.005 mm，滤件四段上提无相交。正式住宅重开后圈足八点贴台，最大误差 0.002 mm。已目视独立组装、揭开和厨房同机位。累计 106/207，Tripo 实扣 0。[独立回导](renders/library/A271-refined.png) · [滤件揭开](renders/library/A271-lifted.png) · [旧版原位](renders/S003/kitchen-citrus-juicer-before.png) · [新版原位](renders/S003/kitchen-citrus-juicer-refined.png) · [KAI 产品图册](https://kai-europe.com/wp-content/uploads/2023/07/KAI_kitchen_knives_catalogue_2023_en.pdf#page=108) · [Kihara Sitaku](https://ameico.com/products/sitaku-lemon-squeezer)
+
 ## 2026-12-06 · A269 灰橄榄刻度矮身玻璃量杯
 
 - 参考 HARIO 量杯的短注嘴和握持比例，以及 KINTO OCT 的轻薄杯口与低对比标记。将旧外撇高杯调整为低身、微收口和薄圈足，改用灰橄榄烧结刻度。腕弧握把直接放样接入杯壁，连续玻璃边界在同机位消除了旧版直切接缝。正式 BLEND、GLB 各 17 件网格，166.9 × 115.0 × 106.7 mm。回导十条刻线最大容积偏差 0.14 mL，三处最小握持开口 30.82 mm，杯壁 2.76–2.83 mm。正式住宅重开后圈足八点最大贴台误差 0.002 mm，与水槽无相交。独立正背和厨房同机位已目视。累计 105/207，Tripo 实扣 0。[独立回导](renders/library/A269-refined.png) · [注嘴与握把](renders/library/A269-pour-and-grip.png) · [旧版原位](renders/S003/kitchen-measuring-jug-before.png) · [新版原位](renders/S003/kitchen-measuring-jug-refined.png) · [HARIO](https://www.hario-europe.com/products/hario-measure-cup-500ml) · [KINTO OCT](https://kinto-europe.com/products/28888)

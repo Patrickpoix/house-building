@@ -31,6 +31,14 @@ JUG, STAPLER, JUICER = 'A269', 'A270', 'A271'
 JUG_BODY = '量杯_短注嘴杯胎与连续玻璃握把'
 JUG_FOOT_RADIUS = .049
 ANGLES = [tau * i / 144 for i in range(144)]
+JUICER_BOWL = '柑橘榨汁器_暖白瓷接汁碗与导流嘴'
+JUICER_FILTER = '柑橘榨汁器_六瓣青瓷可提滤件'
+JUICER_LIFT = '柑橘榨汁器_滤件提取轴'
+JUICER_FOOT = .045
+JUICER_SEAT = .050
+FILTER_ANGLES = [tau * i / 120 for i in range(120)]
+DRAIN_STARTS = range(4, len(FILTER_ANGLES), 12)
+DRAIN_WIDTH = 3
 
 
 def fuse_jug_handle(vessel, upper, lower):
@@ -206,63 +214,108 @@ def stapler():
     return [*parts, *magazine, hinge, cover, blade]
 
 
+def filter_drains(filter_piece, inner_bottom, outer_top):
+    # 上下两段同角度的孔口直接缝合，釉面和槽壁共用连续拓扑。
+    mesh = bmesh.new()
+    mesh.from_mesh(filter_piece.data)
+    vertices, faces = list(mesh.verts), list(mesh.faces)
+    uv = mesh.loops.layers.uv.active
+    count = len(FILTER_ANGLES)
+    for start in DRAIN_STARTS:
+        columns = range(start, start + DRAIN_WIDTH + 1)
+        bottom = [*[vertices[inner_bottom * count + c] for c in columns],
+                  *[vertices[(inner_bottom + 1) * count + c] for c in reversed(columns)]]
+        top = [*[vertices[(outer_top + 1) * count + c] for c in columns],
+               *[vertices[outer_top * count + c] for c in reversed(columns)]]
+        cut = [faces[row * count + c] for row in (inner_bottom, outer_top)
+               for c in range(start, start + DRAIN_WIDTH)]
+        bmesh.ops.delete(mesh, geom=cut, context='FACES')
+        for i, corner in enumerate(bottom):
+            j = (i + 1) % len(bottom)
+            face = mesh.faces.new((corner, bottom[j], top[j], top[i]))
+            face.smooth = True
+            for loop, coords in zip(face.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                loop[uv].uv = coords
+    bmesh.ops.recalc_face_normals(mesh, faces=list(mesh.faces))
+    if any(not edge.is_manifold for edge in mesh.edges):
+        raise ValueError('滤孔与瓷件未形成连续封闭壁')
+    mesh.to_mesh(filter_piece.data)
+    mesh.free()
+
+
 def citrus_juicer():
-    ceramic = room_material('榨汁器_微暖乳浊釉', (0.74, 0.674, 0.555), 0.30)
-    clay = room_material('榨汁器_露胎止滑圈', (0.38, 0.286, 0.196), 0.68)
-    resin = room_material('榨汁器_灰鼠尾草色聚丙烯', (0.231, 0.343, 0.257), 0.37)
-    profile = [(0.030, 0.0015), (0.033, 0), (0.043, 0), (0.046, 0.003),
-               (0.047, 0.009), (0.052, 0.020), (0.057, 0.034), (0.0596, 0.043),
-               (0.059, 0.046), (0.0562, 0.047), (0.0545, 0.044), (0.0531, 0.034),
-               (0.0479, 0.021), (0.042, 0.011), (0.033, 0.0074), (0.024, 0.0070)]
-    bowl = ring_surface('榨汁器_带嘴接汁碗与平整底足',
-                        [[((r + lip) * cos(a), (r + lip) * sin(a), z + 0.22 * lip)
-                          for a in ANGLES
-                          for lip in [0.012 * max(0, (z - 0.031) / 0.016)**2
-                                      * exp(-(atan2(sin(a - pi), cos(a - pi)) / 0.24)**2)]]
-                         for r, z in profile], [ceramic, clay], caps=(True, True))
+    ceramic = room_material('榨汁器_暖白高温釉', (.78, .718, .622), .25)
+    clay = room_material('榨汁器_哑光瓷胎足', (.63, .553, .449), .54)
+    celadon = room_material('榨汁器_低饱和青瓷釉', (.375, .478, .416), .235)
+    profile = [(.030, .0016), (.040, .0016), (.043, .0006), (.044, 0),
+               (JUICER_FOOT, 0), (.0465, 0), (.048, .0012), (.050, .0036), (.0514, .008),
+               (.0527, .015), (.0543, .024), (.0563, .032), (.0582, .0395),
+               (.0585, .042), (.058, .0436), (.0568, .0445), (.0558, .0444),
+               (.0550, .0433), (.0547, .0417), (.0541, .0393), (.0532, .0381),
+               (.0518, .0378), (JUICER_SEAT, .0378), (.0483, .0378), (.0472, .0373),
+               (.0463, .0359), (.0460, .0324), (.0449, .021), (.0426, .014),
+               (.039, .009), (.033, .0068), (.024, .0064)]
+    bowl_rings = []
+    for r, z in profile:
+        lip_scale = max(0, (z - .025) / (.0445 - .025))**2
+        ring = []
+        for a in ANGLES:
+            nose = exp(-(atan2(sin(a - pi), cos(a - pi)) / .26)**2)
+            radius = r + .0115 * lip_scale * nose
+            ring.append((radius * cos(a), radius * sin(a), z - .0038 * lip_scale * nose))
+        bowl_rings.append(ring)
+    bowl = ring_surface(JUICER_BOWL, bowl_rings, [ceramic, clay], caps=(True, True))
     for face in bowl.data.polygons:
-        face.material_index = int(0 <= face.index < 3 * len(ANGLES) or face.index == len(bowl.data.polygons) - 2)
+        face.material_index = int(face.index < 6 * len(ANGLES) or face.index == len(bowl.data.polygons) - 2)
 
-    # 承托肩落在陶碗卷口，向下的内缘限制横向窜动。
-    section = [(0.026, 0.0385), (0.041, 0.0418), (0.0496, 0.0445), (0.0527, 0.0445),
-               (0.0531, 0.0461), (0.0540, 0.0468), (0.0576, 0.0468), (0.0592, 0.0490),
-               (0.059, 0.0526), (0.0575, 0.0539), (0.052, 0.0539), (0.048, 0.0517),
-               (0.0405, 0.0471), (0.029, 0.0445), (0.026, 0.0431)]
-    tray = ring_surface('榨汁器_可拆滤盘及台阶托口',
-                        [[(r * cos(a), r * sin(a), z) for a in ANGLES] for r, z in section],
-                        [resin], closed_rows=True)
-    for angle in ANGLES[4::12]:
-        slot = rounded_box('榨汁器_落汁通槽切体', (0.0383 * cos(angle), 0.0383 * sin(angle), 0.0448),
-                           (0.0122, 0.0048, 0.016), 0.0023, resin)
-        slot.rotation_euler.z = angle
-        bore(tray, slot)
-
-    cone_profile = [(0.0268, 0.040, 0), (0.030, 0.0436, 0.0008), (0.029, 0.046, 0.002),
-                    (0.026, 0.050, 0.0042), (0.0235, 0.057, 0.0046), (0.0207, 0.066, 0.0041),
-                    (0.017, 0.075, 0.0034), (0.0125, 0.0825, 0.0029), (0.0084, 0.087, 0.0018),
-                    (0.0052, 0.090, 0.0007), (0.0023, 0.0912, 0)]
-    cone = ring_surface('榨汁器_八道连续压榨筋', [[(r * cos(a), r * sin(a), z)
-                        for a in ANGLES for r in [radius + flare * (0.5 + 0.5 * cos(a * 8))**3]]
-                       for radius, z, flare in cone_profile], [resin], caps=(True, True))
-    cone.modifiers.new('注塑圆钝筋顶', 'SUBSURF').levels = 2
-    lift = bpy.data.objects.new('榨汁器_滤盘总成', None)
+    # 一个压制青瓷件含短瓣压头、漏汁槽和对称的两处拇指缘。
+    section = [(.008, .0315, 0), (.029, .0315, 0), (.032, .0319, 0), (.043, .0336, 0),
+               (.045, .0350, 0), (.047, .0374, 0), (.0485, .0378, 0), (JUICER_SEAT, .0378, 0),
+               (.0515, .0378, 0), (.0527, .0382, 0), (.0532, .040, 0),
+               (.0534, .0437, 0), (.0533, .0455, 0), (.0528, .0474, 0),
+               (.0515, .0490, 0), (.0495, .0490, 0), (.047, .0465, 0),
+               (.0445, .0427, 0), (.043, .0411, 0), (.032, .0395, 0),
+               (.030, .040, .0005), (.028, .042, .002), (.026, .046, .0038),
+               (.024, .051, .0046), (.021, .057, .0049), (.0175, .063, .0047),
+               (.0137, .068, .0040), (.0095, .072, .0026), (.0057, .0746, .0012),
+               (.0030, .0754, .0003), (.0016, .0756, 0)]
+    rings = []
+    for radius, z, flare in section:
+        ring = []
+        for angle in FILTER_ANGLES:
+            rim = max(0, (radius - .042) / .012) * max(0, min(1, (z - .041) / .005))
+            grasp = .0135 * rim * max(0, min(1, (z - .0455) / .0035))**1.5 * exp(-(cos(angle) / .31)**2)
+            notch = .003 * rim * exp(-(atan2(sin(angle - pi), cos(angle - pi)) / .25)**2)
+            rib = flare * ((1 + cos(angle * 6)) / 2)**1.7
+            r = radius + grasp - notch + rib
+            ring.append((r * cos(angle), r * sin(angle), z + .15 * grasp))
+        rings.append(ring)
+    tray = ring_surface(JUICER_FILTER, rings, [celadon], caps=(True, True))
+    filter_drains(tray, section.index((.032, .0319, 0)), section.index((.043, .0411, 0)))
+    rounded = tray.modifiers.new('薄釉圆角与连续凸瓣', 'SUBSURF')
+    rounded.levels = rounded.render_levels = 2
+    lift = bpy.data.objects.new(JUICER_LIFT, None)
     bpy.context.scene.collection.objects.link(lift)
-    parent_parts(lift, [tray, cone])
-    return [bowl, lift, tray, cone]
+    parent_parts(lift, [tray])
+    return [bowl, lift, tray]
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'serving-and-stationery/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'measuring-and-fastening/house.blend')
-    parser.add_argument('--jug-candidate', type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--jug-candidate', type=Path)
+    mode.add_argument('--juicer-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.jug_candidate:
-        folder = args.jug_candidate.resolve()
-        if folder.name != JUG or folder.is_relative_to(LIBRARY):
-            parser.error(f'请在正式资产库之外指定 {JUG} 输出目录')
+    if args.jug_candidate or args.juicer_candidate:
+        asset, build, destination = ((JUG, measuring_jug, args.jug_candidate) if args.jug_candidate
+                                     else (JUICER, citrus_juicer, args.juicer_candidate))
+        folder = destination.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f'请在正式资产库之外指定 {asset} 输出目录')
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(JUG, measuring_jug(), (0, 0, 0)), folder)
+        write_asset_package(own_collection(asset, build(), (0, 0, 0)), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

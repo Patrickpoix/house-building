@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A271 暖白与青瓷手动榨汁器
+
+用 `build_s003_measuring_and_fastening.py -- --juicer-candidate <库外 A271 目录>` 生成双格式。用 `check_s003_citrus_juicer.py -- --glb <A271.glb>` 核对通槽、承插与上提。打开 `-b house.blend` 后运行同一脚本核对台面承托，附 `--render <目录>` 出原位图。
+
 ### A269 矮身玻璃量杯
 
 用 `build_s003_measuring_and_fastening.py -- --jug-candidate <库外 A269 目录>` 生成双格式。用 `check_s003_measuring_jug.py -- --glb <A269.glb>` 核对刻度、握把与杯壁。打开 `-b house.blend` 后运行同一脚本核对圈足和水槽净空，附 `--render <目录>` 出原位图。

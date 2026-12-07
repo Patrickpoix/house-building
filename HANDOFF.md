@@ -1,5 +1,9 @@
 # 住宅项目生产交接
 
+## 2026-12-06 · A271 暖白与青瓷手动榨汁器
+
+- 正式双格式、通槽、承插、滤件上提和厨房同机位通过，累计 106/207。接续 A270 桌面订书机，参考 Leitz Cosy 的盘形握压面和 El Casco 的窄金属层次。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-desk-stapler-quality`，用 `build_s003_measuring_and_fastening.py -- --stapler-candidate <库外 A270 目录>` 重跑试制。正式订书机仍为旧版。[验收报告](REPORT.md)
+
 ## 2026-12-06 · A269 灰橄榄刻度矮身玻璃量杯
 
 - 正式双格式、十条实容刻度、握把开口、台面承托和厨房同机位通过，累计 105/207。接续 A271 榨汁器，参考 KAI SELECT100 和 Kihara Sitaku。重点降低旧锥头，明确瓷釉、可提滤件和可见导流嘴。库外目录 `LOCAL_PLATFORM_SCRATCH_ROOT/house-citrus-press-quality`，正式榨汁器仍为旧件。[验收报告](REPORT.md)
