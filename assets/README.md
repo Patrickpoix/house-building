@@ -106,7 +106,7 @@
 | [A187](A187/) 白橡悬挂层架 | 已正式验收 | 1.020 × 0.249 × 0.176 | 餐厨北侧实墙。白橡木皮 2K 层板、两只三角钢支架及背板螺钉，原点在墙面。 |
 | [A188](A188/) 双耳洗滤篮 | 已正式验收 | 0.3266 × 0.247 × 0.1084 | 备料与清洗蔬菜用。全厚度冲孔壳、卷边、支撑圈足和独立钢丝耳，拉丝钢 2K。 |
 | [A189](A189/) 玄武灰台式微波炉 | 升级通过 | 0.464 × 0.3937 × 0.2905 | 餐厨。圆肩钢壳、内收操作带、烟灰门玻璃和低位短横拉手，左铰门可开 96°。[产品图](../renders/library/A189-refined.png) · [厨房原位](../renders/S003/kitchen-microwave-refined.png) · [开门](../renders/S003/kitchen-microwave-open.png) |
-| [A190](A190/) 双槽烤面包机 | 已正式验收 | 0.3325 × 0.172 × 0.172 | 餐厨。贯通槽口、发热丝、升降托杆、压杆及集屑盘，顶板为拉丝钢 2K。 |
+| [A190](A190/) 灰米色双槽烤面包机 | 升级通过 | 0.331 × 0.171 × 0.171 | 餐厨。连续收肩涂钢机身、薄缎面冠板、暖炭底座、贯通双槽和同轴操作件。[产品图](../renders/library/A190-refined.png) · [原位](../renders/S003/kitchen-two-slot-toaster.png) |
 | [A191](A191/) 奶白扩散吸顶灯 | 升级通过 | 0.2814 × 0.2814 × 0.049 | 贴顶轴心、带安装孔冲压背盘、可拆旋扣扩散罩和双列 LED。玄关、卫浴和家政间共用。[回导对照](../renders/library/A191-comparison.jpg) · [拆罩](../renders/library/A191-open.png) · [住宅实景](../renders/S003/bathroom-flush-light-review.png) |
 | [A192](A192/) 豆瓣绿盆栽 | 升级通过 | 0.2121 × 0.2303 × 0.2888 | 餐厨北窗桌。三条主茎与错节的 22 片肉质叶，2K 叶脉与保留陶釉。[四向原创参考](../references/A192/) · [叶脉特写](../renders/library/A192-leaf-detail.png) · [餐区原位](../renders/S003/dining-peperomia.png) |
 | [A193](A193/) 棉毛圈吸水浴垫 | 升级通过 | 0.610 × 0.428 × 0.0112 | 淋浴屏外干侧。棉圈贯入平织底，设双道织边及独立止滑背衬。[独立回导](../renders/library/A193-product.png) · [棉圈](../renders/library/A193-loops.png) · [住宅实景](../renders/S003/bathroom-cotton-mat.png) |

@@ -135,14 +135,31 @@ def microwave():
 
 
 def toaster():
-    enamel = room_material("面包机_低饱和苔绿外壳", (0.185, 0.246, 0.185), 0.38, 0.15)
-    polymer = room_material("面包机_耐热黑色下圈", (0.064, 0.068, 0.058), 0.51)
+    enamel = room_material("面包机_灰米色细砂涂钢", (.385, .346, .270), .43, .17)
+    polymer = room_material("面包机_暖炭隔热底座", (.041, .039, .032), .49)
+    trim = room_material("面包机_暖银缎面金属", (.39, .358, .293), .33, .85)
     heating = room_material("面包机_镍铬发热丝冷态", (0.24, 0.179, 0.135), 0.47, 0.70)
-    steel = satin_steel(TOASTER)
-    parts = [rounded_box("面包机_包底隔热脚座", (0, 0, 0.020), (0.298, 0.165, 0.025), 0.011, polymer)]
-    body = rounded_box("面包机_整形涂装外壳", (0, 0, 0.096), (0.303, 0.172, 0.145), 0.025, enamel)
-    cap = rounded_box("面包机_拉丝钢冲孔顶板", (0, 0, 0.163), (0.289, 0.154, 0.018), 0.007, steel)
-    parts.extend((body, cap))
+    steel = satin_steel(TOASTER, keep_existing=True)
+    # 底部缩进、侧面最宽处和上肩分别放样，薄冠板沿外壳切线落座。
+    shell_profile = ((.282, .150, .022, .029), (.294, .159, .027, .034),
+                     (.300, .167, .039, .037), (.303, .171, .062, .039),
+                     (.303, .171, .111, .039), (.300, .168, .132, .038),
+                     (.294, .162, .146, .036), (.285, .154, .157, .033),
+                     (.277, .147, .162, .030), (.272, .142, .164, .028))
+    body = ring_surface("面包机_连续收肩涂钢机壳",
+                        [list(rounded_rectangle(*section, 24)) for section in shell_profile],
+                        [enamel], caps=(True, True))
+    smooth_shell = body.copy()
+    smooth_shell.data = body.data.copy()
+    bpy.context.collection.objects.link(smooth_shell)
+    crown_profile = ((.269, .139, .162, .026), (.271, .141, .164, .027),
+                      (.276, .146, .1655, .029), (.276, .146, .168, .029),
+                      (.272, .142, .171, .027))
+    cap = ring_surface("面包机_薄缎面双槽冠板",
+                       [list(rounded_rectangle(*section, 24)) for section in crown_profile],
+                       [trim], caps=(True, True))
+    base = rounded_box("面包机_内缩隔热底座", (0, 0, .0155), (.284, .153, .016), .007, polymer)
+    parts = [base, body, cap]
     for y in (-0.037, 0.037):
         cutter = rounded_box("面包槽加工体", (0, y, 0.137), (0.244, 0.039, 0.103), 0.007, polymer)
         bpy.context.view_layer.objects.active = cutter
@@ -160,13 +177,33 @@ def toaster():
                                  (0.108, y + nudge * 0.85, z), 0.0009, heating))
         for x in (-0.087, -0.043, 0, 0.043, 0.087):
             parts.append(rod("面包机_升降承托杆", (x, y - 0.015, 0.092), (x, y + 0.015, 0.092), 0.0017, steel))
-    parts.append(rounded_box("面包机_可抽拉集屑盘面", (0.148, 0, 0.036), (0.014, 0.116, 0.015), 0.004, steel))
-    parts.append(rounded_box("面包机_弹臂滑行导槽", (0.151, 0, 0.123), (0.005, 0.011, 0.060), 0.003, polymer))
-    parts.append(rod("面包机_弹臂轴", (0.150, 0, 0.144), (0.169, 0, 0.144), 0.004, steel))
-    parts.append(rounded_box("面包机_隔热压杆头", (0.172, 0, 0.144), (0.018, 0.041, 0.012), 0.005, polymer))
-    dial = cylinder("面包机_火候旋钮", (0.154, 0.042, 0.074), 0.013, 0.018, steel, vertices=40)
+    bore(body, rounded_box("升降拨杆槽刀具", (.150, 0, .113), (.023, .012, .064), .004, polymer))
+    parts.append(rounded_box("面包机_内凹滑槽背衬", (.139, 0, .113), (.004, .014, .066), .002, polymer))
+    parts.append(rod("面包机_弹臂轴", (.137, 0, .136), (.169, 0, .136), .0035, trim))
+    parts.append(rounded_box("面包机_隔热宽扁拨柄", (.170, 0, .136), (.019, .048, .011), .005, polymer))
+    bore(body, rounded_box("集屑盘面凹口刀具", (.146, 0, .038), (.019, .106, .010), .0028, polymer))
+    # 开口切碎的外壳面沿用冲压面的原法线，切壁独立着色，保持反光连续。
+    normals = body.modifiers.new("冲压面连续法线", 'DATA_TRANSFER')
+    normals.object = smooth_shell
+    normals.use_loop_data = True
+    normals.data_types_loops = {'CUSTOM_NORMAL'}
+    normals.loop_mapping = 'POLYINTERP_NEAREST'
+    bpy.context.view_layer.objects.active = body
+    bpy.ops.object.modifier_apply(modifier=normals.name)
+    original_surface = smooth_shell.data
+    bpy.data.objects.remove(smooth_shell, do_unlink=True)
+    bpy.data.meshes.remove(original_surface)
+    continuous = [normal.vector.copy() for normal in body.data.corner_normals]
+    for face in body.data.polygons:
+        if face.material_index:
+            for loop in face.loop_indices:
+                continuous[loop] = face.normal
+    body.data.normals_split_custom_set(continuous)
+    parts.append(rounded_box("面包机_可抽拉集屑盘面", (.142, 0, .038), (.012, .103, .008), .0024, trim))
+    dial = cylinder("面包机_同轴火候旋钮", (.155, 0, .060), .0135, .016, trim, vertices=48)
     dial.rotation_euler.y = pi / 2
     parts.append(dial)
+    parts.append(rounded_box("面包机_旋钮索引", (.163, 0, .068), (.0006, .0012, .004), .00022, polymer))
     for x in (-0.113, 0.113):
         for y in (-0.057, 0.057):
             parts.append(cylinder("面包机_四只橡胶脚垫", (x, y, 0.0047), 0.011, 0.0094, polymer, vertices=24))
@@ -198,14 +235,18 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "kitchen-modules/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "small-appliances/house.blend")
     parser.add_argument("--build-only", action="store_true")
-    parser.add_argument("--microwave-candidate", type=Path)
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument("--microwave-candidate", type=Path)
+    candidate.add_argument("--toaster-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.microwave_candidate:
-        folder = args.microwave_candidate.resolve()
-        if folder.name != MICROWAVE or folder.is_relative_to(LIBRARY):
-            parser.error(f"请指定正式库外的 {MICROWAVE} 候选目录")
+    if args.microwave_candidate or args.toaster_candidate:
+        asset, build, folder = ((MICROWAVE, microwave, args.microwave_candidate) if args.microwave_candidate
+                                else (TOASTER, toaster, args.toaster_candidate))
+        folder = folder.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式库外的 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(MICROWAVE, microwave(), (0, 0, 0)), folder)
+        write_asset_package(own_collection(asset, build(), (0, 0, 0)), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

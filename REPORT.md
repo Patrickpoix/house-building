@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-07 · A190 灰米色双槽烤面包机
+
+- 参考 Smeg 香槟色双槽机和 ZWILLING Enfinigy 的实物外形。原直壁箱体改为有连续肩线的灰米涂钢机壳、薄缎面金属冠板和内缩暖炭底座。宽扁拨柄、旋钮和集屑盘沿端面中轴布置，双槽保留实际深度。厨房同机位里，暖浅机身与玄武灰微波炉构成深浅主次，和低饱和绿柜门保持区分。正式尺寸 331 × 171 × 171 mm，BLEND、GLB 各 43 件网格，保留槽内 2K 拉丝钢。独立回导已核对双槽、冠板、拨柄、旋钮和四脚；住宅重开后四脚最大贴台误差 0.000 mm，与烤盘及冷却架无相交，邻近微波炉门从 0° 到 −96° 仍可开启。累计 99/207，Tripo 实扣 0。[产品图](renders/library/A190-refined.png) · [原位细节](renders/S003/kitchen-two-slot-toaster.png) · [旧版同机位](renders/S003/kitchen-microwave-refined.png) · [新版同机位](renders/S003/kitchen-toaster-context.png) · [Smeg 商品照](https://www.smeg.com/products/TSF01CHMEU) · [ZWILLING 商品照](https://www.zwilling.com/ca/zwilling-enfinigy-2-short-slots-toaster---silver-53101-700/53101-700-0.html)
+
 ## 2026-12-06 · A189 玄武灰台式微波炉
 
 - 对照 BALMUDA The Range S 和 Smeg 的实际商品图，重做外壳、门面和操作区的整体比例。玄武灰圆肩外壳衔接内收单列操作带，烟灰玻璃占门面主体，原创低位短横拉手与单枚缎面旋按盘保留清晰的握持点。在厨房同机位下，取消旧白壳和深门的硬分色，整机与暖白石英、低饱和绿柜门之间的明暗层次更稳定。正式尺寸 464 × 393.7 × 290.5 mm，BLEND、GLB 各 33 件网格，保留原 2K 拉丝钢 PBR 和左铰轴。拉手中段净空 22.3 mm，四脚贴台最大误差 0.000 mm，独立回导和正式厨房门扇从 0° 至 −96° 每 1° 复验通过。已目视独立开闭、正式原位开闭和原机位对照。累计 98/207，Tripo 实扣 0。[产品图](renders/library/A189-refined.png) · [独立开门](renders/library/A189-refined-open.png) · [旧版同机位](renders/S003/kitchen-microwave-before.png) · [新版同机位](renders/S003/kitchen-microwave-refined.png) · [厨房开门](renders/S003/kitchen-microwave-open.png) · [BALMUDA 商品照](https://www.balmuda.com/jp/range-s/design) · [Smeg 商品照](https://www.smeg.com/products/MOC02BLMEU)
