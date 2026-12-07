@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_a019_study import rounded_box
 from build_s003_lived_in import ring_surface
 from build_s003_living import LIBRARY, own_collection, room_material, write_asset_package
-from build_s003_quartz_surface import project_quartz_uv
+from build_s003_quartz_surface import library_quartz_finish, project_quartz_uv
 from check_s001_door_sweep import tree
 from check_s003_coffee_table_book import check_room as check_book_support
 from check_s003_counter_stool import room_parts
@@ -33,10 +33,6 @@ UP = Vector((0, 0, 1))
 
 
 def quartz_slab():
-    quartz_source = LIBRARY / "A186" / "A186.blend"
-    with bpy.data.libraries.load(str(quartz_source), link=False) as (available, target):
-        target.materials = [name for name in available.materials if name.startswith("石英石_暖象牙基质")]
-    material, = target.materials
     angles = [tau * step / 160 for step in range(160)]
     shape = []
     for angle in angles:
@@ -48,7 +44,7 @@ def quartz_slab():
                 (.996, TOP_BOTTOM + .009), (1, TOP_BOTTOM + .014), (1, HEIGHT - .004),
                 (.998, HEIGHT - .0015), (.994, HEIGHT))
     rings = [[(x * scale, y * scale, z) for x, y in shape] for scale, z in profiles]
-    slab = ring_surface(TOP, rings, [material], caps=(True, True))
+    slab = ring_surface(TOP, rings, [library_quartz_finish()], caps=(True, True))
     project_quartz_uv(slab)
     return slab
 

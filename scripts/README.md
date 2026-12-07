@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A303 双翼矿物面餐桌
+
+用 `build_s003_dining_mineral_table.py -- --candidate <库外 A303 目录>` 生成双格式，使用 `--glb <A303.glb>` 核对桌脚、肩座与台面接合。打开 `house.blend` 后传 `-- --trial <A303.blend> --chair <A302.blend> --pendant <A301.blend> dining-pendant-day --output <目录>` 核对餐桌与新款的原位搭配。省略 `--chair` 和 `--pendant` 可核对原餐椅及原照明下的配合。
+
 ### A302 暖砾灰薄弧餐椅
 
 用 `build_s003_dining_arc_chair.py -- --candidate <库外 A302 目录>` 生成双格式，使用 `--glb <A302.glb>` 核对包套、钢架和内退背柱。打开 `house.blend` 后传 `-- --trial <A302.blend> --pendant <A301.blend> dining-pendant-day --output <目录>` 核对四席及同机位。省略 `--pendant` 可沿用原吊灯。

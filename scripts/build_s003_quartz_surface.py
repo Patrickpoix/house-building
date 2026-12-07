@@ -4,15 +4,24 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
+import bpy
 from mathutils import Vector
 
-from build_s003_living import mesh_object, room_material
+from build_s003_living import LIBRARY, mesh_object, room_material
 from texture_a019_study import RESOLUTION, save_image
 
 
 TILE = .37
 JOINT = .0014
 SEAM = "石英转角_配色压缝"
+
+
+def library_quartz_finish():
+    source = LIBRARY / "A186" / "A186.blend"
+    with bpy.data.libraries.load(str(source), link=False) as (available, target):
+        target.materials = [name for name in available.materials if name.startswith("石英石_暖象牙基质")]
+    finish, = target.materials
+    return finish
 
 
 def quartz_finish():

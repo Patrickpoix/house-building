@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A303 双翼矿物面餐桌
+
+- Blender 放样石英桌边和四支渐厚弧脚。双格式、原位餐具、两套餐椅装配及灯椅桌同机位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A302 暖砾灰薄弧餐椅
 
 - Blender 重做弧背、裁片、弯座轨和内退背柱。双格式及原位四席通过，复用原餐桌。Tripo 实扣 0。[复核](../REPORT.md)

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A303 双翼矿物面餐桌
+
+- 从 Molteni&C Lise 的实物比例和倒圆桌面出发，原创石白退坡台面、雾岩灰弧脚、双端肩座和中央抗弯梁。沿用原桌 1720 × 880 × 753 mm，正式 BLEND、GLB 各 12 件网格，内嵌三张 2K 细粒石英贴图。已目视桌面、底架和装配边线。[独立回导](renders/library/A303.png) · [底架](renders/library/A303-underside.png) · [Molteni&C Lise](https://www.molteni.it/en/deat/product/lise)
+- 四脚与地面、四席餐垫、四只餐盘及三个马克杯均通过承托复验。原白橡餐椅和 A302 均可原位搭配。石白桌面与暖灰细腿减轻了餐区连续木色的厚重感，原有绿色柜体在试装中仍与新款配合。原木桌与正式住宅保留，独立新款累计七件，原清单仍为 111/207。Tripo 实扣 0。[原搭配](renders/S003/dining-pendant-A301-original.png) · [灯、椅、桌三款合看](renders/S003/dining-modern-A301-A303.png)
+
 ## 2026-12-08 · A302 暖砾灰薄弧餐椅
 
 - 对照 Muuto Fiber 的轻量管脚和 Minotti Yoko 的软包比例，原创浅翼腰背、前缘下卷坐面和暖石墨钢架。靠背的金属承托退至软包背侧，正面维持连续的织物接触面。正式 BLEND、GLB 各 15 件，462 × 462.5 × 781.1 mm，内嵌三张 2K 经纬贴图。[正面回导](renders/library/A302.png) · [背架](renders/library/A302-rear.png) · [织面与滚边](renders/library/A302-weave.png) · [Muuto Fiber](https://www.muuto.com/product/Fiber-Side-Chair-Tube-Base) · [Minotti Yoko](https://www.minotti.com/en/yoko-dining)
