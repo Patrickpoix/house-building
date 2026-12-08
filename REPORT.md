@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A311 薄缘圆角盥洗镜
+
+- 参考 Agape 的圆润镜体和 Audo 的克制卫浴搭配，原创 142 mm 大圆角、暖锡薄铝围边与内收背板。5 mm 低铁玻璃、背银、防潮层、暗挂轨和止动垫独立可编辑。正式 BLEND、GLB 各 8 件网格，704 × 44 × 828 mm。独立回导的反射线连续，房间同机位的窄边和圆角减轻了台盆上方的体量。[独立反射](renders/library/A311-reflection.png) · [原镜同机位](renders/S003/bathroom-mirror-A311-original.png) · [新镜原位](renders/S003/bathroom-mirror-A311.png) · [Agape 商品实拍](https://www.agapedesign.it/en-GB/dem-vitruvio-mirror) · [Audo 卫浴实景](https://audocph.com/pages/bathroom)
+- 新镜只装进当代住宅。首版试装测出吹风机与镜边相交，保留 A202 并将整组壁托移到台盆右侧北墙。重开后暗轨和双止动垫贴墙误差 0.000 mm，吹风机背板贴墙误差 0.001 mm，与镜组和柜体无相交。八区 0.70 m 连续通行通过。原镜和原住宅保留。独立新款累计十五件，原清单仍为 113/207。Tripo 实扣 0。[当代住宅](house-modern.blend) · [卫浴全景](renders/S003/modern-house-bathroom-A311.png)
+
 ## 2026-12-08 · A310 石白低沿玻璃秤与台盆用品复核
 
 - 参考 Withings 的玻璃下显示和 Beurer 的实体玻璃厚度，原创低圆角石白平台、暖石墨内收底座及玻璃下烟灰读数窗。抛光边可见 7.5 mm 实体低铁玻璃，底部有独立电池盖和四只落地脚。正式 BLEND、GLB 各 12 件，300 × 278 × 26.7 mm，玻璃、背涂、壳体和胶脚均为独立 PBR 材质。住宅重开检出四脚贴合误差小于 0.001 mm。同机位下，圆角和材质分层使轮廓更清楚。原雾青 A247 保留，当代版采用 A310。独立新款累计十四件，Tripo 实扣 0。[独立回导](renders/library/A310.png) · [底壳](renders/library/A310-underside.png) · [原款同机位](renders/S003/bathroom-scale-A310-original.png) · [石白秤实景](renders/S003/bathroom-scale-A310.png) · [Withings 商品图](https://www.withings.com/en-us/products/body-smart-white) · [Beurer 商品图与尺寸](https://www.beurer.com/uk/p/73579/)

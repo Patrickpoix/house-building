@@ -7,6 +7,7 @@ import sys
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_s003_bathroom_mirror as mirror
 from build_s003_bathroom_vanity import ASSET as VANITY, CONTEMPORARY as MODERN_VANITY
 import build_s003_bedroom_linen_set as linen
 import build_s003_bedroom_low_nightstand as nightstand
@@ -46,6 +47,7 @@ def assemble(scene):
     fit_cable(package(WOVEN_CABLE))
     link_at(scene, VANITY, MODERN_VANITY)
     link_at(scene, SCALE, CONTEMPORARY_SCALE)
+    mirror.install(scene, package(mirror.ASSET))
     bookcase.trial(package(bookcase.ASSET))
     contemporary_daylight(scene)
 

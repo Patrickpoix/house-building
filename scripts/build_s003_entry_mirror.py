@@ -33,9 +33,9 @@ PIN_Z = (.258, .289)
 SCREW_X, SCREW_Z = (-.109, -.036, .036, .109), .2842
 
 
-def pane(name, width, height, profile, material):
+def pane(name, width, height, profile, material, *, corner_steps=12):
     rows = [[(x, y, z) for x, z, y in reversed(list(
-             rounded_rectangle(width - 2 * setback, height - 2 * setback, front, radius, 12)))]
+             rounded_rectangle(width - 2 * setback, height - 2 * setback, front, radius, corner_steps)))]
             for front, setback, radius in profile]
     part = ring_surface(name, rows, [material], caps=(True, True))
     uv = part.data.uv_layers.active

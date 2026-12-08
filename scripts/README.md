@@ -8,6 +8,10 @@
 
 打开 `house.blend` 后运行 `build_s003_contemporary_house.py -- --output house-modern.blend`，生成链接正式资产的独立搭配工程。打开生成的工程，用 `check_s003_circulation.py -- --routes <采样输出.json>` 复验八个目标区。用 `render_s003_review.py` 分房间渲染，追加 `--dusk` 切换主卧黄昏光照。
 
+### A311 薄缘圆角盥洗镜
+
+用 `build_s003_bathroom_mirror.py -- --candidate <库外 A311 目录>` 导出。打开 `house-modern.blend` 后用同一脚本 `-- --check` 复验正式相对链接、三处贴墙及吹风机新挂位。在检查参数后追加 `bathroom-vanity bathroom-complete --output <目录>` 可复看房间原机位。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。
