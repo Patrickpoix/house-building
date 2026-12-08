@@ -13,6 +13,7 @@ from build_s003_bathroom_vanity import ASSET, BASIN, DRAWER_TRAVEL, LOWER_DRAWER
 from build_s003_kitchen_utensil_rail import collection_space
 from check_s001_door_sweep import geometry, tree
 from check_s003_wardrobe import bounds, overlap
+from render_s003_review import main as render
 
 
 DRAWERS = (UPPER_DRAWER, LOWER_DRAWER)
@@ -123,10 +124,10 @@ def verify_drawers(moving, fixed):
     return steps + 1
 
 
-def verify(scene):
+def verify(scene, *, require_relative=True):
     root = scene.objects[ASSET]
     collection = root.instance_collection
-    if not collection or not collection.library or not collection.library.filepath.startswith("//"):
+    if not collection or not collection.library or (require_relative and not collection.library.filepath.startswith("//")):
         raise ValueError("浴室柜应使用正式相对链接")
     moving, cabinet, obstacles, nearby = placed_geometry(root)
     samples = verify_drawers(moving, cabinet + obstacles)
@@ -137,24 +138,41 @@ def verify(scene):
                   and all(box[i][0] < hanger[i][1] and box[i][1] > hanger[i][0] for i in (0, 2))]
     if not tile_faces or max(abs(hanger[1][1] - face) for face in tile_faces) > .00105:
         raise ValueError("浴室柜挂轨未贴合现有西墙砖面")
-    table_items = {}
+    item_boxes = {}
     for name, box in nearby:
-        if (name.startswith("A") and name[1:].isdigit() and TOP - .002 < box[2][0] < TOP + .020
-                and all(box[i][0] >= basin[i][0] and box[i][1] <= basin[i][1] for i in (0, 1))):
-            table_items[name] = min(box[2][0], table_items.get(name, float("inf")))
+        if name.startswith("A") and name[1:].isdigit():
+            item_boxes.setdefault(name, []).append(box)
+    table_items = {}
+    for name, boxes in item_boxes.items():
+        # 承托属于完整物件。牙刷底足接触台面，刷毛本身应高于台面。
+        item = tuple((min(box[i][0] for box in boxes), max(box[i][1] for box in boxes)) for i in range(3))
+        if (TOP - .002 < item[2][0] < TOP + .020
+                and all(item[i][0] >= basin[i][0] and item[i][1] <= basin[i][1] for i in (0, 1))):
+            table_items[name] = item[2][0]
     if not table_items or any(abs(top - TOP) > .0001 for top in table_items.values()):
         raise ValueError(f"台面物件接触异常：{table_items}")
-    print(f"A113：上下抽各 {samples} 个位置，另一抽屉分别关闭与全开。"
+    print(f"{collection.name}：上下抽各 {samples} 个位置，另一抽屉分别关闭与全开。"
           f"核对 {len(obstacles)} 个近邻网格，台面物件 {', '.join(sorted(table_items))}，挂轨贴墙。")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--house", type=Path)
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    parser.add_argument("--trial", type=Path)
+    args, render_args = parser.parse_known_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.house:
         bpy.ops.wm.open_mainfile(filepath=str(args.house.resolve()))
-    verify(bpy.context.scene)
+    scene = bpy.context.scene
+    if args.trial:
+        package = args.trial.resolve()
+        with bpy.data.libraries.load(str(package), link=True) as (_, target):
+            target.collections = [package.stem]
+        scene.objects[ASSET].instance_collection = target.collections[0]
+        bpy.context.view_layer.update()
+    verify(scene, require_relative=not args.trial)
+    if render_args:
+        sys.argv[sys.argv.index("--") + 1:] = render_args
+        render()
 
 
 if __name__ == "__main__":

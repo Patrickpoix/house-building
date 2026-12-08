@@ -8,6 +8,10 @@
 
 打开 `house.blend` 后运行 `build_s003_contemporary_house.py -- --output house-modern.blend`，生成链接正式资产的独立搭配工程。打开生成的工程，用 `check_s003_circulation.py -- --routes <采样输出.json>` 复验八个目标区。用 `render_s003_review.py` 分房间渲染。
 
+### A308 暖石灰壁挂浴室柜
+
+用 `build_s003_bathroom_vanity.py -- --contemporary-candidate <库外 A308 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_vanity.py` 复验挂轨、抽屉和台面摆件。牙刷与皂座的实测接触点分别由 `check_s003_toothbrush.py`、`check_s003_soap_dish.py` 核对。库外试装可给浴室柜检查脚本传 `-- --trial <A308.blend> bathroom-complete --output <目录>`。
+
 ### A307 烟砂灰软包床架
 
 用 `build_s003_bedroom_upholstered_frame.py -- --candidate <库外 A307 目录>` 生成双格式。打开 `house.blend` 后传 `-- --trial <A307.blend> --linen <A304.blend> --nightstand <A305.blend> bedroom-bed --output <目录>`，核对两套床品、床架承托与卧室同机位。试装保留原床架文件。

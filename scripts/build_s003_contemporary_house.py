@@ -7,6 +7,7 @@ import sys
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_s003_bathroom_vanity import ASSET as VANITY, CONTEMPORARY as MODERN_VANITY
 import build_s003_bedroom_linen_set as linen
 import build_s003_bedroom_low_nightstand as nightstand
 import build_s003_bedroom_upholstered_frame as bed
@@ -40,6 +41,7 @@ def assemble(scene):
     dining.trial(package(dining.ASSET), package(chairs.ASSET), package(pendant.ASSET))
     bed.trial(package(bed.ASSET), package(linen.ASSET), package(nightstand.ASSET))
     fit_cable(package(WOVEN_CABLE))
+    link_at(scene, VANITY, MODERN_VANITY)
 
 
 def main():

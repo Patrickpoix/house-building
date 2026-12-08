@@ -25,7 +25,7 @@ from build_s003_living import LIBRARY, area_light, cylinder, mesh_object, own_co
 from build_s003_reusable_openings import cut_mortise, parent_parts
 
 
-ASSET = "A113"
+ASSET, CONTEMPORARY = "A113", "A308"
 BASIN = "浴室柜_一体陶瓷台盆"
 WIDTH, DEPTH = 0.880, 0.522
 TOP, BOTTOM = 0.868, 0.222
@@ -35,7 +35,7 @@ LOWER_DRAWER = "浴室柜_下抽滑动轴"
 DRAWER_TRAVEL = .225
 
 
-def basin(white):
+def basin(white, *, slim=False):
     # 台面、卷边、斜盆壁、盆底和下水孔为连续网格。
     profile = (
         (0.874, 0.516, TOP - 0.049, 0.016, 0.000),
@@ -51,6 +51,14 @@ def basin(white):
         (0.058, 0.058, TOP - 0.130, 0.0288, DRAIN_Y),
         (0.054, 0.054, TOP - 0.141, 0.0268, DRAIN_Y),
     )
+    if slim:
+        profile = (
+            (.851, .496, TOP - .027, .024, 0),
+            (WIDTH, DEPTH, TOP - .016, .030, 0),
+            (WIDTH, DEPTH, TOP - .006, .030, 0),
+            (.869, .511, TOP, .026, 0),
+            *profile[4:],
+        )
     steps, size = 15, 60
     vertices = [(x, y + shift, z) for w, d, height, radius, shift in profile
                 for x, y, z in rounded_rectangle(w, d, height, radius, steps)]
@@ -174,7 +182,42 @@ def undermount_guide(sign, height, steel, slipper):
     return [parts[0]], [parts[1], stop]
 
 
-def vanity_drawer(upper, oak, metal, polymer, front_z):
+def contemporary_front(front_z, satin):
+    # 抽面上缘斜退形成握持缺口，正面和柜侧保持同一连续色面。
+    low, crown = front_z - .126, front_z + .137
+    section = ((-.252, low), (-.224, low), (-.224, crown),
+               (-.232, crown), (-.235, crown - .011), (-.251, crown - .027))
+    points = [(x, y, z) for x in (-.416, .416) for y, z in section]
+    count = len(section)
+    faces = [tuple(reversed(range(count))), tuple(range(count, count * 2))]
+    for index in range(count):
+        next_index = (index + 1) % count
+        faces.append((index, next_index, next_index + count, index + count))
+    front = mesh_object("浴室柜_斜口无外拉手抽面", points, faces, [satin])
+    uv = front.data.uv_layers.new(name="抽面实际尺寸")
+    distance = [0.0]
+    for a, b in zip(section, section[1:] + section[:1]):
+        distance.append(distance[-1] + (Vector(a) - Vector(b)).length)
+    for face in front.data.polygons:
+        for offset, loop in enumerate(face.loop_indices):
+            x, y, z = points[front.data.loops[loop].vertex_index]
+            index = face.index - 2
+            if index >= 0:
+                uv.data[loop].uv = (x, distance[index + (offset in (1, 2))])
+            else:
+                uv.data[loop].uv = (y, z)
+    easing = front.modifiers.new("漆面封边", "BEVEL")
+    easing.width = .0024
+    easing.segments = 4
+    easing.harden_normals = True
+    front.modifiers.new("板面法线", "WEIGHTED_NORMAL")
+    bridge_z = front_z - .033
+    connectors = [rounded_box("浴室柜_抽面短托", (x, -.214, bridge_z),
+                              (.041, .025, .025), .0014, satin) for x in (-.309, .309)]
+    return [front, *connectors]
+
+
+def vanity_drawer(upper, oak, metal, polymer, front_z, satin=None):
     axis_name = UPPER_DRAWER if upper else LOWER_DRAWER
     axis = bpy.data.objects.new(axis_name, None)
     bpy.context.scene.collection.objects.link(axis)
@@ -194,19 +237,24 @@ def vanity_drawer(upper, oak, metal, polymer, front_z):
         bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
         cutter.data.materials.append(oak)
         cut_mortise(floor, cutter)
-    front = board("浴室柜_横纹抽屉面", (0, -.235, front_z), (.822, .024, .276), oak, 0, front_z)
-    front.modifiers[0].width = .00165
-    handle_z = front_z + .086
-    handle = rounded_box("浴室柜_缎面拉手", (0, -.265, handle_z), (.188, .010, .014), .0021, metal)
-    moving = [floor, front, handle,
+    if satin:
+        facades = contemporary_front(front_z, satin)
+    else:
+        front = board("浴室柜_横纹抽屉面", (0, -.235, front_z), (.822, .024, .276), oak, 0, front_z)
+        front.modifiers[0].width = .00165
+        handle_z = front_z + .086
+        facades = [
+            front, rounded_box("浴室柜_缎面拉手", (0, -.265, handle_z), (.188, .010, .014), .0021, metal),
+            *(rounded_box("浴室柜_拉手短接脚", (sign * .071, -.255, handle_z),
+                          (.015, .017, .010), .0017, metal) for sign in (-1, 1)),
+        ]
+    moving = [floor, *facades,
               board("浴室柜_抽屉内前板", (0, -.202, base + side_wall_height / 2 + .014),
                     (.728, .013, side_wall_height), oak, 0, base)]
     fixed = []
     for sign in (-1, 1):
         moving.append(board("浴室柜_抽屉侧壁", (sign * (half - .0075), tray_center, base + side_wall_height / 2 + .014),
                             (.015, tray_depth, side_wall_height), oak, 1, base))
-        moving.append(rounded_box("浴室柜_拉手短接脚", (sign * .071, -.255, handle_z),
-                                  (.015, .017, .010), .0017, metal))
         cabinet_track, drawer_track = undermount_guide(sign, base - .009, metal, polymer)
         fixed.extend(cabinet_track)
         moving.extend(drawer_track)
@@ -232,26 +280,42 @@ def vanity_drawer(upper, oak, metal, polymer, front_z):
     return [axis, *moving, *fixed]
 
 
-def vanity():
+def vanity(*, contemporary=False):
     oak, _ = white_oak_material("浴室柜_防潮白橡木皮", "WoodUV")
     white = room_material("浴室柜_暖白烧釉陶瓷", (.79, .78, .737), .201)
     metal = room_material("浴室柜_缎面不锈钢", (.44, .435, .415), .277, .93)
     dark = room_material("浴室柜_密封橡胶", (.055, .051, .044), .62)
     polymer = room_material("浴室柜_密封接管暖白聚丙烯", (.63, .61, .555), .39)
-    parts = [basin(white), *faucet(metal, dark),
+    satin = None
+    if contemporary:
+        satin = room_material("浴室柜_暖石灰缎面烤漆", (.302, .267, .232), .38)
+        shader = satin.node_tree.nodes["Principled BSDF"]
+        shader.inputs["Coat Weight"].default_value = .16
+        shader.inputs["Coat Roughness"].default_value = .43
+        white.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .29
+    parts = [basin(white, slim=contemporary), *faucet(metal, dark),
              *drainage(metal, dark, polymer),
-             board("浴室柜_底板", (0, .008, BOTTOM + .010), (.847, .460, .020), oak, 0, .32),
+             board("浴室柜_底板", (0, .008, BOTTOM + .010), (.847, .460, .020), satin or oak, 0, .32),
              board("浴室柜_柜背横撑", (0, .245, .433), (.806, .023, .081), oak, 0, .22),
              board("浴室柜_连续背墙挂板", (0, .252, .758), (.726, .020, .106), oak, 0, .33),
              rounded_box("浴室柜_挂件墙侧钢轨", (0, .259, .767), (.725, .006, .039), .00085, metal),
-             *vanity_drawer(False, oak, metal, polymer, .375),
-             *vanity_drawer(True, oak, metal, polymer, .660)]
+             *vanity_drawer(False, oak, metal, polymer, .375, satin),
+             *vanity_drawer(True, oak, metal, polymer, .660, satin)]
     for side in (-1, 1):
         parts.extend((
-            board("浴室柜_承重侧板", (side * .412, .014, .520), (.024, .471, .594), oak, 2, side * .29),
+            (rounded_box("浴室柜_缎面外侧板", (side * .421, .014, .529), (.034, .471, .615), .0058, satin)
+             if contemporary else
+             board("浴室柜_承重侧板", (side * .412, .014, .520), (.024, .471, .594), oak, 2, side * .29)),
             rounded_box("浴室柜_内部可调挂件", (side * .375, .234, .764),
                         (.047, .039, .038), .0022, metal),
         ))
+    if contemporary:
+        cutback = room_material("浴室柜_台面退缝", (.127, .105, .089), .5)
+        # 台面沿三边坐在内收支承条上，正面露出一条窄阴缝。
+        parts.extend(rounded_box("浴室柜_瓷板承台", (side * .421, .011, .839),
+                                 (.022, .460, .018), .003, cutback) for side in (-1, 1))
+        parts.append(rounded_box("浴室柜_台面退缝横档", (0, -.224, .816),
+                                 (.822, .021, .032), .0024, cutback))
     return parts
 
 
@@ -323,16 +387,19 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "bedroom-furnishings/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "bathroom-vanity/house.blend")
     parser.add_argument("--renders", type=Path, default=ROOT / "renders/S003")
-    parser.add_argument("--candidate", type=Path, help="在正式库之外独立输出 A113")
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument("--candidate", type=Path, help="在正式库之外独立输出 A113")
+    candidate.add_argument("--contemporary-candidate", type=Path, help="在正式库之外独立输出 A308")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.candidate:
-        output = args.candidate.resolve()
-        if output.name != ASSET or output.is_relative_to(LIBRARY):
-            parser.error("请在正式资产库之外指定 A113 候选目录")
+    if args.candidate or args.contemporary_candidate:
+        asset = CONTEMPORARY if args.contemporary_candidate else ASSET
+        output = (args.contemporary_candidate or args.candidate).resolve()
+        if output.name != asset or output.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = vanity()
+        parts = vanity(contemporary=bool(args.contemporary_candidate))
         bpy.context.view_layer.update()
-        write_asset_package(own_collection(ASSET, parts, (0, 0, 0)), output)
+        write_asset_package(own_collection(asset, parts, (0, 0, 0)), output)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

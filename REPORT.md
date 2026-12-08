@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A308 暖石灰壁挂浴室柜
+
+- 参考 Duravit Luv 的暖灰饰面与 Agape Ell 的收薄边缘，设计一体釉面台盆、暖石灰烤漆侧板和斜口双抽。台盆下保留细阴缝，打开可见白橡抽箱及绕管收纳。独立 BLEND、GLB 各 74 件网格，约 880 × 523 × 859 mm，含三张 2K 白橡贴图。[独立回导](renders/library/A308.png) · [开抽](renders/library/A308-open.png) · [Duravit Luv](https://www.duravit.com/en-en/products/all-series/luv/) · [Agape Ell](https://www.agapedesign.it/en-GB/families/ell)
+- 当代住宅重开正式相对链接，225 mm 上下抽行程各采 24 个位置，分别在另一抽全开和关闭时通过。墙挂轨贴墙，牙刷与皂座的台面接触误差均不超过 0.002 mm，八区 0.70 m 连续通行复验通过。薄台面与水平握槽在卫浴全景仍可辨。原 A113、原住宅和已有绿色款保留。独立新款累计十二件，原清单仍为 111/207。Tripo 实扣 0。[原木柜同机位](renders/S003/bathroom-vanity-A308-original.png) · [当代卫浴](renders/S003/modern-house-bathroom.png)
+
 ## 2026-12-08 · 当代搭配住宅与连续通行
 
 - 将 A297–A307 装进独立住宅工程。重开确认十一款均使用正式资产库相对路径。复核餐桌四席、桌面陈设、灯具贴顶、床架与床品、床头柜和充电线承托。起居的暖灰沙发和薄石英茶几减轻了窗前体量，餐区薄桌面、细框椅与横向吊灯形成低而连贯的轮廓，厨房保留原绿色柜体。[当代住宅](house-modern.blend) · [起居](renders/S003/modern-house-living.png) · [餐厨](renders/S003/modern-house-dining.png) · [主卧](renders/S003/bedroom-modern-A304-A307.png)
