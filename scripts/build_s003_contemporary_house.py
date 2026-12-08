@@ -22,7 +22,9 @@ import build_s003_linear_reading_lamp as reading
 import build_s003_open_living_bookcase as bookcase
 import build_s003_quartz_coffee_table as coffee
 from build_s003_brewing_and_care import WOVEN_CABLE
-from build_s003_grooming_and_ventilation import CLIPPER, COMB, SHAMPOO, SLIM_CLIPPER, WIDE_COMB, position_wide_comb
+from build_s003_grooming_and_ventilation import (
+    CLIPPER, COMB, PUMP_BOTTLE, SHAMPOO, SLIM_CLIPPER, WIDE_COMB, position_wide_comb,
+)
 from build_s003_household_climate import COMPACT_DRYER, DRYER
 from build_s003_living import LIBRARY
 from build_s003_small_daily_fixtures import CONTEMPORARY_SCALE, SCALE
@@ -52,6 +54,7 @@ def assemble(scene):
     link_at(scene, SCALE, CONTEMPORARY_SCALE)
     link_at(scene, MAT, RIBBED_MAT)
     link_at(scene, SHELF, SHOWER_TRAY)
+    link_at(scene, SHAMPOO, PUMP_BOTTLE)
     seat_shampoo(scene.objects[SHELF], scene.objects[SHAMPOO])
     mirror.install(scene, package(mirror.ASSET))
     link_at(scene, COMB, WIDE_COMB)

@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A316 烟琥珀按压洗护瓶
+
+- Blender 连续放样透光中空瓶、按泵与随形标签。正式双格式、瓶底承托和淋浴同机位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A315 薄型弧刃指甲剪
 
 - Blender 重放样双簧片与压柄，逐截面封弧刃。双格式和住宅同机位通过。Tripo 实扣 0。[复核](../REPORT.md)

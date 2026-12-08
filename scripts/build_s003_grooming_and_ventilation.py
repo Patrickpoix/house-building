@@ -8,6 +8,7 @@ import sys
 import bmesh
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.geometry import interpolate_bezier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,13 +22,15 @@ from build_s003_dining import rounded_rectangle
 from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
+from build_s003_kitchen_storage import print_mark
 from build_s003_lived_in import ring_surface
 from build_s003_reusable_openings import cut_mortise
 from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 
 
 SHAMPOO, COMB, CLIPPER, PEELER, OPENER, FAN = ('A237', 'A238', 'A239', 'A240', 'A241', 'A242')
-WIDE_COMB, SLIM_CLIPPER = 'A314', 'A315'
+WIDE_COMB, SLIM_CLIPPER, PUMP_BOTTLE = 'A314', 'A315', 'A316'
+PUMP_BODY = '洗护瓶_连续收肩的中空吹塑壳'
 FAN_HEAD_Z = .905
 
 
@@ -55,6 +58,110 @@ def shampoo_bottle():
         parts.append(rounded_box('洗发瓶_标签印刷横线', (0, -0.0255, 0.080 - i * 0.005),
                                  (width, 0.00024, 0.0014), 0.00010, ink))
     return parts
+
+
+def pump_bottle():
+    shell = room_material('洗护瓶_烟琥珀透光共聚酯', (.58, .405, .265), .15)
+    surface = shell.node_tree.nodes['Principled BSDF']
+    surface.inputs['Transmission Weight'].default_value = .94
+    surface.inputs['IOR'].default_value = 1.54
+    gel = room_material('洗护瓶_浅琥珀液体', (.76, .63, .43), .07)
+    surface = gel.node_tree.nodes['Principled BSDF']
+    surface.inputs['Transmission Weight'].default_value = .94
+    surface.inputs['IOR'].default_value = 1.36
+    graphite = room_material('洗护瓶_炭褐半哑聚丙烯', (.040, .036, .030), .31)
+    liner = room_material('洗护瓶_半透吸液管', (.60, .55, .46), .26)
+    liner.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = .62
+
+    # 宽幅平面接平顺肩线，底部内凹留出平整承托环。
+    exterior = (
+        (.058, .036, .0028, .011), (.062, .040, 0, .012), (.064, .042, 0, .0125), (.066, .044, 0, .013),
+        (.071, .049, .003, .014), (.074, .052, .008, .015), (.074, .052, .015, .015),
+        (.074, .052, .028, .015), (.073, .051, .101, .015), (.072, .050, .131, .015),
+        (.070, .049, .141, .015), (.064, .046, .150, .016), (.052, .040, .157, .017),
+        (.036, .033, .162, .0156), (.029, .029, .166, .0143),
+        (.028, .028, .169, .0139), (.028, .028, .177, .0139), (.0277, .0277, .178, .0137),
+    )
+    interior = (
+        (.0244, .0244, .178, .012), (.024, .024, .176, .0119), (.024, .024, .167, .0119),
+        (.029, .030, .163, .0141), (.034, .031, .160, .0147),
+        (.050, .038, .155, .016), (.061, .043, .148, .015), (.067, .046, .140, .014),
+        (.069, .047, .130, .014), (.070, .048, .100, .014), (.071, .049, .027, .014),
+        (.071, .049, .016, .014), (.069, .047, .009, .013), (.062, .041, .006, .011),
+        (.054, .036, .006, .010),
+    )
+    bottle = ring_surface(PUMP_BODY, [list(rounded_rectangle(*row, 18)) for row in exterior + interior],
+                          [shell], caps=(True, True))
+    shoulder = bottle.modifiers.new('连续肩线', 'SUBSURF')
+    shoulder.levels = shoulder.render_levels = 1
+    # 液面按标签的 300 mL 留出灌装余量。
+    fill_profile = ((.061, .040, .0064, .011), (.068, .046, .0096, .013), (.070, .048, .016, .0135),
+                    (.070, .048, .034, .0135), (.069, .047, .0865, .0135), (.068, .046, .103, .0135),
+                    (.065, .043, .1024, .012))
+    liquid = ring_surface('洗护瓶_独立洗发液与液面',
+                          [list(rounded_rectangle(*row, 18)) for row in fill_profile], [gel], caps=(True, True))
+
+    collar_profile = ((.016, .1655), (.017, .1662), (.0171, .1770), (.0163, .1793),
+                      (.0135, .1801), (.0067, .1801), (.0063, .1793), (.0063, .173),
+                      (.0135, .173), (.0147, .170), (.0147, .1655))
+    collar_rings = [list(rounded_rectangle(2 * radius, 2 * radius, z, radius - .00003, 22))
+                    for radius, z in collar_profile]
+    collar = ring_surface('洗护瓶_矮肩补充装旋圈', collar_rings, [graphite], closed_rows=True)
+    stem = cylinder('洗护瓶_独立按压柱', (0, 0, .1858), .0057, .019, graphite, vertices=64)
+    head_profile = ((-.032, .009, .191, .1957), (-.0308, .012, .190, .197),
+                    (-.027, .014, .1898, .1977), (-.019, .017, .1902, .1995),
+                    (-.008, .0245, .1912, .2018), (0, .0295, .1916, .2027),
+                    (.008, .030, .1920, .2029), (.0127, .026, .1924, .2025),
+                    (.015, .018, .1935, .2018), (.0159, .006, .1946, .2009))
+    head_rings = [[(x, y, z + (low + high) / 2)
+                   for x, z, y in reversed(list(rounded_rectangle(width, high - low, y,
+                                                               (high - low) * .40, 10)))]
+                  for y, width, low, high in head_profile]
+    head = ring_surface('洗护瓶_低位前伸按泵', head_rings, [graphite], caps=(True, True))
+    nozzle = cylinder('洗护瓶_泵口刀具', (0, -.0271, .188), .00165, .007, graphite, vertices=40)
+    cut_mortise(head, nozzle)
+    pipe = rod('洗护瓶_微斜吸液管', (.006, .002, .012), (0, 0, .172), .00175, liner)
+
+    label = room_material('洗护瓶_石米哑光防水贴膜', (.68, .60, .49), .54)
+    ink = room_material('洗护瓶_深褐耐水油墨', (.042, .025, .015), .46)
+    bpy.context.view_layer.update()
+    front = BVHTree.FromObject(bottle, bpy.context.evaluated_depsgraph_get())
+
+    def front_y(x, z):
+        hit, _, _, _ = front.ray_cast((x, -.060, z), (0, 1, 0), .052)
+        if hit is None:
+            raise ValueError('洗护标签超出瓶身')
+        return hit.y
+
+    width, height = .044, .066
+    nx, nz = 12, 18
+    points = []
+    for j in range(nz + 1):
+        z = .039 + height * j / nz
+        for i in range(nx + 1):
+            x = width * (i / nx - .5)
+            points.append((x, front_y(x, z) - .00011, z))
+    faces = []
+    for j in range(nz):
+        for i in range(nx):
+            a = j * (nx + 1) + i
+            faces.append((a, a + 1, a + nx + 2, a + nx + 1))
+    film = mesh_object('洗护瓶_随形石米标签', points, faces, [label])
+    uv = film.data.uv_layers.new(name='标签展开UV')
+    for loop in film.data.loops:
+        row, col = divmod(loop.vertex_index, nx + 1)
+        uv.data[loop.index].uv = (col / nx, row / nz)
+    marks = []
+    for text, z, size in (('01', .088, .019), ('DAILY SHAMPOO', .069, .0048),
+                          ('CEDAR + OAT', .061, .0048), ('300 mL', .047, .0047)):
+        text_mesh = print_mark('洗护瓶_油墨 ' + text, text, (0, 0, z), size, ink)
+        text_mesh.rotation_euler.x = pi / 2
+        for vertex in text_mesh.data.vertices:
+            x, local_y, _ = vertex.co
+            vertex.co.z = -front_y(x, z + local_y) + .00017
+        marks.append(text_mesh)
+    return [bottle, liquid, collar, stem, head, pipe, film, *marks]
+
 
 
 def comb():
@@ -425,6 +532,7 @@ def main():
         'fan': (FAN, pedestal_fan),
         'comb': (WIDE_COMB, wide_comb),
         'clipper': (SLIM_CLIPPER, slim_clipper),
+        'bottle': (PUMP_BOTTLE, pump_bottle),
     }
     for name in candidate_builds:
         candidates.add_argument(f'--{name}-candidate', type=Path)

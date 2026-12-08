@@ -28,6 +28,10 @@
 
 用 `build_s003_grooming_and_ventilation.py -- --clipper-candidate <库外 A315 目录>` 导出。用 `check_s003_grooming_counter.py -- --glb <A315.glb>` 测量回导内弧和张口。打开 `house-modern.blend` 后运行同一检查脚本核对台盆承托与相邻网格，追加 `-- bathroom-nail-clipper --output <目录>` 可复看原机位。
 
+### A316 烟琥珀按压洗护瓶
+
+用 `build_s003_grooming_and_ventilation.py -- --bottle-candidate <库外 A316 目录>` 导出。用 `check_s003_shower_tray.py -- --bottle-glb <A316.glb>` 复验壁厚、出液口、液体体积及印字。打开 `house-modern.blend` 后运行同一检查脚本核对瓶底承托，传 `--bottle-candidate <A316.blend>` 可在原位预装候选。追加 `bathroom-shampoo-bottle --output <目录>` 可复看同机位。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。

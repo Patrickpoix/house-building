@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A316 烟琥珀按压洗护瓶
+
+- 从 FRAMA 的透光瓶身、深色泵头及 Le Labo 的简明用量标记提炼配色和信息层级。原创连续圆肩、扁宽握面和便于单手按压的低位泵头，以烟琥珀透光瓶身配石米标签。正式双格式各 11 件网格，74.0 × 58.0 × 202.9 mm。回导前壁 1.52 mm，出液凹孔 1.69 mm，独立液体实测 299.3 mL。[独立回导](renders/library/A316.png) · [泵头特写](renders/library/A316-pump.png) · [FRAMA 实拍](https://framacph.com/products/shampoo-apothecary-375-ml) · [Le Labo 商品](https://www.lelabofragrances.com/shampoo-437.html)
+- 当代住宅重开后，淋浴托盘有 708 个底部接触采样，瓶身距南墙最小 57.0 mm。原机位实图可读标签和侧光下的连续肩线。旧 A237 留在原住宅。独立新款累计二十件，原清单 113/207。Tripo 实扣 0。[旧款同机位](renders/S003/bathroom-shampoo-A316-before.png) · [新款同机位](renders/S003/bathroom-shampoo-A316-after.png)
+
 ## 2026-12-08 · A315 薄型弧刃指甲剪
 
 - 从 Zwilling 的薄型钢剪实拍提炼低伏压柄与连续弧刃。另建收弧冲压柄、双簧钢臂和精磨刃面，沿用 2K 拉丝钢并缩小纹理尺度。回导刃线两侧比中央前伸 0.94 mm，三处张口约 1.19 mm。正式 BLEND 与 GLB 各 7 件网格，14.2 × 58.7 × 10.9 mm。[独立回导](renders/library/A315.png) · [弧刃特写](renders/library/A315-jaws.png) · [Zwilling 实拍](https://www.zwilling.com/uk/zwilling-premium-6-cm-satin-finished-nail-clipper-42443-102-0/42443-102-0.html)
