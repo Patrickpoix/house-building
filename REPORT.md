@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A310 石白低沿玻璃秤与台盆用品复核
+
+- 参考 Withings 的玻璃下显示和 Beurer 的实体玻璃厚度，原创低圆角石白平台、暖石墨内收底座及玻璃下烟灰读数窗。抛光边可见 7.5 mm 实体低铁玻璃，底部有独立电池盖和四只落地脚。正式 BLEND、GLB 各 12 件，300 × 278 × 26.7 mm，玻璃、背涂、壳体和胶脚均为独立 PBR 材质。住宅重开检出四脚贴合误差小于 0.001 mm。同机位下，圆角和材质分层使轮廓更清楚。原雾青 A247 保留，当代版采用 A310。独立新款累计十四件，Tripo 实扣 0。[独立回导](renders/library/A310.png) · [底壳](renders/library/A310-underside.png) · [原款同机位](renders/S003/bathroom-scale-A310-original.png) · [石白秤实景](renders/S003/bathroom-scale-A310.png) · [Withings 商品图](https://www.withings.com/en-us/products/body-smart-white) · [Beurer 商品图与尺寸](https://www.beurer.com/uk/p/73579/)
+- 对照在售商品，保留原 A213 牙膏的压封尾、逐段收肩和白色旋盖，以及原 A214 剃须刀的连续握柄、独立包胶与润滑条。两件分别 43、20 件网格，正式 BLEND、GLB 回读尺寸一致。台盆近景可辨软管轮廓、盖纹、宽窄变化和两种握持材质，原台盆承托复验通过。原清单累计 113/207。[牙膏独立图](renders/library/A213-product.png) · [台盆右侧](renders/S003/bathroom-toothpaste-reviewed.png) · [剃须刀独立图](renders/library/A214-product.png) · [台盆左侧](renders/S003/bathroom-razor-reviewed.png) · [Marvis 商品图](https://www.marvis.com/en/toothpastes/aquatic/) · [Bulldog 商品图](https://bulldogskincare.com/products/original-bamboo-razor)
+
 ## 2026-12-08 · A309 低位开架双抽书柜与主卧昼夜
 
 - 参考 Vitsœ 的开放陈列和 Montana 的薄层板，采用浅白橡四层板、暖石墨细框和暖石色双抽。柜高降到 1429 mm，保留四层陈列标高，窗间墙面更开敞。正式 BLEND、GLB 各 56 件网格，尺寸 320 × 1128 × 1429 mm，含三张内嵌 2K 白橡贴图。[独立回导](renders/library/A309.png) · [抽屉特写](renders/library/A309-open.png) · [Vitsœ 家居实拍](https://www.vitsoe.com/gb/606/gallery) · [Montana Free](https://www.montanafurniture.com/en/professionals/series/montana-free/)

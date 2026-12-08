@@ -21,6 +21,7 @@ import build_s003_quartz_coffee_table as coffee
 from build_s003_brewing_and_care import WOVEN_CABLE
 from build_s003_household_climate import COMPACT_DRYER, DRYER
 from build_s003_living import LIBRARY
+from build_s003_small_daily_fixtures import CONTEMPORARY_SCALE, SCALE
 from check_s003_woven_charge_cable import check_room as fit_cable
 from refine_living_sofa_upholstery import ASSET as SOFA, MODERN as MODERN_SOFA
 
@@ -44,6 +45,7 @@ def assemble(scene):
     bed.trial(package(bed.ASSET), package(linen.ASSET), package(nightstand.ASSET))
     fit_cable(package(WOVEN_CABLE))
     link_at(scene, VANITY, MODERN_VANITY)
+    link_at(scene, SCALE, CONTEMPORARY_SCALE)
     bookcase.trial(package(bookcase.ASSET))
     contemporary_daylight(scene)
 

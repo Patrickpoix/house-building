@@ -10,7 +10,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from build_a019_study import rounded_box
+from build_a019_study import recess, rounded_box
 from build_s003_bedroom import STAGES
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
@@ -23,6 +23,9 @@ from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_
 
 
 SCALE, SHARPENER, UMBRELLA_STAND = 'A247', 'A248', 'A249'
+CONTEMPORARY_SCALE = 'A310'
+SCALE_GLASS = '石白秤_钢化玻璃'
+SCALE_FOOT = '石白秤_触地弹性脚垫'
 STAND_LOOP = '伞架_闭合椭圆导向框'
 STAND_SPINE = '伞架_后掠成型单柱'
 STAND_BASE = '伞架_低轮廓配重钢底'
@@ -57,6 +60,61 @@ def bathroom_scale():
         for y in (-0.057, -0.051, 0.044, 0.050):
             parts.append(rounded_box('体重秤_脚位细印线', (x * 0.77, y, 0.0271),
                                      (0.031, 0.00085, 0.00025), 0.00010, ink))
+    return parts
+
+
+def contemporary_scale():
+    glass = room_material('石白秤_低铁玻璃', (.985, .993, .987), .071)
+    glass_shader = glass.node_tree.nodes['Principled BSDF']
+    glass_shader.inputs['Transmission Weight'].default_value = 1.0
+    glass_shader.inputs['IOR'].default_value = 1.51
+    backing = room_material('石白秤_暖白玻璃背涂', (.76, .735, .685), .43)
+    case = room_material('石白秤_暖石墨细砂下壳', (.14, .132, .117), .47)
+    elastomer = room_material('石白秤_炭灰弹性体', (.036, .033, .029), .77)
+    display = room_material('石白秤_烟灰显示窗', (.021, .022, .022), .28)
+    glyph = room_material('石白秤_暖白液晶字符', (.69, .76, .76), .43)
+    glyph_shader = glyph.node_tree.nodes['Principled BSDF']
+    glyph_shader.inputs['Emission Color'].default_value = (.69, .76, .76, 1)
+    glyph_shader.inputs['Emission Strength'].default_value = .32
+
+    # 玻璃在下壳外挑，细窄抛光边下接收进的负斜面。
+    glass_profile = (
+        (.2980, .2760, .0192, .0220), (.2991, .2771, .01942, .02255),
+        (.3000, .2780, .0201, .0230), (.3000, .2780, .0258, .0230),
+        (.2991, .2771, .02648, .02255), (.2980, .2760, .0267, .0220),
+    )
+    case_profile = (
+        (.266, .244, .0048, .021), (.272, .250, .0056, .022),
+        (.281, .259, .0085, .024), (.289, .267, .0130, .026),
+        (.291, .269, .0168, .026), (.289, .267, .0188, .025),
+    )
+    back_profile = ((.296, .274, .01885, .021), (.296, .274, .01903, .021))
+    display_profile = ((.073, .028, .01904, .0045), (.073, .028, .01912, .0045))
+    parts = [ring_surface(name, [list(rounded_rectangle(*row, 24)) for row in profile],
+                          [material], caps=(True, True))
+             for name, profile, material in (
+                 (SCALE_GLASS, glass_profile, glass),
+                 ('石白秤_退坡注塑下壳', case_profile, case),
+                 ('石白秤_玻璃背涂', back_profile, backing),
+             )]
+    window = ring_surface('石白秤_下沉显示窗', [list(rounded_rectangle(*row, 16)) for row in display_profile],
+                          [display], caps=(True, True))
+    window.location.y = .092
+    housing = parts[1]
+    recess(housing, (0, -.025, .0035), (.086, .054, .006), .003)
+    # 电池仓切面属于同一次注塑，去掉切体加入的空材质槽。
+    housing.data.materials.clear()
+    housing.data.materials.append(case)
+    parts.extend((
+        window,
+        print_mark('石白秤_质量显示', '0.0', (-.005, .093, .01916), .0155, glyph),
+        print_mark('石白秤_质量单位', 'kg', (.018, .090, .01916), .0053, glyph),
+        rounded_box('石白秤_内嵌电池盖', (0, -.025, .0057), (.084, .052, .0011), .00045, case),
+        rounded_box('石白秤_推盖指槽', (0, -.043, .00510), (.022, .004, .00065), .00031, elastomer),
+    ))
+    for x in (-.104, .104):
+        for y in (-.097, .097):
+            parts.append(cylinder(SCALE_FOOT, (x, y, .0028), .015, .0056, elastomer, vertices=64))
     return parts
 
 
@@ -137,14 +195,18 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'household-climate/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'small-daily-fixtures/house.blend')
     parser.add_argument('--build-only', action='store_true')
-    parser.add_argument('--stand-candidate', type=Path)
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument('--stand-candidate', type=Path)
+    candidates.add_argument('--scale-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.stand_candidate:
-        folder = args.stand_candidate.resolve()
-        if folder.name != UMBRELLA_STAND or folder.is_relative_to(LIBRARY):
-            parser.error('请指定正式资产库之外的 A249 候选目录')
+    if args.stand_candidate or args.scale_candidate:
+        asset, build = ((UMBRELLA_STAND, umbrella_stand) if args.stand_candidate
+                        else (CONTEMPORARY_SCALE, contemporary_scale))
+        folder = (args.stand_candidate or args.scale_candidate).resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f'请指定正式资产库之外的 {asset} 候选目录')
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(UMBRELLA_STAND, umbrella_stand(), Vector((0, 0, 0))), folder)
+        write_asset_package(own_collection(asset, build(), Vector((0, 0, 0))), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
