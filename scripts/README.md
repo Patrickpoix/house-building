@@ -6,7 +6,7 @@
 
 ### 当代搭配住宅
 
-打开 `house.blend` 后运行 `build_s003_contemporary_house.py -- --output house-modern.blend`，生成链接正式资产的独立搭配工程。打开生成的工程，用 `check_s003_circulation.py -- --routes <采样输出.json>` 复验八个目标区。用 `render_s003_review.py` 分房间渲染，追加 `--dusk` 切换主卧黄昏光照。
+打开 `house.blend` 后运行 `build_s003_contemporary_house.py -- --output house-modern.blend`，生成链接正式资产的独立搭配工程。打开生成的工程，用 `check_s003_circulation.py -- --routes <采样输出.json>` 复验八个目标区。用 `render_s003_review.py` 分房间渲染，追加 `--dusk` 切换天空余光及主卧、卫浴的黄昏灯具。
 
 ### A311 薄缘圆角盥洗镜
 
@@ -19,6 +19,10 @@
 ### A313 温石墨淋浴托盘
 
 用 `build_s003_bathroom_daily.py -- --tray-candidate <库外 A313 目录>` 导出。用 `check_s003_shower_tray.py -- --glb <A313.glb>` 核对通槽及托面厚度。打开 `house-modern.blend` 后运行同一检查脚本，核对两只壁垫和瓶底承托。追加 `-- bathroom-shampoo-bottle --output <目录>` 可复看同机位。
+
+### A314 烟褐宽齿梳
+
+用 `build_s003_grooming_and_ventilation.py -- --comb-candidate <库外 A314 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_grooming_counter.py` 核对梳子、指甲剪的台面承托和相邻网格。追加 `-- bathroom-comb bathroom-complete --output <目录>` 可复看近景和卫浴全图。
 
 ### A310 石白低沿玻璃秤
 

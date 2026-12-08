@@ -7,6 +7,7 @@ import sys
 
 import bpy
 from mathutils import Vector
+from mathutils.geometry import interpolate_bezier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -24,6 +25,7 @@ from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_colle
 
 
 SHAMPOO, COMB, CLIPPER, PEELER, OPENER, FAN = ('A237', 'A238', 'A239', 'A240', 'A241', 'A242')
+WIDE_COMB = 'A314'
 FAN_HEAD_Z = .905
 
 
@@ -74,6 +76,56 @@ def comb():
                  for w, h, depth in sections]
         parts.append(ring_surface('随身梳_抛光渐细梳齿', rings, [acetate], caps=(True, True)))
     return parts
+
+
+def wide_comb():
+    acetate = room_material('宽齿梳_透烟褐色醋酸纤维', (.059, .037, .024), .28)
+    shader = acetate.node_tree.nodes['Principled BSDF']
+    shader.inputs['IOR'].default_value = 1.47
+    shader.inputs['Transmission Weight'].default_value = .16
+    shader.inputs['Coat Weight'].default_value = .12
+    outline = [Vector((-.080, .001))]
+
+    def cubic(handle_in, handle_out, end, samples):
+        outline.extend(interpolate_bezier(outline[-1], Vector(handle_in), Vector(handle_out),
+                                          Vector(end), samples)[1:])
+
+    # 梳齿和梳背同切一块板料。齿根圆弧给头发留出滑动和清洁空间。
+    for index in range(16):
+        x = -.070 + index * .00645
+        reach = -.027 + .004 * ((index - 7.5) / 7.5) ** 2
+        cubic((x - .0031, .001), (x - .0026, -.001), (x - .0024, -.005), 9)
+        cubic((x - .0021, -.010), (x - .0016, reach + .005), (x - .0014, reach + .0016), 9)
+        cubic((x - .0013, reach - .0004), (x + .0015, reach - .0005),
+              (x + .0017, reach + .0015), 9)
+        cubic((x + .0020, reach + .008), (x + .0023, -.009), (x + .0024, -.005), 9)
+        cubic((x + .0026, -.001), (x + .0029, .001), (x + .00325, .001), 9)
+
+    cubic((.037, .001), (.047, -.005), (.065, -.007), 15)
+    cubic((.078, -.008), (.086, -.005), (.086, .005), 15)
+    cubic((.086, .015), (.079, .019), (.064, .019), 15)
+    cubic((.043, .019), (.035, .012), (.014, .012), 17)
+    cubic((-.015, .012), (-.052, .013), (-.073, .014), 24)
+    cubic((-.090, .015), (-.091, .001), (-.080, .001), 19)
+
+    part = ring_surface('宽齿梳_一体裁切梳齿和拇指握区',
+                        [[(x, y, z) for x, y in outline[:-1]] for z in (0, .006)],
+                        [acetate], caps=(True, True))
+    polish = part.modifiers.new('双面抛光圆边', 'BEVEL')
+    polish.width = .0007
+    polish.segments = 5
+    polish.limit_method = 'ANGLE'
+    polish.use_clamp_overlap = False
+    normals = part.modifiers.new('板面法线', 'WEIGHTED_NORMAL')
+    normals.keep_sharp = True
+    return [part]
+
+
+def position_wide_comb(scene):
+    # 新梳从盆沿移到台面北角，给牙刷和盆口留出净空。
+    offset = Vector((.12, .13, 0))
+    scene.objects[COMB].location += offset
+    scene.objects['bathroom-comb'].location += offset
 
 
 def nail_clipper():
@@ -269,14 +321,17 @@ def main():
     parser.add_argument('--source', type=Path, default=STAGES / 'preparation-and-maintenance/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'grooming-and-ventilation/house.blend')
     parser.add_argument('--build-only', action='store_true')
-    parser.add_argument('--fan-candidate', type=Path, help='在正式库外输出主卧落地扇候选')
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument('--fan-candidate', type=Path, help='在正式库外输出主卧落地扇候选')
+    candidates.add_argument('--comb-candidate', type=Path, help='在正式库外输出烟褐宽齿梳候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.fan_candidate:
-        directory = args.fan_candidate.resolve()
-        if directory.name != FAN or directory.is_relative_to(LIBRARY):
-            parser.error(f'请在正式库之外指定 {FAN} 目录')
+    if args.fan_candidate or args.comb_candidate:
+        asset, build = (FAN, pedestal_fan) if args.fan_candidate else (WIDE_COMB, wide_comb)
+        directory = (args.fan_candidate or args.comb_candidate).resolve()
+        if directory.name != asset or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式库之外指定 {asset} 目录')
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(FAN, pedestal_fan(), (0, 0, 0)), directory)
+        write_asset_package(own_collection(asset, build(), (0, 0, 0)), directory)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

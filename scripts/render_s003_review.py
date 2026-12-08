@@ -87,12 +87,20 @@ def dusk_lighting(scene):
     for node in scene.world.node_tree.nodes:
         if node.type == "BACKGROUND":
             node.inputs["Strength"].default_value *= twilight
+        elif node.type == "TEX_SKY":
+            # 黄昏保留天空余光，取消正午太阳投出的硬边光斑。
+            node.sun_disc = False
     for light in (obj for obj in scene.objects if obj.type == "LIGHT"):
         phase = light.get("lighting_phase")
         if phase == "day":
             light.data.energy *= twilight
         elif phase == "dusk":
             light.hide_render = False
+    for material in bpy.data.materials:
+        emission = material.get("dusk_emission")
+        if emission is not None:
+            shader = material.node_tree.nodes["Principled BSDF"]
+            shader.inputs["Emission Strength"].default_value = emission
 
 
 def main():

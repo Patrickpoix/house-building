@@ -1,7 +1,7 @@
 """制作 S003 卫浴的一体陶瓷台盆、浴室柜和盥洗区饰面。"""
 
 import argparse
-from math import ceil, cos, pi, sin, tau
+from math import ceil, cos, pi, radians, sin, tau
 from pathlib import Path
 from random import Random
 import sys
@@ -361,6 +361,42 @@ def room_fixtures(west, center):
         cylinder("卫浴_吸顶灯边圈", (x, y, 2.970), 0.086, 0.052, light_body)
         cylinder("卫浴_吸顶灯罩", (x, y, 2.942), 0.078, 0.007, diffuser)
         area_light("卫浴_吸顶灯", (x, y, 2.932), (x, y, 0), 54, 0.36, (1, 0.91, 0.81))
+
+
+def contemporary_bathroom_lighting(scene):
+    walls = {wall[0]: wall for wall in WALLS}
+    _, _, axis, _, _, thickness, openings = walls["south"]
+    west, east = walls["bedroom_east"][2], walls["bath_east"][2]
+    left, right, sill, head = next(opening for opening in openings if west < opening[0] < opening[1] < east)
+    window_data = bpy.data.lights.new("卫浴南窗漫射日光", "AREA")
+    window_data.shape = "RECTANGLE"
+    window_data.size = (right - left) * .82
+    window_data.size_y = (head - sill) * .78
+    window_data.color = (1.0, .96, .90)
+    window_data.energy = 62
+    window_data.spread = radians(138)
+    window = bpy.data.objects.new(window_data.name, window_data)
+    scene.collection.objects.link(window)
+    window.location = ((left + right) / 2, axis + thickness / 2 + .035, (sill + head) / 2)
+    window.rotation_euler.x = radians(71)
+    window.visible_glossy = False
+    window.visible_transmission = False
+    window["lighting_phase"] = "day"
+
+    mirror = scene.objects["卫浴_镜前灯"]
+    mirror.data.energy = 30
+    mirror.data.color = (1, .79, .60)
+    overhead = sorted((light for light in scene.objects if light.type == "LIGHT"
+                       and light.name.startswith("卫浴_吸顶灯")), key=lambda light: light.location.y)
+    for light, energy in zip(overhead, (12, 17), strict=True):
+        light.data.energy = energy
+    for light in (mirror, *overhead):
+        light.hide_render = True
+        light["lighting_phase"] = "dusk"
+
+    diffuser = scene.objects["卫浴_镜前灯罩"].active_material
+    diffuser.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0
+    diffuser["dusk_emission"] = 1.6
 
 
 def render_glb(render_dir):

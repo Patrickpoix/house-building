@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A314 烟褐宽齿梳与卫浴昼夜光
+
+- 参考 Kent 醋酸纤维板材和 Mason Pearson 抛光齿尖，另建烟褐色宽齿梳。泪滴握区与 16 根渐细梳齿由同一轮廓裁出，两面有连续抛光圆边。同灯同机位下，旧梳握柄的折线与分件齿根在新款上变成连续曲面。正式 BLEND 和 GLB 各 1 件网格，173.2 × 45.9 × 6.0 mm。梳子改放台面北角，脱离盆沿并与牙刷留出净空。正式重开检查 5,106 个底部点，最低间隙 −0.001 mm，邻件无相交。原 A238 和原住宅保留。独立新款累计十八件，原清单 113/207。Tripo 实扣 0。[旧梳同机位](renders/S003/bathroom-comb-A314-before.png) · [新梳同机位](renders/S003/bathroom-comb-A314-after.png) · [独立回导](renders/library/A314.png) · [Kent 商品图](https://kentbrushes.com/collections/handmade-combs/products/handmade-170mm-rake-comb-a-14t) · [Mason Pearson 商品图](https://masonpearson.com/product/pocket-comb-c5/)
+- 当代卫浴日间用南窗漫射，熄灭镜前灯。黄昏降低顶灯并打开暖色镜前工作光，保留窗外余光。正式同机位确认黄昏淋浴墙的硬边日照斑消失、台面保持可见。主卧复看时床头灯仍照亮床柜，窗外树枝不再出现直晒高光。原 A239 指甲剪承托通过，近景仍可见方块式压柄和过直的刃口，留待新品复验。[改光前](renders/S003/modern-house-bathroom-before-lighting.png) · [卫浴日光](renders/S003/modern-house-bathroom-day.png) · [卫浴黄昏](renders/S003/modern-house-bathroom-dusk.png) · [主卧复验](renders/S003/modern-house-bedroom-twilight.png)
+
 ## 2026-12-08 · A313 温石墨淋浴托盘
 
 - 参考 Audo 的浅盘轮廓与 Agape 的薄金属配件，采用温石墨哑光涂铝、圆角折边及隐藏墙托。与原钢丝架相比，固定机位下前沿轮廓更连贯，墙上五金更少。正式 BLEND 和 GLB 各 7 件网格，310 × 124.5 × 42.3 mm。托底厚 3.20 mm，8 道槽各用三条射线确认排水贯通。[独立回导](renders/library/A313.png) · [原架同机位](renders/S003/bathroom-tray-A313-original.png) · [A313 实景](renders/S003/bathroom-tray-A313.png) · [Audo 实物](https://audocph.com/products/bath-shower-tray) · [Agape 实物系列](https://www.agapedesign.it/en-GB/families/mach-2)

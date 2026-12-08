@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_bath_mat import MAT, RIBBED_MAT
 from build_s003_bathroom_daily import SHELF, SHOWER_TRAY, seat_shampoo
 import build_s003_bathroom_mirror as mirror
-from build_s003_bathroom_vanity import ASSET as VANITY, CONTEMPORARY as MODERN_VANITY
+from build_s003_bathroom_vanity import ASSET as VANITY, CONTEMPORARY as MODERN_VANITY, contemporary_bathroom_lighting
 import build_s003_bedroom_linen_set as linen
 import build_s003_bedroom_low_nightstand as nightstand
 import build_s003_bedroom_upholstered_frame as bed
@@ -22,7 +22,7 @@ import build_s003_linear_reading_lamp as reading
 import build_s003_open_living_bookcase as bookcase
 import build_s003_quartz_coffee_table as coffee
 from build_s003_brewing_and_care import WOVEN_CABLE
-from build_s003_grooming_and_ventilation import SHAMPOO
+from build_s003_grooming_and_ventilation import COMB, SHAMPOO, WIDE_COMB, position_wide_comb
 from build_s003_household_climate import COMPACT_DRYER, DRYER
 from build_s003_living import LIBRARY
 from build_s003_small_daily_fixtures import CONTEMPORARY_SCALE, SCALE
@@ -54,8 +54,11 @@ def assemble(scene):
     link_at(scene, SHELF, SHOWER_TRAY)
     seat_shampoo(scene.objects[SHELF], scene.objects[SHAMPOO])
     mirror.install(scene, package(mirror.ASSET))
+    link_at(scene, COMB, WIDE_COMB)
+    position_wide_comb(scene)
     bookcase.trial(package(bookcase.ASSET))
     contemporary_daylight(scene)
+    contemporary_bathroom_lighting(scene)
 
 
 def main():
