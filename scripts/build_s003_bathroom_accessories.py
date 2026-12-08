@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
 from build_a103_bowl_study import packed_glaze
-from build_s003_bath_mat import MAT, cotton_mat
+from build_s003_bath_mat import MAT, RIBBED_MAT, cotton_mat, ribbed_mat
 from build_s003_bedroom import STAGES
 from build_s003_cooktop import scene_camera
 from build_s003_kitchen_everyday import tube
@@ -93,14 +93,18 @@ def main():
     parser.add_argument("--source", type=Path, default=STAGES / "window-plant/house.blend")
     parser.add_argument("--output", type=Path, default=STAGES / "bathroom-accessories/house.blend")
     parser.add_argument("--build-only", action="store_true")
-    parser.add_argument("--mat-candidate", type=Path)
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--mat-candidate", type=Path)
+    candidates.add_argument("--ribbed-mat-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.mat_candidate:
-        folder = args.mat_candidate.resolve()
-        if folder.name != MAT or folder.is_relative_to(LIBRARY):
-            parser.error(f"请指定正式资产库之外的 {MAT} 候选目录")
+    if args.mat_candidate or args.ribbed_mat_candidate:
+        asset, build, path = ((MAT, cotton_mat, args.mat_candidate) if args.mat_candidate
+                              else (RIBBED_MAT, ribbed_mat, args.ribbed_mat_candidate))
+        folder = path.resolve()
+        if folder.name != asset or folder.is_relative_to(LIBRARY):
+            parser.error(f"请指定正式资产库之外的 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(MAT, cotton_mat(), Vector((0., 0., 0.))), folder)
+        write_asset_package(own_collection(asset, build(), Vector((0., 0., 0.))), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

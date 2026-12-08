@@ -228,6 +228,7 @@
 | [A309](A309/) 低位开架双抽书柜 | 独立新款通过 | 0.320 × 1.128 × 1.429 | 四层白橡薄板、暖石墨细框、斜口双抽，沿用原陈设标高。与原白橡高柜并存。[独立回导](../renders/library/A309.png) · [开抽](../renders/library/A309-open.png) · [正式起居](../renders/S003/modern-house-living-bookcase.png) |
 | [A310](A310/) 石白低沿玻璃秤 | 独立新款通过 | 0.300 × 0.278 × 0.0267 | 实体低铁玻璃、背涂石白、收进的暖灰底壳与玻璃下读数窗。与原雾青 A247 并存。[独立回导](../renders/library/A310.png) · [底壳](../renders/library/A310-underside.png) · [卫浴实景](../renders/S003/bathroom-scale-A310.png) |
 | [A311](A311/) 薄缘圆角盥洗镜 | 独立新款通过 | 0.704 × 0.044 × 0.828 | 低铁玻璃、暖锡薄铝边、独立背银及暗挂轨。原矩形镜留在原住宅。[独立反射](../renders/library/A311-reflection.png) · [盥洗区实景](../renders/S003/bathroom-mirror-A311.png) |
+| [A312](A312/) 暖砂棉棱浴垫 | 独立新款通过 | 0.680 × 0.435 × 0.0115 | 暖砂高低棉棱、窄折边双锁线、2K 纱捻法线和独立止滑底。原 A193 烟青款保留。[独立回导](../renders/library/A312.png) · [织棱](../renders/library/A312-hem.png) · [卫浴实景](../renders/S003/modern-house-bathroom-A312.png) |
 
 原 Tripo 沙发的几何在正反两面重复布置坐垫，场景改用同一设计的 Blender 重建。A030 原 Tripo 候选侧视呈现断续提带和局部织纹失真，采用连续袋体。A031 原 Tripo 候选有双层袋状空腔，采用单层重建。台灯顶部内构与隐蔽侧、阅读椅轻微布纹不均、挂袋与围裙较规整的布面按 B 级接受。各原件和阶段稿保留原位置。
 

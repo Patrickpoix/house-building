@@ -1,5 +1,9 @@
 # 进度与验收报告
 
+## 2026-12-08 · A312 暖砂棉棱浴垫
+
+- 参考 Zara Home 的砂色棱纹与 Tekla 的低对比棉织表面，原创细长棱纹、窄幅双针折边及内收止滑衬。每条约 18 mm 宽的织棱由不同高度的毛圈组成，织面高低和色差在全景与侧光近景均可见。正式双格式各 5 件网格，680 × 435 × 11.5 mm，棉圈带 2K 捻向法线。与首版相比，回导包从约 193 MB 降到约 89 MB，保留织棱与双针近景。当代住宅重开后九点均贴地砖，最大误差 0.000 mm。原 A193 烟青棉垫留库并沿用在原住宅。独立新款累计十六件，原清单 113/207。Tripo 实扣 0。[独立回导](renders/library/A312.png) · [棉棱与压缝](renders/library/A312-hem.png) · [原浴垫同机位](renders/S003/modern-house-bathroom-A311.png) · [暖砂浴垫实景](renders/S003/modern-house-bathroom-A312.png) · [Zara Home 商品图](https://www.zarahome.com/ie/ribbed-texture-bath-mat-l48548015?pelement=507793094) · [Tekla 商品图](https://teklafabrics.com/product/terry-bath-mat-sienna-stripes)
+
 ## 2026-12-08 · A311 薄缘圆角盥洗镜
 
 - 参考 Agape 的圆润镜体和 Audo 的克制卫浴搭配，原创 142 mm 大圆角、暖锡薄铝围边与内收背板。5 mm 低铁玻璃、背银、防潮层、暗挂轨和止动垫独立可编辑。正式 BLEND、GLB 各 8 件网格，704 × 44 × 828 mm。独立回导的反射线连续，房间同机位的窄边和圆角减轻了台盆上方的体量。[独立反射](renders/library/A311-reflection.png) · [原镜同机位](renders/S003/bathroom-mirror-A311-original.png) · [新镜原位](renders/S003/bathroom-mirror-A311.png) · [Agape 商品实拍](https://www.agapedesign.it/en-GB/dem-vitruvio-mirror) · [Audo 卫浴实景](https://audocph.com/pages/bathroom)
