@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A313 温石墨淋浴托盘
+
+- Blender 放样圆角折弯壳，复验八条贯通排水槽及当代卫浴两点墙托和洗护瓶承托。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A312 暖砂棉棱浴垫
 
 - Blender 用多级棉圈成棱，内嵌 2K 捻向法线，实体双针缝保留纱线起伏。正式双格式和住宅同机位通过。Tripo 实扣 0。[复核](../REPORT.md)

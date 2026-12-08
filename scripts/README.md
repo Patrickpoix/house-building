@@ -16,6 +16,10 @@
 
 用 `build_s003_bathroom_accessories.py -- --ribbed-mat-candidate <库外 A312 目录>` 导出。用 `check_s003_bath_mat.py -- --ribbed --glb <A312.glb>` 复验织层。打开 `house-modern.blend` 后运行同脚本 `-- --ribbed` 核对九点贴地，可加 `--render <目录>` 复看浴垫及织边近景。
 
+### A313 温石墨淋浴托盘
+
+用 `build_s003_bathroom_daily.py -- --tray-candidate <库外 A313 目录>` 导出。用 `check_s003_shower_tray.py -- --glb <A313.glb>` 核对通槽及托面厚度。打开 `house-modern.blend` 后运行同一检查脚本，核对两只壁垫和瓶底承托。追加 `-- bathroom-shampoo-bottle --output <目录>` 可复看同机位。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A313 温石墨淋浴托盘
+
+- 参考 Audo 的浅盘轮廓与 Agape 的薄金属配件，采用温石墨哑光涂铝、圆角折边及隐藏墙托。与原钢丝架相比，固定机位下前沿轮廓更连贯，墙上五金更少。正式 BLEND 和 GLB 各 7 件网格，310 × 124.5 × 42.3 mm。托底厚 3.20 mm，8 道槽各用三条射线确认排水贯通。[独立回导](renders/library/A313.png) · [原架同机位](renders/S003/bathroom-tray-A313-original.png) · [A313 实景](renders/S003/bathroom-tray-A313.png) · [Audo 实物](https://audocph.com/products/bath-shower-tray) · [Agape 实物系列](https://www.agapedesign.it/en-GB/families/mach-2)
+- 当代住宅重开后，两只壁垫贴合误差 0.000 mm。原 A237 瓶向墙移 8 mm，76 个瓶底采样落在托面且未穿过托盘。原 A215 留在原住宅。独立新款累计十七件，原清单 113/207。Tripo 实扣 0。
+
 ## 2026-12-08 · A312 暖砂棉棱浴垫
 
 - 参考 Zara Home 的砂色棱纹与 Tekla 的低对比棉织表面，原创细长棱纹、窄幅双针折边及内收止滑衬。每条约 18 mm 宽的织棱由不同高度的毛圈组成，织面高低和色差在全景与侧光近景均可见。正式双格式各 5 件网格，680 × 435 × 11.5 mm，棉圈带 2K 捻向法线。与首版相比，回导包从约 193 MB 降到约 89 MB，保留织棱与双针近景。当代住宅重开后九点均贴地砖，最大误差 0.000 mm。原 A193 烟青棉垫留库并沿用在原住宅。独立新款累计十六件，原清单 113/207。Tripo 实扣 0。[独立回导](renders/library/A312.png) · [棉棱与压缝](renders/library/A312-hem.png) · [原浴垫同机位](renders/S003/modern-house-bathroom-A311.png) · [暖砂浴垫实景](renders/S003/modern-house-bathroom-A312.png) · [Zara Home 商品图](https://www.zarahome.com/ie/ribbed-texture-bath-mat-l48548015?pelement=507793094) · [Tekla 商品图](https://teklafabrics.com/product/terry-bath-mat-sienna-stripes)

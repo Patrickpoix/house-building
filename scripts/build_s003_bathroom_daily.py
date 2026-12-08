@@ -19,10 +19,15 @@ from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_props import rod
 from build_s003_kitchen_storage import print_mark
 from build_s003_lived_in import ring_surface
-from build_s003_living import RENDERS, cylinder, place_new, room_material
+from build_s003_living import LIBRARY, RENDERS, cylinder, own_collection, place_new, room_material, write_asset_package
+from build_s003_reusable_openings import cut_mortise
 
 
 PASTE, RAZOR, SHELF = 'A213', 'A214', 'A215'
+SHOWER_TRAY = 'A313'
+TRAY_BODY = '淋浴托盘_折弯排水壳'
+TRAY_PADS = '淋浴托盘_双片贴墙密封垫'
+TRAY_WATER_SLOTS = tuple((x, y) for x in (-.099, -.033, .033, .099) for y in (-.088, -.049))
 
 
 def toothpaste():
@@ -130,12 +135,56 @@ def shower_rack():
     return parts
 
 
+def shower_tray():
+    graphite = room_material('淋浴托盘_温石墨细砂涂铝', (.082, .074, .065), .42)
+    gasket = room_material('淋浴托盘_灰褐硅胶', (.075, .067, .059), .69)
+    steel = room_material('淋浴托盘_隐藏缎面不锈钢', (.34, .33, .30), .34, .85)
+    # 水平承托面沿用原 1.042 m 标高，卷口下方留出隐入式承壁空间。
+    profile = ((.282, .089, -.0062, .015), (.293, .101, -.0062, .019),
+               (.304, .111, -.0004, .022), (.310, .117, .0170, .024),
+               (.309, .116, .0191, .0235), (.306, .113, .0198, .0215),
+               (.303, .110, .0181, .0208), (.299, .106, .0030, .0200),
+               (.293, .101, -.0012, .0185), (.282, .089, -.0030, .0150))
+    rings = [[(x, y - .066, z) for x, y, z in rounded_rectangle(w, d, h, radius, 20)]
+             for w, d, h, radius in profile]
+    body = ring_surface(TRAY_BODY, rings, [graphite], caps=(True, True))
+    for x, y in TRAY_WATER_SLOTS:
+        cutter_rings = [[(x + u, y + v, z) for u, v, z in rounded_rectangle(.047, .0065, height, .0032, 12)]
+                        for height in (-.012, .006)]
+        cutter = ring_surface('淋浴托盘_通槽刀具', cutter_rings, [graphite], caps=(True, True))
+        cut_mortise(body, cutter)
+    lip = body.modifiers.new('排水槽窄倒圆', 'BEVEL')
+    lip.width = .00045
+    lip.segments = 3
+    lip.limit_method = 'ANGLE'
+    body.modifiers.new('大面积底面保持平整', 'WEIGHTED_NORMAL')
+    parts = [body]
+    for x in (-.106, .106):
+        parts.extend((rounded_box(TRAY_PADS, (x, -.001, -.007), (.041, .002, .031), .0007, gasket),
+                      rounded_box('淋浴托盘_内退墙挂座', (x, -.0065, -.007), (.038, .010, .028), .003, graphite),
+                      rounded_box('淋浴托盘_下藏承托舌', (x, -.024, -.009), (.029, .032, .006), .0015, steel)))
+    return parts
+
+
+def seat_shampoo(shelf, bottle):
+    # 让瓶底退出前沿圆弧，同时保留原有侧向留白。
+    bottle.location.y = shelf.location.y + .083
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'kitchen-storage/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'bathroom-daily/house.blend')
     parser.add_argument('--build-only', action='store_true')
+    parser.add_argument('--tray-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.tray_candidate:
+        folder = args.tray_candidate.resolve()
+        if folder.name != SHOWER_TRAY or folder.is_relative_to(LIBRARY):
+            parser.error(f'请在正式库之外指定 {SHOWER_TRAY} 候选目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(SHOWER_TRAY, shower_tray(), Vector()), folder)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error('输出工程需与输入工程分开')
