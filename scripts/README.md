@@ -6,7 +6,11 @@
 
 ### 当代搭配住宅
 
-打开 `house.blend` 后运行 `build_s003_contemporary_house.py -- --output house-modern.blend`，生成链接正式资产的独立搭配工程。打开生成的工程，用 `check_s003_circulation.py -- --routes <采样输出.json>` 复验八个目标区。用 `render_s003_review.py` 分房间渲染。
+打开 `house.blend` 后运行 `build_s003_contemporary_house.py -- --output house-modern.blend`，生成链接正式资产的独立搭配工程。打开生成的工程，用 `check_s003_circulation.py -- --routes <采样输出.json>` 复验八个目标区。用 `render_s003_review.py` 分房间渲染，追加 `--dusk` 切换主卧黄昏光照。
+
+### A309 低位开架双抽书柜
+
+用 `build_s003_open_living_bookcase.py -- --candidate <库外 A309 目录>` 导出。用 `check_s003_open_living_bookcase.py -- --glb <A309.glb>` 核对双抽行程。打开 `house-modern.blend` 后运行同一检查脚本，复验墙侧固定点、四脚与四层陈列承托。
 
 ### A308 暖石灰壁挂浴室柜
 

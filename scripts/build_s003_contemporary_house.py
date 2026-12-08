@@ -11,10 +11,12 @@ from build_s003_bathroom_vanity import ASSET as VANITY, CONTEMPORARY as MODERN_V
 import build_s003_bedroom_linen_set as linen
 import build_s003_bedroom_low_nightstand as nightstand
 import build_s003_bedroom_upholstered_frame as bed
+from build_s003_bedroom_lighting import contemporary_daylight
 import build_s003_dining_arc_chair as chairs
 import build_s003_dining_linear_pendant as pendant
 import build_s003_dining_mineral_table as dining
 import build_s003_linear_reading_lamp as reading
+import build_s003_open_living_bookcase as bookcase
 import build_s003_quartz_coffee_table as coffee
 from build_s003_brewing_and_care import WOVEN_CABLE
 from build_s003_household_climate import COMPACT_DRYER, DRYER
@@ -42,6 +44,8 @@ def assemble(scene):
     bed.trial(package(bed.ASSET), package(linen.ASSET), package(nightstand.ASSET))
     fit_cable(package(WOVEN_CABLE))
     link_at(scene, VANITY, MODERN_VANITY)
+    bookcase.trial(package(bookcase.ASSET))
+    contemporary_daylight(scene)
 
 
 def main():

@@ -1,7 +1,7 @@
 """装配主卧的床头阅读灯与西窗罗马帘。"""
 
 import argparse
-from math import atan2, cos, pi, sin, tau
+from math import atan2, cos, pi, radians, sin, tau
 from pathlib import Path
 import sys
 
@@ -304,6 +304,31 @@ def install(scene):
     source.location = lamp_at + Matrix.Rotation(LAMP_YAW, 3, "Z") @ (LAMP_HEAD - Vector((0, 0, 0.005)))
     source.rotation_euler = (0, 0, 0)
     source["fixture"] = LAMP
+
+
+def contemporary_daylight(scene):
+    _, _, axis, _, _, thickness, openings = next(wall for wall in WALLS if wall[0] == "west")
+    start, end, low, high = openings[0]
+    # 将窗外漫射分量放在百叶下方的净窗洞内，给床面保留侧向光。
+    daylight = bpy.data.lights.new("主卧西窗漫射日光", "AREA")
+    daylight.shape = "RECTANGLE"
+    daylight.size = (end - start) * .86
+    daylight.size_y = (high - low) * .58
+    daylight.energy = 72
+    daylight.color = (1.0, .95, .90)
+    daylight.spread = radians(135)
+    window = bpy.data.objects.new(daylight.name, daylight)
+    scene.collection.objects.link(window)
+    window.location = (axis + thickness / 2 + .09, (start + end) / 2, low + (high - low) * .39)
+    window.rotation_euler = (pi / 2, 0, -pi / 2)
+    # 现有天空继续提供玻璃反光，窗洞漫射只负责室内受光。
+    window.visible_glossy = False
+    window.visible_transmission = False
+    window["lighting_phase"] = "day"
+
+    reading, = (light for light in scene.objects if light.type == "LIGHT" and light.get("fixture") == LAMP)
+    reading.hide_render = True
+    reading["lighting_phase"] = "dusk"
 
 
 def main():

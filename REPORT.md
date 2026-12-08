@@ -1,5 +1,11 @@
 # 进度与验收报告
 
+## 2026-12-08 · A309 低位开架双抽书柜与主卧昼夜
+
+- 参考 Vitsœ 的开放陈列和 Montana 的薄层板，采用浅白橡四层板、暖石墨细框和暖石色双抽。柜高降到 1429 mm，保留四层陈列标高，窗间墙面更开敞。正式 BLEND、GLB 各 56 件网格，尺寸 320 × 1128 × 1429 mm，含三张内嵌 2K 白橡贴图。[独立回导](renders/library/A309.png) · [抽屉特写](renders/library/A309-open.png) · [Vitsœ 家居实拍](https://www.vitsoe.com/gb/606/gallery) · [Montana Free](https://www.montanafurniture.com/en/professionals/series/montana-free/)
+- 正式 GLB 双抽各每 10 mm 复验 200 mm 行程，开足后保持承轨接合。住宅重开后，四脚贴地，12 件陈设最大承托误差 0.001 mm，四个墙侧固定点误差不超过 0.052 mm。八区 0.70 m 连续通行通过。旧高柜保留，独立新款累计十三件，原清单仍为 111/207。Tripo 实扣 0。[旧高柜同机位](renders/S003/living-bookcase-A309-original.png) · [当代起居](renders/S003/modern-house-living-bookcase.png)
+- 当代主卧增加西窗漫射，日间关闭床头灯。黄昏把窗外光和漫射降至日间的 18%，开启床头灯。正式工程同机位复看确认南窗原矩形光斑消失，日间侧光扫过床面，黄昏保有局部暖光和床尾余光。[主卧日光](renders/S003/modern-house-bedroom-day.png) · [主卧黄昏](renders/S003/modern-house-bedroom-dusk.png) · [Molteni&C 家居实景](https://www.molteni.it/en/ap/project/la-cava-boutique-home)
+
 ## 2026-12-08 · A308 暖石灰壁挂浴室柜
 
 - 参考 Duravit Luv 的暖灰饰面与 Agape Ell 的收薄边缘，设计一体釉面台盆、暖石灰烤漆侧板和斜口双抽。台盆下保留细阴缝，打开可见白橡抽箱及绕管收纳。独立 BLEND、GLB 各 74 件网格，约 880 × 523 × 859 mm，含三张 2K 白橡贴图。[独立回导](renders/library/A308.png) · [开抽](renders/library/A308-open.png) · [Duravit Luv](https://www.duravit.com/en-en/products/all-series/luv/) · [Agape Ell](https://www.agapedesign.it/en-GB/families/ell)

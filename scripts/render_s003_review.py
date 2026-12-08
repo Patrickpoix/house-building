@@ -82,6 +82,19 @@ def plan_view(scene, camera):
     return camera
 
 
+def dusk_lighting(scene):
+    twilight = .18
+    for node in scene.world.node_tree.nodes:
+        if node.type == "BACKGROUND":
+            node.inputs["Strength"].default_value *= twilight
+    for light in (obj for obj in scene.objects if obj.type == "LIGHT"):
+        phase = light.get("lighting_phase")
+        if phase == "day":
+            light.data.energy *= twilight
+        elif phase == "dusk":
+            light.hide_render = False
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("views", nargs="*", default=DEFAULT_VIEWS)
@@ -90,6 +103,7 @@ def main():
     parser.add_argument("--device", choices=("CPU", "CUDA"), default="CPU")
     parser.add_argument("--width", type=int, default=1600)
     parser.add_argument("--samples", type=int, default=48)
+    parser.add_argument("--dusk", action="store_true", help="压低窗外光并切换带时段标记的室内灯")
     parser.add_argument("--texture-limit", choices=("512", "1024", "2048", "4096"),
                         help="仅限制本次渲染加载的贴图尺寸，适用于整屋外景")
     parser.add_argument("--focus-zone", type=float, nargs=4, metavar=("西", "南", "东", "北"),
@@ -113,6 +127,8 @@ def main():
                 parser.error(f"{package} 缺少集合 {package.stem}")
             target.collections = [package.stem]
         root.instance_collection = target.collections[0]
+    if args.dusk:
+        dusk_lighting(scene)
     bpy.context.view_layer.update()
     if args.focus_zone:
         west, south, east, north = args.focus_zone
