@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A306 暖雾灰编织充电线
+
+- Blender 重布内端并生成米制 2K 双向编织贴图。双格式、床头柜承托、接头和织纹均通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A305 暖石墨环架床头柜
 
 - Blender 放样矿物石边和铝环架，重做可滑抽匣。两种格式、原位开闭和 A304 卧室搭配通过。Tripo 实扣 0。[复核](../REPORT.md)

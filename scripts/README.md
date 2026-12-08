@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A306 暖雾灰编织充电线
+
+用 `build_s003_brewing_and_care.py -- --woven-cable-candidate <库外 A306 目录>` 生成。用 `check_s003_woven_charge_cable.py -- --glb <A306.glb>` 验证接头。打开 `house.blend` 后传 `-- --trial <A306.blend> bedroom-braided-cable --output <目录>` 核对承托、邻件和同机位实图。
+
 ### A305 暖石墨环架床头柜
 
 用 `build_s003_bedroom_low_nightstand.py -- --candidate <库外 A305 目录>` 生成双格式。打开 `house.blend` 后传 `-- --trial <A305.blend> nightstand-detail --output <目录>`，核对抽屉、落地和床头物件。加 `--open` 可渲染开抽姿势，加 `--linen <A304.blend>` 并使用 `bedroom-bed` 可同看两款。试装只写渲染图。

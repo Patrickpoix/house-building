@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A306 暖雾灰编织充电线
+
+- 一米双头 USB-C 线使用连续圆截面与暖雾灰双向交织护套。内端改向卷心，插头与线圈间留出取用空间。两端保留独立防折尾与空心接头。BLEND、GLB 各 9 件网格，盘放尺寸约为 134.4 × 103.6 × 6.4 mm，含内嵌 2K 色、粗糙度和法线三张贴图。[独立回导](renders/library/A306.png) · [编织特写](renders/library/A306-weave.png) · [Apple 编织线商品图](https://www.apple.com/uk-business/shop/product/mw493zm/a/60w-usb-c-charge-cable-1m)
+- 同机位复看，两组编织纱纹在床边光下仍可辨认，原版与卷身交叠的内插头已让开。正式包重开，723 个低位点最大贴合误差 0.024 mm，两端与卷身、相邻床头物件通过相交检查。独立新款累计十件，原清单仍为 111/207。Tripo 实扣 0。[原线](renders/S003/bedroom-cable-A306-original.png) · [新线同机位](renders/S003/bedroom-cable-A306-trial.png)
+
 ## 2026-12-08 · A305 暖石墨环架床头柜
 
 - 参考 BOLIA Daia 的开放收纳与 Molteni&C 5050 的圆角和材料分层，原创石白退坡顶、暖石墨闭合侧架、浅泥灰抽面和低位白橡层板。顶边薄，柜侧留空，抽屉从下缘握取。沿用 394 × 355 × 492 mm 的空间包围和原承托标高。正式双格式各 23 件网格，石英和白橡各有三张内嵌 2K 贴图。[独立回导](renders/library/A305.png) · [抽屉开启](renders/library/A305-open.png) · [BOLIA Daia 实景](https://www.bolia.com/globalassets/media/8.-collaborations/8.5-press/dk/2025/cosima-bed--daia-bedside-table.pdf) · [Molteni&C 5050](https://www.molteni.it/en/eu/product/5050?change_country=GB)

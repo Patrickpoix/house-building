@@ -4,6 +4,7 @@ import argparse
 from math import atan2, cos, exp, pi, sin, sqrt, tau
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 import bpy
 from mathutils import Matrix, Vector
@@ -27,6 +28,8 @@ from texture_s003_plain_weave import TILE, plain_weave_materials
 
 
 PRESS, WASH_BAG, CABLE = 'A272', 'A273', 'A274'
+WOVEN_CABLE = 'A306'
+CABLE_RADIUS = .00172
 
 
 def merge_meshes(name, parts):
@@ -209,11 +212,7 @@ def braided_material():
     return material
 
 
-def charging_cable():
-    braid = braided_material()
-    jacket = room_material('充电线_低反光暖灰护套', (0.43, 0.396, 0.345), 0.48)
-    shell = room_material('充电线_镀镍接口金属', (0.56, 0.58, 0.60), 0.29, 0.92)
-    tongue = room_material('充电线_深灰绝缘芯', (0.06, 0.063, 0.064), 0.59)
+def cable_path(inner_control, inner_tip):
     spiral = []
     for t in np.linspace(0, 1, 701):
         r, angle = 0.054 - 0.016 * t, tau * 3.16 * t
@@ -221,15 +220,17 @@ def charging_cable():
     incoming = interpolate_bezier(Vector((0.060, -0.025, 0.0032)), Vector((0.055, -0.013, 0.00172)),
                                   Vector((0.0546, -0.006, 0.00172)), spiral[0], 25)
     outgoing = interpolate_bezier(spiral[-1], Vector((0.010, 0.035, 0.00172)),
-                                  Vector((-0.010, 0.033, 0.00172)), Vector((-0.019, 0.024, 0.0032)), 33)
+                                  Vector(inner_control), Vector(inner_tip), 33)
     route = [*incoming[:-1], *spiral, *outgoing[1:]]
     projected = sum((b.xy - a.xy).length for a, b in zip(route, route[1:]))
     scale = 1.0 / projected
-    path = [Vector((p.x * scale, p.y * scale, p.z)) for p in route]
-    wire = tube('充电线_一米连续编织线身', path, 0.00172, braid, 18)
-    for loop in wire.data.uv_layers.active.data:
-        loop.uv.y *= 32
-    parts = [wire]
+    return [Vector((p.x * scale, p.y * scale, p.z)) for p in route]
+
+
+def cable_connectors(path):
+    jacket = room_material('充电线_低反光暖灰护套', (0.43, 0.396, 0.345), 0.48)
+    shell = room_material('充电线_镀镍接口金属', (0.56, 0.58, 0.60), 0.29, 0.92)
+    tongue = room_material('充电线_深灰绝缘芯', (0.06, 0.063, 0.064), 0.59)
     for end, near in ((path[0], path[4]), (path[-1], path[-5])):
         outward = (end - near).xy.normalized()
         rotation = atan2(-outward.x, outward.y)
@@ -245,8 +246,67 @@ def charging_cable():
         bpy.context.view_layer.update()
         for item in (grip, strain, plug, center):
             item.matrix_world = anchor @ item.matrix_world
-            parts.append(item)
-    return parts
+            yield item
+
+
+def charging_cable():
+    path = cable_path((-.010, .033, .00172), (-.019, .024, .0032))
+    wire = tube('充电线_一米连续编织线身', path, CABLE_RADIUS, braided_material(), 18)
+    for loop in wire.data.uv_layers.active.data:
+        loop.uv.y *= 32
+    return [wire, *cable_connectors(path)]
+
+
+def woven_sleeve(output):
+    # 两组纱线沿反向螺旋交错，交点前后交替换层。贴图一个周长为一块实尺度方砖。
+    yarns = 20
+    tile = tau * CABLE_RADIUS
+    phase = np.arange(pbr.RESOLUTION, dtype=np.float32) * yarns / pbr.RESOLUTION
+    along, around = phase[None, :], phase[:, None]
+    forward, backward = around + along, around - along
+    first_lane = np.floor(forward + .5)
+    second_lane = np.floor(backward + .5)
+    rise = (1 - 2 * (first_lane % 2)) * np.cos(pi * backward)
+    first = np.sqrt(np.maximum(0, 1 - ((forward - first_lane) / .49)**2)) * (.000071 + .000030 * rise)
+    reverse = (1 - 2 * (second_lane % 2)) * np.cos(pi * forward)
+    second = np.sqrt(np.maximum(0, 1 - ((backward - second_lane) / .49)**2)) * (.000071 - .000030 * reverse)
+    height = np.maximum(first, second)
+    density = height / .000101
+    step = 2 * tile / pbr.RESOLUTION
+    dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) / step
+    dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) / step
+    normal = np.stack((-dx, -dy, np.ones_like(height)), axis=-1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+
+    base = (.54, .50, .43)
+    color = np.where((first > second)[:, :, None], base, (.585, .543, .477))
+    color *= (.63 + .37 * density)[:, :, None]
+    mat = room_material('充电线_暖雾灰编织纱套', base, .73)
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    shader = nodes['Principled BSDF']
+    shader.inputs['Sheen Weight'].default_value = .15
+    for socket, label, pixels in (('Base Color', 'BaseColor', color), ('Roughness', 'Roughness', .82 - .09 * density),
+                                  ('Normal', 'Normal', .5 + .5 * normal)):
+        node = nodes.new('ShaderNodeTexImage')
+        node.image = pbr.save_image(f'{WOVEN_CABLE}_WovenSleeve_{label}', pixels, socket != 'Base Color',
+                                    output=output, pack=True)
+        value = node.outputs['Color']
+        if socket == 'Normal':
+            mapping = nodes.new('ShaderNodeNormalMap')
+            links.new(value, mapping.inputs['Color'])
+            value = mapping.outputs['Normal']
+        links.new(value, shader.inputs[socket])
+    return mat
+
+
+def build_woven_cable(output):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix='a306-weave-', dir=output.parent) as scratch:
+        braid = woven_sleeve(Path(scratch))
+    # 内端向卷心收拢，将插头与第三圈之间留出取用净空。
+    path = cable_path((.003, .027, .00172), (-.005, .016, .0032))
+    wire = tube('充电线_一米连续编织线身', path, CABLE_RADIUS, braid, 24, brush_tile=tau * CABLE_RADIUS)
+    write_asset_package(own_collection(WOVEN_CABLE, [wire, *cable_connectors(path)], Vector()), output)
 
 
 def countertop_z(instance, x, y):
@@ -268,8 +328,17 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', type=Path, default=STAGES / 'measuring-and-fastening/house.blend')
     parser.add_argument('--output', type=Path, default=STAGES / 'brewing-and-care/house.blend')
-    parser.add_argument('--wash-bag-candidate', type=Path, help='在正式库外输出洗衣袋候选')
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument('--wash-bag-candidate', type=Path, help='在正式库外输出洗衣袋候选')
+    candidate.add_argument('--woven-cable-candidate', type=Path, help='在正式库外输出暖雾灰编织线候选')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if args.woven_cable_candidate:
+        directory = args.woven_cable_candidate.resolve()
+        if directory.name != WOVEN_CABLE or directory.is_relative_to(LIBRARY):
+            parser.error(f'请在正式资产库之外指定 {WOVEN_CABLE} 目录')
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        build_woven_cable(directory)
+        return
     if args.wash_bag_candidate:
         directory = args.wash_bag_candidate.resolve()
         if directory.name != WASH_BAG or directory.is_relative_to(LIBRARY):
