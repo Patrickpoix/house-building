@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A315 薄型弧刃指甲剪
+
+- Blender 重放样双簧片与压柄，逐截面封弧刃。双格式和住宅同机位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A314 烟褐宽齿梳与卫浴昼夜光
 
 - Blender 一体裁出梳齿和拇指握区，正式双格式及台盆放置通过。同时用正式日光、黄昏实图复核南窗和镜灯。Tripo 实扣 0。[复核](../REPORT.md)

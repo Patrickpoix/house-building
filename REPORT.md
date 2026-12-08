@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A315 薄型弧刃指甲剪
+
+- 从 Zwilling 的薄型钢剪实拍提炼低伏压柄与连续弧刃。另建收弧冲压柄、双簧钢臂和精磨刃面，沿用 2K 拉丝钢并缩小纹理尺度。回导刃线两侧比中央前伸 0.94 mm，三处张口约 1.19 mm。正式 BLEND 与 GLB 各 7 件网格，14.2 × 58.7 × 10.9 mm。[独立回导](renders/library/A315.png) · [弧刃特写](renders/library/A315-jaws.png) · [Zwilling 实拍](https://www.zwilling.com/uk/zwilling-premium-6-cm-satin-finished-nail-clipper-42443-102-0/42443-102-0.html)
+- 当代住宅重开检查 543 个底部点，最低间隙 −0.050 mm，邻件无相交。前后同机位可辨更低的压柄和两条连续刃口。原 A239 保留。独立新款累计十九件，原清单 113/207。Tripo 实扣 0。[旧款同机位](renders/S003/bathroom-clipper-A315-before.png) · [新款同机位](renders/S003/bathroom-clipper-A315-after.png)
+
 ## 2026-12-08 · A314 烟褐宽齿梳与卫浴昼夜光
 
 - 参考 Kent 醋酸纤维板材和 Mason Pearson 抛光齿尖，另建烟褐色宽齿梳。泪滴握区与 16 根渐细梳齿由同一轮廓裁出，两面有连续抛光圆边。同灯同机位下，旧梳握柄的折线与分件齿根在新款上变成连续曲面。正式 BLEND 和 GLB 各 1 件网格，173.2 × 45.9 × 6.0 mm。梳子改放台面北角，脱离盆沿并与牙刷留出净空。正式重开检查 5,106 个底部点，最低间隙 −0.001 mm，邻件无相交。原 A238 和原住宅保留。独立新款累计十八件，原清单 113/207。Tripo 实扣 0。[旧梳同机位](renders/S003/bathroom-comb-A314-before.png) · [新梳同机位](renders/S003/bathroom-comb-A314-after.png) · [独立回导](renders/library/A314.png) · [Kent 商品图](https://kentbrushes.com/collections/handmade-combs/products/handmade-170mm-rake-comb-a-14t) · [Mason Pearson 商品图](https://masonpearson.com/product/pocket-comb-c5/)

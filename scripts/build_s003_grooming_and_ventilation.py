@@ -5,6 +5,7 @@ from math import cos, pi, sin, tau
 from pathlib import Path
 import sys
 
+import bmesh
 import bpy
 from mathutils import Vector
 from mathutils.geometry import interpolate_bezier
@@ -21,11 +22,12 @@ from build_s003_home_essentials import top_of
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
 from build_s003_lived_in import ring_surface
+from build_s003_reusable_openings import cut_mortise
 from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, write_asset_package
 
 
 SHAMPOO, COMB, CLIPPER, PEELER, OPENER, FAN = ('A237', 'A238', 'A239', 'A240', 'A241', 'A242')
-WIDE_COMB = 'A314'
+WIDE_COMB, SLIM_CLIPPER = 'A314', 'A315'
 FAN_HEAD_Z = .905
 
 
@@ -148,6 +150,103 @@ def nail_clipper():
         parts.append(rounded_box('指甲剪_指腹防滑压纹', (0, -0.019 + 0.0021 * i, 0.0160),
                                  (0.0086, 0.00065, 0.00065), 0.00030, seam))
     return parts
+
+
+def stamped_strip(name, sections, materials):
+    rings = []
+    corner_steps = 9
+    curved_edge = any(bow for _, _, _, _, bow in sections)
+    for y, width, low, high, bow in sections:
+        radius = min(width * .28, (high - low) * .44)
+        corners = list(rounded_rectangle(width, high - low, 0, radius, corner_steps))
+        section = []
+        for index, (x, z, _) in enumerate(corners):
+            section.append((x, z))
+            # 宽刃内收发生在两条长边上，直跨两个角会把刃线拉平。
+            if curved_edge and index in (corner_steps - 1, 3 * corner_steps - 1):
+                end_x = corners[index + 1][0]
+                section.extend((x + (end_x - x) * t / 16, z) for t in range(1, 16))
+        rings.append([(x, y + bow * (2 * x / width) ** 2, z + (low + high) / 2)
+                      for x, z in reversed(section)])
+    part = ring_surface(name, rings, materials, caps=(True, not curved_edge))
+    if curved_edge:
+        first_edge = (len(rings) - 3) * len(rings[0])
+        for face in list(part.data.polygons)[first_edge:-1]:
+            face.material_index = 1
+        mesh = bmesh.new()
+        mesh.from_mesh(part.data)
+        mesh.verts.ensure_lookup_table()
+        rim = [mesh.verts[index] for index in range(len(mesh.verts) - len(rings[-1]), len(mesh.verts))]
+        bottom = sorted((vert for vert in rim if vert.co.z < (low + high) / 2), key=lambda vert: vert.co.x)
+        top = sorted((vert for vert in rim if vert.co.z > (low + high) / 2), key=lambda vert: vert.co.x)
+        # 逐横截面封住弯刃，避免非平面大面把内凹边三角化成折线。
+        for a, b, c, d in zip(bottom, top, top[1:], bottom[1:]):
+            mesh.faces.new((a, b, c, d)).material_index = 1
+        mesh.to_mesh(part.data)
+        mesh.free()
+        part.data.update()
+    # 拉丝沿簧片纵向，窄截面需要真实尺度的细纹。
+    uv = part.data.uv_layers.active
+    for face in part.data.polygons:
+        for index in face.loop_indices:
+            x, y, z = part.data.vertices[part.data.loops[index].vertex_index].co
+            cross = z if abs(face.normal.x) > .70 else x
+            uv.data[index].uv = (y / .024, cross / .004)
+    return part
+
+
+def slim_clipper():
+    steel = satin_steel(CLIPPER, keep_existing=True)
+    polish = room_material('指甲剪_窄幅精磨刃面', (.58, .57, .55), .19, 1.0)
+    pin = room_material('指甲剪_钝化轴销', (.46, .45, .43), .24, 1.0)
+    lower = (
+        (-.0290, .0070, .0005, .0017, .0000), (-.0277, .0091, .0001, .0014, 0),
+        (-.0240, .0105, 0, .00135, 0), (-.0150, .0113, 0, .00135, 0),
+        (-.0020, .0115, .0002, .00155, 0), (.0130, .0123, .0006, .00195, 0),
+        (.0210, .0139, .0011, .00245, .00015), (.0248, .0142, .00155, .0030, .00055),
+        (.0264, .0141, .0024, .0043, .0011), (.0273, .0138, .00335, .00485, .00145),
+        (.0280, .0132, .00445, .0051, .00155), (.02815, .0129, .00493, .00508, .00155),
+    )
+    upper = (
+        (-.0288, .0070, .0016, .0028, 0), (-.0275, .0091, .0014, .0027, 0),
+        (-.0230, .0106, .00135, .00275, 0), (-.0150, .0113, .0017, .00305, 0),
+        (-.0020, .0115, .0030, .00435, 0), (.0130, .0121, .0054, .00675, 0),
+        (.0210, .0138, .00665, .0080, .00015), (.0248, .0142, .00685, .0082, .00055),
+        (.0264, .0141, .00665, .00810, .0011), (.0273, .0138, .00638, .0076, .00145),
+        (.0280, .0132, .00629, .00693, .00155), (.02815, .0129, .00627, .00643, .00155),
+    )
+    # 尾部冲裁线连续转入长边，拇指从尾端滑上时没有平切棱角。
+    tail = []
+    for index in range(12):
+        angle = (index + 1) * pi / 72
+        y = -.0275 + .0058 * (1 - cos(angle))
+        t = (y + .0275) / .0029
+        tail.append((y, .0116 * sin(angle), .00583 - .00038 * t, .00690, 0))
+    lever_profile = (
+        *tail, (-.0244, .0103, .00545, .00690, 0), (-.0200, .0120, .00530, .00695, 0),
+        (-.0110, .0132, .00570, .00735, 0), (.0010, .0128, .00655, .00820, 0),
+        (.0120, .0122, .00800, .00965, 0), (.0170, .0118, .00838, .00992, 0),
+        (.0206, .0115, .00822, .00978, 0), (.0222, .0110, .00810, .00959, 0),
+        (.0232, .0090, .00818, .00945, 0),
+    )
+    lever = stamped_strip('指甲剪_收弧冲压拇指柄', lever_profile, [steel])
+    cut_mortise(lever, rounded_box('指甲剪_前销穿口刀具', (0, .0197, .0091),
+                                 (.0046, .0056, .009), .0007, steel))
+    rim = lever.modifiers.new('冲孔和外缘光边', 'BEVEL')
+    rim.width = .00012
+    rim.segments = 3
+    rim.limit_method = 'ANGLE'
+    upper_arm = stamped_strip('指甲剪_上簧与内收弧刃', upper, [steel, polish])
+    lower_arm = stamped_strip('指甲剪_下簧与内收弧刃', lower, [steel, polish])
+    for arm in (upper_arm, lower_arm):
+        bore = cylinder('指甲剪_轴销孔刀具', (0, .0197, .005), .00182, .013, steel, vertices=56)
+        cut_mortise(arm, bore)
+    shaft = cylinder('指甲剪_前方定位轴销', (0, .0197, .0059), .00176, .0100, pin, vertices=56)
+    head = cylinder('指甲剪_翻柄保留肩', (0, .0197, .01043), .00250, .00075, pin, vertices=56)
+    shoulder = cylinder('指甲剪_翻柄支承肩', (0, .0197, .00813), .00245, .00052, pin, vertices=56)
+    tail_rivet = cylinder('指甲剪_尾部铆接点', (0, -.0247, .00151), .00137, .003, pin, vertices=48)
+    return [lower_arm, upper_arm, lever, shaft, head, shoulder, tail_rivet]
+
 
 
 def peeler():
@@ -322,12 +421,19 @@ def main():
     parser.add_argument('--output', type=Path, default=STAGES / 'grooming-and-ventilation/house.blend')
     parser.add_argument('--build-only', action='store_true')
     candidates = parser.add_mutually_exclusive_group()
-    candidates.add_argument('--fan-candidate', type=Path, help='在正式库外输出主卧落地扇候选')
-    candidates.add_argument('--comb-candidate', type=Path, help='在正式库外输出烟褐宽齿梳候选')
+    candidate_builds = {
+        'fan': (FAN, pedestal_fan),
+        'comb': (WIDE_COMB, wide_comb),
+        'clipper': (SLIM_CLIPPER, slim_clipper),
+    }
+    for name in candidate_builds:
+        candidates.add_argument(f'--{name}-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.fan_candidate or args.comb_candidate:
-        asset, build = (FAN, pedestal_fan) if args.fan_candidate else (WIDE_COMB, wide_comb)
-        directory = (args.fan_candidate or args.comb_candidate).resolve()
+    for name, (asset, build) in candidate_builds.items():
+        directory = getattr(args, f'{name}_candidate')
+        if directory is None:
+            continue
+        directory = directory.resolve()
         if directory.name != asset or directory.is_relative_to(LIBRARY):
             parser.error(f'请在正式库之外指定 {asset} 目录')
         bpy.ops.wm.read_factory_settings(use_empty=True)

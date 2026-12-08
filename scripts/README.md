@@ -24,6 +24,10 @@
 
 用 `build_s003_grooming_and_ventilation.py -- --comb-candidate <库外 A314 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_grooming_counter.py` 核对梳子、指甲剪的台面承托和相邻网格。追加 `-- bathroom-comb bathroom-complete --output <目录>` 可复看近景和卫浴全图。
 
+### A315 薄型弧刃指甲剪
+
+用 `build_s003_grooming_and_ventilation.py -- --clipper-candidate <库外 A315 目录>` 导出。用 `check_s003_grooming_counter.py -- --glb <A315.glb>` 测量回导内弧和张口。打开 `house-modern.blend` 后运行同一检查脚本核对台盆承托与相邻网格，追加 `-- bathroom-nail-clipper --output <目录>` 可复看原机位。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。
