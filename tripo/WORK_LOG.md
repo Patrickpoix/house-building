@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A305 暖石墨环架床头柜
+
+- Blender 放样矿物石边和铝环架，重做可滑抽匣。两种格式、原位开闭和 A304 卧室搭配通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A304 浅砾亚麻床品
 
 - Blender 重力求解床面，圆角裁片连续放样，按原床及热水袋复验。独立双格式入库，与 A109 并存。Tripo 实扣 0。[复核](../REPORT.md)

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A305 暖石墨环架床头柜
+
+- 参考 BOLIA Daia 的开放收纳与 Molteni&C 5050 的圆角和材料分层，原创石白退坡顶、暖石墨闭合侧架、浅泥灰抽面和低位白橡层板。顶边薄，柜侧留空，抽屉从下缘握取。沿用 394 × 355 × 492 mm 的空间包围和原承托标高。正式双格式各 23 件网格，石英和白橡各有三张内嵌 2K 贴图。[独立回导](renders/library/A305.png) · [抽屉开启](renders/library/A305-open.png) · [BOLIA Daia 实景](https://www.bolia.com/globalassets/media/8.-collaborations/8.5-press/dk/2025/cosima-bed--daia-bedside-table.pdf) · [Molteni&C 5050](https://www.molteni.it/en/eu/product/5050?change_country=GB)
+- 四只毡垫落地，原台面四件及下层眼罩保持承托。抽屉向前 205 mm，22 个位置通过。卧室同机位可见薄顶与开放侧架留出更多空间，原色闹钟与床品仍可沿用。A112 与正式住宅保留，独立新款累计九件，原清单仍为 111/207。Tripo 实扣 0。[原柜](renders/S003/bedroom-nightstand-A305-original.png) · [新柜同机位](renders/S003/bedroom-nightstand-A305-trial.png) · [住宅开抽](renders/S003/bedroom-nightstand-A305-open.png) · [A304 与 A305 合看](renders/S003/bedroom-modern-A304-A305.png)
+
 ## 2026-12-08 · A304 浅砾亚麻床品
 
 - 参考 BOLIA Soft Sleep 的中性色和床边垂坠，设计浅砾色无绗缝薄被，搭配两只暖白睡枕。保留床垫尺寸和安装轴心，以重力求解床面，结合圆角裁片、床头松褶和连续放样的垂边。两道锁线随同裁片收圆，亚麻经纬、粗糙度和法线为内嵌 2K 贴图。BLEND、GLB 各 9 件网格，约 1768 × 2065 × 425 mm，边角和织纹已目视。[独立回导](renders/library/A304.png) · [圆角与双针线](renders/library/A304-hem.png) · [BOLIA Soft Sleep](https://www.bolia.com/en/products/25-001-02_00004/) · [BOLIA 实景图册](https://www.bolia.com/globalassets/media/8.-collaborations/8.5-press/en/2022/soft-collection-by-bolia.pdf)

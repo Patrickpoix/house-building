@@ -2,7 +2,7 @@
 
 复杂资产采用 Images 2.6 → H3.5 Standard + 2K PBR → Blender；[生产流程](tripo/PRODUCTION_WORKFLOW.md)。
 
-约 100㎡ 原创住宅与可复用 PBR 资产库。当前按常见物品类别各制作一款，交付真实米制尺寸的独立 BLEND 和 GLB，并在住宅实景中验收。类别齐备后再扩充变体并完成整屋交付。见 [正式资产索引](assets/README.md)、[执行规范](AGENTS.md)、[生产交接](HANDOFF.md)及[验收目标](goal.md)。
+约 100㎡ 原创住宅与可复用 PBR 资产库。当前逐件复核原有 207 款资产，并用住宅实景验收真实尺寸、材质和使用关系。旧款保留。涉及整体造型、结构或配色的设计改动，另用编号交付独立 BLEND 和 GLB。见 [正式资产索引](assets/README.md)、[执行规范](AGENTS.md)、[生产交接](HANDOFF.md)及[验收目标](goal.md)。
 
 ## Blender：5.2.3 LTS（本地及云端版本基准）
 
