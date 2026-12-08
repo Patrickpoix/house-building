@@ -223,6 +223,7 @@
 | [A304](A304/) 浅砾亚麻床品 | 独立新款通过 | 1.7676 × 2.0650 × 0.4252 | 连续圆角亚麻薄被、双针锁线、暖白双枕与床垫。与 A109 绿色床品并存。[独立回导](../renders/library/A304.png) · [被角](../renders/library/A304-hem.png) · [卧室试装](../renders/S003/bedroom-linen-A304-trial.png) |
 | [A305](A305/) 暖石墨环架床头柜 | 独立新款通过 | 0.3940 × 0.3550 × 0.4920 | 石英薄顶、连贯铝环架、白橡层板和独立抽屉。与 A112 白橡款并存。[独立回导](../renders/library/A305.png) · [卧室试装](../renders/S003/bedroom-nightstand-A305-trial.png) |
 | [A306](A306/) 暖雾灰编织充电线 | 独立新款通过 | 0.1344 × 0.1036 × 0.0064 | 一米双头 USB-C，内端朝卷心，按线径展开 2K 编织护套。与 A274 并存。[独立回导](../renders/library/A306.png) · [织纹](../renders/library/A306-weave.png) · [床头试装](../renders/S003/bedroom-cable-A306-trial.png) |
+| [A307](A307/) 烟砂灰软包床架 | 独立新款通过 | 1.6472 × 2.1563 × 0.8395 | 微倾浅翼床头、低位圆肩围边和内收支脚，兼容原 A109 及 A304 床品。与 A108 并存。[独立回导](../renders/library/A307.png) · [软包](../renders/library/A307-upholstery.png) · [主卧试装](../renders/S003/bedroom-modern-A304-A307.png) |
 
 原 Tripo 沙发的几何在正反两面重复布置坐垫，场景改用同一设计的 Blender 重建。A030 原 Tripo 候选侧视呈现断续提带和局部织纹失真，采用连续袋体。A031 原 Tripo 候选有双层袋状空腔，采用单层重建。台灯顶部内构与隐蔽侧、阅读椅轻微布纹不均、挂袋与围裙较规整的布面按 B 级接受。各原件和阶段稿保留原位置。
 

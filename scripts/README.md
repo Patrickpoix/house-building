@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### A307 烟砂灰软包床架
+
+用 `build_s003_bedroom_upholstered_frame.py -- --candidate <库外 A307 目录>` 生成双格式。打开 `house.blend` 后传 `-- --trial <A307.blend> --linen <A304.blend> --nightstand <A305.blend> bedroom-bed --output <目录>`，核对两套床品、床架承托与卧室同机位。试装保留原床架文件。
+
 ### A306 暖雾灰编织充电线
 
 用 `build_s003_brewing_and_care.py -- --woven-cable-candidate <库外 A306 目录>` 生成。用 `check_s003_woven_charge_cable.py -- --glb <A306.glb>` 验证接头。打开 `house.blend` 后传 `-- --trial <A306.blend> bedroom-braided-cable --output <目录>` 核对承托、邻件和同机位实图。

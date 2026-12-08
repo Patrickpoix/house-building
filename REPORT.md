@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · A307 烟砂灰软包床架
+
+- 参考 BOLIA Cosima 的同色软包与 Molteni&C Ribbon 的床头软边，设计略后倾的浅翼床头、连续圆肩围边和内收脚架。内嵌实尺度 2K 斜纹，沿用白橡排骨条和床垫标高。独立 BLEND、GLB 各 39 件网格，约 1647 × 2156 × 840 mm。[独立回导](renders/library/A307.png) · [床头软包](renders/library/A307-upholstery.png) · [BOLIA 商品画册](https://www.bolia.com/globalassets/media/8.-collaborations/8.5-press/en/2025/aw25-new-collection-fy26_.pdf) · [Molteni&C Ribbon](https://www.molteni.it/en/latam/product/ribbon)
+- 正式包配原 A109 绿床品及新 A304 亚麻床品均通过。12 条床板贴合误差小于 0.001 mm，五脚最大落地误差 0.001 mm，围边及床头与床品、邻柜、窗帘无相交。同机位下，暖灰软包和低围边形成完整轮廓，床脚退到阴影里。原 A108 和住宅保留。独立新款累计十一件，原清单仍为 111/207。Tripo 实扣 0。[原木框合看](renders/S003/bedroom-modern-A304-A305.png) · [暖灰软包合看](renders/S003/bedroom-modern-A304-A307.png)
+
 ## 2026-12-08 · A306 暖雾灰编织充电线
 
 - 一米双头 USB-C 线使用连续圆截面与暖雾灰双向交织护套。内端改向卷心，插头与线圈间留出取用空间。两端保留独立防折尾与空心接头。BLEND、GLB 各 9 件网格，盘放尺寸约为 134.4 × 103.6 × 6.4 mm，含内嵌 2K 色、粗糙度和法线三张贴图。[独立回导](renders/library/A306.png) · [编织特写](renders/library/A306-weave.png) · [Apple 编织线商品图](https://www.apple.com/uk-business/shop/product/mw493zm/a/60w-usb-c-charge-cable-1m)

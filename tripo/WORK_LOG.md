@@ -1,5 +1,9 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-08 · A307 烟砂灰软包床架
+
+- Blender 放样围边与浅翼床头，沿用原排骨条和床垫标高。独立双格式、两套床品试装和住宅原机位通过。Tripo 实扣 0。[复核](../REPORT.md)
+
 ## 2026-12-08 · A306 暖雾灰编织充电线
 
 - Blender 重布内端并生成米制 2K 双向编织贴图。双格式、床头柜承托、接头和织纹均通过。Tripo 实扣 0。[复核](../REPORT.md)
