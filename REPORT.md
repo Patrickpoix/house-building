@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-08 · 当代搭配住宅与连续通行
+
+- 将 A297–A307 装进独立住宅工程。重开确认十一款均使用正式资产库相对路径。复核餐桌四席、桌面陈设、灯具贴顶、床架与床品、床头柜和充电线承托。起居的暖灰沙发和薄石英茶几减轻了窗前体量，餐区薄桌面、细框椅与横向吊灯形成低而连贯的轮廓，厨房保留原绿色柜体。[当代住宅](house-modern.blend) · [起居](renders/S003/modern-house-living.png) · [餐厨](renders/S003/modern-house-dining.png) · [主卧](renders/S003/bedroom-modern-A304-A307.png)
+- 从重开的住宅副本复跑 0.70 m 保守通行包络。玄关、衣帽收纳、卫浴、家政、卧室床尾、起居、餐区及厨房工作区均可从南侧踏道连续到达。起居、餐厨预览按房间取景并限定本次加载贴图为 1K。整屋最终光照与成片仍待验收。[八条路线采样](stages/S003/contemporary/circulation.json)
+
 ## 2026-12-08 · A307 烟砂灰软包床架
 
 - 参考 BOLIA Cosima 的同色软包与 Molteni&C Ribbon 的床头软边，设计略后倾的浅翼床头、连续圆肩围边和内收脚架。内嵌实尺度 2K 斜纹，沿用白橡排骨条和床垫标高。独立 BLEND、GLB 各 39 件网格，约 1647 × 2156 × 840 mm。[独立回导](renders/library/A307.png) · [床头软包](renders/library/A307-upholstery.png) · [BOLIA 商品画册](https://www.bolia.com/globalassets/media/8.-collaborations/8.5-press/en/2025/aw25-new-collection-fy26_.pdf) · [Molteni&C Ribbon](https://www.molteni.it/en/latam/product/ribbon)

@@ -4,6 +4,8 @@
 
 约 100㎡ 原创住宅与可复用 PBR 资产库。当前逐件复核原有 207 款资产，并用住宅实景验收真实尺寸、材质和使用关系。旧款保留。涉及整体造型、结构或配色的设计改动，另用编号交付独立 BLEND 和 GLB。见 [正式资产索引](assets/README.md)、[执行规范](AGENTS.md)、[生产交接](HANDOFF.md)及[验收目标](goal.md)。
 
+[当代搭配住宅](house-modern.blend)使用正式资产库的相对链接，将新款装进同一套住宅。原场景见 [house.blend](house.blend)。[起居](renders/S003/modern-house-living.png) · [餐厨](renders/S003/modern-house-dining.png) · [主卧](renders/S003/bedroom-modern-A304-A307.png)
+
 ## Blender：5.2.3 LTS（本地及云端版本基准）
 
 - 正式生产目标版本为 **Blender 5.2.3 LTS**（5.2长期支持系列）。本地Windows使用官方x64免安装ZIP；Linux Codex Cloud应安装对应的**Linux x64**版本，不能使用Windows文件。

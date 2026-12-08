@@ -102,7 +102,7 @@ def build(output):
 
 def trial(path, opened):
     root = bpy.context.scene.objects[NIGHTSTAND]
-    with bpy.data.libraries.load(str(path), link=False) as (_, target):
+    with bpy.data.libraries.load(str(path), link=not opened) as (_, target):
         target.collections = [ASSET]
     root.instance_collection = target.collections[0]
     bpy.context.view_layer.update()

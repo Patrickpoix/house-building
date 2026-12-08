@@ -4,6 +4,10 @@
 
 ## Blender 阶段
 
+### 当代搭配住宅
+
+打开 `house.blend` 后运行 `build_s003_contemporary_house.py -- --output house-modern.blend`，生成链接正式资产的独立搭配工程。打开生成的工程，用 `check_s003_circulation.py -- --routes <采样输出.json>` 复验八个目标区。用 `render_s003_review.py` 分房间渲染。
+
 ### A307 烟砂灰软包床架
 
 用 `build_s003_bedroom_upholstered_frame.py -- --candidate <库外 A307 目录>` 生成双格式。打开 `house.blend` 后传 `-- --trial <A307.blend> --linen <A304.blend> --nightstand <A305.blend> bedroom-bed --output <目录>`，核对两套床品、床架承托与卧室同机位。试装保留原床架文件。

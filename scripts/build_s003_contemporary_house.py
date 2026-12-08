@@ -1,0 +1,61 @@
+"""把已验收的现代独立款装进住宅副本，保留原住宅和各旧款。"""
+
+import argparse
+from pathlib import Path
+import sys
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_s003_bedroom_linen_set as linen
+import build_s003_bedroom_low_nightstand as nightstand
+import build_s003_bedroom_upholstered_frame as bed
+import build_s003_dining_arc_chair as chairs
+import build_s003_dining_linear_pendant as pendant
+import build_s003_dining_mineral_table as dining
+import build_s003_linear_reading_lamp as reading
+import build_s003_quartz_coffee_table as coffee
+from build_s003_brewing_and_care import WOVEN_CABLE
+from build_s003_household_climate import COMPACT_DRYER, DRYER
+from build_s003_living import LIBRARY
+from check_s003_woven_charge_cable import check_room as fit_cable
+from refine_living_sofa_upholstery import ASSET as SOFA, MODERN as MODERN_SOFA
+
+
+def package(asset):
+    return LIBRARY / asset / f"{asset}.blend"
+
+
+def link_at(scene, object_name, asset):
+    with bpy.data.libraries.load(str(package(asset)), link=True) as (_, target):
+        target.collections = [asset]
+    scene.objects[object_name].instance_collection = target.collections[0]
+
+
+def assemble(scene):
+    link_at(scene, SOFA, MODERN_SOFA)
+    link_at(scene, DRYER, COMPACT_DRYER)
+    coffee.trial(package(coffee.ASSET))
+    reading.trial(package(reading.ASSET), False)
+    dining.trial(package(dining.ASSET), package(chairs.ASSET), package(pendant.ASSET))
+    bed.trial(package(bed.ASSET), package(linen.ASSET), package(nightstand.ASSET))
+    fit_cable(package(WOVEN_CABLE))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    output = args.output.resolve()
+    if output.suffix.lower() != ".blend" or output.name == "house.blend":
+        parser.error("请为当代住宅副本指定独立的 BLEND 文件名")
+    assemble(bpy.context.scene)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    for library in bpy.data.libraries:
+        library.filepath = bpy.path.relpath(library.filepath)
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(output), relative_remap=True, compress=True)
+
+
+if __name__ == "__main__":
+    main()
