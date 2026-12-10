@@ -1,19 +1,30 @@
-"""玄关板脚换鞋凳，保留原凳的轴心、净空和承托平面。"""
+"""玄关换鞋凳的原板脚款和当代薄沿款。"""
 
+import argparse
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 
 import bpy
 from mathutils import Vector
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from build_a019_study import rounded_box
+from build_s003_bookshelf_study import white_oak_material
 from build_s003_dining import rounded_rectangle
 from build_s003_lived_in import ring_surface
-from build_s003_living import room_material
+from build_s003_living import LIBRARY, own_collection, room_material, write_asset_package
 from texture_a019_study import RESOLUTION, save_image
 
 
 BENCH = "entry-bench"
+SLIM_BENCH = "A317"
+SLIM_LEG = "薄沿凳_微外展合金脚"
+PAD = "换鞋凳_静音底毡"
+SLIM_RAIL = "薄沿凳_内退纵撑"
+CROSSBAR = "薄沿凳_端部承托横枨"
 SEAT = "换鞋凳_面板"
 SEAT_TOP = .470
 AXIS = Vector((7.30, 2.72, 0.))
@@ -82,7 +93,7 @@ def bench(wood, origin):
                    (.351, .035, .426, .004))
         parts.append(sculpted_board("换鞋凳_收脚整木立板", section, y, 2, wood_parts, origin, (.27 + .29*index, .18)))
         for x in (-.120, .120):
-            pad = ring_surface("换鞋凳_静音底毡", [
+            pad = ring_surface(PAD, [
                 [(px + x, py + y, z) for px, py, _ in rounded_rectangle(.065, .026, z, .006, 8)]
                 for z in (0., .0021)], [felt], caps=(True, True))
             pad.location = origin
@@ -94,3 +105,55 @@ def bench(wood, origin):
                                 origin + Vector((-.118, 0, 0)), (.12, .76)))
     bpy.context.view_layer.update()
     return parts
+
+
+def thin_entry_bench():
+    from refine_reading_chair import bent_rail
+
+    origin = Vector()
+    oak, _ = white_oak_material('薄沿凳_白橡开放漆', 'WoodUV')
+    with bpy.data.libraries.load(str(LIBRARY / BENCH / f'{BENCH}.blend')) as (_, target):
+        target.materials = ['换鞋凳_白橡横截面']
+    end_grain, = target.materials
+    metal = room_material('薄沿凳_温炭灰细砂合金', (.066, .060, .054), .38, .24)
+    glide = room_material('薄沿凳_底部止滑毡', (.041, .038, .034), .87)
+    # 下缘斜削保持坐感圆润，立面仅露窄边，坐面仍覆盖原有随身物件。
+    seat = ((.363, 1.035, .442, .023), (.378, 1.050, .445, .027),
+            (.401, 1.072, .453, .033), (.410, 1.080, .460, .036),
+            (.410, 1.080, .465, .036), (.407, 1.077, .469, .034),
+            (.402, 1.072, SEAT_TOP, .032))
+    parts = [sculpted_board(SEAT, seat, 0, 1, [oak, end_grain], origin, (.45, .53))]
+    for sy in (-1, 1):
+        y = sy * .421
+        crossbar = rounded_box(CROSSBAR, (0, y, .428),
+                               (.286, .038, .031), .007, metal)
+        parts.append(crossbar)
+        for sx in (-1, 1):
+            def point(x, along, z):
+                return sx * x, sy * along, z
+            foot = point(.137, .464, .003)
+            spans = ((foot, point(.138, .460, .145), point(.124, .429, .325),
+                      point(.118, .420, .433), (.023, .025), (.035, .030), 36),)
+            parts.append(bent_rail(SLIM_LEG, spans, metal, Vector((1, 0, 0)), 0.0))
+            parts.append(rounded_box(PAD, (foot[0], foot[1], .00155),
+                                     (.022, .024, .0031), .0015, glide))
+    for x in (-.092, .092):
+        parts.append(rounded_box(SLIM_RAIL, (x, 0, .428),
+                                 (.026, .852, .0295), .005, metal))
+    return parts
+
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", required=True, type=Path)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    directory = args.candidate.resolve()
+    if directory.name != SLIM_BENCH or directory.is_relative_to(LIBRARY):
+        parser.error(f"请在正式库外指定 {SLIM_BENCH} 目录")
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    write_asset_package(own_collection(SLIM_BENCH, thin_entry_bench(), Vector()), directory)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-"""复核换鞋凳的板脚连接、地面接触和随身物品承托。"""
+"""复核两款换鞋凳的支撑连接、地面接触和随身物品承托。"""
 
 import argparse
 from pathlib import Path
@@ -8,7 +8,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_s003_entry_bench import BENCH, SEAT, SEAT_TOP
+from build_s003_entry_bench import BENCH, CROSSBAR, PAD, SEAT, SEAT_TOP, SLIM_BENCH, SLIM_LEG, SLIM_RAIL
 from build_s003_cooktop import scene_camera
 from build_s003_entry_tote import BASE as TOTE_BASE, BODY as TOTE_BODY, TOTE
 from build_s003_entry_utility_items import UMBRELLA
@@ -25,7 +25,6 @@ from render_s003_review import main as render
 
 UP = Vector((0., 0., 1.))
 LEG = "换鞋凳_收脚整木立板"
-PAD = "换鞋凳_静音底毡"
 RAIL = "换鞋凳_后置实木撑梁"
 
 
@@ -33,20 +32,33 @@ def check_glb(path):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
     parts = shapes(bpy.context.scene.objects, bpy.context.evaluated_depsgraph_get(), Matrix.Identity(4))
-    legs = [part for name, part in parts.items() if name.startswith(LEG)]
     pads = [part for name, part in parts.items() if name.startswith(PAD)]
-    seat, rail = parts[SEAT], parts[RAIL]
-    if len(legs) != 2 or len(pads) != 4 or any(not (leg.overlap(seat) and leg.overlap(rail))
-                                              for leg in legs):
-        raise ValueError("两侧立板均需与凳面及撑梁接合")
-    if any(sum(bool(leg.overlap(pad)) for pad in pads) != 2 for leg in legs):
-        raise ValueError("每块立板底面应压住两片独立底毡")
+    seat = parts[SEAT]
+    if len(pads) != 4:
+        raise ValueError("换鞋凳缺少底毡")
+    if SLIM_LEG in parts:
+        legs = [part for name, part in parts.items() if name.startswith(SLIM_LEG)]
+        crossbars = [part for name, part in parts.items() if name.startswith(CROSSBAR)]
+        rails = [part for name, part in parts.items() if name.startswith(SLIM_RAIL)]
+        if (len(legs), len(crossbars), len(rails)) != (4, 2, 2):
+            raise ValueError("薄沿凳支撑分件不完整")
+        if any(sum(bool(leg.overlap(pad)) for pad in pads) != 1 for leg in legs):
+            raise ValueError("薄沿凳每只脚须接入一片独立底毡")
+        if any(not bar.overlap(seat) or sum(bool(bar.overlap(leg)) for leg in legs) != 2
+               or not all(bar.overlap(rail) for rail in rails) for bar in crossbars):
+            raise ValueError("薄沿凳端横枨须连接坐板、两只脚和双纵撑")
+    else:
+        legs = [part for name, part in parts.items() if name.startswith(LEG)]
+        if len(legs) != 2 or any(not (leg.overlap(seat) and leg.overlap(parts[RAIL])) for leg in legs):
+            raise ValueError("两侧立板均需与凳面及撑梁接合")
+        if any(sum(bool(leg.overlap(pad)) for pad in pads) != 2 for leg in legs):
+            raise ValueError("每块立板底面应压住两片独立底毡")
     for x in (-.16, 0., .16):
         for y in (-.46, 0., .46):
             hit = seat.ray_cast(Vector((x, y, SEAT_TOP + .01)), -UP, .02)[0]
             if hit is None or abs(hit.z - SEAT_TOP) > .00005:
                 raise ValueError("凳面九点须维持原承托高度")
-    print("回导凳面九点标高通过，两块立板、撑梁和四片底毡接合。", flush=True)
+    print("回导凳面九点标高、支撑框架及四片底毡接合通过。", flush=True)
 
 
 def check_room(root):
@@ -95,7 +107,15 @@ def main():
     if args.glb:
         check_glb(args.glb)
         return
-    bench, = linked_asset_roots(BENCH, args.candidate)
+    bench = bpy.context.scene.objects[BENCH]
+    if args.candidate:
+        asset = args.candidate.stem
+        if asset not in (BENCH, SLIM_BENCH):
+            parser.error("换鞋凳候选需使用对应资产编号")
+        with bpy.data.libraries.load(str(args.candidate.resolve()), link=True) as (_, target):
+            target.collections = [asset]
+        bench.instance_collection = target.collections[0]
+        bpy.context.view_layer.update()
     if not args.baseline:
         check_room(bench)
     if args.render:

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-10 · A317 薄沿斜腿换鞋凳
+
+- 从 Muuto 的薄坐面及 Form & Refine 的外展支承提炼比例，设计退坡白橡坐板、温炭灰渐细弧脚和内退双撑。正式 BLEND、GLB 各 13 件网格，410 × 1080 × 470 mm。白橡纵纹与端纹分开，保留原坐高和落地轴心。[独立回导](renders/library/A317.png) · [Muuto 实拍](https://www.millerknoll.com/products/seating/benches/linear-wood-bench) · [Form & Refine 实拍](https://formandrefine.com/product/a-line-storage-bench-111-smoked-oak/)
+- 重开当代住宅验证四脚贴地，两只包各九处承托误差不超过 0.002 mm，折叠伞与水瓶维持落位。藤篮提把到凳底的净空从 156.8 mm 增至 173.8 mm，八区 0.70 m 通行通过。同机位可见餐椅、吊灯与窗景，薄腿释放玄关底部视线。原板脚款留在原住宅。独立新款累计二十一件，原清单 113/207。Tripo 实扣 0。[原板脚款](renders/S003/entry-arrival-A317-before.png) · [当代玄关](renders/S003/entry-arrival-A317-after.png)
+
 ## 2026-12-08 · A316 烟琥珀按压洗护瓶
 
 - 从 FRAMA 的透光瓶身、深色泵头及 Le Labo 的简明用量标记提炼配色和信息层级。原创连续圆肩、扁宽握面和便于单手按压的低位泵头，以烟琥珀透光瓶身配石米标签。正式双格式各 11 件网格，74.0 × 58.0 × 202.9 mm。回导前壁 1.52 mm，出液凹孔 1.69 mm，独立液体实测 299.3 mL。[独立回导](renders/library/A316.png) · [泵头特写](renders/library/A316-pump.png) · [FRAMA 实拍](https://framacph.com/products/shampoo-apothecary-375-ml) · [Le Labo 商品](https://www.lelabofragrances.com/shampoo-437.html)

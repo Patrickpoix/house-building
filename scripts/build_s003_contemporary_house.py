@@ -18,6 +18,7 @@ from build_s003_bedroom_lighting import contemporary_daylight
 import build_s003_dining_arc_chair as chairs
 import build_s003_dining_linear_pendant as pendant
 import build_s003_dining_mineral_table as dining
+from build_s003_entry_bench import BENCH, SLIM_BENCH
 import build_s003_linear_reading_lamp as reading
 import build_s003_open_living_bookcase as bookcase
 import build_s003_quartz_coffee_table as coffee
@@ -45,6 +46,7 @@ def link_at(scene, object_name, asset):
 def assemble(scene):
     link_at(scene, SOFA, MODERN_SOFA)
     link_at(scene, DRYER, COMPACT_DRYER)
+    link_at(scene, BENCH, SLIM_BENCH)
     coffee.trial(package(coffee.ASSET))
     reading.trial(package(reading.ASSET), False)
     dining.trial(package(dining.ASSET), package(chairs.ASSET), package(pendant.ASSET))

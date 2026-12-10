@@ -32,6 +32,10 @@
 
 用 `build_s003_grooming_and_ventilation.py -- --bottle-candidate <库外 A316 目录>` 导出。用 `check_s003_shower_tray.py -- --bottle-glb <A316.glb>` 复验壁厚、出液口、液体体积及印字。打开 `house-modern.blend` 后运行同一检查脚本核对瓶底承托，传 `--bottle-candidate <A316.blend>` 可在原位预装候选。追加 `bathroom-shampoo-bottle --output <目录>` 可复看同机位。
 
+### A317 薄沿斜腿换鞋凳
+
+用 `build_s003_entry_bench.py -- --candidate <库外 A317 目录>` 导出。用 `check_s003_entry_bench.py -- --glb <A317.glb>` 复验回导标高和框架接合。打开住宅后运行同一脚本复验原位。用 `render_s003_review.py -- entry-arrival-interior --focus-zone 5.12 1.2 10.35 10.35 --texture-limit 1024` 复看带餐厨背景的原机位。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。
