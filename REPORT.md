@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-10 · A319 弧肩白橡衣架与 A292 收纳盒复核
+
+- 参考 Kirby Allison 的立体肩承托和防滑裤杆，原创收细领窝、渐厚圆肩、暖锡挂钩及内嵌石墨裤杆。顺纹与横截面使用独立 2K 材质。正式 BLEND、GLB 各 3 件网格，428 × 67.6 × 153.4 mm。两端裤杆帽完全埋入木肩，最小上下覆材 5.59 mm。重开当代住宅后，衣架与邻件无相交，挂钩承托间隙小于 0.4 mm。同机位复核肩线和裤杆，原 A164 在原住宅保留。独立新款累计二十三件，Tripo 实扣 0。[独立回导](renders/library/A319.png) · [弧肩特写](renders/library/A319-shoulder.png) · [玄关同机位](renders/S003/entry-hanger-A319.png) · [Kirby Allison 商品图](https://kirbyallison.com/collections/garment-care/products/wooden-suit-hangers?variant=41865427288260)
+- A292 保留通过。实物对照确认双侧取握孔、薄卷口和内缩弹性底脚的比例。正式双格式各 16 件网格，2K 聚丙烯贴图完整。回导两侧 18 条取握探线贯通，隔片离底 0.05 mm 后沿三个挡位各按 2 mm 步进至 66 mm，均无相交。当代随手格承托误差 0.002 mm。原清单累计 114/207。[独立内腔](renders/library/A292-interior.png) · [住宅陈列](renders/S003/entry-open-organizer.png) · [IKEA 同品类实拍](https://www.ikea.com/us/en/p/uppdatera-box-white-40546471/)
+
 ## 2026-12-10 · A318 弧端暖锡挂钩与玄关随手格
 
 - 从 Form & Refine 的水平排布和 Muuto 的亚光金属提炼整体比例。原创薄弧端背轨、宽根渐细弯钩及暖石墨配暖锡表面。正式 BLEND、GLB 各 10 件网格，480 × 84.9 × 59 mm。回导确认三个连续承重钩与两组贯通暗装挂片。当代住宅重开后背轨十点贴墙，衣架及鞋拔承托间隙小于 0.4 mm。原 A150 留在原住宅。[独立回导](renders/library/A318.png) · [Form & Refine 实拍](https://formandrefine.com/product/echo-coat-rack-40-black/) · [Muuto 商品实拍](https://content.muuto.com/Perfion/File.aspx?action=save&id=453bfb9c-83a0-479c-90c8-4797fab0c9dc#page=1)

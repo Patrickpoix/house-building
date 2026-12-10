@@ -40,6 +40,10 @@
 
 用 `build_s003_entry_details.py -- --slim-hooks-candidate <库外 A318 目录>` 导出。用 `check_s003_entry_hooks.py -- --glb <A318.glb>` 复验回导五金，打开当代住宅运行同脚本复验贴墙和承托。随手格改位由当代装配脚本应用，用 `check_s003_entry_bench.py -- --drop-zone` 和 `check_s003_entry_cabinet.py` 复验坐面、随手格和柜门。实图复用入户、换鞋区和随手格三个机位。
 
+### A319 弧肩白橡衣架
+
+用 `build_s003_household_essentials.py -- --hanger-candidate <库外 A319 目录>` 导出。在当代住宅运行 `check_s003_entry_hooks.py` 复验挂钩承托，用 `entry-bench-and-hooks` 复看原机位。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。

@@ -28,6 +28,7 @@ from build_s003_grooming_and_ventilation import (
     CLIPPER, COMB, PUMP_BOTTLE, SHAMPOO, SLIM_CLIPPER, WIDE_COMB, position_wide_comb,
 )
 from build_s003_household_climate import COMPACT_DRYER, DRYER
+from build_s003_household_essentials import HANGER, SCULPTED_HANGER
 from build_s003_living import LIBRARY
 from build_s003_small_daily_fixtures import CONTEMPORARY_SCALE, SCALE
 from check_s003_woven_charge_cable import check_room as fit_cable
@@ -49,8 +50,11 @@ def assemble(scene):
     link_at(scene, DRYER, COMPACT_DRYER)
     link_at(scene, BENCH, SLIM_BENCH)
     link_at(scene, HOOKS, SLIM_HOOKS)
+    link_at(scene, HANGER, SCULPTED_HANGER)
     bpy.context.view_layer.update()
     seat_hanging_objects(scene)
+    # 弧肩款的弯钩比原件更厚，按实际挂点补偿 0.30 mm。
+    scene.objects[HANGER].location.z += .0003
     contemporary_drop_zone(scene)
     coffee.trial(package(coffee.ASSET))
     reading.trial(package(reading.ASSET), False)

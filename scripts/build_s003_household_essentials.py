@@ -7,6 +7,7 @@ import sys
 
 import bpy
 from mathutils import Vector
+from mathutils.geometry import interpolate_bezier
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -16,12 +17,18 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
+from build_s003_entry_bench import END_TILE, oak_end_grain
 from build_s003_entry_details import hanging_pose
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe, rod
-from build_s003_living import RENDERS, cylinder, mesh_object, place_new, room_material, textile
+from build_s003_lived_in import ring_surface
+from build_s003_living import (
+    LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, room_material, textile, write_asset_package,
+)
 
 BIN, BOTTLE, SPONGE, HANGER, SCRUBBER = (f"A{i}" for i in range(161, 166))
+SCULPTED_HANGER = "A319"
 VIEWS = {
     "kitchen-pedal-bin": ((8.27, 4.09, 0.94), (9.61, 4.41, 0.25), 45),
     "kitchen-oil-and-sponge": ((8.33, 8.81, 1.64), (8.94, 9.40, 0.98), 31),
@@ -118,6 +125,58 @@ def clothes_hanger():
     return [frame, hook, bar]
 
 
+def sculpted_clothes_hanger():
+    oak, _ = white_oak_material("衣架_弧肩白橡开放漆", "WoodUV")
+    end_grain = oak_end_grain()
+    end_grain.name = "衣架_白橡横截面"
+    steel = room_material("衣架_暖锡镀层弯钩", (.18, .157, .134), .29, .78)
+    satin = room_material("衣架_软触暖石墨裤杆", (.076, .066, .058), .67)
+    # 领口较薄，两端向前弯并在肩峰增厚，支撑轻夹克的立体肩部。
+    station_paths = (
+        (((0., .041, -.066), (.049, .041, -.066), (.080, .041, -.085), (.121, .039, -.102)),
+         ((.022, .040, .008), (.021, .038, .008), (.023, .034, .007), (.029, .032, .008))),
+        (((.121, .039, -.102), (.159, .037, -.118), (.180, .034, -.130), (.201, .033, -.134)),
+         ((.029, .032, .008), (.036, .033, .010), (.043, .033, .013), (.041, .027, .011))),
+        (((.201, .033, -.134), (.207, .032, -.135), (.212, .032, -.136), (.214, .032, -.136)),
+         ((.041, .027, .011), (.038, .025, .010), (.031, .021, .008), (.016, .013, .006))),
+    )
+    positive = []
+    for path, profile in station_paths:
+        centers = interpolate_bezier(*(Vector(point) for point in path), 29)
+        sections = interpolate_bezier(*(Vector(point) for point in profile), 29)
+        first = 1 if positive else 0
+        for center, (depth, height, radius) in zip(centers[first:], sections[first:], strict=True):
+            positive.append([(x, y + center.y, z + center.z)
+                             for y, z, x in rounded_rectangle(depth, height, center.x, radius, 10)])
+    rings = [[(-x, y, z) for x, y, z in ring] for ring in reversed(positive[1:])] + positive
+    shoulder = ring_surface("衣架_连续雕形白橡肩部", rings, [oak, end_grain], caps=(True, True))
+    uv = shoulder.data.uv_layers.active
+    uv.name = "WoodUV"
+    for face in shoulder.data.polygons:
+        end = len(face.vertices) > 4
+        face.material_index = int(end)
+        for index in face.loop_indices:
+            x, y, z = shoulder.data.vertices[shoulder.data.loops[index].vertex_index].co
+            if end:
+                uv.data[index].uv = (.50 + (y - .032) / END_TILE, .50 + (z + .136) / END_TILE)
+            else:
+                uv.data[index].uv = (.56 + uv.data[index].uv.x * .26, .49 + x / .52)
+
+    spans = (
+        ((.041, -.061), (.041, -.044), (.041, -.023), (.027, -.015)),
+        ((.027, -.015), (.019, -.011), (.016, -.010), (.011, -.003)),
+        ((.011, -.003), (.004, .007), (-.010, .005), (-.010, -.011)),
+    )
+    centers = []
+    for span in spans:
+        segment = interpolate_bezier(*(Vector((0, y, z)) for y, z in span), 24)
+        centers.extend(segment[1:] if centers else segment)
+    hook = tube("衣架_独立弯曲挂钩", centers, .0028, steel, 36)
+    bar = rod("衣架_哑光止滑裤杆", (-.202, .037, -.137), (.202, .037, -.137), .0053, satin)
+    bar.data.name = bar.name
+    return [shoulder, hook, bar]
+
+
 def cleaning_brush():
     wood, _ = white_oak_material("清洁刷_温灰橡木握把", "WoodUV")
     fiber = room_material("清洁刷_深米色剑麻", (0.49, 0.37, 0.20), 0.78)
@@ -154,7 +213,15 @@ def main():
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
     parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--hanger-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.hanger_candidate:
+        output = args.hanger_candidate.resolve()
+        if output.name != SCULPTED_HANGER or output.is_relative_to(LIBRARY):
+            parser.error(f"请在正式库外指定 {SCULPTED_HANGER} 输出目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(SCULPTED_HANGER, sculpted_clothes_hanger(), (0, 0, 0)), output)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:
         parser.error("输出工程需与输入工程分开")

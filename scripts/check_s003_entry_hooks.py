@@ -100,7 +100,8 @@ def inspect_hanging(rail, depsgraph):
                 lowered = tree(shape, Matrix.Translation((0, 0, -SEAT_DROP)) @ world)
                 if not support.overlap(lowered):
                     raise ValueError(f"{asset} 的 {obj.name} 没有落在第 {number} 钩上")
-        print(f"{asset} 的承托间隙小于 {SEAT_DROP*1000:.1f} mm，挂放位置无相交。", flush=True)
+        print(f"{item.instance_collection.name} 的承托间隙小于 {SEAT_DROP*1000:.1f} mm，挂放位置无相交。",
+              flush=True)
 
 
 def main():
