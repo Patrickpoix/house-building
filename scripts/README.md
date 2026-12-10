@@ -36,6 +36,10 @@
 
 用 `build_s003_entry_bench.py -- --candidate <库外 A317 目录>` 导出。用 `check_s003_entry_bench.py -- --glb <A317.glb>` 复验回导标高和框架接合。打开住宅后运行同一脚本复验原位。用 `render_s003_review.py -- entry-arrival-interior --focus-zone 5.12 1.2 10.35 10.35 --texture-limit 1024` 复看带餐厨背景的原机位。
 
+### A318 弧端暖锡挂钩与玄关随手格
+
+用 `build_s003_entry_details.py -- --slim-hooks-candidate <库外 A318 目录>` 导出。用 `check_s003_entry_hooks.py -- --glb <A318.glb>` 复验回导五金，打开当代住宅运行同脚本复验贴墙和承托。随手格改位由当代装配脚本应用，用 `check_s003_entry_bench.py -- --drop-zone` 和 `check_s003_entry_cabinet.py` 复验坐面、随手格和柜门。实图复用入户、换鞋区和随手格三个机位。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。

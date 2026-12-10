@@ -9,8 +9,10 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_cooktop import scene_camera
+from build_s003_entry_bench import BENCH, SEAT
 from build_s003_entry_tote import BASE, BODY, HANDLE, HEIGHT, POCKET, TOTE, UP
 from build_s003_kitchen_utensil_rail import collection_space
+from build_s003_storage import COAT
 from check_s001_door_sweep import geometry, tree
 from check_s003_breakfast_plate import linked_asset_roots
 from check_s003_wardrobe import bounds
@@ -43,7 +45,7 @@ def check_fabric(objects, depsgraph):
     print("中央开口贯通至棉衬底，贴袋和两个提带的四端接入帆布，织带未穿过内衬。", flush=True)
 
 
-def check_bench(root, depsgraph, body_name, label, xs, ys, base):
+def check_support(root, depsgraph, body_name, label, xs, ys, base):
     pose = collection_space(root)
     bag = []
     points = []
@@ -55,35 +57,42 @@ def check_bench(root, depsgraph, body_name, label, xs, ys, base):
             bag.append((part.name, tree(raw, transform)))
     shell = dict(bag)[body_name]
     envelope = bounds(points)
-    bench = None
+    supports = {BENCH: (SEAT, "换鞋凳"), COAT: ("可调搁板", "随手格")}
+    support = None
+    probe = pose @ Vector((xs[0], ys[0], base))
     for inst in depsgraph.object_instances:
         if inst.object.type != "MESH" or (inst.parent and inst.parent.original == root):
             continue
         obj = inst.object
         matrix = inst.matrix_world.copy()
-        if obj.original.name == "换鞋凳_面板":
-            bench = tree(geometry(obj), matrix)
-            continue
         limit = bounds([matrix @ Vector(point) for point in obj.bound_box])
+        owner = inst.parent.original.name if inst.parent else None
+        if owner in supports and supports[owner][0] in obj.original.name and abs(limit[2][1] - probe.z) < .008:
+            surface = tree(geometry(obj), matrix)
+            if surface.ray_cast(probe + .008 * UP, -UP, .016)[0] is not None:
+                support, support_owner = surface, owner
+                continue
         if any(hi < a or lo > b for (lo, hi), (a, b) in zip(envelope, limit)):
             continue
         other = tree(geometry(obj), matrix)
         if hits := [name for name, mesh in bag if mesh.overlap(other)]:
             raise ValueError(f"{obj.name} 与{label}分件 {hits} 相交")
-    if bench is None:
-        raise ValueError("正式玄关缺少换鞋凳面板")
+    if support is None:
+        raise ValueError(f"正式玄关没有找到{label}高度对应的承托面")
+    support_label = supports[support_owner][1]
     gaps = []
     for x in xs:
         for y in ys:
             at = pose @ Vector((x, y, base))
             bottom = shell.ray_cast(at - .008 * UP, UP, .016)[0]
-            top = bench.ray_cast(at + .008 * UP, -UP, .016)[0]
+            top = support.ray_cast(at + .008 * UP, -UP, .016)[0]
             if bottom is None or top is None:
-                raise ValueError(f"{label}底部未落入换鞋凳的承托面")
+                raise ValueError(f"{label}底部未落入{support_label}的承托面")
             gaps.append(bottom.z - top.z)
     if max(map(abs, gaps)) > .0002:
-        raise ValueError(f"换鞋凳与{label}底部的最大间隙为 {max(map(abs, gaps)) * 1000:.3f} mm")
-    print(f"{label}底部 {len(gaps)} 点贴换鞋凳，最大误差 {max(map(abs, gaps)) * 1000:.3f} mm，与邻件网格无相交。", flush=True)
+        raise ValueError(f"{support_label}与{label}底部的最大间隙为 {max(map(abs, gaps)) * 1000:.3f} mm")
+    print(f"{label}底部 {len(gaps)} 点贴{support_label}，最大误差 {max(map(abs, gaps)) * 1000:.3f} mm，与邻件无相交。", flush=True)
+    return support_owner
 
 
 def main():
@@ -104,7 +113,7 @@ def main():
     if not args.baseline:
         depsgraph = bpy.context.evaluated_depsgraph_get()
         check_fabric(root.instance_collection.all_objects, depsgraph)
-        check_bench(root, depsgraph, BODY, "帆布袋", (-.120, 0.0, .120), (-.028, 0.0, .028), BASE)
+        check_support(root, depsgraph, BODY, "帆布袋", (-.120, 0.0, .120), (-.028, 0.0, .028), BASE)
     if args.render:
         pose = collection_space(root)
         scene = bpy.context.scene

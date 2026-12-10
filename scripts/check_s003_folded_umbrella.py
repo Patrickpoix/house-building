@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_entry_utility_items import UMBRELLA, UMBRELLA_GRIP, UMBRELLA_LOOP, UMBRELLA_PANEL, UMBRELLA_TIE
 from check_s001_door_sweep import geometry, tree
 from check_s003_breakfast_plate import linked_asset_roots
-from check_s003_entry_tote import check_bench
+from check_s003_entry_tote import check_support
 from render_s003_review import main as render
 
 
@@ -81,7 +81,7 @@ def main():
     depsgraph = bpy.context.evaluated_depsgraph_get()
     supports = check_fold(root.instance_collection.all_objects, depsgraph)
     for name, point in supports:
-        check_bench(root, depsgraph, name, name, [point.x], [point.y], point.z)
+        check_support(root, depsgraph, name, name, [point.x], [point.y], point.z)
     if args.render:
         sys.argv = ['blender', '--', 'entry-folded-umbrella', '--output', str(args.render.resolve()),
                     '--prefix', '', '--device', 'CUDA', '--focus-zone', '6.8', '2.04', '8.18', '3.39',

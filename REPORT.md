@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-10 · A318 弧端暖锡挂钩与玄关随手格
+
+- 从 Form & Refine 的水平排布和 Muuto 的亚光金属提炼整体比例。原创薄弧端背轨、宽根渐细弯钩及暖石墨配暖锡表面。正式 BLEND、GLB 各 10 件网格，480 × 84.9 × 59 mm。回导确认三个连续承重钩与两组贯通暗装挂片。当代住宅重开后背轨十点贴墙，衣架及鞋拔承托间隙小于 0.4 mm。原 A150 留在原住宅。[独立回导](renders/library/A318.png) · [Form & Refine 实拍](https://formandrefine.com/product/echo-coat-rack-40-black/) · [Muuto 商品实拍](https://content.muuto.com/Perfion/File.aspx?action=save&id=453bfb9c-83a0-479c-90c8-4797fab0c9dc#page=1)
+- 帆布袋和收纳盒放到随手格上层，折叠伞及水瓶分列下层前沿和后角。四件底面贴合误差不超过 0.030 mm，原钥匙等四件仍贴层板。背包保留在凳的一端，连续可坐长度 726 mm。四樘柜门逐度通过，八区 0.70 m 通行通过。同机位复看坐面留白、挂物和现有餐厨背景。独立新款累计二十二件，原清单 113/207。Tripo 实扣 0。[入户原布置](renders/S003/entry-arrival-A318-before.png) · [当代玄关](renders/S003/entry-arrival-A318-after.png) · [挂钩近景](renders/S003/entry-hooks-A318.png) · [随手格](renders/S003/entry-drop-zone-A318.png)
+
 ## 2026-12-10 · A317 薄沿斜腿换鞋凳
 
 - 从 Muuto 的薄坐面及 Form & Refine 的外展支承提炼比例，设计退坡白橡坐板、温炭灰渐细弧脚和内退双撑。正式 BLEND、GLB 各 13 件网格，410 × 1080 × 470 mm。白橡纵纹与端纹分开，保留原坐高和落地轴心。[独立回导](renders/library/A317.png) · [Muuto 实拍](https://www.millerknoll.com/products/seating/benches/linear-wood-bench) · [Form & Refine 实拍](https://formandrefine.com/product/a-line-storage-bench-111-smoked-oak/)

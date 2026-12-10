@@ -19,6 +19,7 @@ import build_s003_dining_arc_chair as chairs
 import build_s003_dining_linear_pendant as pendant
 import build_s003_dining_mineral_table as dining
 from build_s003_entry_bench import BENCH, SLIM_BENCH
+from build_s003_entry_details import HOOKS, SLIM_HOOKS, contemporary_drop_zone, seat_hanging_objects
 import build_s003_linear_reading_lamp as reading
 import build_s003_open_living_bookcase as bookcase
 import build_s003_quartz_coffee_table as coffee
@@ -47,6 +48,10 @@ def assemble(scene):
     link_at(scene, SOFA, MODERN_SOFA)
     link_at(scene, DRYER, COMPACT_DRYER)
     link_at(scene, BENCH, SLIM_BENCH)
+    link_at(scene, HOOKS, SLIM_HOOKS)
+    bpy.context.view_layer.update()
+    seat_hanging_objects(scene)
+    contemporary_drop_zone(scene)
     coffee.trial(package(coffee.ASSET))
     reading.trial(package(reading.ASSET), False)
     dining.trial(package(dining.ASSET), package(chairs.ASSET), package(pendant.ASSET))

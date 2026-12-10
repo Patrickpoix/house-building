@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_daypack import ASSET, VIEW
 from check_s001_door_sweep import geometry, tree
 from check_s003_breakfast_plate import linked_asset_roots
-from check_s003_entry_tote import check_bench
+from check_s003_entry_tote import check_support
 from render_s003_review import main as render
 
 
@@ -61,7 +61,7 @@ def main():
     if not args.baseline:
         depsgraph = bpy.context.evaluated_depsgraph_get()
         check_seams(root.instance_collection.all_objects, depsgraph)
-        check_bench(root, depsgraph, BODY, "双肩包", (-.080, 0, .080), (-.030, 0, .030), 0)
+        check_support(root, depsgraph, BODY, "双肩包", (-.080, 0, .080), (-.030, 0, .030), 0)
     if args.render:
         sys.argv = ["blender", "--", VIEW, "--output", str(args.render.resolve()), "--prefix", "",
                     "--device", "CUDA", "--focus-zone", "6.7", "2.0", "9.1", "3.9", "--width", "1500", "--samples", "48"]

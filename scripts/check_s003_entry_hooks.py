@@ -9,10 +9,12 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_cooktop import scene_camera
-from build_s003_entry_details import CAST_HOOK, HOOKS, HOOK_X, OAK_RAIL, RECEIVER, RECEIVER_X, seat_hanging_objects
+from build_s003_entry_details import (
+    CAST_HOOK, HOOKS, HOOK_X, METAL_HOOK, METAL_RAIL, OAK_RAIL, RECEIVER, RECEIVER_X,
+    SLIM_HOOKS, seat_hanging_objects,
+)
 from build_s003_kitchen_utensil_rail import collection_space
 from check_s001_door_sweep import geometry, tree
-from check_s003_breakfast_plate import linked_asset_roots
 from check_s003_folding_cabinet import overlaps
 from check_s003_wardrobe import bounds
 from render_s003_review import main as render
@@ -28,26 +30,28 @@ def inspect_hardware(objects, depsgraph):
         part = objects[name]
         return tree(geometry(part.evaluated_get(depsgraph)), part.matrix_world)
 
-    oak = surface(OAK_RAIL)
+    slim = METAL_RAIL in objects
+    backing = surface(METAL_RAIL if slim else OAK_RAIL)
+    hook = METAL_HOOK if slim else CAST_HOOK
     for number, x in enumerate(RECEIVER_X, 1):
         plate = surface(f"{RECEIVER}_{number}")
         for u, z in ((0, -.007), (.0046, -.007), (0, .006), (.0022, .006)):
             start = Vector((x + u, .004, z))
             if plate.ray_cast(start, -WALLWARD, .010)[0] is not None:
                 raise ValueError(f"第 {number} 个挂片钥匙孔的开口受阻")
-            chamber = oak.ray_cast(start, -WALLWARD, .025)[0]
+            chamber = backing.ray_cast(start, -WALLWARD, .025)[0]
             if chamber is None or not -.009 < chamber.y < -.007:
                 raise ValueError(f"第 {number} 个挂片的墙钉头腔体深度失配")
         lip = plate.ray_cast(Vector((x + .0046, .004, .006)), -WALLWARD, .010)[0]
         if lip is None or abs(lip.y) > .00018:
             raise ValueError(f"第 {number} 个挂片缺少限位肩或未与背板齐平")
     for number, x in enumerate(HOOK_X, 1):
-        cast = surface(f"{CAST_HOOK}_{number}")
+        cast = surface(f"{hook}_{number}")
         for y in (-.032, -.050, -.066, -.077):
             touch = cast.ray_cast(Vector((x, y, .024)), Vector((0, 0, -1)), .090)[0]
             if touch is None:
-                raise ValueError(f"第 {number} 只铸铜钩的连续承重路径缺失")
-    print("三只铸铜钩和两组暗装钢挂片通过，钥匙孔贯通至凹腔。", flush=True)
+                raise ValueError(f"第 {number} 只挂钩的连续承重路径缺失")
+    print("三只挂钩和两组暗装钢挂片通过，钥匙孔贯通至凹腔。", flush=True)
 
 
 def inspect_wall(rail, depsgraph, across=(-.244, -.105, 0, .105, .244), heights=(-.024, .024),
@@ -69,6 +73,7 @@ def inspect_wall(rail, depsgraph, across=(-.244, -.105, 0, .105, .244), heights=
 
 
 def inspect_hanging(rail, depsgraph):
+    hook = METAL_HOOK if rail.instance_collection.name == SLIM_HOOKS else CAST_HOOK
     instances = [(inst.parent.original if inst.parent else None, inst.object.original, inst.matrix_world.copy())
                  for inst in depsgraph.object_instances if inst.object.type == "MESH"]
     support_parts = {obj.name: tree(geometry(obj.evaluated_get(depsgraph)), world)
@@ -91,7 +96,7 @@ def inspect_hanging(rail, depsgraph):
             if hit:
                 raise ValueError(f"{asset} 的 {obj.name} 与 {hit} 相交")
             if obj == contact:
-                support = support_parts[f"{CAST_HOOK}_{number}"]
+                support = support_parts[f"{hook}_{number}"]
                 lowered = tree(shape, Matrix.Translation((0, 0, -SEAT_DROP)) @ world)
                 if not support.overlap(lowered):
                     raise ValueError(f"{asset} 的 {obj.name} 没有落在第 {number} 钩上")
@@ -110,17 +115,27 @@ def main():
         bpy.ops.import_scene.gltf(filepath=str(args.glb.resolve()))
         inspect_hardware(bpy.context.scene.objects, bpy.context.evaluated_depsgraph_get())
         return
-    rail, = linked_asset_roots(HOOKS, args.candidate)
     scene = bpy.context.scene
+    rail = scene.objects[HOOKS]
     if args.candidate:
+        asset = args.candidate.stem
+        if asset not in (HOOKS, SLIM_HOOKS):
+            parser.error("挂钩候选需使用对应资产编号")
+        with bpy.data.libraries.load(str(args.candidate.resolve()), link=True) as (_, loaded):
+            loaded.collections = [asset]
+        rail.instance_collection = loaded.collections[0]
+        bpy.context.view_layer.update()
         seat_hanging_objects(scene)
     depsgraph = bpy.context.evaluated_depsgraph_get()
     inspect_hardware(rail.instance_collection.all_objects, depsgraph)
-    inspect_wall(rail, depsgraph)
+    if rail.instance_collection.name == SLIM_HOOKS:
+        inspect_wall(rail, depsgraph, across=(-.216, -.105, 0, .105, .216), heights=(-.013, .013))
+    else:
+        inspect_wall(rail, depsgraph)
     inspect_hanging(rail, depsgraph)
     if args.render:
         space = collection_space(rail)
-        name = "entry-cast-brass-hooks"
+        name = "entry-slim-hooks" if rail.instance_collection.name == SLIM_HOOKS else "entry-cast-brass-hooks"
         scene_camera(scene, name, space @ Vector((-.40, -1.15, .23)), space @ Vector((0, -.035, -.098)), 50)
         sys.argv = ["blender", "--", name, "--output", str(args.render.resolve()), "--device", "CUDA",
                     "--focus-zone", "7.0", "2.0", "9.15", "3.55", "--width", "1500", "--samples", "48"]

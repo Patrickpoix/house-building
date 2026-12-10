@@ -12,13 +12,16 @@ from build_s003_entry_bench import BENCH, CROSSBAR, PAD, SEAT, SEAT_TOP, SLIM_BE
 from build_s003_cooktop import scene_camera
 from build_s003_entry_tote import BASE as TOTE_BASE, BODY as TOTE_BODY, TOTE
 from build_s003_entry_utility_items import UMBRELLA
-from build_s003_reading_and_hydration import BOTTLE
+from build_s003_kitchen_utensil_rail import collection_space
+from build_s003_open_organizer import ASSET as ORGANIZER
+from build_s003_reading_and_hydration import BOTTLE, BOTTLE_FOOT
+from build_s003_storage import COAT
 from build_s003_woven_basket import ASSET as BASKET
 from check_s001_door_sweep import geometry, tree
 from check_s003_breakfast_plate import linked_asset_roots
 from check_s003_counter_stool import room_parts, shapes
 from check_s003_daypack import ASSET as DAYPACK, BODY as PACK_BODY
-from check_s003_entry_tote import check_bench as check_bag
+from check_s003_entry_tote import check_support
 from check_s003_woven_basket import check_entry as check_basket
 from render_s003_review import main as render
 
@@ -61,11 +64,10 @@ def check_glb(path):
     print("回导凳面九点标高、支撑框架及四片底毡接合通过。", flush=True)
 
 
-def check_room(root):
+def check_room(root, *, drop_zone=False):
     assets = {name: linked_asset_roots(name, None)[0] for name in (TOTE, DAYPACK, BASKET, UMBRELLA, BOTTLE)}
     depsgraph = bpy.context.evaluated_depsgraph_get()
     bench_parts = room_parts(root, depsgraph)
-    seat = next(tree(mesh, pose, epsilon=0.) for name, mesh, pose in bench_parts if name == SEAT)
     feet = []
     for name, mesh, pose in bench_parts:
         if name.startswith(PAD):
@@ -84,16 +86,37 @@ def check_room(root):
     if len(gaps) != 4 or max(gaps) > .00025:
         raise ValueError(f"玄关凳脚标高误差为 {gaps}")
     print(f"四片底毡贴地最大误差 {1000*max(gaps):.3f} mm。", flush=True)
-    check_bag(assets[TOTE], depsgraph, TOTE_BODY, "帆布袋", (-.120, 0., .120), (-.028, 0., .028), TOTE_BASE)
-    check_bag(assets[DAYPACK], depsgraph, PACK_BODY, "双肩包", (-.080, 0., .080), (-.030, 0., .030), 0.)
+    tote_support = check_support(assets[TOTE], depsgraph, TOTE_BODY, "帆布袋",
+                                 (-.120, 0., .120), (-.028, 0., .028), TOTE_BASE)
+    pack_support = check_support(assets[DAYPACK], depsgraph, PACK_BODY, "双肩包",
+                                 (-.080, 0., .080), (-.030, 0., .030), 0.)
     check_basket(assets[BASKET], depsgraph)
-    for asset in (UMBRELLA, BOTTLE):
-        bottom = min((pose @ point for _, mesh, pose in room_parts(assets[asset], depsgraph) for point in mesh[0]),
-                     key=lambda point: point.z)
-        hit = seat.ray_cast(bottom + .006*UP, -UP, .012)[0]
-        if hit is None or abs(hit.z - bottom.z) > .00025:
-            raise ValueError(f"{asset} 底标高 {bottom.z:.6f} m，凳面 {hit.z if hit else '未命中'}")
-    print("折叠伞与保温瓶维持凳面落位。", flush=True)
+
+    def check_lowest(item, label):
+        name, point = min(((name, pose @ point) for name, mesh, pose in room_parts(item, depsgraph)
+                           for point in mesh[0]), key=lambda entry: entry[1].z)
+        local = collection_space(item).inverted() @ point
+        return check_support(item, depsgraph, name, label, [local.x], [local.y], local.z)
+
+    umbrella_support = check_lowest(assets[UMBRELLA], "折叠伞")
+    bottle_support = check_support(assets[BOTTLE], depsgraph, BOTTLE_FOOT, "保温水瓶",
+                                   (-.023, .023), (-.023, .023), 0)
+    if not drop_zone:
+        return
+    tray_support = check_lowest(bpy.context.scene.objects[ORGANIZER], "敞口收纳盒")
+    if {tote_support, umbrella_support, bottle_support, tray_support} != {COAT} or pack_support != BENCH:
+        raise ValueError("玄关布置须在随手格收纳随身物件，并将双肩包留在凳的一端")
+    axis = collection_space(root).inverted()
+    seat, seat_pose = next((mesh, pose) for name, mesh, pose in bench_parts if name == SEAT)
+    top = [axis @ (seat_pose @ point) for point in seat[0]]
+    level = max(point.z for point in top)
+    top_y = [point.y for point in top if abs(point.z - level) < .00001]
+    pack_y = [(axis @ (pose @ point)).y for _, mesh, pose in room_parts(assets[DAYPACK], depsgraph)
+              for point in mesh[0]]
+    clear = max(max(top_y) - max(pack_y), min(pack_y) - min(top_y))
+    if clear < .60:
+        raise ValueError(f"换鞋坐面的连续留空只有 {clear*1000:.1f} mm")
+    print(f"四件随身物件进入随手格，换鞋凳连续可坐长度 {clear*1000:.1f} mm。", flush=True)
 
 
 def main():
@@ -102,6 +125,7 @@ def main():
     modes.add_argument("--glb", type=Path)
     modes.add_argument("--candidate", type=Path)
     modes.add_argument("--baseline", action="store_true")
+    parser.add_argument("--drop-zone", action="store_true")
     parser.add_argument("--render", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.glb:
@@ -117,7 +141,7 @@ def main():
         bench.instance_collection = target.collections[0]
         bpy.context.view_layer.update()
     if not args.baseline:
-        check_room(bench)
+        check_room(bench, drop_zone=args.drop_zone)
     if args.render:
         scene = bpy.context.scene
         scene_camera(scene, "entry-bench-floor-fit", (8.82, 1.80, .81), (7.39, 2.69, .31), 32)

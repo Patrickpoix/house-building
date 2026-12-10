@@ -14,7 +14,7 @@ from build_s003_reading_and_hydration import (
 )
 from check_s001_door_sweep import geometry, tree
 from check_s003_breakfast_plate import linked_asset_roots
-from check_s003_entry_tote import check_bench
+from check_s003_entry_tote import check_support
 from render_s003_review import main as render
 
 
@@ -79,7 +79,7 @@ def main():
     depsgraph = bpy.context.evaluated_depsgraph_get()
     check_bottle(root.instance_collection.all_objects, depsgraph)
     corner = .0325 / sqrt(2)
-    check_bench(root, depsgraph, BOTTLE_FOOT, '保温水瓶', (-corner, corner), (-corner, corner), 0)
+    check_support(root, depsgraph, BOTTLE_FOOT, '保温水瓶', (-corner, corner), (-corner, corner), 0)
     if args.render:
         sys.argv = ['blender', '--', 'entry-insulated-bottle', '--output', str(args.render.resolve()), '--prefix', '',
                     '--device', 'CUDA', '--width', '1320', '--samples', '36', '--focus-zone', '7.02', '1.25', '9.8', '3.7']

@@ -34,7 +34,8 @@ def check_cabinet(scene, root):
             continue
         owner = item.parent.original
         if owner.name in SHELF_ITEMS:
-            base = min((item.matrix_world @ Vector(corner)).z for corner in item.object.bound_box)
+            vertices, _ = geometry(item.object)
+            base = min((item.matrix_world @ vertex).z for vertex in vertices)
             item_bottoms[owner.name] = min(base, item_bottoms.get(owner.name, base))
         if owner != root:
             continue
