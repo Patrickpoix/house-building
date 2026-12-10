@@ -48,6 +48,10 @@
 
 用 `build_s003_cooking_station.py -- --slim-hood-candidate <库外 A320 目录>` 导出。用 `check_s003_extractor_hood.py -- --glb <A320.glb>` 复验滤盒，打开当代住宅运行同脚本核对墙装、邻柜和工作光。用 `render_s003_review.py -- kitchen-in-use --focus-zone 6.65 6.45 10.2 10.2 --texture-limit 1024` 复看厨房原机位。
 
+### A321 暖灰内扣吊柜
+
+用 `build_s003_kitchen_wall_cabinet.py -- --profile-candidate <库外 A321 目录>` 导出。用 `check_s003_kitchen_wall_cabinet.py -- --glb <A321.glb>` 核对内扣、暗铰和门扇净空。打开当代住宅后运行同一检查脚本，追加 `-- --render <目录>` 可复看吊柜及厨房。
+
 ### A310 石白低沿玻璃秤
 
 用 `build_s003_small_daily_fixtures.py -- --scale-candidate <库外 A310 目录>` 导出。打开 `house-modern.blend` 后用 `check_s003_personal_scale.py` 复验四脚、轴心所在秤位和玻璃厚度，用 `render_s003_review.py -- bathroom-personal-scale` 复看原位。

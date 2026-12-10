@@ -30,6 +30,7 @@ from build_s003_grooming_and_ventilation import (
 )
 from build_s003_household_climate import COMPACT_DRYER, DRYER
 from build_s003_household_essentials import HANGER, SCULPTED_HANGER
+from build_s003_kitchen_wall_cabinet import ASSET as KITCHEN_WALL_CABINET, PROFILE_CABINET
 from build_s003_living import LIBRARY
 from build_s003_small_daily_fixtures import CONTEMPORARY_SCALE, SCALE
 from check_s003_woven_charge_cable import check_room as fit_cable
@@ -61,6 +62,7 @@ def assemble(scene):
     reading.trial(package(reading.ASSET), False)
     dining.trial(package(dining.ASSET), package(chairs.ASSET), package(pendant.ASSET))
     link_at(scene, HOOD, SLIM_HOOD)
+    link_at(scene, KITCHEN_WALL_CABINET, PROFILE_CABINET)
     bed.trial(package(bed.ASSET), package(linen.ASSET), package(nightstand.ASSET))
     fit_cable(package(WOVEN_CABLE))
     link_at(scene, VANITY, MODERN_VANITY)

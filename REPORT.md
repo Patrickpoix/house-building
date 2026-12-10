@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-10 · A321 暖灰内扣吊柜
+
+- 参考 Reform 的整面门板与连续铝型材握边，以及 Blum 的内藏铰接。采用暖灰哑光外壳、暖锡内扣下沿和白橡内胆，关闭时形成完整色面。正式 BLEND、GLB 各 41 件网格，520 × 334.4 × 650 mm，三张 2K 白橡 PBR 贴图已打包。原橄榄绿 A294 留在原住宅。[闭合回导](renders/library/A321.png) · [开门与内胆](renders/library/A321-open.png) · [Reform 实拍](https://www.reformcph.com/en/kitchens/collections/profile-norm-architects) · [Blum 暗铰实拍](https://www.blum.com/us/en/products/hingesystems/clip-top/programme/)
+- GLB 回导和复开当代住宅均通过门扇 0–105° 逐度检查。内扣三处净深至少 19.35 mm，暗铰盲槽前覆材至少 2.60 mm，挂轨与调平块三处贴墙误差小于 0.001 mm。已复验相邻 A320 的工作光和滤盒拆卸，目视同机位下柜面、暖锡下沿与烟罩搭配。独立新款累计二十五件，原清单 114/207。Tripo 实扣 0。[橄榄绿吊柜同机位](renders/S003/kitchen-hood-A320-after.png) · [暖灰内扣吊柜](renders/S003/kitchen-wall-cabinet-A321.png)
+
 ## 2026-12-10 · A320 温锡薄沿烟罩
 
 - 从 Falmec 的低平罩体提炼水平轮廓，原创斜收前檐、温锡控制面和接近墙色的窄烟道。保留原灶上轴心、Ø150 mm 排气通道、双层滤盒及导光条。实测 704 × 516.9 × 1294.8 mm，正式 BLEND、GLB 各 83 件网格。薄檐及滤盒在回导特写可辨。[独立回导](renders/library/A320.png) · [薄檐及双滤盒](renders/library/A320-underside.png) · [Falmec 实拍](https://www.falmec.com/en-ww/products/shelf/)
