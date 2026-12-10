@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-10 · A320 温锡薄沿烟罩
+
+- 从 Falmec 的低平罩体提炼水平轮廓，原创斜收前檐、温锡控制面和接近墙色的窄烟道。保留原灶上轴心、Ø150 mm 排气通道、双层滤盒及导光条。实测 704 × 516.9 × 1294.8 mm，正式 BLEND、GLB 各 83 件网格。薄檐及滤盒在回导特写可辨。[独立回导](renders/library/A320.png) · [薄檐及双滤盒](renders/library/A320-underside.png) · [Falmec 实拍](https://www.falmec.com/en-ww/products/shelf/)
+- 两只滤盒通过旋扣释放、下翻、退片和取下。重开当代住宅后，背板三点最大贴墙误差 0.001 mm，烟道顶标高 2.967 m，闭合邻柜无相交。工作光在导光条下 13.4 mm。餐厨同机位复看烟道体量、窗光和灶面亮度。原 A120 留在原住宅。独立新款累计二十四件，原清单 114/207。Tripo 实扣 0。[原烟罩](renders/S003/kitchen-hood-A320-before.png) · [当代厨房](renders/S003/kitchen-hood-A320-after.png)
+
 ## 2026-12-10 · A319 弧肩白橡衣架与 A292 收纳盒复核
 
 - 参考 Kirby Allison 的立体肩承托和防滑裤杆，原创收细领窝、渐厚圆肩、暖锡挂钩及内嵌石墨裤杆。顺纹与横截面使用独立 2K 材质。正式 BLEND、GLB 各 3 件网格，428 × 67.6 × 153.4 mm。两端裤杆帽完全埋入木肩，最小上下覆材 5.59 mm。重开当代住宅后，衣架与邻件无相交，挂钩承托间隙小于 0.4 mm。同机位复核肩线和裤杆，原 A164 在原住宅保留。独立新款累计二十三件，Tripo 实扣 0。[独立回导](renders/library/A319.png) · [弧肩特写](renders/library/A319-shoulder.png) · [玄关同机位](renders/S003/entry-hanger-A319.png) · [Kirby Allison 商品图](https://kirbyallison.com/collections/garment-care/products/wooden-suit-hangers?variant=41865427288260)

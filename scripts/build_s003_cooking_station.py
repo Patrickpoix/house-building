@@ -25,6 +25,7 @@ import texture_a019_study as textures
 
 
 HOOD, OVEN, CASE = "A120", "A121", "A122"
+SLIM_HOOD = "A320"
 VIEWS = {
     "kitchen-cooking-station": ((7.28, 7.10, 1.56), (9.41, 8.14, 1.31), 26),
     "kitchen-cooking-detail": ((8.24, 7.42, 1.43), (9.39, 8.04, 0.99), 35),
@@ -165,18 +166,25 @@ def hood_filter(name, center, material, handle_material):
     return [parent_parts(axis, [*parts, latch]), *parts, latch, knob, handle, tongue, *fixed]
 
 
-def hood(width, depth, duct_height):
+def hood(width, depth, duct_height, *, slim=False):
     # 五金与餐厨小件也调用本文件的不锈钢材质入口。
     from build_s003_kitchen_everyday import tube
     from build_s003_lived_in import ring_surface
 
-    steel = satin_steel(HOOD, keep_existing=True)
-    for node in steel.node_tree.nodes:
-        if node.type == "NORMAL_MAP":
-            node.inputs["Strength"].default_value = .10
+    if slim:
+        steel = room_material("薄沿烟罩_温锡半哑金属", (.155, .144, .132), .4, .48)
+        chimney_surface = room_material("薄沿烟罩_暖灰矿物涂层", (.624, .605, .570), .55)
+    else:
+        steel = satin_steel(HOOD, keep_existing=True)
+        for node in steel.node_tree.nodes:
+            if node.type == "NORMAL_MAP":
+                node.inputs["Strength"].default_value = .10
+        chimney_surface = steel
     inner = room_material("烟罩_缎面不锈钢滤盒", (.57, .58, .57), .32, .97)
     charcoal = room_material("烟罩_炭灰灯槽与退扣", (.048, .057, .052), .38)
-    etch = room_material("烟罩_深灰蚀刻标识", (.069, .074, .068), .62, .3)
+    etch_color = (.43, .404, .354) if slim else (.069, .074, .068)
+    etch_name = "薄沿烟罩_暖灰蚀刻标识" if slim else "烟罩_深灰蚀刻标识"
+    etch = room_material(etch_name, etch_color, .62, .3)
     opal = room_material("烟罩_磨砂工作灯", (.89, .86, .77), .37)
     shader = opal.node_tree.nodes.get("Principled BSDF")
     shader.inputs["Emission Color"].default_value = (1, .86, .70, 1)
@@ -191,16 +199,44 @@ def hood(width, depth, duct_height):
         (width - .0028, depth - .0028, .0835, .010, 0), (width - .0028, depth - .0028, .011, .010, 0),
         (width - .011, depth - .011, .0074, .008, 0), (width - .060, .384, .0074, .008, .0445),
     )
-    body = hood_shell("烟罩_连续薄板折边主壳", profile, steel)
+    body_name = "薄沿烟罩_斜收前檐与连续折边" if slim else "烟罩_连续薄板折边主壳"
+    body = hood_shell(body_name, profile, steel)
+    if slim:
+        # 只收薄前部，保留后方滤盒净空和法兰承托。
+        for vertex in body.data.vertices:
+            reach = max(0, min(1, (-.085 - vertex.co.y) / (depth / 2 - .085)))
+            height = min(1, max(0, (vertex.co.z - .012) / .068))
+            vertex.co.z -= .043 * reach**2 * height
+        body.data.update()
     hood_brush(body)
     parts = [body]
+    if slim:
+        # 背板向后跨过主壳安装间隙，压在墙面上，折边藏在壳内。
+        wall = depth / 2 + .004
+        parts.extend((
+            rounded_box("薄沿烟罩_靠墙安装背板", (0, wall - .0012, .050), (.384, .0024, .054), .0004, steel),
+            rounded_box("薄沿烟罩_背板承重折边", (0, wall - .010, .075), (.384, .020, .003), .0005, steel),
+        ))
     top = .105 + duct_height
-    seam = top - .440
-    for name, outer, low, high in (("下层烟道罩", .267, .089, seam),
-                                    ("可伸缩上罩", .259, seam - .032, top)):
-        shell = hood_shell(f"烟罩_{name}", ((outer, outer, low, .005, duct), (outer, outer, high, .005, duct),
-                           (outer - .0024, outer - .0024, high, .004, duct),
-                           (outer - .0024, outer - .0024, low, .004, duct)), steel)
+    if slim:
+        rear, front = depth / 2 + .003, duct - .098
+        casing_span, center = rear - front, (rear + front) / 2
+        seam = top - .414
+        casings = (("薄沿烟罩_下段折弯烟道罩", .213, casing_span, .089, seam),
+                   ("薄沿烟罩_上段伸缩烟道罩", .207, casing_span - .006, seam - .024, top))
+        corner, inner_corner = .006, .0048
+    else:
+        center, seam = duct, top - .440
+        casings = (("烟罩_下层烟道罩", .267, .267, .089, seam),
+                   ("烟罩_可伸缩上罩", .259, .259, seam - .032, top))
+        corner, inner_corner = .005, .004
+    for name, casing_width, span, low, high in casings:
+        shell = hood_shell(name, (
+            (casing_width, span, low, corner, center),
+            (casing_width, span, high, corner, center),
+            (casing_width - .0024, span - .0024, high, inner_corner, center),
+            (casing_width - .0024, span - .0024, low, inner_corner, center),
+        ), chimney_surface)
         hood_brush(shell, chimney=True)
         parts.append(shell)
     angles = [tau * index / 96 for index in range(96)]
@@ -223,16 +259,18 @@ def hood(width, depth, duct_height):
     for name, side in zip(HOOD_FILTERS, (-1, 1), strict=True):
         parts.extend(hood_filter(name, side * .164, inner, charcoal))
     control_y = -depth / 2 - .00045
+    control_dz = -.011 if slim else 0
     for index, x in enumerate((.100, .137, .174, .211)):
         if index == 0:
-            points = [(x + .0044 * cos(a), control_y, .047 + .0044 * sin(a)) for a in angles[31:-5]]
+            points = [(x + .0044 * cos(a), control_y, .047 + control_dz + .0044 * sin(a)) for a in angles[31:-5]]
             parts.append(tube("烟罩_电源蚀刻弧", points, .00036, etch, 10))
-            parts.append(tube("烟罩_电源蚀刻短线", [(x, control_y, .049), (x, control_y, .053)], .00036, etch, 10))
+            parts.append(tube("烟罩_电源蚀刻短线", [(x, control_y, .049 + control_dz),
+                              (x, control_y, .053 + control_dz)], .00036, etch, 10))
         else:
             for bar in range(index):
                 offset = .003 * (bar - (index - 1) / 2)
-                parts.append(tube("烟罩_风速蚀刻短线", [(x + offset, control_y, .044),
-                                  (x + offset, control_y, .050)], .0004, etch, 10))
+                parts.append(tube("烟罩_风速蚀刻短线", [(x + offset, control_y, .044 + control_dz),
+                                  (x + offset, control_y, .050 + control_dz)], .0004, etch, 10))
     return parts
 
 
@@ -383,18 +421,22 @@ def main():
     parser.add_argument("--renders", type=Path, default=RENDERS)
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--hood-candidate", type=Path, help="独立输出正式库之外的排烟罩候选")
+    candidates.add_argument("--slim-hood-candidate", type=Path, help="独立输出正式库之外的薄沿烟罩候选")
     candidates.add_argument("--oven-candidate", type=Path, help="独立输出正式库之外的烤箱候选")
     candidates.add_argument("--center-installed-oven", action="store_true", help="重新对齐现有厨房的烤箱柜舱")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    candidate = args.hood_candidate or args.oven_candidate
+    candidate = args.hood_candidate or args.slim_hood_candidate or args.oven_candidate
     if candidate:
-        asset = HOOD if args.hood_candidate else OVEN
+        asset = OVEN if args.oven_candidate else SLIM_HOOD if args.slim_hood_candidate else HOOD
         target = candidate.resolve()
         if target.name != asset or target.is_relative_to(LIBRARY):
             parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = (hood(HOOD_WIDTH, HOOD_DEPTH, HOOD_TOP_Z - HOOD_INSTALLATION_Z - .105)
-                 if asset == HOOD else oven(OVEN_WIDTH, satin_steel(OVEN, keep_existing=True)))
+        if asset == OVEN:
+            parts = oven(OVEN_WIDTH, satin_steel(OVEN, keep_existing=True))
+        else:
+            parts = hood(HOOD_WIDTH, HOOD_DEPTH, HOOD_TOP_Z - HOOD_INSTALLATION_Z - .105,
+                         slim=asset == SLIM_HOOD)
         write_asset_package(own_collection(asset, parts, (0, 0, 0)), target)
         return
     source, output = args.source.resolve(), args.output.resolve()

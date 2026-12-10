@@ -9,8 +9,9 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_s003_cooking_station import HOOD, HOOD_FILTERS, HOOD_INSTALLATION_Z, hood_filter_latch
+from build_s003_cooking_station import HOOD, HOOD_FILTERS, HOOD_INSTALLATION_Z, HOOD_TOP_Z, SLIM_HOOD, hood_filter_latch
 from build_s003_cooktop import scene_camera
+from build_s003_kitchen_wall_cabinet import ASSET as WALL_CABINET
 from build_s003_living import LIBRARY
 from check_s001_door_sweep import geometry, nearby_obstacles, tree
 from render_s003_review import main as render
@@ -90,6 +91,43 @@ def check_installation(scene, root, placement):
           flush=True)
 
 
+def check_slim_mount(scene, root, placement):
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    parts = root.instance_collection.all_objects
+    plate = parts["薄沿烟罩_靠墙安装背板"]
+    fit = placement @ plate.matrix_world
+    back = max(point[1] for point in plate.bound_box)
+    walls = [tree(geometry(obj.evaluated_get(depsgraph)), obj.matrix_world)
+             for obj in scene.objects if obj.type == "MESH" and obj.name.startswith("wall_east")]
+    gaps = []
+    for x in (-.16, 0, .16):
+        point = fit @ Vector((x, back, 0))
+        origin = point - Vector((.008, 0, 0))
+        hits = [wall.ray_cast(origin, Vector((1, 0, 0)), .016)[0] for wall in walls]
+        distances = [hit.x - point.x for hit in hits if hit is not None]
+        if not distances:
+            raise ValueError("烟罩背板探线未抵达东墙")
+        gaps.append(min(distances))
+    if max(map(abs, gaps)) > .0005:
+        raise ValueError(f"烟罩背板未贴墙：{gaps}")
+    upper = parts["薄沿烟罩_上段伸缩烟道罩"]
+    top = max((placement @ upper.matrix_world @ Vector(point)).z for point in upper.bound_box)
+    if abs(top - HOOD_TOP_Z) > .0005:
+        raise ValueError(f"上段烟道罩未达到原穿顶标高：{top:.4f} m")
+    hood_meshes = [(obj.name, tree(geometry(obj.evaluated_get(depsgraph)), placement @ obj.matrix_world))
+                   for obj in parts if obj.type == "MESH"]
+    cabinet = scene.objects[WALL_CABINET]
+    for item in depsgraph.object_instances:
+        if not item.is_instance or not item.parent or item.parent.original != cabinet or item.object.type != "MESH":
+            continue
+        mesh = tree(geometry(item.object), item.matrix_world)
+        for name, hood_mesh in hood_meshes:
+            if hood_mesh.overlap(mesh):
+                raise ValueError(f"{name} 与邻柜 {item.object.name} 相交")
+    print(f"安装背板三点最大贴墙误差 {max(map(abs, gaps)) * 1000:.3f} mm，"
+          f"烟道顶标高 {top:.4f} m，邻柜无相交", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     source = parser.add_mutually_exclusive_group()
@@ -105,15 +143,21 @@ def main():
     scene = bpy.context.scene
     root = scene.objects[HOOD]
     if args.candidate:
+        asset = args.candidate.stem
         with bpy.data.libraries.load(str(args.candidate.resolve()), link=True) as (_, target):
-            target.collections = [HOOD]
+            target.collections = [asset]
         root.instance_collection = target.collections[0]
         bpy.context.view_layer.update()
-    elif Path(bpy.path.abspath(root.instance_collection.library.filepath)).resolve() != LIBRARY / HOOD / f"{HOOD}.blend":
-        raise ValueError("烟罩链接未解析到正式资产库")
+    else:
+        asset = Path(root.instance_collection.library.filepath).stem
+        actual = Path(bpy.path.abspath(root.instance_collection.library.filepath)).resolve()
+        if asset not in {HOOD, SLIM_HOOD} or actual != LIBRARY / asset / f"{asset}.blend":
+            raise ValueError("烟罩链接未解析到正式资产库")
     placement = root.matrix_world @ Matrix.Translation(-root.instance_collection.instance_offset)
     axes = check_filters(root.instance_collection.all_objects, placement, scene)
     check_installation(scene, root, placement)
+    if asset == SLIM_HOOD:
+        check_slim_mount(scene, root, placement)
     if not args.render:
         return
     params = ["--output", str(args.render.resolve()), "--device", "CUDA", "--focus-zone",

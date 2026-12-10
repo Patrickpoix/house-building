@@ -15,6 +15,7 @@ import build_s003_bedroom_linen_set as linen
 import build_s003_bedroom_low_nightstand as nightstand
 import build_s003_bedroom_upholstered_frame as bed
 from build_s003_bedroom_lighting import contemporary_daylight
+from build_s003_cooking_station import HOOD, SLIM_HOOD
 import build_s003_dining_arc_chair as chairs
 import build_s003_dining_linear_pendant as pendant
 import build_s003_dining_mineral_table as dining
@@ -59,6 +60,7 @@ def assemble(scene):
     coffee.trial(package(coffee.ASSET))
     reading.trial(package(reading.ASSET), False)
     dining.trial(package(dining.ASSET), package(chairs.ASSET), package(pendant.ASSET))
+    link_at(scene, HOOD, SLIM_HOOD)
     bed.trial(package(bed.ASSET), package(linen.ASSET), package(nightstand.ASSET))
     fit_cable(package(WOVEN_CABLE))
     link_at(scene, VANITY, MODERN_VANITY)
