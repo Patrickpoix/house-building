@@ -1,7 +1,7 @@
 """发布一体开孔石英台面、壁挂层架和穿孔洗滤篮。"""
 
 import argparse
-from math import cos, pi, sin, sqrt, tau
+from math import asin, atan2, cos, hypot, pi, sin, sqrt, tau
 from pathlib import Path
 import sys
 
@@ -15,13 +15,22 @@ from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
+from build_s003_dining import rounded_rectangle
 from build_s003_kitchen_everyday import tube
 from build_s003_kitchen_props import lathe
-from build_s003_living import LIBRARY, RENDERS, cylinder, mesh_object, place_new, publish_asset, room_material, write_asset_package
+from build_s003_lived_in import ring_surface
+from build_s003_living import (
+    LIBRARY, RENDERS, cylinder, mesh_object, own_collection, place_new, publish_asset, room_material,
+    write_asset_package,
+)
 from build_s003_quartz_surface import SEAM, fit_corner
 from build_s003_sink_tap import TAP, drill_tap_hole
 
 WORKTOP, SHELF, COLANDER = "A186", "A187", "A188"
+FINE_COLANDER = "A352"
+COLANDER_RADIUS, COLANDER_FLOOR, COLANDER_LIP = .122, .015, .104
+COLANDER_EDGE_T = 1.42
+PUNCH_COLUMNS, PUNCH_ROWS, PUNCH_BORDER = 36, 9, 6
 NORTH_TOP = "餐厨_北侧一体开孔台面"
 EAST_TOP = "餐厨_东侧台面"
 VIEWS = {
@@ -162,6 +171,166 @@ def colander():
     return parts
 
 
+def colander_profile():
+    radial = COLANDER_RADIUS / sin(COLANDER_EDGE_T)
+    vertical = (COLANDER_LIP - COLANDER_FLOOR) / (1 - cos(COLANDER_EDGE_T))
+    start = asin(.029 / radial)
+    rise = (COLANDER_EDGE_T - .085 - start) / PUNCH_ROWS
+    return radial, vertical, start, rise
+
+
+def fine_colander():
+    steel = satin_steel(COLANDER, keep_existing=True)
+    for node in steel.node_tree.nodes:
+        if node.type == "NORMAL_MAP":
+            node.inputs["Strength"].default_value = .08
+    finish = room_material("细孔滤篮_握耳与卷缘缎面钢", (.63, .62, .595), .27, .94)
+    parts = [punched_bowl(steel)]
+    bpy.ops.mesh.primitive_torus_add(major_segments=PUNCH_COLUMNS * PUNCH_BORDER, minor_segments=20,
+                                    location=(0, 0, COLANDER_LIP), major_radius=COLANDER_RADIUS, minor_radius=.002)
+    rim = bpy.context.object
+    rim.name = "细孔滤篮_连续抛光卷缘"
+    rim.data.name = rim.name
+    rim.data.materials.append(finish)
+    for face in rim.data.polygons:
+        face.use_smooth = True
+    parts.append(rim)
+
+    # 三处弧形脚从碗底腾空排水，握耳由圆边钢带连续折弯。
+    for side in (-1, 1):
+        sections = []
+        for index in range(65):
+            angle = pi * index / 64
+            center = Vector((side * (.116 + .042 * sin(angle)), .032 * cos(angle), .094 + .012 * sin(angle)))
+            tangent = Vector((side * .042 * cos(angle), -.032 * sin(angle), .012 * cos(angle))).normalized()
+            across = tangent.cross(Vector((0, 0, 1))).normalized()
+            up = across.cross(tangent)
+            sections.append([center + u * across + v * up
+                             for u, v, _ in rounded_rectangle(.008, .0028, 0, .0012, 6)])
+        parts.append(ring_surface("细孔滤篮_圆边钢带握耳", sections, [finish], caps=(True, True)))
+    # 弧脚的焊口收进前两圈孔之间的实心带，外展下缘保留原支撑跨度。
+    foot_section = ((.055, .002), (.053, 0), (.049, 0), (.047, .002), (.044, .011),
+                    (.042, .020), (.042, .0215), (.044, .0222), (.045, .019), (.048, .012))
+    for direction in range(3):
+        center = tau * direction / 3
+        sections = []
+        for index in range(37):
+            along = index / 36 - .5
+            angles = [center + along * (1.04 + .18 * z / .026) for _, z in foot_section]
+            sections.append([(radius * cos(angle), radius * sin(angle), z)
+                             for (radius, z), angle in zip(foot_section, angles, strict=True)])
+        part = ring_surface("细孔滤篮_开敞三点弧脚", sections, [finish], caps=(True, True))
+        bevel = part.modifiers.new("弧脚触点细圆边", "BEVEL")
+        bevel.width, bevel.segments = .00045, 3
+        parts.append(part)
+    return parts
+
+
+def punched_bowl(steel):
+    radial, vertical, start_t, step_t = colander_profile()
+    sectors, rows, edge_samples = PUNCH_COLUMNS, PUNCH_ROWS, PUNCH_BORDER
+    edge_t = COLANDER_EDGE_T
+    step_theta = tau / sectors
+    columns = sectors * edge_samples
+    side = [index / edge_samples - .5 for index in range(edge_samples)]
+    border = ([(u, -.5) for u in side] + [(.5, v) for v in side]
+              + [(-u, .5) for u in side] + [(-.5, -v) for v in side])
+    vertices, faces, params = [], [], []
+
+    def vertex(theta, t):
+        radius = radial * sin(t)
+        vertices.append((radius * cos(theta), radius * sin(theta), COLANDER_FLOOR + vertical * (1 - cos(t))))
+        params.append((theta, t))
+        return len(vertices) - 1
+
+    grid = {}
+    for row in range(rows):
+        t = start_t + (row + .5) * step_t
+        width = radial * sin(t) * step_theta
+        rise = hypot(radial * cos(t), vertical * sin(t)) * step_t
+        punch = min(.0032, .32 * width, .32 * rise)
+        for sector in range(sectors):
+            outline, hole = [], []
+            for u, v in border:
+                column = (sector * edge_samples + round((u + .5) * edge_samples)) % columns
+                level = row * edge_samples + round((v + .5) * edge_samples)
+                theta = column * tau / columns + step_theta * level / (2 * edge_samples)
+                level_t = start_t + level * step_t / edge_samples
+                key = column, level
+                if key not in grid:
+                    grid[key] = vertex(theta, level_t)
+                outline.append(grid[key])
+                angle = atan2(v * rise, u * width)
+                hole_theta = (sector + .5 + (row + .5) / 2 + punch * cos(angle) / width) * step_theta
+                hole_t = t + step_t * punch * sin(angle) / rise
+                hole.append(vertex(hole_theta, hole_t))
+            for k, outer in enumerate(outline):
+                nxt = (k + 1) % len(outline)
+                faces.append((outer, outline[nxt], hole[nxt], hole[k]))
+
+    # 盆底向最低处的排水孔收拢。光滑口沿与冲孔区共边。
+    def extend(previous, levels, phase, *, below=False):
+        for t in levels:
+            ring = [vertex(tau * col / columns + phase, t) for col in range(columns)]
+            for col, a in enumerate(previous):
+                nxt = (col + 1) % columns
+                quad = a, previous[nxt], ring[nxt], ring[col]
+                faces.append(tuple(reversed(quad)) if below else quad)
+            previous = ring
+        return previous
+
+    extend([grid[column, 0] for column in range(columns)],
+           [*(start_t * factor for factor in (.8, .6, .4, .2)), asin(.0022 / radial)],
+           0, below=True)
+    extend([grid[column, rows * edge_samples] for column in range(columns)],
+           [edge_t - .085 * factor for factor in (.75, .5, .25, 0)], rows * step_theta / 2)
+
+    # 分配内外两面连续法线，孔内切面独立平滑，避免倒角法线扩散至整片钢板。
+    outward = [Vector((vertical * sin(t) * cos(theta), vertical * sin(t) * sin(theta),
+                       -radial * cos(t))).normalized() for theta, t in params]
+    thickness = .00115
+    count = len(vertices)
+    skin_faces = len(faces)
+    inside = [Vector(point) - thickness * normal for point, normal in zip(vertices, outward, strict=True)]
+    boundary = set()
+    for face in faces:
+        for edge in zip(face, (*face[1:], face[0]), strict=True):
+            reverse = edge[::-1]
+            if reverse in boundary:
+                boundary.remove(reverse)
+            else:
+                boundary.add(edge)
+    faces.extend(tuple(index + count for index in reversed(face)) for face in faces[:skin_faces])
+    faces.extend((b, a, a + count, b + count) for a, b in sorted(boundary))
+    sharp = {tuple(sorted(edge)) for a, b in boundary for edge in ((a, b), (a + count, b + count))}
+    bowl = mesh_object("细孔滤篮_连续拉深盆壁", [*vertices, *inside], faces, [steel])
+    for edge in bowl.data.edges:
+        edge.use_edge_sharp = edge.key in sharp
+    uv = bowl.data.uv_layers.new(name="顺弧拉丝UV")
+    normals = []
+    for face in bowl.data.polygons:
+        face.use_smooth = True
+        angles = [params[index % count][0] % tau for index in face.vertices]
+        seam = max(angles) - min(angles) > pi
+        for loop_index in face.loop_indices:
+            index = bowl.data.loops[loop_index].vertex_index
+            theta, t = params[index % count]
+            u = theta % tau
+            if seam and u < pi:
+                u += tau
+            if face.index >= 2 * skin_faces:
+                # 孔壁 UV 有独立的板厚方向，回导可重建有效切线。
+                uv.data[loop_index].uv = (int(index % count == face.vertices[0] % count),
+                                          .5 + .05 * (index >= count))
+                normals.append((0, 0, 0))
+            else:
+                uv.data[loop_index].uv = (u / tau, t / edge_t)
+                normal = outward[index % count]
+                normals.append(-normal if index >= count else normal)
+    bowl.data.normals_split_custom_set(normals)
+    return bowl
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=STAGES / "counter-seating-and-doors/house.blend")
@@ -170,7 +339,15 @@ def main():
     candidates = parser.add_mutually_exclusive_group()
     candidates.add_argument("--tap-hole-candidate", type=Path, help="按已装配的龙头中心在石英台面加工穿台孔")
     candidates.add_argument("--surface-candidate", type=Path, help="保留开孔，精修转角拼接、边口和石英饰面")
+    candidates.add_argument("--fine-colander-candidate", type=Path, help="独立输出细孔钢带耳洗滤篮")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    if args.fine_colander_candidate:
+        target = args.fine_colander_candidate.resolve()
+        if target.name != FINE_COLANDER or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {FINE_COLANDER} 候选目录")
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        write_asset_package(own_collection(FINE_COLANDER, fine_colander(), (0, 0, 0)), target)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     candidate = args.surface_candidate or args.tap_hole_candidate
     if candidate:

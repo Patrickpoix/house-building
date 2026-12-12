@@ -1,5 +1,7 @@
 # 阶段脚本
 
+A352 用 `build_s003_kitchen_modules.py -- --fine-colander-candidate <库外 A352 目录>` 生成。用 `check_s003_kitchen_colander.py -- --glb assets/A352/A352.glb` 验孔，打开 house-modern.blend 后改传 `-- --trial assets/A352/A352.blend --render <库外目录>` 复验柜内取放。
+
 这些脚本和结果尚未构成最终住宅交付。所有路径均相对 `house-building/`。
 
 ## Blender 阶段

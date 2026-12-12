@@ -1,5 +1,8 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-12 · A352
+Blender 放样、冲孔拓扑和顺弧 UV，复用 A188 拉丝钢。初版脚座遮孔，改焊位后二版通过。Tripo 预估及实扣 0。
+
 ## 2026-12-10 · A321 暖灰内扣吊柜
 
 - Blender 放样暖锡内扣下沿，门背加工暗铰盲槽。复用白橡层板与墙挂。正式双格式、逐度开门及厨房同机位通过。Tripo 实扣 0。[复核](../REPORT.md)

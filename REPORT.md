@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-12 · A352 缎面钢带耳细孔滤篮
+
+- 对照 [OXO 双耳滤篮](https://www.oxo.com/oxo-gg-stainless-steel-3-qt-colander.html) 的抬高握位与离底排水。独立新款用扁钢耳、薄卷缘和三段弧脚。保留 A188。柜内同机位可见旧款横向大孔和断续高光改为细密错列，盆口更轻。[旧款](renders/S003/kitchen-colander-A188-trial.png) · [新款](renders/S003/kitchen-colander-A352-trial.png)
+- BLEND 追加及 GLB 回导各 7 件，324 × 248 × 107.4 mm，内嵌 2K 拉丝钢。初版弧脚挡住第二圈排水孔。焊口移到孔圈之间，325 孔各检查中心和九成半径处十二点，整件通过。A321 柜底 222 点最大误差 0.001 mm，开门 92° 后抬升 6 mm，按 5 mm 步进抽离 360 mm 无柜件相交。仅试装，未保存住宅。[独立](renders/library/A352-product.png) · [握耳](renders/library/A352-detail.png) · [底视](renders/library/A352-foot.png)
+
 ## 2026-12-10 · A321 暖灰内扣吊柜
 
 - 参考 Reform 的整面门板与连续铝型材握边，以及 Blum 的内藏铰接。采用暖灰哑光外壳、暖锡内扣下沿和白橡内胆，关闭时形成完整色面。正式 BLEND、GLB 各 41 件网格，520 × 334.4 × 650 mm，三张 2K 白橡 PBR 贴图已打包。原橄榄绿 A294 留在原住宅。[闭合回导](renders/library/A321.png) · [开门与内胆](renders/library/A321-open.png) · [Reform 实拍](https://www.reformcph.com/en/kitchens/collections/profile-norm-architects) · [Blum 暗铰实拍](https://www.blum.com/us/en/products/hingesystems/clip-top/programme/)

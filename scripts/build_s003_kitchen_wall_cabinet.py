@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -26,6 +26,33 @@ WIDTH, DEPTH, HEIGHT = 0.520, 0.308, 0.650
 BOARD = 0.018
 PIVOT_X, PIVOT_Y = -WIDTH / 2 - 0.0043, -DEPTH - 0.023
 RECESSED_X, RECESSED_Y = -WIDTH / 2 + .011, -DEPTH - .014
+
+
+def prep_storage(scene):
+    from build_s003_baking_and_serving import PIN
+    from build_s003_kitchen_modules import COLANDER
+    from build_s003_measuring_and_fastening import JUG
+
+    cabinet = scene.objects[ASSET]
+    collection = cabinet.instance_collection
+    placement = cabinet.matrix_world @ Matrix.Translation(-collection.instance_offset)
+    base = min((obj for obj in collection.all_objects if obj.name.startswith("厨用吊柜_柜顶与封底")),
+               key=lambda obj: obj.location.z)
+    shelf = min((obj for obj in collection.all_objects if obj.name.startswith("厨用吊柜_独立白橡可调层板")),
+                key=lambda obj: obj.location.z)
+    for asset, board, center_x, center_y in ((COLANDER, base, .005, -.157), (PIN, shelf, -.002, -.235),
+                                             (JUG, shelf, .067, -.108)):
+        item = scene.objects[asset]
+        contents = item.instance_collection
+        offset = contents.instance_offset
+        points = [obj.matrix_world @ Vector(corner) - offset for obj in contents.all_objects
+                  if obj.type == "MESH" for corner in obj.bound_box]
+        low = Vector(min(point[axis] for point in points) for axis in range(3))
+        high = Vector(max(point[axis] for point in points) for axis in range(3))
+        surface = max((board.matrix_world @ Vector(corner)).z for corner in board.bound_box)
+        item.matrix_world = placement @ Matrix.Translation((center_x - (low.x + high.x) / 2,
+                                                             center_y - (low.y + high.y) / 2, surface - low.z))
+    bpy.context.view_layer.update()
 
 
 def lacquer_material():
