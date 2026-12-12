@@ -10,6 +10,8 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_s003_cooktop import scene_camera
+from build_s003_baking_and_serving import PIN, TAPERED_PIN
+from build_s003_measuring_and_fastening import JUG
 from build_s003_kitchen_modules import (
     COLANDER, COLANDER_FLOOR, FINE_COLANDER, PUNCH_COLUMNS, PUNCH_ROWS, colander_profile,
 )
@@ -111,11 +113,43 @@ def check_storage(scene, container, basket):
     print("门开 92°，抬升 6 mm 后抽离 360 mm，按 5 mm 采样无柜件相交", flush=True)
 
 
+def check_pin(scene):
+    cabinet = scene.objects[ASSET]
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+
+    def placed(item):
+        collection = item.instance_collection
+        transform = item.matrix_world @ Matrix.Translation(-collection.instance_offset)
+        for name, mesh, pose in parts(collection.all_objects, depsgraph):
+            yield name, mesh, transform @ pose
+
+    (_, mesh, pose), = placed(scene.objects[PIN])
+    obstacles = [(name, tree(data, matrix)) for item in (cabinet, scene.objects[JUG])
+                 for name, data, matrix in placed(item)]
+    boards = [obj for name, obj in obstacles if name.startswith("厨用吊柜_独立白橡可调层板")]
+    down = Vector((0, 0, -1))
+    roller = tree(mesh, pose)
+    for i in range(-5, 6):
+        point = scene.objects[PIN].matrix_world @ Vector((i * .025, 0, .003))
+        underside = roller.ray_cast(point - .006 * Vector((0, 0, 1)), -down, .004)[0]
+        if underside is None or not any((hit := board.ray_cast(point, down, .004))[0] is not None
+                                        and (hit[0] - underside).length < .00005 for board in boards):
+            raise ValueError("滚压面未贴合层板")
+    out = cabinet.matrix_world.to_3x3() @ Vector((0, -1, 0))
+    for step in range(61):
+        moving = tree(mesh, Matrix.Translation(.005 * step * out + Vector((0, 0, .006))) @ pose)
+        for name, obstacle in obstacles:
+            if moving.overlap(obstacle):
+                raise ValueError(f"擀面杖移出 {5 * step} mm 时碰到 {name}")
+    print("擀面杖 250 mm 滚压面下方 11 点有层板，抬起 6 mm 后抽出 300 mm 无柜件或量杯相交")
+
+
 def main():
     parser = argparse.ArgumentParser()
     files = parser.add_mutually_exclusive_group(required=True)
     files.add_argument("--glb", type=Path)
     files.add_argument("--trial", type=Path)
+    parser.add_argument("--pin", type=Path)
     parser.add_argument("--render", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     if args.glb:
@@ -128,9 +162,15 @@ def main():
     with bpy.data.libraries.load(str(args.trial.resolve()), link=True) as (_, target):
         target.collections = [FINE_COLANDER]
     basket.instance_collection = target.collections[0]
+    if args.pin:
+        with bpy.data.libraries.load(str(args.pin.resolve()), link=True) as (_, target):
+            target.collections = [TAPERED_PIN]
+        scene.objects[PIN].instance_collection = target.collections[0]
     bpy.context.view_layer.update()
     prep_storage(scene)
     check_storage(scene, scene.objects[ASSET], basket)
+    if args.pin:
+        check_pin(scene)
     if args.render:
         scene_camera(scene, "kitchen-prep-storage-open", (8.46, 8.18, 1.83), (9.58, 8.69, 1.95), 31)
         params = ["--output", str(args.render), "--focus-zone", "6.65", "6.45", "10.2", "10.2",

@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-12 · A353 白橡双收梢擀面杖
+
+- [Made In 实物](https://madeincookware.com/products/rolling-pin/20-inch) 的整木收梢减少了握柄接缝。新款按柜宽定为 440 mm，直径 46 mm，掌下渐收至 32 mm，端头 2 mm 圆边。原 A277 仍保留。独立 BLEND 与 GLB 各一个连续网格，顺纹颜色、法线、粗糙度及横截面年轮四张 2K 已打包。[全体](renders/library/A353-product.png) · [端部](renders/library/A353-tip.png)
+- 正式包在当代住宅临时链接，250 mm 等径段与层板 11 处误差均小于 0.05 mm。柜门开启 92°，抬起 6 mm 再抽出 300 mm，每 5 mm 核对柜件和量杯。中层不再被两只握柄切成三段，后方量杯轮廓更清楚。原住宅和当代住宅均未改写。[旧款](renders/S003/kitchen-colander-A352-trial.png) · [整木款](renders/S003/kitchen-pin-A353-trial.png) · [厨房试装](renders/S003/kitchen-prep-A352-A353.png)
+
 ## 2026-12-12 · A352 缎面钢带耳细孔滤篮
 
 - 对照 [OXO 双耳滤篮](https://www.oxo.com/oxo-gg-stainless-steel-3-qt-colander.html) 的抬高握位与离底排水。独立新款用扁钢耳、薄卷缘和三段弧脚。保留 A188。柜内同机位可见旧款横向大孔和断续高光改为细密错列，盆口更轻。[旧款](renders/S003/kitchen-colander-A188-trial.png) · [新款](renders/S003/kitchen-colander-A352-trial.png)

@@ -1,5 +1,8 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-12 · A353
+Blender 整木车削，复用白橡纵纹及端纹。首包双格式、端部和取放试装通过。Tripo 预估及实扣 0。
+
 ## 2026-12-12 · A352
 Blender 放样、冲孔拓扑和顺弧 UV，复用 A188 拉丝钢。初版脚座遮孔，改焊位后二版通过。Tripo 预估及实扣 0。
 

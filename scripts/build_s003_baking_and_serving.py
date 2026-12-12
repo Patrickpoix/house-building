@@ -25,6 +25,7 @@ import texture_a019_study as pbr
 
 PIN, MORTAR, OPENER = 'A277', 'A278', 'A279'
 SHEET, RACK = 'A280', 'A281'
+TAPERED_PIN = 'A353'
 ANGLES = [tau * i / 128 for i in range(128)]
 SHEET_FLOOR = 0.0032
 
@@ -73,6 +74,39 @@ def rolling_pin():
         handles.extend((washer, grip))
     align([roller, axle, *handles], Matrix.Translation((0, 0, 0.030)) @ Matrix.Rotation(pi / 2, 4, 'Y'))
     return [roller, axle, *handles]
+
+
+def tapered_pin():
+    from build_s003_entry_bench import BENCH, END_TILE
+
+    oak, _ = white_oak_material('法式擀面杖_顺纹白橡', '分面UV')
+    with bpy.data.libraries.load(str(LIBRARY / BENCH / f'{BENCH}.blend')) as (_, target):
+        target.materials = ['换鞋凳_白橡横截面']
+    end, = target.materials
+    end.name = '法式擀面杖_端面年轮'
+    # 中段保持等径，两端以相切曲线过渡到掌下，最后 2 mm 卷圆。
+    half = []
+    for i in range(41):
+        t = i / 40
+        half.append((.023 - .007 * t*t*(3 - 2*t), .125 + .093*t))
+    for i in range(1, 13):
+        a = pi*i/24
+        half.append((.014 + .002*cos(a), .218 + .002*sin(a)))
+    profile = [(r, -z) for r, z in reversed(half)] + half
+    pin = turned('法式擀面杖_整木双收梢', profile, oak)
+    pin.data.materials.append(end)
+    uv = pin.data.uv_layers.active.data
+    for face in pin.data.polygons:
+        cap = len(face.vertices) > 4
+        face.material_index = int(cap)
+        for i in face.loop_indices:
+            x, y, z = pin.data.vertices[pin.data.loops[i].vertex_index].co
+            if cap:
+                uv[i].uv = (.5 + x/END_TILE, .4 + y/END_TILE)
+            else:
+                uv[i].uv = (uv[i].uv.x, .5 + z/.48)
+    align([pin], Matrix.Translation((0, 0, .023)) @ Matrix.Rotation(pi/2, 4, 'Y'))
+    return [pin]
 
 
 def granite_material():
@@ -281,14 +315,22 @@ def main():
     candidate = parser.add_mutually_exclusive_group()
     candidate.add_argument('--sheet-candidate', type=Path)
     candidate.add_argument('--rack-candidate', type=Path)
+    candidate.add_argument('--pin-candidate', type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
-    if args.sheet_candidate or args.rack_candidate:
-        asset, folder = (SHEET, args.sheet_candidate) if args.sheet_candidate else (RACK, args.rack_candidate)
+    for asset, folder in ((SHEET, args.sheet_candidate), (RACK, args.rack_candidate),
+                          (TAPERED_PIN, args.pin_candidate)):
+        if folder is None:
+            continue
         folder = folder.resolve()
         if folder.name != asset or folder.is_relative_to(LIBRARY):
             parser.error(f'请指定正式库外的 {asset} 候选目录')
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        parts = baking_sheet(folder) if asset == SHEET else cooling_rack()
+        if asset == SHEET:
+            parts = baking_sheet(folder)
+        elif asset == RACK:
+            parts = cooling_rack()
+        else:
+            parts = tapered_pin()
         write_asset_package(own_collection(asset, parts, (0, 0, 0)), folder)
         return
     source, output = args.source.resolve(), args.output.resolve()

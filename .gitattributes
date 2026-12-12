@@ -4,3 +4,5 @@
 /assets/environments/meadow_2/meadow_2_4k.hdr filter=lfs diff=lfs merge=lfs -text
 /assets/A352/A352.blend -filter -diff -merge -text
 /assets/A352/A352.glb -filter -diff -merge -text
+/assets/A353/A353.blend -filter -diff -merge -text
+/assets/A353/A353.glb -filter -diff -merge -text
