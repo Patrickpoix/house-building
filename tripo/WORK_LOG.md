@@ -1,5 +1,8 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-12 · A355
+两轮泡孔尺度与无纺网纹理，纠正小件近裁切后通过。Blender 原生制作，Tripo 预估及实扣 0。
+
 ## 2026-12-12 · A354
 Blender 弯覆层板、暗托盲孔及弧长 UV。首包双格式、贴墙、灯夹和厨房同机位通过。Tripo 预估及实扣 0。
 

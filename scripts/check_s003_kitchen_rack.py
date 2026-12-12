@@ -25,7 +25,7 @@ CONTACT = .00020
 SERVING_TRAY = "dining-serving-tray"
 
 
-def room_geometry(root, region, depsgraph):
+def counter_geometry(root, region, depsgraph):
     obstacles, neighbors = [], {BASIN: [], SERVING_TRAY: []}
     counter = None
     for item in depsgraph.object_instances:
@@ -44,6 +44,11 @@ def room_geometry(root, region, depsgraph):
             obstacles.append((obj.name, box, tree(geometry(obj), world)))
     if counter is None:
         raise ValueError("缺少正式北侧石英台面")
+    return counter, obstacles, neighbors
+
+
+def room_geometry(root, region, depsgraph):
+    counter, obstacles, neighbors = counter_geometry(root, region, depsgraph)
     west, east = region[0]
     gaps = (west - max(high for _, high in neighbors[BASIN]),
             min(low for low, _ in neighbors[SERVING_TRAY]) - east)

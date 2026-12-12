@@ -241,6 +241,7 @@
 | [A352](A352/) 缎面钢带耳细孔滤篮 | 独立新款通过 | 0.324 × 0.248 × 0.1074 | 2K 顺弧拉丝、卷缘与三只开敞弧脚。325 孔逐孔射线通过。[回导](../renders/library/A352-product.png) · [柜内试装](../renders/S003/kitchen-colander-A352-trial.png) |
 | [A353](A353/) 白橡双收梢擀面杖 | 独立新款通过 | 0.440 × 0.046 × 0.046 | 等径中段 250 mm，整木车削，独立端纹。[回导](../renders/library/A353-product.png) · [柜内试装](../renders/S003/kitchen-pin-A353-trial.png) |
 | [A354](A354/) 浅沿弯木悬浮层架 | 独立新款通过 | 1.020 × 0.249 × 0.045 | 顺弧白橡木皮、双暗托与 7 mm 挡边。原 A187 留库。[圆角](../renders/library/A354-end.png) · [原灯试装](../renders/S003/kitchen-shelf-A354-light.png) |
+| [A355](A355/) 暖白三层洗涤海绵 | 独立新款通过 | 0.112 × 0.062 × 0.031 | 粗细双孔泡棉与岩灰无纺层，两组 2K PBR。[切面](../renders/library/A355-fibres.png) · [水槽试装](../renders/S003/kitchen-sponge-A355-after.png) |
 
 原 Tripo 沙发的几何在正反两面重复布置坐垫，场景改用同一设计的 Blender 重建。A030 原 Tripo 候选侧视呈现断续提带和局部织纹失真，采用连续袋体。A031 原 Tripo 候选有双层袋状空腔，采用单层重建。台灯顶部内构与隐蔽侧、阅读椅轻微布纹不均、挂袋与围裙较规整的布面按 B 级接受。各原件和阶段稿保留原位置。
 

@@ -8,3 +8,5 @@
 /assets/A353/A353.glb -filter -diff -merge -text
 /assets/A354/A354.blend -filter -diff -merge -text
 /assets/A354/A354.glb -filter -diff -merge -text
+/assets/A355/A355.blend -filter -diff -merge -text
+/assets/A355/A355.glb -filter -diff -merge -text

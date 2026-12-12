@@ -1,17 +1,19 @@
 """补齐垃圾收纳、调味、洗涤和衣物挂放的独立首款。"""
 
 import argparse
-from math import cos, pi, radians, sin, tau
+from math import cos, dist, pi, radians, sin, tau
 from pathlib import Path
 import sys
 
 import bpy
+import numpy as np
 from mathutils import Vector
 from mathutils.geometry import interpolate_bezier
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import texture_a019_study as pbr
 from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
 from build_s003_bookshelf_study import board, white_oak_material
@@ -29,6 +31,7 @@ from build_s003_living import (
 
 BIN, BOTTLE, SPONGE, HANGER, SCRUBBER = (f"A{i}" for i in range(161, 166))
 SCULPTED_HANGER = "A319"
+LAYER_SPONGE = "A355"
 VIEWS = {
     "kitchen-pedal-bin": ((8.27, 4.09, 0.94), (9.61, 4.41, 0.25), 45),
     "kitchen-oil-and-sponge": ((8.33, 8.81, 1.64), (8.94, 9.40, 0.98), 31),
@@ -94,6 +97,90 @@ def dish_sponge():
         for loop in part.data.uv_layers.active.data:
             loop.uv *= 3
     return [bottom, top]
+
+
+def cellular_surface(rng):
+    # 周期泡孔的相邻中心距差决定泡壁厚度，孔内还能看见下一层细胞。
+    size = pbr.RESOLUTION
+    cells = 64
+    coord = np.arange(size, dtype=np.float32) * (cells / size)
+    tile = coord.astype(np.int32)
+    local = coord - tile
+    centers = rng.uniform(.02, .98, (cells, cells, 2)).astype(np.float32)
+    first = np.full((size, size), np.inf, np.float32)
+    second = first.copy()
+    for j in (-1, 0, 1):
+        for i in (-1, 0, 1):
+            offsets = centers[(tile[:, None] + j) % cells, (tile + i) % cells]
+            distance = np.hypot(local[None, :] - i - offsets[:, :, 0],
+                                local[:, None] - j - offsets[:, :, 1])
+            second = np.minimum(second, np.maximum(first, distance))
+            first = np.minimum(first, distance)
+    web = np.exp(-((second - first) / .16)**2)
+    fine = np.tile(web[::2, ::2].T, (2, 2))
+    return .54 * web + .26 * np.roll(web.T, size // 3, axis=0) + .20 * fine
+
+
+def scrub_surface(rng):
+    # 多向短纤维沿弧线铺网，缠结处相互叠压。
+    size = pbr.RESOLUTION
+    field = np.zeros((size, size), np.float32)
+    for _ in range(12):
+        x, y = rng.uniform(0, size, (2, 4800))
+        angle = rng.uniform(0, tau, len(x))
+        bend = rng.uniform(-.027, .027, len(x))
+        for _ in range(72):
+            x += np.cos(angle)
+            y += np.sin(angle)
+            angle += bend
+            np.add.at(field, (y.astype(int) % size, x.astype(int) % size), 1)
+    for axis in (0, 1):
+        field = (np.roll(field, 1, axis) + 2 * field + np.roll(field, -1, axis)) / 4
+    return 1 - np.exp(-field * .85)
+
+
+def sponge_material(folder, name, base, height):
+    material = room_material(name, base, .82)
+    dy, dx = [(np.roll(height, 1, axis) - np.roll(height, -1, axis)) * 1.8 for axis in (0, 1)]
+    normal = np.stack((dx, dy, np.ones_like(dx)), axis=-1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    color = (.46 + .54 * height[:, :, None]) * np.array(base, np.float32)
+    maps = {key: pbr.save_image(name + "_" + key, pixels, key != "BaseColor", output=folder, pack=True)
+            for key, pixels in (("BaseColor", color), ("Normal", normal*.5 + .5),
+                                ("Roughness", .93 - .17 * height), ("Metallic", np.zeros_like(height)))}
+    pbr.connect_maps(material, maps)
+    next(n for n in material.node_tree.nodes if n.type == 'NORMAL_MAP').inputs["Strength"].default_value = .85
+    return material
+
+
+def layered_sponge(folder):
+    rng = np.random.default_rng(int(LAYER_SPONGE[1:]))
+    foam = sponge_material(folder, "海绵_暖白开孔聚氨酯", (.94, .89, .79), cellular_surface(rng))
+    web = sponge_material(folder, "海绵_岩灰无纺纤维", (.49, .45, .39), scrub_surface(rng))
+    parts = []
+    for name, bottom, top, scale, material in (
+            ("大孔排水层", 0, .014, .068, foam), ("细孔起泡层", .014, .026, .035, foam),
+            ("无纺擦洗层", .026, .031, .06, web)):
+        rings = [list(rounded_rectangle(.112 - 2*d, .062 - 2*d, z, .007 - d, 20))
+                 for d, z in ((.00065, bottom), (.00019, bottom+.00019), (0, bottom+.00065),
+                              (0, top-.00065), (.00019, top-.00019), (.00065, top))]
+        part = ring_surface("三层海绵_" + name, rings, [material], caps=(True, True))
+        mesh = part.data
+        lengths = [0.]
+        for a, b in zip(rings[2], rings[2][1:] + rings[2][:1]):
+            lengths.append(lengths[-1] + dist(a, b))
+        columns = len(rings[0])
+        for face in mesh.polygons:
+            for index in face.loop_indices:
+                vertex = mesh.loops[index].vertex_index
+                x, y, z = mesh.vertices[vertex].co
+                col = vertex % columns
+                if col == 0 and face.index % columns == columns - 1:
+                    col = columns
+                u, v = (x, y) if len(face.vertices) > 4 else (lengths[col], z)
+                mesh.uv_layers.active.data[index].uv = (u/scale, v/scale)
+        parts.append(part)
+    return parts
 
 
 def clothes_hanger():
@@ -213,14 +300,19 @@ def main():
     parser.add_argument("--renders", type=Path, default=RENDERS)
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=list(VIEWS))
     parser.add_argument("--build-only", action="store_true")
-    parser.add_argument("--hanger-candidate", type=Path)
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--hanger-candidate", type=Path)
+    candidates.add_argument("--sponge-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.hanger_candidate:
-        output = args.hanger_candidate.resolve()
-        if output.name != SCULPTED_HANGER or output.is_relative_to(LIBRARY):
-            parser.error(f"请在正式库外指定 {SCULPTED_HANGER} 输出目录")
+    for asset, folder in ((SCULPTED_HANGER, args.hanger_candidate), (LAYER_SPONGE, args.sponge_candidate)):
+        if folder is None:
+            continue
+        output = folder.resolve()
+        if output.name != asset or output.is_relative_to(LIBRARY):
+            parser.error(f"请在正式库外指定 {asset} 输出目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(SCULPTED_HANGER, sculpted_clothes_hanger(), (0, 0, 0)), output)
+        parts = layered_sponge(output) if asset == LAYER_SPONGE else sculpted_clothes_hanger()
+        write_asset_package(own_collection(asset, parts, (0, 0, 0)), output)
         return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output:

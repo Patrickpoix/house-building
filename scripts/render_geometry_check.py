@@ -91,8 +91,11 @@ def main():
         light.data.size = size * extent
         light.rotation_euler = (center - light.location).to_track_quat("-Z", "Y").to_euler()
     focus = Vector(args.focus) if args.focus is not None else center
-    bpy.ops.object.camera_add(location=focus + extent * view)
+    # 正交取景不依赖镜距。让最近的包围盒角点也落在近裁切面之后。
+    nearest = max((point - focus).dot(direction) for point in points)
+    bpy.ops.object.camera_add(location=focus + direction * (nearest + extent))
     camera = bpy.context.object
+    camera.data.clip_start = extent * .01
     camera.rotation_euler = (focus - camera.location).to_track_quat("-Z", "Y").to_euler()
     camera.data.type = "ORTHO"
     camera.data.ortho_scale = args.ortho_scale if args.ortho_scale is not None else extent * 1.8

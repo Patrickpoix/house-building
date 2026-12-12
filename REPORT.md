@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-12 · A355 暖白三层洗涤海绵
+
+- 对照 [MUJI 三层海绵](https://www.muji.us/products/urethane-foam-3-layer-sponge-set-of-3-23ss) 的两种发泡组织和无纺布。新款用 14 mm 粗孔、12 mm 细孔、5 mm 岩灰擦洗层，沿同一圆角裁齐。泡孔和交缠短纤用两组 2K 纹理表达，非贯通孔或逐根实体纤维。[回导](renders/library/A355.png) · [圆角特写](renders/library/A355-fibres.png)
+- 首轮小件正交预览右前角被近裁切面切黑。按最近包围角确定镜距，保留同一模型、角度、尺度重渲，黑块消失。正式双格式各三件。住宅试装层间与台面 27 点最大误差 0.0021 mm，邻物无相交。原 A127 的 80 mm 取篮回归通过。保留旧 A163，未保存住宅。[旧款](renders/S003/kitchen-sponge-A355-before.png) · [新款](renders/S003/kitchen-sponge-A355-after.png)
+
 ## 2026-12-12 · A354 浅沿弯木悬浮层架
 
 - 参考 [Audo Epoch](https://audocph.com/products/epoch-shelf-with-rack) 的弯覆木皮和内退台面，沿原层架 1020 × 249 mm 占地做 84 mm 前圆角和 7 mm 浅挡边，保留底面与原工作灯。木纹按弧长转向。[独立回导](renders/library/A354-product.png) · [转角](renders/library/A354-end.png)

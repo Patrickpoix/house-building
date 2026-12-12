@@ -1,5 +1,7 @@
 # 阶段脚本
 
+A355 用 `build_s003_household_essentials.py -- --sponge-candidate <库外 A355 目录>` 生成。从 house-modern.blend 运行 `check_s003_sponge.py -- --trial assets/A355/A355.blend --render <库外目录>` 核对原位接触与前后实图。
+
 A354 用 `build_s003_kitchen_modules.py -- --floating-shelf-candidate <库外 A354 目录>` 生成。用 `check_s003_floating_shelf.py -- --glb assets/A354/A354.glb` 验芯杆，再从 house-modern.blend 传 `-- --trial assets/A354/A354.blend --render <库外目录>` 复验挂座、灯夹与厨房视角。
 
 A353 用 `build_s003_baking_and_serving.py -- --pin-candidate <库外 A353 目录>` 生成。下方 A352 住宅试装命令加 `--pin assets/A353/A353.blend` 可复验中层贴合与取放。
