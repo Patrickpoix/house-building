@@ -6,3 +6,5 @@
 /assets/A352/A352.glb -filter -diff -merge -text
 /assets/A353/A353.blend -filter -diff -merge -text
 /assets/A353/A353.glb -filter -diff -merge -text
+/assets/A354/A354.blend -filter -diff -merge -text
+/assets/A354/A354.glb -filter -diff -merge -text

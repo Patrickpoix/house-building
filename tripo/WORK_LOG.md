@@ -1,5 +1,8 @@
 # Tripo Studio 工作记录（现位于 D:\Projects\house-building\tripo）
 
+## 2026-12-12 · A354
+Blender 弯覆层板、暗托盲孔及弧长 UV。首包双格式、贴墙、灯夹和厨房同机位通过。Tripo 预估及实扣 0。
+
 ## 2026-12-12 · A353
 Blender 整木车削，复用白橡纵纹及端纹。首包双格式、端部和取放试装通过。Tripo 预估及实扣 0。
 

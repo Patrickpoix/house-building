@@ -1,5 +1,10 @@
 # 进度与验收报告
 
+## 2026-12-12 · A354 浅沿弯木悬浮层架
+
+- 参考 [Audo Epoch](https://audocph.com/products/epoch-shelf-with-rack) 的弯覆木皮和内退台面，沿原层架 1020 × 249 mm 占地做 84 mm 前圆角和 7 mm 浅挡边，保留底面与原工作灯。木纹按弧长转向。[独立回导](renders/library/A354-product.png) · [转角](renders/library/A354-end.png)
+- 正式 BLEND、GLB 各五件，内嵌三张 2K 木纹。两根暗托芯杆与盲孔壁无相交，端部各留 2 mm。住宅试装实测四点贴墙最大偏差 0.0019 mm，两处灯夹 0.0007 mm。相同机位下取消斜撑及其投影，木边与灯带保持两条水平线。旧 A187 与两个住宅文件均保留。[原款](renders/S003/kitchen-wall-cabinet-A321.png) · [新款](renders/S003/kitchen-shelf-A354.png) · [下沿与照明](renders/S003/kitchen-shelf-A354-light.png)
+
 ## 2026-12-12 · A353 白橡双收梢擀面杖
 
 - [Made In 实物](https://madeincookware.com/products/rolling-pin/20-inch) 的整木收梢减少了握柄接缝。新款按柜宽定为 440 mm，直径 46 mm，掌下渐收至 32 mm，端头 2 mm 圆边。原 A277 仍保留。独立 BLEND 与 GLB 各一个连续网格，顺纹颜色、法线、粗糙度及横截面年轮四张 2K 已打包。[全体](renders/library/A353-product.png) · [端部](renders/library/A353-tip.png)

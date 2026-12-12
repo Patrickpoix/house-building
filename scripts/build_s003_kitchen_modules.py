@@ -1,7 +1,7 @@
 """发布一体开孔石英台面、壁挂层架和穿孔洗滤篮。"""
 
 import argparse
-from math import asin, atan2, cos, hypot, pi, sin, sqrt, tau
+from math import asin, atan2, cos, dist, hypot, pi, sin, sqrt, tau
 from pathlib import Path
 import sys
 
@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_a019_study import rounded_box
 from build_s003_bedroom import STAGES
-from build_s003_bookshelf_study import board, white_oak_material
+from build_s003_bookshelf_study import board, drill, white_oak_material
 from build_s003_cooking_station import satin_steel
 from build_s003_cooktop import scene_camera
 from build_s003_dining import rounded_rectangle
@@ -28,6 +28,7 @@ from build_s003_sink_tap import TAP, drill_tap_hole
 
 WORKTOP, SHELF, COLANDER = "A186", "A187", "A188"
 FINE_COLANDER = "A352"
+FLOATING_SHELF = "A354"
 COLANDER_RADIUS, COLANDER_FLOOR, COLANDER_LIP = .122, .015, .104
 COLANDER_EDGE_T = 1.42
 PUNCH_COLUMNS, PUNCH_ROWS, PUNCH_BORDER = 36, 9, 6
@@ -67,6 +68,58 @@ def wall_shelf():
             screw = cylinder("壁挂层架_墙装五金", (x, -0.010, z), 0.006, 0.004, screw_mat, vertices=24)
             screw.rotation_euler.x = pi / 2
             parts.append(screw)
+    return parts
+
+
+def floating_shelf():
+    oak, _ = white_oak_material("悬浮层架_弯覆白橡", "分面UV")
+    steel = room_material("悬浮层架_喷砂钢", (.25, .235, .22), .41, .81)
+    # 两个前角用大圆弧绕回侧面，背边保持平直，避开原有层板灯。
+    def outline(inset, z):
+        points = [(-.510 + inset, -.003 - inset, z)]
+        for side in (-1, 1):
+            for i in range(41):
+                angle = (i / 40 + (1 if side > 0 else 0)) * pi / 2
+                points.append((side * .426 - (.084 - inset) * cos(angle),
+                               -.165 - (.084 - inset) * sin(angle), z))
+        points.append((.510 - inset, -.003 - inset, z))
+        return points
+
+    section = ((.004, -.001), (.002, -.00046), (.00054, .001), (0, .003),
+               (0, .042), (.00027, .043), (.001, .04373), (.002, .044),
+               (.005, .044), (.006, .04373), (.00673, .043), (.007, .042),
+               (.007, .039), (.00759, .03759), (.009, .037))
+    rings = [outline(*pair) for pair in section]
+    plank = ring_surface("悬浮层架_弯木浅沿", rings, [oak], caps=(True, True))
+    mesh = plank.data
+    uv = mesh.uv_layers.active.data
+    # 弯边按累计弧长展开，让木纹在转角处连续。
+    lengths = [0.]
+    for a, b in zip(rings[3], rings[3][1:]):
+        lengths.append(lengths[-1] + dist(a, b))
+    for face in mesh.polygons:
+        for index in face.loop_indices:
+            vertex = mesh.loops[index].vertex_index
+            x, y, z = mesh.vertices[vertex].co
+            if len(face.vertices) != 4:
+                coords = (.5 + y/.57, .5 + x/1.25)
+            elif face.index % len(lengths) == len(lengths) - 1:
+                coords = (.27 + z/.57, .5 + x/1.25)
+            else:
+                row, col = divmod(vertex, len(lengths))
+                coords = (.27 + (z if row < 8 else .088 - z)/.57, lengths[col]/1.25)
+            uv[index].uv = coords
+    parts = [plank]
+    bores = []
+    for x in (-.34, .34):
+        plate = rounded_box("悬浮层架_贴墙暗座", (x, -.0015, .018), (.112, .003, .031), .00065, steel)
+        drill(plate, [((x + dx, -.0015, .018), .0028, .009) for dx in (-.041, .041)],
+              (pi/2, 0, 0), steel)
+        rod = cylinder("悬浮层架_暗托芯杆", (x, -.0865, .018), .006, .167, steel, vertices=64)
+        rod.rotation_euler.x = pi/2
+        bores.append(((x, -.084, .018), .00615, .176))
+        parts.extend([plate, rod])
+    drill(plank, bores, (pi/2, 0, 0), oak, sides=64)
     return parts
 
 
@@ -340,13 +393,17 @@ def main():
     candidates.add_argument("--tap-hole-candidate", type=Path, help="按已装配的龙头中心在石英台面加工穿台孔")
     candidates.add_argument("--surface-candidate", type=Path, help="保留开孔，精修转角拼接、边口和石英饰面")
     candidates.add_argument("--fine-colander-candidate", type=Path, help="独立输出细孔钢带耳洗滤篮")
+    candidates.add_argument("--floating-shelf-candidate", type=Path)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-    if args.fine_colander_candidate:
-        target = args.fine_colander_candidate.resolve()
-        if target.name != FINE_COLANDER or target.is_relative_to(LIBRARY):
-            parser.error(f"请在正式资产库之外指定 {FINE_COLANDER} 候选目录")
+    for folder, asset, builder in ((args.fine_colander_candidate, FINE_COLANDER, fine_colander),
+                                   (args.floating_shelf_candidate, FLOATING_SHELF, floating_shelf)):
+        if folder is None:
+            continue
+        target = folder.resolve()
+        if target.name != asset or target.is_relative_to(LIBRARY):
+            parser.error(f"请在正式资产库之外指定 {asset} 候选目录")
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        write_asset_package(own_collection(FINE_COLANDER, fine_colander(), (0, 0, 0)), target)
+        write_asset_package(own_collection(asset, builder(), (0, 0, 0)), target)
         return
     source, output = args.source.resolve(), args.output.resolve()
     candidate = args.surface_candidate or args.tap_hole_candidate
