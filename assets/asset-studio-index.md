@@ -120,3 +120,22 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Estuary-T01 r07 blend 1920 48 throw border nap
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Estuary-T01 r07 glb 1920 48 throw return ply
 ```
+
+## 绒光复核｜仅更新以下 GLB
+
+以下文件优先于各条目早期 GLB。BLEND、贴图和原始渲染仍在原目录，不改、不迁移。新目录位于 `assets/Studio/`，附 GLB 回导复核图。
+
+| 资产 | 主文件目录 | 新 GLB 目录 | 机位 | 相对 BLEND 的 RGB 平均绝对差，原 → 新 |
+| --- | --- | --- | --- | ---: |
+| Arc-S01 | r02 | r03 | sling | 8.742 → 0.005 |
+| Lune-P01 | r02 | r03 | front | 6.531 → 0.010 |
+| Tide-L01 | r01 | r02 | lantern | 1.893 → 0.006 |
+| Tide-L01-on | 同上 | 同上 | lantern | 0.686 → 0.006 |
+
+Blender 5.2.3 Cycles 同一灯光和机位，704 × 528、20 采样，左上原点，取 (180,105) 至 (527,430) 半开框，量程 0–255。皮革和面料原先掠射偏白，纸罩侧褶带白边，亮灯态差异较小，随关灯态同步保持同一纸材。只改已有静态 `sheenColorFactor`；核验其余 JSON 等价，含几何和贴图的 BIN 逐字节不变。不是其他渲染器的色准保证。
+
+在仓库根调用 `scripts/asset_studio/sheen_parity.py`，参数为资产名、源目录号、未占用的目标目录号，可追加同名亮灯态。例如：
+
+```powershell
+& .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/sheen_parity.py -- Tide-L01 r01 r03 Tide-L01-on
+```
