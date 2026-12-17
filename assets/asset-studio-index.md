@@ -103,3 +103,20 @@ foreach ($state in @('Tide-L01','Tide-L01-on')) {
     }
 }
 ```
+
+## Estuary-T01｜河口蓝双股穗羊毛披毯
+
+- 最新本地版：`assets/Studio/Estuary-T01/r06/`。未折主体约 146 × 167 cm，两端各约 8.6 cm 穗。参考 [Avoca 毛毯](https://avoca.com/collections/avoca-lambswool-throws/products/miners-spectrum-double-sided-lambswool-throw) 的尺寸级别与斜纹质感、[Ashford 收穗教程](https://www.ashford.co.nz/booklet/learn-to-fringe-twist.pdf) 的两股反捻与半毡化收尾，未采用厂商图案或素材。
+- 单片实体横向对折后沿长度方向来回折成六层，转弯处按中性线半径及内外层偏移嵌套；波纹、松垂和角部抬升共用同一连续形变。颜色和粗糙度 4096²，按展平经纬坐标生成。第二套 UV 用 2048² 细法线按 8 × 9 重复，每格 108 × 112 根经纬，与 864 × 1008 整体组织对齐；线穗另有 1024² 双色图和细捻法线。穗上短绒为 8181 根稀疏几何纤维，非全毯毛发模拟。
+- 两端各 146 束，每束两股。相对的股线沿螺旋同步旋转，避免转弯时彼此切入。复核毯体自交、股线间穿插、穗根接合和支承面间距，以及 GLB 回导后的整件、折返和股线近景。折叠外包约 773 × 742 × 61 mm，包含两端穗。
+
+- 为避免 GLB 回导后纺织面料明显漂白，[绒光颜色](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_sheen/README.md) 在两格式中都直接保存强度，主布为线性 RGB (0.125, 0.125, 0.125)，不再依赖额外乘数。固定机位 1920 × 1440、48 采样，取 (315,240) 至 (1590,1210) 半开框，两格式每通道平均绝对差由 12.10 降至 0.02（量程 0–255）。位置、拓扑、法线、UV 和图片未变；重导只有 6 个切线标量另有不超过 0.000101 的浮点差异。这是同一 Cycles 环境内的复核，不代表所有实时引擎。
+
+从仓库根运行，修订号须未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/estuary.py -- r07
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Estuary-T01 r07 blend 1920 48 throw border nap
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Estuary-T01 r07 glb 1920 48 throw return ply
+```
