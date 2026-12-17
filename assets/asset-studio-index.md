@@ -646,3 +646,11 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Zephyr-B09 r04 blend 1920 41 zephyr fuzz clock seats ruff
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Zephyr-B09 r04 glb 1920 41 zephyr fuzz full arc tuft
 ```
+
+## Solarium-I04｜北纬 30° 桌面赤道日晷
+
+- 正式本地资产：`assets/Studio/Solarium-I04/r02/`。开放式等时角时圈、极轴、子午支架、三足调平座及独立真北标记。底座不是磁罗盘。原创台式构型；赤道晷的几何参照[大都会博物馆馆刊的技术图解](https://resources.metmuseum.org/resources/metpublications/pdf/The_Metropolitan_Museum_of_Art_Bulletin_v_26_no_4_December_1967.pdf#page=12)。时圈和针轴给出**当地视太阳时**，未换算时区标准时，无均时差补偿。
+- 仓内脚本按毫米建模；时圈内半径 115 mm，每小时 15°，五分钟一格。49 个网格在两个成品中均组成同一组，实测 68 对接合。保留金属车削、滚花、端帽和轴座；刻度、真北花盘与氧化饰面共 9 张 2048² 底色／粗糙度／切线法线贴图，BLEND 内打包、GLB 内嵌。
+- 从重开的 BLEND、回导 GLB 表面反查真实刻线：07:00–17:00 每五分钟共 121 条；中心相对设计时角的最大偏差折算 3 秒（采样步长 2 秒）。两格式各用 −23.44°、0°、+23.44° 三种太阳赤纬逆向投射，363/363 条中心射线命中极轴，726/726 条前后四分钟对照不被遮挡。**这是模型配准误差，不是实物计时精度**；有限太阳视直径会令影子有宽度，清晰读数还依赖水平与真北对准。
+- 本机 13 张 1920×1440 Cycles OptiX 图：首看 `blend-solarium-1920.png`、`blend-pivot-1920.png` 和 `glb-sun0920-1920.png`／`glb-sun1200-1920.png`／`glb-sun1440-1920.png`。三档光照能看出台时、极轴投影和边缘半影，1:1 还可见刻线和铣边；正午刻线会部分被影遮住。相同 Cycles 场景中 BLEND/GLB 重导正面、正午图平均绝对 RGB 差分别 0.0026、0.0058/255，不保证别的渲染器相同。
+- 复核现有资产（不重建、不改文件）：从仓库根用便携 Blender 5.2.3 对 `scripts/asset_studio/sunpath.py -- r02 blend` 和 `-- r02 glb` 各运行一次。新建工件则用 `solarium.py` 加**未使用的修订号**，再用 `lookdev.py`、`sunpath.py` 渲染。模型、贴图、实渲与审核图全留本机，不提交 LFS。
