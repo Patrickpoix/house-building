@@ -299,3 +299,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Echo-V01 r03 blend 1920 64 flacon stopping footrim
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Echo-V01 r03 glb 1920 64 flacon broadside flutes cavity
 ```
+
+## Kora-T02｜针织三叶结抱枕
+
+- 本地 `assets/Studio/Kora-T02/r02/`。约 384 × 387 × 190 mm，管轴全长 1,639 mm。材料构造参考 [Design House Stockholm 的针织填充管](https://designhousestockholm.com/products/knot-cushion-cream)，织物正面参考 [Ghent University 单面纬编结构](https://backoffice.biblio.ugent.be/download/467969/1878712#page=28)。本款为原创单管非对称三叶结，不复制商品的绕法或外形。
+- 横截面沿弧长展开，转回起点时将余扭均分。交叠处以相邻管段的中分面压平，并在两侧略为鼓起；内弯保留收褶，底面有三个独立压扁区。管面微起伏与 2K 颜色、粗糙度和法线共用 V 形针圈高度场，表现并股纱，不逐根模拟毛纤维、内部填充或真实受力。
+- 周期纹理在管长方向排 480 行，圆周 64 针。按材质坐标在 320 个周向位置插值 480 行，检查 153,600 个行距。调整转动和分配行距后，5–95 分位由 1.76–5.30 mm 收窄至 1.94–4.86 mm；纵横线夹角余弦绝对值的 95 分位由 0.513 降到 0.328。仍保留内弯压缩和外弯拉伸，不强求等距。
+- BLEND 与 GLB 回读均为单个封闭网格，未检出自交或 UV 翻转。7 张 1920 × 1440 检查图覆盖整结、俯视、交叠、压地和织纹特写。同一 Blender/Cycles 整体机位 RGB 平均绝对差为 0.0166（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/kora.py -- r03
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Kora-T02 r03 blend 1920 42 knot stockinette purl
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Kora-T02 r03 glb 1920 42 knot trefoil jersey grounding
+```

@@ -198,7 +198,8 @@ def main(asset,version,mode,size,samples,*views):
         removable=[(o,o.hide_render) for o in scene.objects if o.name in
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         assert len(removable)==7
-    if family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01"):
+    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02")
+    if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
         for o in scene.objects:
@@ -236,7 +237,8 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if family in ("Lepal-B02","Pinna-H01","Maris-G01","Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Echo-V01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
+        if (neutral or family in ("Lepal-B02","Pinna-H01","Maris-G01","Echo-V01")
+                or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket")):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()
