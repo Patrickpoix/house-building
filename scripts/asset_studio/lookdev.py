@@ -164,6 +164,15 @@ def main(asset,version,mode,size,samples,*views):
         flip=Matrix.Diagonal((1.,-1.,-1.,1.))
         flip.translation.z=max(row["hi"][2] for row in rows)+.000001
     camera=studio(scene)
+    if family=="Fenestra-B05":
+        # Rake across the ribs instead of placing the highlight over half the blade.
+        for ob in scene.objects:
+            if ob.type=="LIGHT":
+                if ob.location.x<0.:
+                    ob.location=(-1.53,-.81,1.09)
+                    ob.data.size=.69
+                    ob.data.size_y=1.42
+                orient(ob,(.0,.072,.681))
     if family=="Corol-B04":
         # A low front fill for the calyx and the faces turned away from the key.
         bpy.ops.object.light_add(type="AREA",location=(-.24,-.46,.081))
@@ -205,7 +214,7 @@ def main(asset,version,mode,size,samples,*views):
         removable=[(o,o.hide_render) for o in scene.objects if o.name in
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         assert len(removable)==7
-    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03")
+    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)

@@ -378,3 +378,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lento-S03 r05 blend 1920 42 lento press flax veneers
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lento-S03 r05 glb 1920 42 lento rock hilt toe tufts
 ```
+
+## Fenestra-B05｜龟背竹成熟切叶
+
+- 本地 `assets/Studio/Fenestra-B05/r05/`，叶片投影约 465 × 555 mm，整枝高 916 mm。形态参考 [邱园](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A87478-1/general-information) 的心形叶基与叶枕、[明尼苏达大学](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/propagating-monstera-deliciosa) 的成熟叶裂隙与窗孔。单枝陈列，不含茎节或栽培结构。
+- 叶面、叶背和叶柄各有一组颜色、粗糙度和法线贴图。用三角形重心坐标把脉序投回实际叶片平面，再生成有物理尺度的微纹。按叶片正面三角形面积加权，叶基（局部 y < 0）从纹理到表面的长短轴拉伸比 P95 由 41.68 降至 1.17，整面从 8.90 降至 1.29；同机位近看叶基的横向拖纹消失。放大到叶基特写仍受 2K 纹理分辨率限制。
+- 两种格式分别回读：叶片是闭合有厚度的网格，亏格 17；11 处主窗、6 处内窗和 13 处侧裂射线均畅通，30 处邻近对照均命中叶片。不用透明卡片。叶柄与叶背相接，未在正面近景露头。9 张 1920 × 1440 检查图覆盖整体、两面、叶枕、窗孔和裂缘；Blender/Cycles 同机位 fenestration 的 RGB 平均绝对差 0.0015（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/deliciosa.py -- r06
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Fenestra-B05 r06 blend 1920 42 cutleaf fenestration openings sinus
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Fenestra-B05 r06 glb 1920 42 fenestration abaxial pulvinus lobes bladeedge
+```
