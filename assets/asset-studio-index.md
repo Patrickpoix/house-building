@@ -39,3 +39,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orbifolia-B01 r05 blend 1920 48 opposite crown scroll
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orbifolia-B01 r05 glb 1920 48 foliage backlit vein
 ```
+
+## Meridian-I01｜平背机械百分表
+
+- 最新本地版：`assets/Studio/Meridian-I01/r03/`。58 mm 外圈、50 mm 表盘印刷域、约 110 mm 轴向长度，平背落地，表面朝上。图形为手写矢量路径栅格化，未使用商标、厂商模型或外部字体。
+- [Mahr 810 A](https://metrology.mahr.com/ja/%E8%A3%BD%E5%93%81/article/4311050-810-a-messuhr-10-mm---001-mm/) 参考外廓比例和分度；[Mitutoyo 2046AB-11](https://dev.pim.mitutoyo.com/products/small-tool-instruments-and-data-management/indicators/dial-indicators/ansi-agd-type-metric-dial-indicator-series-2/) 参考平背与硬质测头。自主设计石墨色滚花外圈、香槟铜锁钮和副表盘；不宣称实物计量精度、内部机芯或行业认证。
+- 主盘 100 格，每格 0.01 mm，每圈 1 mm。r01 量程标注被零位指针遮挡，r02 移到右上方；r03 的副盘用 11 个位置标 0–10，末端留空。10 mm 和 0 mm 主针均指零，副针不再重合。脚本在 0、0.01、0.99、1、2.37、9.99、10 mm 校验双针与柱塞传动，拒绝低于 0 或高于 10 mm 的输入。导出的交付姿态为零位，不是交互式仪表。
+- 独立表镜、嵌圈、156 槽滚花、锁钮、密封圈、套筒、滑杆和测头；2K 印刷底色、切线法线及粗糙度随文件打包。BLEND 和 GLB 各 28 个网格；复查读数、细刻线、表镜、滚花和测头。重开模型后按实际变换核对：9.99 → 10.00 mm 主针前进一格、回零，副针落在 10；满量程测头套与防尘圈还剩 1.55 mm，主轴帽到表镜底面净距 0.79 mm。局部几何只表达外观与可见配合，不替代制造图。
+
+从仓库根运行，修订号须未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/meridian.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Meridian-I01 r04 glb 1920 44 print gauge lock
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Meridian-I01 r04 blend 1920 44 scale bezel contact
+```
