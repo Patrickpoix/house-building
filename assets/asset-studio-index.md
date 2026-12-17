@@ -425,3 +425,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Noria-V02 r03 blend 1920 54 noria reservoir stream spire
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Noria-V02 r03 glb 1920 54 noria thimble hour shoulder gorge
 ```
+
+## Cirrus-T04｜绗缝立领背心
+
+- 本地 `assets/Studio/Cirrus-T04/r03/`，外包约 425 × 277 × 716 mm。防撕裂表布和袖窿包边做法参考 [Patagonia 产品说明](https://www.patagonia.com/product/mens-down-sweater-insulated-vest/84623.html)，拉链组成参考 [YKK](https://ykkamericas.com/the-structure-of-a-zipper/)。原创石油蓝表布、橙色里布、斜口贴袋及铜色拉片。静态陈列形态，不模拟人体试穿或拉链全行程运动。
+- 从带门襟的参数网格剪出两个袖窿，给外层、内层和边界独立厚度。接近绗线、门襟和袋底时减薄填充。每道绗线用射线找真实面，线头穿入布面；两种格式回读后，1,535 针绗线和 221 针口袋缝线均接触各自布面。
+- 每侧袖窿 9 × 9 道横向射线全通。袋口边缘在离底 125–200 mm 范围内每 5 mm 取样，左右与衣身的最近间隙中位数均约 15 mm。297 个拉链齿各自附着于带材，对排交错而不穿插；滑块上下翼经四道折边扣住两侧布带。两种格式均未检出单网格自交。
+- 11 张 1920 × 1440 检查图覆盖正背面、领口、袖窿、拉头、齿列、插销、贴袋、绗线和防撕裂格纹。Blender/Cycles 同机位 cirrus 的 RGB 平均绝对差 0.0033（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/cirrus.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cirrus-T04 r04 blend 1920 42 cirrus lining handwarm baffle ripstop
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cirrus-T04 r04 glb 1920 42 cirrus gilet armscye pulltab elements bind
+```
