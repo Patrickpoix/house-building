@@ -214,7 +214,7 @@ def main(asset,version,mode,size,samples,*views):
         removable=[(o,o.hide_render) for o in scene.objects if o.name in
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         assert len(removable)==7
-    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05")
+    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)

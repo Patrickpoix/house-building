@@ -393,3 +393,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Fenestra-B05 r06 blend 1920 42 cutleaf fenestration openings sinus
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Fenestra-B05 r06 glb 1920 42 fenestration abaxial pulvinus lobes bladeedge
 ```
+
+## Dorsal-D01｜可可棕素面德比鞋
+
+- 本地 `assets/Studio/Dorsal-D01/r03/`，单只左鞋（鞋头朝 −Y，内侧朝 −X），外包约 112 × 305 × 105 mm。构造参考 [Crockett & Jones 开襟说明](https://www.crockettandjones.com/en-eu/blogs/the-article/crockett-jones-style-guide-part-one) 及[制鞋工序](https://www.crockettandjones.com/en-eu/pages/in-the-making)。原创非对称鞋楦外形，前帮与鞋舌连成一片，后帮叠在前帮上。采用两组闭环弹力鞋带形成四道横条，不是单根绑带。表现外观和可见层次，不模拟穿着变形或内部固特异缝制工艺。
+- 粒面皮的染色、压纹和粗糙度与沿条切面分别生成。鞋眼逐一开孔并压入铜色卷边圈；鞋带沿弧线绕进孔内，在后帮内侧返程。前掌保留浅屈折纹。鞋跟另做外包片、双线与叠层露边。
+- 两种格式各自回读：后帮亏格 8，8 处孔轴均畅通，横向探测在每个孔内恰好命中一条鞋带。鞋带与鞋眼圈贴合，顶点抽测最大接触重叠 0.022 mm；未检出与皮片、滚边的穿插或自身交叉。后帮 211 针、后包 104 针、沿条 197 针均接触各自承载面。前掌外底和后跟垫最低点均为 0。
+- 9 张 1920 × 1440 检查图覆盖前后、侧面、头型、开襟、鞋带、叠跟和沿条。Blender/Cycles 同机位 derby 的 RGB 平均绝对差 0.0030（0–255）。极近处鞋眼下沿的细纹略有放射状拉伸。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/dorsal.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dorsal-D01 r04 blend 1920 42 derby eyestay roundtoe lifts
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dorsal-D01 r04 glb 1920 42 derby stack throat braid edgewax
+```
