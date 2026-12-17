@@ -251,3 +251,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lyris-B03 r06 blend 1920 42 rosettefern pinna frondtip
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lyris-B03 r06 glb 1920 42 rosettefern fronds pale sword
 ```
+
+## Nacre-C01｜腰平双反相机
+
+- 本地 `assets/Studio/Nacre-C01/r02/`，打开取景罩时约 127.65 × 111.89 × 171.51 mm。参考 [Science Museum Group](https://collection.sciencemuseumgroup.org.uk/objects/co8204206/rolleiflex-camera-twin-lens-reflex-camera) 与 [Leitz Museum](https://www.leitzmuseum.org/CameraMakes/TLR/TLR.html) 的上下镜头、磨砂屏和折叠罩构造。机身比例、扇形镶件、标记和饰面均为原创，不复刻品牌。
+- 外观定格在 2 m、1/125 s、f/8。以 80 mm 为标称焦距，按[薄透镜关系](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses)用 `f²/(物距−f)` 排非等距刻度。镜圈和快门盘复用同一图集的外环与内圆。距离盘、刻度、颗粒皮面各一组原创 2K 颜色、粗糙度与切线法线，共 9 张。
+- BLEND 和 GLB 回读都得到 130 个封闭网格，接触图单一连通，未检出网格自交。光圈八个方向沿轴投射，叶片到轴心各 5.00 mm。修正内挡圈与前镜片相交，镜片仅与压环接触。GLB 保留透射 1 和折射率 1.518。实体孔径不代表入瞳实测；无完整光学组或快门联动，磨砂屏不显示真实取景图像。
+- 9 张 1920 × 1440 检查图覆盖整机、镜片、光圈、快门、距离盘、过片摇臂、罩面和取景屏。同一 Blender/Cycles 整机视角 RGB 平均绝对差为 0.0042（0–255），其他查看器的玻璃外观取决于材质扩展与光照。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/nacre.py -- r03
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nacre-C01 r03 blend 1920 42 twinlens aperture focusing shutter
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nacre-C01 r03 glb 1920 42 twinlens coating advance hood level
+```
