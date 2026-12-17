@@ -158,9 +158,10 @@ def main(asset,version,mode,size,samples,*views):
         receipt.write_text(json.dumps(rows,indent=1),encoding="utf8")
     if not views:
         return
-    if family=="Orin-U01":
+    reversible=family in ("Orin-U01","Solana-W02")
+    if reversible:
         from mathutils import Matrix
-        instrument=[(o,o.matrix_world.copy()) for o in scene.objects if o.type=="MESH"]
+        poses=[(o,o.matrix_world.copy()) for o in scene.objects if o.type=="MESH"]
         flip=Matrix.Diagonal((1.,-1.,-1.,1.))
         flip.translation.z=max(row["hi"][2] for row in rows)+.000001
     camera=studio(scene)
@@ -223,7 +224,7 @@ def main(asset,version,mode,size,samples,*views):
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         if family=="Echo-V01":
             assert len(removable)==7
-    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04","Dovetail-M02","Nerita-B07")
+    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04","Dovetail-M02","Nerita-B07","Solana-W02")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
@@ -277,10 +278,10 @@ def main(asset,version,mode,size,samples,*views):
             if cove is None:
                 cove=seamless_backdrop()
             cove.rotation_euler.z=atan2(look[1]-pos[1],look[0]-pos[0])
-        if family=="Orin-U01":
-            # Temporary underside view; never change the saved instrument.
-            for ob,source in instrument:
-                ob.matrix_world=flip@source if view in ("reversebody","gear") else source
+        if reversible:
+            # Temporary underside view; never change the saved asset.
+            for ob,source in poses:
+                ob.matrix_world=flip@source if view in ("reversebody","gear","inband","hatform") else source
         if family=="Echo-V01":
             for obj,source in removable:
                 obj.hide_render=source or view=="cavity"

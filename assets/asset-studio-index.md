@@ -537,3 +537,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nerita-B07 r04 blend 1920 42 nerita frost edgecomb adaxial peat
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nerita-B07 r04 glb 1920 42 nerita spiral podium hinge folio wing
 ```
+
+## Solana-W02｜墨蓝罗纹带宽檐草帽
+
+- 本地 `assets/Studio/Solana-W02/r03/`，345.74 × 393.11 × 124.09 mm。沿 [Heritage Crafts](https://heritagecrafts.org.uk/craft/straw-hat-making/) 与 [Coggeshall Museum](https://coggeshallmuseum.org/straw-plaiting/) 记录的帽顶起针、螺旋扩展至檐边工艺，做连续压叠帽壳。每绕一圈，与下一道复用一排顶点，首尾逐渐收尖。中心线长约 21.04 m，剖面方向每圈前进约 7.56 mm。帽壳、明线、包边、帽带、汗带和蝴蝶结均为几何体；草秆交叠和罗纹细节用原创 PBR 表达，不是单秆实体。
+- 按明线实际轨迹弧长布针，避免帽顶与檐边因半径不同而针脚疏密悬殊。在 BLEND 中逐段检查 5,160 针的落针中心与针背中点，前者全部在表面以内，后者全部在表面以外。罗纹带的回折处按截面平均行程配纹，避免用等角分布把结心横纹挤成一条。
+- 不压平帽檐，按三处自然低点确定整体摆放角度。两格式均检出三点着地（容差 0.001 mm），原点在支撑三角形内，其余几何离地至少 0.346 mm。蝴蝶结两翼均接触中扣和底带，9 件接触图连通，未检出非邻面自交。11 张验收图，Cycles 内同机位 solana 回读的 RGB 平均绝对差 0.01123（0–255）。内侧图仅在临时摄影棚中翻转，资产本体仍为正放。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/solana.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Solana-W02 r04 blend 1920 38 solana silkbow sennit hem boss
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Solana-W02 r04 glb 1920 38 solana cartwheel hatform gather pinch shore
+```
