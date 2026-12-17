@@ -715,3 +715,13 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - 原尺寸特写暴露花瓣轮廓分段，中心花芯由每圈 128 段改善到 368 段，其余 248 段。为嵌色玻璃增加共用的轻微色丝和粗糙度。导出时实查八个色芯材质的颜色系数与共用纹理，避免中性纹理吞掉色芯原色。原大矩形灯斑也收成条光，能辨读被折射的边缘花芯。
 - 本地 `assets/Studio/Iride-V04/r04/`：BLEND、嵌图 GLB、5 张原创 2048² PBR、10 张 1920×1440 Cycles 图、4 张 1200×900 光学对照图；本机同场景原生/复导 GLB 的主图、近景平均逐通道 RGB 差为 0.0225、0.0294（0–255）。主图 `blend-hero-1920.png`；`inspection-relay/compound-cane-actual-size.png` 为切面实像素裁图。
 - 从根目录运行 Blender：`iride.py -- <未使用修订号>`；`cane_fit.py -- <修订号> blend|glb audit`、`section`、`optic` 与 `bare-optic` 分别核对包覆、色底及折射。只将脚本和索引送入 Git。
+
+## Rivo-M04｜樱桃木横向卷帘文具柜（含开合动画）
+
+原创桌面小柜：右端半圆回转，木帘向右让开两个文具格，回收在弧形侧壁后；不是另一套住宅场景。传统狭木条粘接帆布的结构参照 [LACMA 的 tambour desk](https://collections.lacma.org/object/69334) 及[圣路易斯艺术博物馆的横移式卷帘](https://www.slam.org/collection/objects/44840/)。横切木纹重点参考[普渡大学对黑樱桃木孔隙和木射线的说明](https://www.arboretum.purdue.edu/explorer/features/fnr-bk-cherry/)，没有沿用馆藏外形或照片贴图。
+
+- BLEND 与 GLB **都保存可播放动作** `Rivo | Slide, reveal, close`，24 fps、第 1–96 帧。一个 28 骨骼机构使每根木条保持刚性，布背在相邻两根导骨之间过渡。并非用三张静态图冒充动画。完全关闭到开启行程 178 mm，黄铜拉手随首根木条移动。上、下弧形槽是真实空隙。
+- 两格式逐帧复验各 2,688 个木条姿态，实际顶点对解析轨道的最大偏差小于 0.00007 mm；按实际顶点采样的最小槽边余量约 0.63 mm，木条端头吃入槽内至少 3.67 mm。39 个额外等距位置检查活动木条、拉手与固定部件及相邻木条，没有三角面干涉。逐帧查布背仍贴在木条上，中心接合量 0.028–0.070 mm。它是可播放的运动模型，不是木材涨缩、胶接或寿命的制造认证。
+- 开门实渲发现旧稿左侧立板上下悬空。修正两端落座并给真正横切处独立端纹；50 对实际接合采样的嵌入量约 0.020 mm。包边与木条导槽仍保持分离。见 `inspection-relay/jamb-before-after.png` 与 `cherry-jamb-and-pull-actual-size.png`；双格式同镜位开门全景及黄铜拉手特写的平均逐通道 RGB 差为 0.0063、0.0964（0–255，同台 Cycles）。
+- 本机 `assets/Studio/Rivo-M04/r04/`：BLEND、嵌图及动作的 GLB、9 张原创 2048² PBR、10 张 1920×1440 交付图及三张同机位关键帧。展开 `blend-opened-1920.png` 查看收纳格，`glb-track-1920.png` 为临时隐藏顶板的机构视图，不是另一份缺顶柜体。
+- 新建本地修订 `rivo.py -- <新修订号>`。在真实文件上运行 `track_fit.py -- <修订号> blend|glb audit`、`contact`、`joint`、`motion`；`key-1` 至 `key-96` 按交付动作的原始帧渲染。只同步脚本和索引，不上传二进制。
