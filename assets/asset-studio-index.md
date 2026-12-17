@@ -330,3 +330,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Corol-B04 r04 blend 1920 42 bombe guard swirl frill
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Corol-B04 r04 glb 1920 42 guard peony leaflets sepals
 ```
+
+## Virel-M01｜开放式机芯手摇八音盒
+
+- 本地 `assets/Studio/Virel-M01/r03/`，外包约 117.5 × 75 × 51.9 mm。滚筒、钢针和簧梳的配合参考 [REUGE 机芯工艺](https://www.reuge.com/en/factory/nos-savoirs-faire/mouvements-a-musique-mecanique)，齿形参考 [KHK 的渐开线原理](https://khkgears.net/pdf/gearabc_a1.pdf#page=10)。本款以手柄直接驱动 20 齿小轮和 40 齿滚筒轮，不带发条或调速机构。
+- 18 枚渐短簧片，57 枚拨针按原创 64 步序列排列。深蓝簧座上的黄铜点阵就是这张针谱，从左到右为时间，低音在下。木座沿长边铺纹，黄铜滚筒车纹绕轴一周。两种材质各配 2K 颜色、粗糙度与法线。
+- 两种格式回读均在静置时让开簧片。逐针转至拨动点，57 枚均只碰到预定的那一片。模数 0.8 mm，压力角 20°，中心距 24.08 mm。齿轮按 2:1 反转，一个齿距内取 41 个姿态未见穿插；曲柄扫一圈取 144 个姿态，未碰大齿圈、轮毂、滚筒轴端或底座。仅检查静态外形和抽样间隙，不作连续动力学、声学校准或加工依据。
+- 9 张 1920 × 1440 检查图覆盖整体、俯视、针谱、簧尖、啮合、摇柄、滚筒和木座。Blender/Cycles 同机位 music 的 BLEND 与 GLB 回读 RGB 平均绝对差 0.0062（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/virel.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Virel-M01 r04 blend 1920 42 music steel cylinder inlay
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Virel-M01 r04 glb 1920 42 music movement pinion winder scorecard
+```
