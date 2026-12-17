@@ -1,0 +1,156 @@
+"""Load actual deliverables; audit surfaces and render on RTX without saving lights into assets."""
+import json
+from pathlib import Path
+import sys
+import struct
+import time
+
+import bpy
+import bmesh
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+CAMERAS = {
+    "front": ((.72,-1.32,.815), (0,0,.193), 62),
+    "reverse": ((-.55,1.52,.692), (0,0,.193), 65),
+    "plan": ((0,-.001,1.66), (0,0,.195), 58),
+    "seam": ((.15,-.48,.422), (.060,-.225,.341), 73),
+    "pull": ((.18,-.157,.556),(.109,0,.386),72),
+}
+
+
+def audit(scene, flag):
+    rows = []
+    for obj in scene.objects:
+        if obj.type != "MESH":
+            continue
+        me = obj.data
+        geom = bmesh.new()
+        geom.from_mesh(me)
+        geom.transform(obj.matrix_world)
+        bad = sum(not e.is_manifold for e in geom.edges)
+        zero = sum(f.calc_area()<1e-13 for f in geom.faces)
+        volume = geom.calc_volume(signed=True)
+        points = [v.co for v in geom.verts]
+        lo = [round(min(p[j] for p in points),6) for j in range(3)]
+        hi = [round(max(p[j] for p in points),6) for j in range(3)]
+        rows.append(dict(name=obj.name, verts=len(points), faces=len(geom.faces),
+                         nonmanifold=bad, area_zero=zero, volume=volume, lo=lo, hi=hi,
+                         uv=bool(me.uv_layers),material=me.materials[0].name))
+        geom.free()
+    print("QA",flag,len(rows),sum(r["verts"] for r in rows),
+          "open",sum(r["nonmanifold"] for r in rows),"zero",sum(r["area_zero"] for r in rows),
+          "negative",[r["name"] for r in rows if r["volume"] <= 0], flush=True)
+    if not rows or any(r["nonmanifold"] or r["area_zero"] or r["volume"] <= 0 or not r["uv"] for r in rows):
+        raise ValueError("Invalid mesh or missing UV")
+    return rows
+
+
+def load(out, asset, mode):
+    file = out/(asset+"."+mode)
+    if mode == "blend":
+        bpy.ops.wm.open_mainfile(filepath=str(file), load_ui=False, use_scripts=False)
+        print("PACKED", [(i.name,tuple(i.size),bool(i.packed_file)) for i in bpy.data.images
+                         if i.source=="FILE"], flush=True)
+    else:
+        with file.open("rb") as fp:
+            magic,ver,total,length,kind = struct.unpack("<4sIIII",fp.read(20))
+            assert magic==b"glTF" and ver==2 and total==file.stat().st_size
+            doc = json.loads(fp.read(length))
+            print("EMBED",len(doc.get("images", [])),[(m["name"],"normalTexture" in m,
+                  "metallicRoughnessTexture" in m["pbrMetallicRoughness"])
+                  for m in doc["materials"]],flush=True)
+            assert all("bufferView" in i for i in doc.get("images",[]))
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        bpy.ops.import_scene.gltf(filepath=str(file),merge_vertices=True)
+    return bpy.context.scene
+
+
+def orient(obj,target):
+    obj.rotation_euler=(Vector(target)-obj.location).to_track_quat("-Z","Y").to_euler()
+
+
+def studio(scene):
+    bpy.ops.mesh.primitive_plane_add(size=200)
+    backdrop = bpy.context.object
+    mat = bpy.data.materials.new("Temporary - matte gray")
+    mat.use_nodes = True
+    inputs = mat.node_tree.nodes["Principled BSDF"].inputs
+    inputs["Base Color"].default_value = (.426,.426,.412,1)
+    inputs["Roughness"].default_value = .87
+    backdrop.data.materials.append(mat)
+    for pos,power,size,width,tint in (((-1.12,-.57,1.57),102,1.16,.92,(1,.954,.896)),
+                                     ((.87,1.04,1.1),60,.64,1.15,(.858,.926,1)),
+                                     ((1.12,-1.52,.65),20,.92,.82,(1,1,1))):
+        bpy.ops.object.light_add(type="AREA",location=pos)
+        ob=bpy.context.object
+        ob.data.shape="RECTANGLE"
+        ob.data.size=size
+        ob.data.size_y=width
+        ob.data.energy=power
+        ob.data.color=tint
+        orient(ob,(0,0,.22))
+    world=bpy.data.worlds.new("Temporary - neutral")
+    scene.world=world
+    world.use_nodes=True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value=(.173,.194,.22,1)
+    bpy.ops.object.camera_add()
+    camera=bpy.context.object
+    camera.data.clip_start=.003
+    camera.data.clip_end=200
+    scene.camera=camera
+    scene.render.engine="CYCLES"
+    prefs=bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type="OPTIX"
+    prefs.refresh_devices()
+    for dev in prefs.devices:
+        dev.use=dev.type=="OPTIX" and "RTX" in dev.name
+    active=[(d.name,d.type) for d in prefs.devices if d.use]
+    assert active, "OptiX GPU required"
+    scene.cycles.device="GPU"
+    scene.cycles.use_denoising=True
+    scene.cycles.denoiser="OPENIMAGEDENOISE"
+    scene.cycles.max_bounces=5
+    scene.cycles.diffuse_bounces=3
+    scene.cycles.use_adaptive_sampling=True
+    scene.cycles.adaptive_threshold=.009
+    scene.render.resolution_percentage=100
+    scene.render.image_settings.file_format="PNG"
+    scene.render.image_settings.color_mode="RGB"
+    scene.view_settings.view_transform="AgX"
+    scene.view_settings.look="AgX - Medium High Contrast"
+    print("RENDER ENGINE",scene.render.engine,scene.cycles.device,active,flush=True)
+    return camera
+
+
+def main(asset,version,mode,size,samples,*views):
+    assert mode in ("blend","glb") and asset.isascii() and asset.replace("-","").isalnum()
+    assert version.startswith("r") and version[1:].isdigit()
+    out=ROOT/"assets"/"Studio"/asset/version
+    scene=load(out,asset,mode)
+    rows=audit(scene,mode)
+    receipt=out/("audit-"+mode+".json")
+    if not receipt.exists():
+        receipt.write_text(json.dumps(rows,indent=1),encoding="utf8")
+    if not views:
+        return
+    camera=studio(scene)
+    scene.render.resolution_x=int(size)
+    scene.render.resolution_y=int(size)*3//4
+    scene.cycles.samples=int(samples)
+    for view in views:
+        target=out/f"{mode}-{view}-{size}.png"
+        if target.exists():
+            raise FileExistsError(str(target))
+        pos,look,lens=CAMERAS[view]
+        camera.location=pos
+        camera.data.lens=lens
+        orient(camera,look)
+        scene.render.filepath=str(target)
+        start=time.perf_counter()
+        bpy.ops.render.render(write_still=True)
+        print("SAVED",target.name,round(time.perf_counter()-start,2),flush=True)
+
+
+if __name__=="__main__":
+    main(*sys.argv[sys.argv.index("--")+1:])
