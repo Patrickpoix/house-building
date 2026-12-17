@@ -11,6 +11,14 @@ from mathutils import Vector
 
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "casebag": ((.431,-.733,.386),(0,0,.13),61),
+    "gusset": ((.504,-.132,.235),(.14,-.007,.114),47),
+    "flap": ((.104,-.147,.302),(0,0,.195),77),
+    "ferrule": ((.149,-.183,.25),(.067,0,.211),84),
+    "welt": ((.26,-.179,.073),(.136,-.058,.044),87),
+    "leather": ((.174,-.214,.134),(.142,-.057,.092),91),
+    "overhead": ((.17,.354,.677),(0,0,.109),52),
+    "portage": ((-.292,.697,.227),(0,0,.131),54),
     "phones": ((.322,-.514,.287),(0,0,.105),59),
     "socketdetail": ((.123,-.095,.011),(.086,-.039,.024),75),
     "leftcup": ((-.244,-.146,.089),(-.084,-.007,.064),50),
@@ -208,6 +216,10 @@ def main(asset,version,mode,size,samples,*views):
     if not views:
         return
     camera=studio(scene)
+    if family=="Maris-G01":
+        # Bring the key along the grain, away from the top of the sloping panel.
+        key=max((o for o in scene.objects if o.type=="LIGHT"),key=lambda o:o.data.energy)
+        base_key=key.location.copy(),key.data.size,key.data.size_y
     fill=[(obj.data,obj.data.energy) for obj in scene.objects if obj.type=="LIGHT"]
     cove=None
     scene.render.resolution_x=int(size)
@@ -218,6 +230,10 @@ def main(asset,version,mode,size,samples,*views):
         if target.exists():
             raise FileExistsError(str(target))
         pos,look,lens=CAMERAS[view]
+        if family=="Maris-G01":
+            key.location,key.data.size,key.data.size_y=(
+                base_key if view=="gusset" else ((-1.76,-.87,.91),.87,1.41))
+            orient(key,(0,0,.142))
         if family=="Lepal-B02":
             for light,energy in fill:
                 light.energy=energy*(.69 if view=="spray" and energy==20 else .43)
@@ -231,7 +247,7 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if family in ("Lepal-B02","Pinna-H01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
+        if family in ("Lepal-B02","Pinna-H01","Maris-G01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()

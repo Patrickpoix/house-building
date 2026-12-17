@@ -187,3 +187,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Pinna-H01 r05 blend 1920 42 phones slider cushion
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Pinna-H01 r05 glb 1920 42 phones socketdetail driver
 ```
+
+## Maris-G01｜框口皮革手提包
+
+- 本地 `assets/Studio/Maris-G01/r05/`，外廓约 336 × 143 × 270 mm。湖绿色细粒皮面、金属双口框和翻盖扣、内收侧褶、弧形提手和四枚底钉。按闭合姿态制作外观，包内为封闭体，不含内衬或可操作锁芯。近摄选用 r05（GLB 49.65 MB），非特写可用保留的简化线迹 r04（33.42 MB）。
+- 参考 [Maxwell-Scott 的框口结构](https://jp.maxwellscottbags.com/men/business/leather-doctors-bag.html) 和 [Tandy 手工鞍缝](https://tandyleather.com/blogs/tandy-blog/tandy-skills-saddle-stitching)。包型、五金和色彩为独立设计。沿曲线弧长排针，用双股起伏截面沿带倾角的弧线压入皮面，表现外部线迹，不模拟藏在夹层中的走线。
+- 四个裁片的纹理中心分别对齐，UV 接缝藏入竖滚边。每排按垂直于横截线的平均上升距离展开，避免侧褶内收时纹理翻转。包身侧壁 182,208 个三角形中未检出 UV 反转。内嵌 3 张 2048² 程序贴图，颗粒、染色深浅与粗糙度分别控制。
+- BLEND 和 GLB 回导各 52 个封闭网格、114 对接触，未检出单网格自交；逐段检查，包身 458 针、提手 196 针均与对应皮面相接，四枚底钉均落在零高度。1920 × 1440 复核整包、压线、侧褶、提手根部及扣件；侧褶机位避开正面镜面反光。相同 Blender/Cycles 机位下，双格式整包和压线近摄的 RGB 平均绝对差分别为 0.0032、0.0144（0–255）。
+
+从仓库根运行，目标修订号须未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/maris.py -- r06
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Maris-G01 r06 blend 1920 42 casebag ferrule welt
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Maris-G01 r06 glb 1920 42 casebag gusset flap welt
+```
