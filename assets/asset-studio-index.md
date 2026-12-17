@@ -441,3 +441,20 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cirrus-T04 r04 blend 1920 42 cirrus lining handwarm baffle ripstop
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cirrus-T04 r04 glb 1920 42 cirrus gilet armscye pulltab elements bind
 ```
+
+## Scribe-I02｜前击式机械打字机
+
+- 本地 `assets/Studio/Scribe-I02/r05/`，约 297.5 × 264 × 130 mm；原创海松色烤漆机壳、黄铜滚边凹面键帽、双色织带与开放式击杆扇。结构参考 [便携打字机使用手册](https://site.xavier.edu/polt/typewriters/RoyalOmanual1936.pdf#page=2)、[四排 42 键与 84 字符](https://site.xavier.edu/polt/typewriters/olivettim1.html)、[击杆](https://patents.google.com/patent/US2034357A/en)和[色带机构](https://patents.google.com/patent/US1189627A/en)。未复刻商标或机型。
+- 42 个字符键、5 个控制键和独立空格键。用自绘笔画生成键面、双字模和每英寸 10 格的纸尺。字面微凸依靠法线和粗糙度，不是可制版的实体活字。两盘余量不同，按卷径求出带切线，沿两侧导柱折向中间窗口。
+- 击杆按投影间距排布，两端渐疏。字模按各自的击杆角反转补偿，折弯托臂绕开邻字。BLEND 与 GLB 分别回读：42 根击杆逐根从静止到 90°，每 1° 采样，排除自身和预定接触的支轴、弧座、毡垫后无其他面交叉。主字中心均落在 (0, 93.8, 98) mm 附近，最大单轴偏差小于 0.001 mm。纸车左右各移 40 格，共 81 个离散位置，除导轨外未检出与机身碰撞。
+- 静态近景资产。只检验单杆和独立纸车的几何路径，不模拟送纸、色带升降、联动及打字功能。11 张 1920 × 1440 检查图覆盖正反、键盘、字模、走纸尺、带盘、回车杆和手轮。Blender/Cycles 同机位 scribe 的 RGB 平均绝对差 0.0053（0–255）。
+
+从仓库根运行，选用空闲修订号；verify 可单独检查已生成的修订版：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/scribe.py -- r06
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/scribe.py -- r06 verify
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Scribe-I02 r06 blend 1920 42 scribe keytops dies pica rearcase
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Scribe-I02 r06 glb 1920 42 scribe returnarm rows spools keylegend shaft
+```
