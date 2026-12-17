@@ -236,3 +236,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cove-S02 r05 blend 1920 42 tub loop tuck
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cove-S02 r05 glb 1920 42 tub rear armrest skirt
 ```
+
+## Lyris-B03｜剑蕨叶丛
+
+- 本地 `assets/Studio/Lyris-B03/r05/`。以 [Kew 的 Nephrolepis exaltata](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A17160830-1/general-information) 和 [World Flora Online](https://worldfloraonline.org/taxon/wfo-0001109173) 的羽片尺寸、基部耳突、叶缘与轴端形态为依据；[UF/IFAS](https://edis.ifas.ufl.edu/publication/AG120/pdf#page=6) 参考褐色鳞片。原创栽培型表现，不鉴定具体品种。仅含冠部与叶丛，底部供入土，不含盆、完整根系或孢子囊群。
+- 三层共 21 枚弧形羽状叶，沿叶轴排交替羽片，沿轴同步改变卷转、弯折和耳突方向。中层落在下层相邻两叶之间；轴端间距、宽度连续收小。叶中部的单片长约 32–48 mm，实际建出厚度、浅齿和中肋。分叉叶脉与叶肉共用一组原创 2K 颜色、粗糙度及切线法线；同一图集分三种叶色，每种另有较浅背面。无透明裁片，不模拟叶肉透光。
+- 外廓约 1,195 × 1,198 × 489 mm。修正早期版本相邻叶穿插与裸露叶尖。BLEND 和 GLB 回读均为 66 个封闭网格，世界空间碰撞检查未检出网格自交或跨叶穿插，1,352 枚羽片均与各自叶轴相接。七张 1920 × 1440 检查图覆盖整丛、俯视、叶面、叶尖、叶背和基部；同一 Blender/Cycles 整丛机位 RGB 平均绝对差为 0.0045（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lyris.py -- r06
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lyris-B03 r06 blend 1920 42 rosettefern pinna frondtip
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lyris-B03 r06 glb 1920 42 rosettefern fronds pale sword
+```
