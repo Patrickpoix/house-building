@@ -489,3 +489,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Shoal-S04 r04 blend 1920 42 shoal pocket hemline bias grip floorpad
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Shoal-S04 r04 glb 1920 42 shoal quay gusseted tack twill
 ```
+
+## Delta-V03｜旋棱玻璃冷泡壶
+
+- 本地 `assets/Studio/Delta-V03/r03/`，111.4 × 111.0 × 278.4 mm。螺旋凸棱在肩颈处收平；软木球由两张独立 2048² 保角半球图集共享一个三维颗粒场。玻璃折射率 1.4714 参考 [SCHOTT](https://www.schott.com/en-us/products/borofloat/technical-details)，饮液按[水](https://iapws.org/technical-guidance/release/Rindex)近似。液面参考[平壁弯月面模型](https://www.cmu.edu/biolphys/deserno/pdf/meniscus.pdf)，接触角设 30°。两格式回读液体均 675.000 mL，壁沿比中央高 2.62 mm。玻璃与液体故意留 0.016 mm 避免共面，代价是存在额外光学界面，不等同真实润湿。
+- 一个封闭体只用一个吸收材质。分段使用不同材质会在 [Cycles 体积栈](https://github.com/blender/blender/blob/main/intern/cycles/kernel/integrator/volume_stack.h) 中引起出入不匹配，实测会把琥珀色染绿。Cycles 按密度 ×（1 − 颜色）计算消光，而 [glTF](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_volume/README.md) 用负对数。按相同消光系数缩短参考光程，令两种约定接近。
+- 单独校准体吸收，暂时置折射率 1、粗糙度 0，线性 EXR 白底比较 0、30、60、90、180 mm。90 mm 设计透过率为 (0.772, 0.343, 0.059)。直接填色与本版最大通道绝对误差分别为 0.38246 和 0.000178，两格式均由 Blender/Cycles 回读，非对其他渲染器的保证。6 张高清图；delta 全景 RGB 平均绝对差 0.1009（0–255）。
+
+从仓库根运行，用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/delta.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Delta-V03 r04 blend 1920 56 delta plugseat wetline
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Delta-V03 r04 glb 1920 56 delta quercus clear
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/volume_meter.py -- Delta-V03 r04 glb Infusion 90 .772 .343 .059
+```

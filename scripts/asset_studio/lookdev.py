@@ -180,7 +180,7 @@ def main(asset,version,mode,size,samples,*views):
         soft.data.energy=3.4
         soft.data.size=.422
         orient(soft,(.004,-.003,.299))
-    if family in ("Echo-V01","Noria-V02"):
+    if family in ("Echo-V01","Noria-V02","Delta-V03"):
         backdrop=bpy.data.materials["Temporary - matte gray"].node_tree.nodes["Principled BSDF"]
         backdrop.inputs["Base Color"].default_value=(.094,.117,.137,1.)
         scene.cycles.max_bounces=16
@@ -262,7 +262,7 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if (neutral or family in ("Lepal-B02","Pinna-H01","Maris-G01","Echo-V01","Noria-V02")
+        if (neutral or family in ("Lepal-B02","Pinna-H01","Maris-G01","Echo-V01","Noria-V02","Delta-V03")
                 or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket")):
             from math import atan2
             if cove is None:
@@ -275,6 +275,8 @@ def main(asset,version,mode,size,samples,*views):
         if family=="Echo-V01":
             for obj,source in removable:
                 obj.hide_render=source or view=="cavity"
+        if family=="Delta-V03":
+            scene.objects["Cork ball"].hide_render=view in ("bore","sip")
         camera.location=pos
         camera.data.lens=lens
         orient(camera,look)
