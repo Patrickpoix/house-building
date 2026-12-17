@@ -808,3 +808,11 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - r02 去掉 r01 光滑顶面法线造成的假凹坑；r05 在平面加了原创石纹，r06 按实际弧长校准侧壁映射并取消一条等距颗粒带。RTX 4060 Cycles 的 1:1 侧壁裁片确认过渡更自然、两格式同视角平均 RGB 绝对差约 0.001/255；全貌、俯视和桌腿接合画面用于补充验收。10 张原创 PBR 图储存在本机。
 - 水磨石做法参照 [NTMA 工艺问答](https://ntma.com/why-terrazzo/faqs/)，材质设计和几何完全原创。数字静态家具资产，不代表承载、耐污或量产验证。BLEND、GLB、贴图及高清图仅保存在本机。
 - 源码：`sora.py`、`warm_terrazzo.py`、`terra_fit.py`、`studio_geometry.py`。
+
+## Oriel-V05｜烟琥珀六浪口吹制玻璃花器
+
+- 定版 `r01`，本机 `assets/Studio/Oriel-V05/r01/`。原创建模约 151.2 × 141.9 × 156.3 mm。淡烟琥珀腹体含七道不等距模纹，内壁变化弱于外纹；口沿有六道偏心软浪、实物感火抛圆唇，磨脚平面连续。实体只有一套封闭玻璃壳，口腔开放，不以 Alpha 或贴片模仿透明。
+- BLEND 与实导入 GLB 均通过 149 道内腔垂直射线和 840 道内/外壁顺序射线；径向截距 2.906–5.544 mm，内底测试高度 7.030–7.248 mm，封闭实体及正体积完整。将 1.523 作钠钙玻璃光学参考而非实物鉴定；GLB 有 IOR、transmission 与 volume 扩展。
+- RTX 4060 Cycles 实渲 9 张 1920 × 1440 图。全貌、1:1 口沿及固定条纹板的两格式平均 RGB 绝对差约 0.032、0.019、0.093/255。条纹板有/无玻璃的内部区域平均差 57.0/255，能直接看到实际条纹折弯；不是校准光学测量，也不代表任意实时查看器。
+- 光学模具做法参考 [Corning Museum of Glass 的 dip mold](https://allaboutglass.cmog.org/definition/dip-mold)，可见光折射率参考 [Pilkington 技术公报](https://www.pilkington.com/-/media/pilkingtonredesign/downloads/usa/architectural/technical-bulletins/ats-129---properties-of-soda-lime-silica-float-glass.pdf)。原创造型仅作数字装饰，不代表防漏、强度或制造验证。所有模型和高清图仅保存在本机。
+- 源码：`oriel.py`、`oriel_fit.py`。
