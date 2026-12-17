@@ -223,7 +223,7 @@ def main(asset,version,mode,size,samples,*views):
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         if family=="Echo-V01":
             assert len(removable)==7
-    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04")
+    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04","Dovetail-M02")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
@@ -231,6 +231,15 @@ def main(asset,version,mode,size,samples,*views):
             if o.type=="LIGHT" and o.data.energy>25:
                 o.data.energy*=.72
         scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.73
+    if family=="Dovetail-M02":
+        # Narrow reflection to read the groove bands on a nearly black face.
+        bpy.ops.object.light_add(type="AREA",location=(-.64,.73,.66))
+        strip=bpy.context.object
+        strip.data.shape="RECTANGLE"
+        strip.data.size=.068
+        strip.data.size_y=.82
+        strip.data.energy=2.44
+        orient(strip,(-.073,-.049,.096))
     if family=="Maris-G01":
         # Bring the key along the grain, away from the top of the sloping panel.
         key=max((o for o in scene.objects if o.type=="LIGHT"),key=lambda o:o.data.energy)

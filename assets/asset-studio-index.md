@@ -505,3 +505,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Delta-V03 r04 glb 1920 56 delta quercus clear
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/volume_meter.py -- Delta-V03 r04 glb Infusion 90 .772 .343 .059
 ```
+
+## Dovetail-M02｜手动黑胶唱机
+
+- 本地 `assets/Studio/Dovetail-M02/r04/`，439 × 376.02 × 138.86 mm。暖木饰面、青釉顶板、双轴承支架、滚花配重、四根分色引线和微型针尖。按 [RIAA E4 原表](https://www.bostonaudiosociety.org/pdf/RIAA%20Bulletins%20E1%20%26%20E4_1978%20LP%20dimensional%20standards.pdf#page=1) 设唱片直径 301.6 mm、厚度 1.9 mm。唱片名与曲目均为虚构。圆角饰面沿周长展开成连续木纹，整周期在背面合缝，避免箱体分轴投影在转角处截断。
+- 臂长参考 [Pro-Ject](https://www.project-audio.com/en/product/signature-tonarm-9/)，安装尺度参考 [Ortofon](https://ortofon.com/pages/dj-faq)。以唱片半径和针尖至转轴的距离联立求交，针尖落点 109.75 mm，臂长 230 mm、超距 18 mm。两格式实测螺钉中心距 12.70 mm，按两个螺钉及针尖还原偏置角 23.92°，几何切向误差零点约 66.04、120.47 mm。
+- 两格式各从 60.5 至 146 mm 每隔 0.5 mm 旋转唱臂组件复核，172/172 个位置均为针尖触盘，排除固定转轴嵌合后，未检出活动组件碰撞其余固定件。四根导线各接一枚端子，彼此不相交。未测试抬臂、动力、针压或音频功能。
+- 单面 4 段录音区按不同螺距展开，绕一周相位错开一槽。用切向法线和粗糙度表达，不是实体沟槽或音频编码。按回读三角形插值，静态针尖与 UV 槽中心的径向相位差小于 0.3 μm，这是坐标计算，不代表贴图分辨率或加工精度。12 张近景及全景，Blender/Cycles 同机位 dovetail 的 RGB 平均绝对差 0.00658（0–255）。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/dovetail.py -- r05
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dovetail-M02 r05 blend 1920 44 dovetail stereo runout pitch gimbal contactpatch
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dovetail-M02 r05 glb 1920 44 dovetail pressing retip leads outputs rim
+```
