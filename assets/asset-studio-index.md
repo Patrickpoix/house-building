@@ -631,3 +631,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sirocco-W03 r03 blend 1920 39 sirocco span crown joint stitch
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sirocco-W03 r03 glb 1920 39 sirocco crown coil scallop eye fan
 ```
+
+## Zephyr-B09｜部分散落的蒲公英果球
+
+- 本地 `assets/Studio/Zephyr-B09/r03/`，46.44 × 46.17 × 211.15 mm。参照[得克萨斯大学](https://w3.biosci.utexas.edu/prc/K12/pages/Taraxacum%20officinale.html)形态、[IDTools 实物](https://idtools.org/id/weed-tool/key/GrapeSeedKey/Media/Html/fact_sheets/Tar-off.html)及[威斯康星大学果球照片](https://hort.extension.wisc.edu/articles/dandelion-taraxacum-officinale/)。一枝空心花葶、两轮反折总苞，115 个着生位留 90 枚果、25 枚脱落痕。果体凹棱与倒齿为几何；冠毛盘中央单独表现花柱残迹。
+- [Cummins 等](https://doi.org/10.1038/s41586-018-0604-2)测定冠毛数、毛长及宽度；模型按相邻果的径向分界面限制展开，缺口处自然外张。BLEND 与 GLB 均逐根回读：每果 91–104 根，8,721 根与各自盘面相交，无邻伞互穿或碰总苞。平均弧长 7.415 mm；六边形截面周长除以 π，沿轴按弧长加权的平均投影宽 16.308 μm。适用于在枝状态，不等同于离体完全展开的孔隙率或飞行模拟。
+- 15 张内嵌贴图；10 张 1920×1440 图。Cycles 重导同机位 RGB 平均绝对差（0–255）果球 0.162、冠毛盘 0.425。全枝图单毛投影仅 0.10 像素；同机位只隐藏 GLB 冠毛作对照，果球中心外 16.65–20.95 mm 的投影环带内，保留冠毛的 RGB 均值比对照高 100.42/255，缩到 256 像素宽仍高 100.91/255（Lanczos 缩图）。这是成束可见度，不是单根分辨率。不能据此承诺实时引擎显示每根冠毛。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/zephyr.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Zephyr-B09 r04 blend 1920 41 zephyr fuzz clock seats ruff
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Zephyr-B09 r04 glb 1920 41 zephyr fuzz full arc tuft
+```
