@@ -12,6 +12,7 @@ from mathutils import Vector
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from studio_views import CAMERAS
+from studio_plates import PLATES
 
 
 def audit(scene, flag):
@@ -228,7 +229,7 @@ def main(asset,version,mode,size,samples,*views):
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         if family=="Echo-V01":
             assert len(removable)==7
-    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04","Dovetail-M02","Nerita-B07","Solana-W02","Sotto-I03")
+    neutral=family in PLATES or family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04","Dovetail-M02","Nerita-B07","Solana-W02","Sotto-I03")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
@@ -258,7 +259,7 @@ def main(asset,version,mode,size,samples,*views):
         target=out/f"{label}-{view}-{size}.png"
         if target.exists():
             raise FileExistsError(str(target))
-        pos,look,lens=CAMERAS[view]
+        pos,look,lens=PLATES.get(family,CAMERAS)[view]
         if family=="Maris-G01":
             key.location,key.data.size,key.data.size_y=(
                 base_key if view=="gusset" else ((-1.76,-.87,.91),.87,1.41))

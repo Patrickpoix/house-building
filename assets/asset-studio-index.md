@@ -568,3 +568,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sotto-I03 r03 blend 1920 43 sotto rider rosecut clamp count offbeat
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sotto-I03 r03 glb 1920 43 sotto note agate arbor trill pulse
 ```
+
+## Largo-S05｜菱格深拉扣钢琴凳
+
+- 本地 `assets/Studio/Largo-S05/r03/`，680.4 × 398.92 × 509.41 mm。参考 [Jansen 演奏凳](https://jansenpianobenches.com/products/jansen-artist-bench) 的演奏高度和支撑比例，以及 [BoothCraft 的深拉扣工艺](https://boothcraft.co.uk/styles/deep-button/)。原创酒红色粒面座垫、烟色锥腿、双侧波齿手轮、暖色金属足套和贴地脚垫。静态外观资产，不含隐藏升降机构或联动。
+- 5/4/5 错列包扣贴合各自凹穴，沿斜褶叠起不对称唇边；翻边与垫面共边，底沿包绳单独成形。96 mm 粒面瓦片含毛孔、皮纹凹脊、粗糙度和法线。座面复用裁片展开；覆盖折沟的 429,600 个顶面三角形均未检测到 UV 翻转，面积加权各向异性 P95 从 XY 投影的 2.80 降至 1.19。
+- 近景发现球冠边缘平面投影拉长皮纹，改用沿母线的弧长分摊弯曲压缩，并错开各扣取样。两格式各抽查一枚同型包扣的顶部 1,260 个三角形，按实际表面积加权的各向异性 P95 从 29.04 降至 2.31，UV 翻转从 168 个降至 0。两格式各 49 件形成同一相交接触组，14 枚包扣均只接触皮面。8 张 1920×1440 图，同机位 largo 在 Cycles 重新导入的 RGB 平均绝对差 0.00232（0–255）。r02 保留未改动的足套、木饰面及手轮的额外近景。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/largo.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Largo-S05 r04 blend 1920 41 pleat tucked largo side
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Largo-S05 r04 glb 1920 41 stud largo seating flank
+```
