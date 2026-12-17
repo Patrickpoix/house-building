@@ -11,6 +11,12 @@ from mathutils import Vector
 
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "tub": ((1.02,-2.26,.833),(0,0,.366),62),
+    "tuck": ((.087,-.261,.694),(.021,.259,.533),73),
+    "loop": ((.134,-.519,.517),(.054,-.325,.379),87),
+    "armrest": ((.567,-.722,.774),(.292,-.126,.488),78),
+    "rear": ((-.893,2.001,.912),(0,0,.371),59),
+    "skirt": ((.533,-.753,.168),(.148,-.326,.117),70),
     "strings": ((.433,-.841,.816),(-.038,0,.039),57),
     "soundboard": ((-.122,-.004,.747),(-.132,0,.038),68),
     "rosette": ((-.164,-.141,.217),(-.111,.000,.064),78),
@@ -232,7 +238,7 @@ def main(asset,version,mode,size,samples,*views):
         flip=Matrix.Diagonal((1.,-1.,-1.,1.))
         flip.translation.z=max(row["hi"][2] for row in rows)+.000001
     camera=studio(scene)
-    if family=="Orin-U01":
+    if family in ("Orin-U01","Cove-S02"):
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
         for o in scene.objects:
@@ -270,7 +276,7 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if family in ("Lepal-B02","Pinna-H01","Maris-G01","Orin-U01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
+        if family in ("Lepal-B02","Pinna-H01","Maris-G01","Orin-U01","Cove-S02") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()

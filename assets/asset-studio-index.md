@@ -219,3 +219,20 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orin-U01 r04 blend 1920 42 strings rosette tuning octave
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orin-U01 r04 glb 1920 42 strings head gear saddle
 ```
+
+## Cove-S02｜弧背圈绒椅
+
+- 本地 `assets/Studio/Cove-S02/r04/`。弧形靠背沿座面包过半圈，靠背由扶手向中心抬升，内侧设 13 道竖向软包。底座与座面分件，扶手和靠背共用一片连续软包。底部采用内收金属台座，只表现外观，不模拟机械转动。
+- 材料参考 [Kvadrat Acca](https://www.kvadrat.dk/en/products/upholstery/600767-acca)，包围感与底座组织参考 [Poliform Kaori Lounge](https://www.poliform.it/en/products/kaori-lounge-armchairs/)。轮廓、绗缝和贴图均为原创。低处靠垫接触区的竖槽逐渐变浅，背面保持连续；横截面末端沿扶手切向收圆，避免所有表面挤在一个极点。
+- 材质通过两层不等大、相互覆盖的随机弧圈叠在经纬组织上，同一高度场导出 2K 颜色、粗糙度和法线。掠射光泽使用 [Blender Principled BSDF 的 Sheen](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html)，不把纹理噪声当作完整纱线仿真。
+- 实验版另加的 3,846 个几何纱圈在常用机位没有明显优势；正式版保留表面细节及立体绗缝、滚边，GLB 从实验版的 66.85 MB 降为 34.18 MB。1:1 局部仍可看到圈绒的起伏，轮廓处不表现单根纤维。
+- 外廓约 838 × 822 × 773 mm。座面与围背按高度和方位采样，每种格式有 40,092 个可比较间距。用实际座面轮廓对围背作局部让位，采样最大径向重叠从 BLEND 4.70、GLB 4.72 mm 降至 0.88、0.90 mm，保留软包接触，不代表工程公差或载荷计算。两种格式各 12 个封闭网格、18 对接触，未检出单网格自交。底环六个方向触地。1920 × 1440 检查全椅、压槽、圈绒、扶手、背面和台座。相同 Blender/Cycles 机位下整椅 RGB 平均绝对差为 0.031（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/cove.py -- r05
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cove-S02 r05 blend 1920 42 tub loop tuck
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Cove-S02 r05 glb 1920 42 tub rear armrest skirt
+```
