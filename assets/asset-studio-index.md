@@ -725,3 +725,10 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - 开门实渲发现旧稿左侧立板上下悬空。修正两端落座并给真正横切处独立端纹；50 对实际接合采样的嵌入量约 0.020 mm。包边与木条导槽仍保持分离。见 `inspection-relay/jamb-before-after.png` 与 `cherry-jamb-and-pull-actual-size.png`；双格式同镜位开门全景及黄铜拉手特写的平均逐通道 RGB 差为 0.0063、0.0964（0–255，同台 Cycles）。
 - 本机 `assets/Studio/Rivo-M04/r04/`：BLEND、嵌图及动作的 GLB、9 张原创 2048² PBR、10 张 1920×1440 交付图及三张同机位关键帧。展开 `blend-opened-1920.png` 查看收纳格，`glb-track-1920.png` 为临时隐藏顶板的机构视图，不是另一份缺顶柜体。
 - 新建本地修订 `rivo.py -- <新修订号>`。在真实文件上运行 `track_fit.py -- <修订号> blend|glb audit`、`contact`、`joint`、`motion`；`key-1` 至 `key-96` 按交付动作的原始帧渲染。只同步脚本和索引，不上传二进制。
+
+## Citra-F01｜粉肉柚半果，横切汁囊与厚白皮
+
+- **本地成品**：`assets/Studio/Citra-F01/r05/` 内有 BLEND、GLB、9 张原创 2048² 贴图、10 张 1920×1440 Cycles 成品图及同规格关透射对照图 1 张。提交只含脚本与本索引。用 Blender 5.2.3 从项目根运行 `scripts/asset_studio/citra.py -- rNN`（新修订目录）；`pulp_fit.py -- rNN blend|glb audit|tissue|fluid|pockets` 重开独立核验。
+- **形体**：以[加州大学河滨分校文旦柚藏品](https://citrusvariety.ucr.edu/crc3244)了解粉肉/厚皮变异，以[美国农业部柑橘检验图解](https://www.ams.usda.gov/sites/default/files/media/Florida_Citrus_Inspection_Instructions%5B1%5D_1.pdf)核对剖面。作品是一枚自拟的无籽粉肉标本，不指定品种。13 瓣含 3,237 组独立闭合汁囊切面、厚白皮、瓣膜与八条中轴纤维；色素连续跨越瓣界，不借用实物摄影。
+- **双格式实测**：221/221 条瓣膜探针露出；2,496 条果肉区域探针中 2,385 条命中汁囊。13 处剖面得外皮与白皮合厚 7.92–12.24 mm；所有八条中轴纤维均接入白瓤，16 端帽均未错接果肉，中轴洼深 4.12 mm。642 条有效射线得肉床在湿表面下 2.65–3.39 mm，169 处瓣膜脊连续。2,285 个开囊与 952 个完好囊尖的缘部减中心高度中位数为 0.139 / 0.002 mm；是作品几何量，不是实物组织学测量。
+- **近景和限制**：固定机位关透射，汁囊近景 RGB 平均绝对差 20.69/255；保留透射时，重导 GLB 对原生近景仅 0.0149/255、整体 0.0065/255（同一 Cycles 布光）。切面呈块状多边形，未重建显微级细胞与流体运动；关闭透射在其他渲染器中的差异未测。
