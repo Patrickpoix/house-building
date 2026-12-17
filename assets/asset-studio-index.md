@@ -662,3 +662,11 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - 对重开的两份成品用前后射线量厚：避开陡峭过渡的 484 点为 0.587–2.220 mm，与设计函数的最大差 0.021 mm。相同 960×720 取景、灯光、材质、Cycles 采样数的配对测试中，原始板厚与背光线性亮度的相关系数为 BLEND、GLB 均为 −0.998。仅在未保存的对照场景将板压平至 1.45 mm，该相关系数变为 BLEND −0.011、GLB −0.007，原景随之消失。结果说明图案由板厚形成，不是实测瓷种的光学标定；不支持体积吸收的查看器可能不同。
 - 本机 10 张 1920×1440 成图，另有 4 张 960×720 配对试验图。首看 `blend-hero-lit-1920.png`、`blend-reflected-1920.png`、`glb-transmitted-1920.png`；`blend-moon-1920.png`、`glb-reeds-1920.png`、`blend-joinery-1920.png` 与 `glb-rim-1920.png` 供 1:1 查釉面、浮雕转折、木座和封边。两格式同景 RGB 平均绝对差：正面透光 0.0022/255，斜视背光 0.0019/255。
 - 复现：从仓库根用便携 Blender 5.2.3 对 `scripts/asset_studio/vesper.py` 传入**未使用的修订号**，然后 `vesper_light.py -- <修订> blend|glb transmitted|flat-control 960 48`。仅脚本与索引入仓，不传模型、PBR 图或渲染。
+
+## Porina-B10｜虞美人双蒴果干枝
+
+- 正式本地资产：`assets/Studio/Porina-B10/r03/`。按虞美人（*Papaver rhoeas*，不是罂粟）的成熟蒴果制作：两枚宽倒卵形、无毛的干果置于带展毛的果梗上；果顶柱头盘各有 10／9 条辐射线。壳体在盘下开真实孔口，剪下的一枝不带花瓣、不做种子或散播动画。形态参照 [Kew 分类记录](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A306058-2/general-information)、[《中国植物志》英文版](https://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200009166)和[德州大学标本园形态记录](https://w3.biosci.utexas.edu/prc/K12/pages/Papaver%20rhoeas.html)。果壁、盘缘、斑驳颜色和茎毛均为原创，不复用照片。
+- BLEND 重开、GLB 重导：各 8 个闭合正体积网格、59,856 顶点。实际中心射线穿过 19/19 个孔，相邻分隔和上下孔缘均命中实体；扫描估计主果孔高 1.15–1.53 mm、副果 1.01–1.25 mm，壳厚抽样 0.282 mm 左右。339＋183 根展毛分别与所属茎相接。主、侧枝相交不等于切面已藏好：实际剖检侧枝底部 43 点，最浅也在主茎内 0.877 mm。
+- 两果壁、两柱头盘及干茎共 15 张 2048² 原创底色、粗糙度、切线法线图，BLEND 打包、GLB 内嵌。主脊和干燥皮面在顶部用极坐标；盘缘改用周长与截面距离铺图，不把顶面斑纹拉长到薄边。两格式均有真实厚度的内、外壳，不用黑点贴图伪造孔口。
+- 本机 10 张 1920×1440 Cycles 图。`blend-spray-1920.png` 看完整切枝和大小果关系；`glb-port-1920.png`、`blend-disc-1920.png`、`blend-fork-1920.png`、`glb-hairs-1920.png` 检查孔缘、柱头辐线、分枝收口和毛根。整枝／主果同机同景的两格式平均绝对 RGB 差分别为 0.00033／0.00538（0–255）。这些尺寸与射线核对的是模型，并非实物标本测量。
+- 复现：从仓库根用便携 Blender 5.2.3 执行 `porina.py -- <未使用的修订号>`，再对新修订执行 `porina_study.py -- <修订> blend|glb audit`，渲染时将 `audit` 换成 `spray 1920 48` 或所需视角。工件、贴图、渲染全部留在本机。
