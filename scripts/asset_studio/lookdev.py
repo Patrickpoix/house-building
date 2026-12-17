@@ -11,6 +11,11 @@ from mathutils import Vector
 
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "spray": ((.183,-.937,.543),(.043,-.009,.195),55),
+    "face": ((-.050,-.224,.335),(.000,-.031,.283),64),
+    "labellum": ((-.027,-.138,.284),(-.003,-.042,.277),79),
+    "raceme": ((.312,.681,.359),(.045,-.006,.262),50),
+    "buds": ((.285,-.225,.377),(.191,-.024,.309),58),
     "loupe": ((.028,-.107,.151),(-.0005,0,.004),54),
     "bevel": ((.048,-.048,.046),(.020,-.009,.006),78),
     "bridge": ((.021,-.045,.027),(.003,0,.006),74),
@@ -205,13 +210,20 @@ def main(asset,version,mode,size,samples,*views):
         if target.exists():
             raise FileExistsError(str(target))
         pos,look,lens=CAMERAS[view]
+        if family=="Lepal-B02":
+            for light,energy in fill:
+                light.energy=energy*(.69 if view=="spray" and energy==20 else .43)
+            scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.495
+            studio_mat=bpy.data.materials["Temporary - matte gray"]
+            studio_mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(
+                .120,.141,.144,1)
         if family=="Tide-L01":
             # Matched studio light and exposure in both states; only the asset changes.
             for light,energy in fill:
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
+        if family=="Lepal-B02" or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()

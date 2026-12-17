@@ -156,3 +156,19 @@ foreach ($mode in @('blend','glb','measure')) {
     & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/silex_proof.py -- r02 $mode
 }
 ```
+
+## Lepal-B02｜白蝴蝶兰切枝
+
+- 本地 `assets/Studio/Lepal-B02/r05/`，外廓约 361 × 67 × 383 mm。单根弧形切枝，5 朵开放花和 3 枚未开花蕾。无盆器、花艺组合或场景。切口为定位基准，实际摆放需要支撑。
+- 形态参考 [Kew：Phalaenopsis amabilis](https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A650501-1/general-information) 和 [新加坡 NParks](https://www.nparks.gov.sg/florafaunaweb/flora/5/8/5881)。背萼片钝圆，侧萼片偏尖，两片花瓣由狭基展开；唇瓣分三裂，侧裂片有黄缘，中裂片呈十字形、末端伸出两根回卷细须。斑点位置和花姿为设计变化，并非特定标本的复刻。
+- 花瓣以余弦间距采样，圆钝顶端不靠截断轮廓。沿花面局部方向给厚度，避免小曲率区沿法线相互穿插。5 张 2048² 程序贴图分别表达花被、唇瓣与花蕾的颜色，以及花瓣粗糙度和细脉法线。近景对照中额外次表面散射只稍微减弱阴影，保留相同的双格式表面方案，未标定强逆光下的实际透光量。
+- BLEND 与 GLB 回导各 105 个封闭网格，均未检出网格自交或跨朵相交。各自 139 对接触关系构成单一连通组，花蕾、细须与隆起的唇盘均有附着；同朵花器官根部及枝梗接合处有意相接。1920 × 1440 复核整枝、正面单花、唇瓣、蕾、背面花梗。
+
+从仓库根运行，目标修订号须未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/moth.py -- r06
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lepal-B02 r06 blend 1920 42 spray face labellum
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lepal-B02 r06 glb 1920 42 face buds raceme
+```
