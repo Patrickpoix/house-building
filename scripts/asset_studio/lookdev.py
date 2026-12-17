@@ -164,6 +164,10 @@ def main(asset,version,mode,size,samples,*views):
         poses=[(o,o.matrix_world.copy()) for o in scene.objects if o.type=="MESH"]
         flip=Matrix.Diagonal((1.,-1.,-1.,1.))
         flip.translation.z=max(row["hi"][2] for row in rows)+.000001
+    if family=="Sotto-I03":
+        sys.path.append(str(ROOT/"scripts"))
+        from tempo import swing
+        move_arm=swing(scene)
     camera=studio(scene)
     if family=="Fenestra-B05":
         # Rake across the ribs instead of placing the highlight over half the blade.
@@ -224,7 +228,7 @@ def main(asset,version,mode,size,samples,*views):
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         if family=="Echo-V01":
             assert len(removable)==7
-    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04","Dovetail-M02","Nerita-B07","Solana-W02")
+    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01","Cirrus-T04","Scribe-I02","Jacana-B06","Shoal-S04","Dovetail-M02","Nerita-B07","Solana-W02","Sotto-I03")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
@@ -287,6 +291,8 @@ def main(asset,version,mode,size,samples,*views):
                 obj.hide_render=source or view=="cavity"
         if family=="Delta-V03":
             scene.objects["Cork ball"].hide_render=view in ("bore","sip")
+        if family=="Sotto-I03":
+            move_arm({"offbeat":30.,"pulse":-24.}.get(view,0.))
         camera.location=pos
         camera.data.lens=lens
         orient(camera,look)

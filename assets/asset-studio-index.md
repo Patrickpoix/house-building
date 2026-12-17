@@ -552,3 +552,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Solana-W02 r04 blend 1920 38 solana silkbow sennit hem boss
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Solana-W02 r04 glb 1920 38 solana cartwheel hatform gather pinch shore
 ```
+
+## Sotto-I03｜黄铜双配重节拍器
+
+- 本地 `assets/Studio/Sotto-I03/r02/`，122.66 × 97 × 251.1 mm。木质立框、蓝釉面板、穿孔上弦钥匙、游码压片、红色指示沿、蓝钢色盘面和双向波形机刻纹。正放 84 BPM。两张演示图 offbeat 和 pulse 仅在临时摄影棚把 16 件摆组分别绕轴转到 +30° 和 −24°。模型不含动画和发条擒纵机构。
+- 按 [Wittner 的读数方法](https://wittner-gmbh.de/mobil/wittner-metronome-maelzel-instruction-manual.html) 用游码上沿对线。参考 [PLOS ONE 的双配重建模](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0243616) 考虑摆杆质量。对成形后的几何做四面体积分，赋名义密度，计算关于摆轴的质量矩与惯量，用平行轴公式反求 40–208 BPM 共 39 条刻度。采用 30° 有限振幅的自由摆周期，未计摩擦、驱动与装配压合处的微小重叠体积修正。
+- 两格式均从成品贴图反读 39 条横线，用独立四点积分和周期数值求积复核，最大偏差小于 0.008 BPM。84 上沿与印刷线中心相差不到 0.005 mm。上述为几何与数值一致性，不代表实物计时精度。
+- 两格式的 39 个位置仅压片接触摆杆；−30° 至 +30° 每 1° 采样，活动摆组与固定机体仅轴尖接触端石，游码全量程包络避开机体。12 张图，Cycles 同机位 sotto 的 RGB 平均绝对差 0.00136（0–255）。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/sotto.py -- r03
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sotto-I03 r03 blend 1920 43 sotto rider rosecut clamp count offbeat
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sotto-I03 r03 glb 1920 43 sotto note agate arbor trill pulse
+```
