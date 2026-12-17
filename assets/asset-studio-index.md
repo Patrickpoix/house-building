@@ -283,3 +283,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arundo-W01 r04 blend 1920 42 news sixway railcap
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arundo-W01 r04 glb 1920 42 news seating arcbed elevation
 ```
+
+## Echo-V01｜旋棱玻璃香水瓶
+
+- 本地 `assets/Studio/Echo-V01/r02/`，约 82 × 46 × 121 mm。以大都会博物馆藏[带金属装饰与瓶塞的玻璃香水瓶](https://www.metmuseum.org/art/collection/search/187363)为工艺参考。原创扁椭圆厚底、24 道扭转棱、切面蓝绿玻璃塞与车纹金属箍。瓶内留空，无液体。金属箍配原创 2K 颜色、粗糙度和切线法线。
+- 瓶口、内腔和外壁为同一封闭壳体，11 个网格回读后单组连通。BLEND 与 GLB 在高 15–60 mm 范围各做 6,624 次径向测量，径向壁厚 3.14–8.56 mm（不等于法向最薄值）。瓶塞与颈内壁各 3,456 个径向采样的间隙为 0.167–0.188 mm。沿轴向上移 0–14 mm，每 0.5 mm 检查一次，29 个位置未检出玻璃芯与瓶身相交；不代表密封测试。
+- [KHR_materials_volume](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_volume/README.md)：本机 Blender 5.2.3 下，保留 `glTF Material Output` 的空 `Occlusion` 输入，再设置 `Thickness`。同模型仅移除前者，GLB 的 BIN 段不变但带体积扩展的材质由 3 个变成 0 个。正式版三种玻璃均保留透射、折射率 1.522 与体积吸收。瓶身、塞头、塞芯的厚度因子为 4、17、13 mm，是光栅渲染近似，不是壁厚图。
+- 七张 1920 × 1440 检查图包括正侧、棱面、塞头、底足、去塞瓶口。黑旗只在临时摄影棚内。相同 Blender/Cycles 整瓶机位 RGB 平均绝对差 0.387（0–255），不推断其他查看器效果。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/echo.py -- r03
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Echo-V01 r03 blend 1920 64 flacon stopping footrim
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Echo-V01 r03 glb 1920 64 flacon broadside flutes cavity
+```

@@ -164,6 +164,40 @@ def main(asset,version,mode,size,samples,*views):
         flip=Matrix.Diagonal((1.,-1.,-1.,1.))
         flip.translation.z=max(row["hi"][2] for row in rows)+.000001
     camera=studio(scene)
+    if family=="Echo-V01":
+        backdrop=bpy.data.materials["Temporary - matte gray"].node_tree.nodes["Principled BSDF"]
+        backdrop.inputs["Base Color"].default_value=(.094,.117,.137,1.)
+        scene.cycles.max_bounces=16
+        scene.cycles.transmission_bounces=13
+        scene.cycles.glossy_bounces=9
+        for ob in scene.objects:
+            if ob.type=="LIGHT":
+                orient(ob,(0.,0.,.07))
+                if ob.location.x<0.:
+                    ob.data.size=.38
+                    ob.data.size_y=1.88
+        for location,height,width,energy in (((-.43,.69,.43),.68,.174,4.5),
+                                             ((.62,-.11,.19),.76,.059,2.6)):
+            bpy.ops.object.light_add(type="AREA",location=location)
+            ob=bpy.context.object
+            ob.data.shape="RECTANGLE"
+            ob.data.energy=energy
+            ob.data.size,ob.data.size_y=width,height
+            orient(ob,(0.,0.,.058))
+        # Black flags shape refractions along the flutes. These never enter
+        # the deliverable, cast shadows or appear directly in camera.
+        card=bpy.data.materials.new("Temporary - glass flags")
+        card.use_nodes=True
+        card.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.012,.014,.018,1)
+        for x in (-.173,.065):
+            bpy.ops.mesh.primitive_plane_add(size=1,location=(x,.154,.086),rotation=(1.570796,0.,0.))
+            flag=bpy.context.object
+            flag.scale=(.044,.42,1.)
+            flag.visible_camera=flag.visible_shadow=flag.visible_diffuse=False
+            flag.data.materials.append(card)
+        removable=[(o,o.hide_render) for o in scene.objects if o.name in
+                   ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
+        assert len(removable)==7
     if family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01"):
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
@@ -202,7 +236,7 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if family in ("Lepal-B02","Pinna-H01","Maris-G01","Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
+        if family in ("Lepal-B02","Pinna-H01","Maris-G01","Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Echo-V01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()
@@ -211,6 +245,9 @@ def main(asset,version,mode,size,samples,*views):
             # Temporary underside view; never change the saved instrument.
             for ob,source in instrument:
                 ob.matrix_world=flip@source if view in ("reversebody","gear") else source
+        if family=="Echo-V01":
+            for obj,source in removable:
+                obj.hide_render=source or view=="cavity"
         camera.location=pos
         camera.data.lens=lens
         orient(camera,look)
