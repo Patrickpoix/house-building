@@ -180,7 +180,7 @@ def main(asset,version,mode,size,samples,*views):
         soft.data.energy=3.4
         soft.data.size=.422
         orient(soft,(.004,-.003,.299))
-    if family=="Echo-V01":
+    if family in ("Echo-V01","Noria-V02"):
         backdrop=bpy.data.materials["Temporary - matte gray"].node_tree.nodes["Principled BSDF"]
         backdrop.inputs["Base Color"].default_value=(.094,.117,.137,1.)
         scene.cycles.max_bounces=16
@@ -211,9 +211,18 @@ def main(asset,version,mode,size,samples,*views):
             flag.scale=(.044,.42,1.)
             flag.visible_camera=flag.visible_shadow=flag.visible_diffuse=False
             flag.data.materials.append(card)
+        if family=="Noria-V02":
+            for light in scene.objects:
+                if light.type=="LIGHT" and light.data.energy==20:
+                    light.data.size=.175
+                    light.data.size_y=1.15
+                    light.data.energy=5.7
+                    light.location=(1.72,-.66,.67)
+                    orient(light,(.0,.0,.083))
         removable=[(o,o.hide_render) for o in scene.objects if o.name in
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
-        assert len(removable)==7
+        if family=="Echo-V01":
+            assert len(removable)==7
     neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04","Virel-M01","Serein-T03","Lento-S03","Fenestra-B05","Dorsal-D01")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
@@ -253,7 +262,7 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if (neutral or family in ("Lepal-B02","Pinna-H01","Maris-G01","Echo-V01")
+        if (neutral or family in ("Lepal-B02","Pinna-H01","Maris-G01","Echo-V01","Noria-V02")
                 or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket")):
             from math import atan2
             if cove is None:

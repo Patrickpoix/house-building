@@ -409,3 +409,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dorsal-D01 r04 blend 1920 42 derby eyestay roundtoe lifts
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dorsal-D01 r04 glb 1920 42 derby stack throat braid edgewax
 ```
+
+## Noria-V02｜双弦玻璃沙漏
+
+- 本地 `assets/Studio/Noria-V02/r02/`，高 174 mm、端座直径 78 mm。透明沙钟尺度参考 [Ichendorf Milano](https://www.ichendorfmilano.com/en/products/times/hourglass-clear-5min/)；上下沙形参考 [Balmer 的沙钟研究，第 7 页](https://www.mgh-bibliothek.de/dokumente/a/a149949.pdf#page=7)。原创弧形双杆、纵向旋纹和双面接触环，可从任一端观察。仅为静态陈列，不作流量、时长或受力模拟。
+- 母线沿法线偏移得到两层有相反法向的封闭光学界面。两种格式回读后，最窄处内径 2.86 mm、径向玻璃厚度 1.26 mm。玻璃只接触两端软垫；两根杆各自接入上下座，未检出沙粒穿入玻璃。
+- 堆积的沙用闭合体和颗粒 PBR 表现，另加 1,129 颗上层、1,169 颗下层表面颗粒，回读后每颗均接触所在沙面。中间为 2,570 颗彼此分开的下落颗粒，特写能看到离散间隙。对半径 2.3–12.8 mm 区间的沙面上包络作线性拟合，凹坑约 +31.1°、下堆约 −30.8°。极近处仍可辨出低多面体颗粒。
+- GLB 包含 transmission、ior 和 volume 扩展，折射率 1.522。9 张 1920 × 1440 检查图含整体、喉口、沙柱、上下沙面和端座。Blender/Cycles 同机位 noria 的 RGB 平均绝对差 0.0275（0–255）。不保证其他查看器的多层折射相同。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/noria.py -- r03
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Noria-V02 r03 blend 1920 54 noria reservoir stream spire
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Noria-V02 r03 glb 1920 54 noria thimble hour shoulder gorge
+```
