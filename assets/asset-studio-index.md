@@ -267,3 +267,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nacre-C01 r03 blend 1920 42 twinlens aperture focusing shutter
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nacre-C01 r03 glb 1920 42 twinlens coating advance hood level
 ```
+
+## Arundo-W01｜弧面六向藤编杂志架
+
+- 本地 `assets/Studio/Arundo-W01/r03/`，外廓约 392 × 251 × 279 mm。参照[西澳博物馆编织记录](https://museum.wa.gov.au/explore/intertwined/stitch-types/seven-step-caning-stitch)与 [Heritage Crafts](https://heritagecrafts.org.uk/craft/chair-seating-caning/) 的双经、双纬、两路斜篾关系。这里采用预织后入槽的原创弧面结构，不模拟逐孔穿藤工序。
+- 在平面上先生成 38 经、58 纬、96 斜共 192 根封闭藤条，按跨距安排压挑，再把厚度沿法向映射到半径 73 mm 的底弯与两侧直段。藤条上拱、底面略平，纹理按每根纤维的弧长走向铺设；藤皮与油饰木杆分别带原创 2K 颜色、粗糙度和切线法线。包边、弯管支脚、端套、铜饰及脚垫分件。
+- 初版斜篾与经纬的交点悬空约 0.36 mm，修正经纬起伏相位并调整套筒包覆。BLEND 和 GLB 各沿曲面法线检查 7,780 个交点，均符合预期上下顺序。2,204 个经纬中心压入 0.010–0.026 mm；4,484 个斜篾与经纬交点中心的间隙或压入不超过 0.008 mm。两路斜篾间 1,092 处留空，不要求直接接触。192 根篾均搭到边框，214 个封闭网格构成一个接触组。以上为几何检查，不代表承重或弯折仿真。
+- 7 张 1920 × 1440 检查图包括整架、端面、弧底、侧封边、套筒和编织。BLEND 与 GLB 在同一 Blender/Cycles 整架机位的 RGB 平均绝对差为 0.0226（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/arundo.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arundo-W01 r04 blend 1920 42 news sixway railcap
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arundo-W01 r04 glb 1920 42 news seating arcbed elevation
+```
