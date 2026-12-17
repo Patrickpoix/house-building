@@ -139,3 +139,20 @@ Blender 5.2.3 Cycles 同一灯光和机位，704 × 528、20 采样，左上原�
 ```powershell
 & .tools/blender-5.2.3-windows-x64/blender.exe -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/sheen_parity.py -- Tide-L01 r01 r03 Tide-L01-on
 ```
+
+## Silex-O01｜折叠式口袋放大镜
+
+- 本地 `assets/Studio/Silex-O01/r01/`。展开外廓约 92.01 × 39.04 × 12.85 mm。两片酒红漆面护板、旋纹月相嵌线、金属转架、滚花镜筒和双凸镜。参考 [Eschenbach 金属折叠镜](https://www.eschenbach-vision.com/de-DE/produkte/einschlaglupen-aus-metall) 的器物类型，自行设计尺寸与图案，非厂商型号。
+- `Swivel / open 0 closed 180` 节点绕世界 Z 轴旋转，带动 9 个零件。分别对 BLEND 和回导 GLB 每 15° 检查一次 0–180°，活动件与固定件均未相交。转轴与内孔最小径向余量约 0.053 mm；垫片对转架轴向余量 0.050 mm，护板对转件和玻璃分别约 0.46 和 1.68 mm。绕 Z 旋转不改变这组轴向范围或径向包络。以上是几何间隙，不是制造公差或耐磨测试。
+- 直径 30 mm，中心厚 5.64 mm，表面曲率半径 ±64 mm，折射率参考 [SCHOTT N-BK7](https://media.schott.com/api/public/content/5a407c766ca04bb19392e41efdcbd549?v=6a265694#page=1) 的 1.5168。几何光学近轴有效焦距约 62.86 mm。正交相机下，标线面距镜片中心 32 mm，等距 2 mm 的中间刻线间距由 44.492 px 变为 88.500 px，BLEND 和 GLB 回导均约 1.989 倍。外侧标线有弯曲，不是消畸变镜组。
+- 实测限 Blender 5.2.3 Cycles，GLB 存有 IOR 与透射参数。这里测的是固定物距下的画面间距比，不是[人眼角放大率](https://openstax.org/books/university-physics-volume-3/pages/2-7-the-simple-magnifier)，也不保证实时查看器能折射背景。仅复验时加入自发光刻线测试板以隔离阴影，不把测试板、相机或摄影灯打进资产。
+
+仓库根运行，目标修订号需未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/silex.py -- r02
+foreach ($mode in @('blend','glb','measure')) {
+    & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/silex_proof.py -- r02 $mode
+}
+```
