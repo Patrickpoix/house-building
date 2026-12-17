@@ -599,3 +599,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Melea-B08 r05 blend 1920 39 melea cloche style pattern peduncle
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Melea-B08 r05 glb 1920 39 cloche mask rim nectar foliage
 ```
+
+## Filare-M03｜手摇缝纫机
+
+- 本地 `assets/Studio/Filare-M03/r04/`，421.84 × 206 × 267.5 mm。[馆藏尺度参照](https://victoriancollections.net.au/items/60d923306e5f99545134c847)，[GATE 实物](https://gates-museum.com/sewing-machines/1096-2/)参照轮廓；[Jones 手册第 3 页](https://ismacs.net/jones/manuals/jones-hand-sewing-machine-manual.pdf#page=3)核对上线经过张力盘下侧、挑线臂和针眼的次序。原创外形与线刻题字，不复刻特定机型。
+- 连续搪瓷铸体与开槽钢针分别按 0.76 / 0.032 mm 网格采样隐式曲面。六根弯辐、车木摇柄、滚花旋钮，104 圈卷线，出线沿弧长展开三股捻纹。针与针板分别有实体通孔，底座仅做暗槽。静态陈列，不含内部传动、梭芯或缝纫仿真。
+- BLEND 和 GLB 回读均为 185 件、同一接触组。针眼中心沿轴双向通透，横截面约 0.748 × 1.947 mm；∅0.264 mm 线穿针无相交。七个导环中心截面上线的最大径向位置为 1.711–1.712 mm（环内半径 1.720 mm），这是虚拟几何余量，非制造公差。轮组 15 件绕轴全周扫掠包络与其余零件除共轴连接外至少留 6 mm。
+- 12 张 1920×1440 图。Cycles 同机位 BLEND 与 GLB 重导的 RGB 平均绝对差（0–255）：全貌 0.0262，针眼 0.0242。针眼微距可见线股与贯穿余隙，也能辨出针眼内缘细小离散面；未验证其他渲染器。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/filare.py -- r05
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Filare-M03 r05 blend 1920 40 filare eye foot spool path lift
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Filare-M03 r05 glb 1920 40 filare eye feed dial plate marque
+```
