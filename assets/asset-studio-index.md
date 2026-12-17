@@ -21,3 +21,21 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 ```
 
 建议先看 `blend-front-2048.png`、`blend-reverse-2048.png`、`blend-pull-2048.png` 和 `glb-seam-1920.png`。正式背侧用抬高机位的 BLEND 图，旧机位 GLB 图顶缘可见摄影棚地平线，留作技术对照。
+
+## Orbifolia-B01｜圆叶竹芋与白陶盆
+
+- 最新本地版：`assets/Studio/Orbifolia-B01/r04/`。外廓约 591 × 597 × 582 mm；原点在盆底中心。植物 14 叶，含下层幼叶与中心一片卷生叶，配分体陶盆、露胎足和基质。
+- 参考：[Kew 接受名](https://powo.science.kew.org/taxon/60461168-2)、[RHS 物种页](https://www.rhs.org.uk/plants/357191/goeppertia-orbifolia/details) 和 [RHS 属级栽培资料](https://www.rhs.org.uk/plants/calathea)。按本种银绿色叶背和横向浅银条带设计，未套用其他竹芋的红背。尺寸、斑纹和叶序是原创室内栽培个体的取值，并非实测标本。
+- 沿中脉积分弯角，截面表现卷展、起伏和薄叶缘。叶面与叶背分色，纹理和几何起伏共用侧脉坐标。内嵌 2048² 正反面底色、切线法线和粗糙度。BLEND 有轻微次表面散射，GLB 以双面几何及分色近似，不保证不同查看器下透光一致。
+- r02 的叶序偏空、银带机械。r03 补下层叶和卷叶，复查发现一处卷叶未接柄及两组叶柄相交。r04 将各圈叶柄错开、延长卷叶接点并增加脉间色素层次。BLEND 重开及 GLB 回导都确认 14 个叶柄接到各自叶片和基质，无异叶穿插或叶柄互穿。
+- 两格式各 32 个网格。GLB 的 510 粒基质因分面法线拆为逐面顶点；仅在独立检查副本上按 10⁻⁹ m 合并重合点，18,360 个分裂角点对应 4,080 个位置，复核无开边、无零面积面。原模型、法线和渲染未做焊接修改。
+- 检查全株正反面、俯视、卷叶和叶脉，另查实渲中叶柄与叶背衔接、主脉侧脉的 510–530 像素局部。逆光视角用于检查叶背接点，部分叶缘被相邻叶遮挡。独立资产，不改已有住宅或 A192 豆瓣绿。
+
+从仓库根运行。使用新的修订号，已有文件和旧轮次留在原位置。
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/orbifolia.py -- r05
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orbifolia-B01 r05 blend 1920 48 opposite crown scroll
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orbifolia-B01 r05 glb 1920 48 foliage backlit vein
+```

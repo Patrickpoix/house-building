@@ -9,8 +9,14 @@ import bpy
 import bmesh
 from mathutils import Vector
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "foliage": ((.64,-1.49,.907),(0,0,.307),58),
+    "opposite": ((-.91,1.31,.861),(0,0,.30),57),
+    "vein": ((.027,-.406,.571),(-.017,-.191,.291),71),
+    "backlit": ((-.135,-.454,.115),(-.018,-.175,.278),71),
+    "crown": ((0,-.002,1.84),(0,0,.298),58),
+    "scroll": ((.109,-.321,.616),(.011,-.048,.442),60),
     "front": ((.72,-1.32,.815), (0,0,.193), 62),
     "reverse": ((-.55,1.52,.692), (0,0,.193), 65),
     "plan": ((0,-.001,1.66), (0,0,.195), 58),
@@ -28,6 +34,12 @@ def audit(scene, flag):
         geom = bmesh.new()
         geom.from_mesh(me)
         geom.transform(obj.matrix_world)
+        # Flat normals can split a glTF primitive at every sharp corner. Retain the raw
+        # count and check position continuity on this temporary mesh only, never the asset.
+        raw_open = sum(not e.is_manifold for e in geom.edges)
+        if flag == "glb" and raw_open == len(me.loops) == len(me.vertices):
+            bmesh.ops.remove_doubles(geom,verts=list(geom.verts),dist=1e-9)
+            print("POSITION CHECK", obj.name, raw_open, len(geom.verts), flush=True)
         bad = sum(not e.is_manifold for e in geom.edges)
         zero = sum(f.calc_area()<1e-13 for f in geom.faces)
         volume = geom.calc_volume(signed=True)
@@ -35,7 +47,7 @@ def audit(scene, flag):
         lo = [round(min(p[j] for p in points),6) for j in range(3)]
         hi = [round(max(p[j] for p in points),6) for j in range(3)]
         rows.append(dict(name=obj.name, verts=len(points), faces=len(geom.faces),
-                         nonmanifold=bad, area_zero=zero, volume=volume, lo=lo, hi=hi,
+                         raw_open=raw_open, nonmanifold=bad, area_zero=zero, volume=volume, lo=lo, hi=hi,
                          uv=bool(me.uv_layers),material=me.materials[0].name))
         geom.free()
     print("QA",flag,len(rows),sum(r["verts"] for r in rows),
