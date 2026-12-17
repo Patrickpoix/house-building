@@ -257,6 +257,13 @@ def main(asset,version,mode,size,samples,*views):
         # Bring the key along the grain, away from the top of the sloping panel.
         key=max((o for o in scene.objects if o.type=="LIGHT"),key=lambda o:o.data.energy)
         base_key=key.location.copy(),key.data.size,key.data.size_y
+    if family=="Sirocco-W03":
+        for o in scene.objects:
+            if o.type=="LIGHT":
+                o.location*=2.1
+                o.data.size*=2.1
+                o.data.size_y*=2.1
+                o.data.energy*=4.41
     fill=[(obj.data,obj.data.energy) for obj in scene.objects if obj.type=="LIGHT"]
     cove=None
     scene.render.resolution_x=int(size)

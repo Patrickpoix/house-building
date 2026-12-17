@@ -615,3 +615,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Filare-M03 r05 blend 1920 40 filare eye foot spool path lift
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Filare-M03 r05 glb 1920 40 filare eye feed dial plate marque
 ```
+
+## Sirocco-W03｜悬挂棉绳吊床
+
+- 本地 `assets/Studio/Sirocco-W03/r02/`，悬挂包络 3130.79 × 1148 × 606.87 mm。参考 [Hatteras 工序](https://hatterashammocks.com/about/factory)、[Pawleys Island 展开杆](https://pawleysislandhammocks.com/about-us/hammock-workshop)与 [INCA 比例](https://www.incahammocks.com/cotton-rope-hammocks.html)。原创绳网和两端收束结构，无支架。仅为空载陈列姿态，不是受力仿真或可承重设计。
+- 沿悬链线弧长展开 30 根通长绳，逐排换邻绳，交替单圈绞合。最小转角输运剖面，实长捻纹叠加短纤纹理，直段加稀疏实体浮毛。两根木杆各 30 个带圆角喇叭口的贯通孔，护套与棉绳作轻微压合；回头环双股外绕 14 圈扎线。
+- BLEND 与 GLB 重导各自从成品网格取 392 处交绞，每处切 13 个平面，按两截面中心连线的累积转角复核 0.9978–1.0021 圈。绳间无三角形相交，60 孔中轴均贯通，绳在每孔中央的截面半径上界 3.756 mm，未穿木；每端分别接触护套、扎线与金属横轴。3,938 束短纤各自与对应绳身相交，无悬空束。
+- 12 张内嵌贴图。11 张 1920×1440 图；Cycles 同机位 RGB 平均绝对差（0–255）全貌 0.0121、交绞微距 0.0257。浮毛在全貌下小于像素，不保证不同查看器或缩略图保留细纤。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/sirocco.py -- r03
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sirocco-W03 r03 blend 1920 39 sirocco span crown joint stitch
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Sirocco-W03 r03 glb 1920 39 sirocco crown coil scallop eye fan
+```
