@@ -346,3 +346,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Virel-M01 r04 blend 1920 42 music steel cylinder inlay
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Virel-M01 r04 glb 1920 42 music movement pinion winder scorecard
 ```
+
+## Serein-T03｜暮潮斜纹丝巾
+
+- 本地 `assets/Studio/Serein-T03/r03/`，展开名义边长 450 mm，摆放后约 317 × 455 × 39 mm。参考 [45 规格真丝斜纹方巾的卷边做法](https://www.hermes.com/us/en/product/jumping-scarf-45-H891526Sv03/) 和 [Theory of Silk Weaving](https://www.gutenberg.org/cache/epub/14600/pg14600-images.html) 的斜纹组织。落日、飞鸟、潮线与菱形边饰均用原创曲线绘制。
+- [Blender 布料](https://docs.blender.org/manual/en/5.2/physics/cloth/settings/collisions.html)以平面为静止形状，预置疏密不一的褶皱再落在临时桌面上，开启自碰撞。66 帧后只保留布面，校正经纬与对角间距，沿弯曲较大的方向按弧长重采样。是陈列表面的静态造型，不是实测真丝力学标定。
+- 印花 4K 整幅不平铺，第二套 UV 以 37.5 mm 为周期承载 2K 斜纹法线与粗糙度。中面两轴网格间距相对名义值的第 5–95 分位分别为 98.82–101.60% 和 99.99–100.94%；急弯局部仍会压缩。布身厚 0.168 mm，外围渐变成卷边，380 处斜向藏针贴着卷边进入布面。
+- BLEND 与 GLB 回读均未检出布身与针脚各自的自交，380 处针脚均接触布身。8 张正式 1920 × 1440 检查图覆盖整幅、日轮、褶谷、光泽、斜纹与卷边针脚。Blender/Cycles 同机位 tideprint 的 RGB 平均绝对差 0.0035（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/serein.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Serein-T03 r04 blend 1920 42 tideprint foulard storm foldline
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Serein-T03 r04 glb 1920 42 rollhem tideprint silksquare sunset
+```
