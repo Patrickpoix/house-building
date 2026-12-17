@@ -362,3 +362,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Serein-T03 r04 blend 1920 42 tideprint foulard storm foldline
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Serein-T03 r04 glb 1920 42 rollhem tideprint silksquare sunset
 ```
+
+## Lento-S03｜弯木高背摇椅
+
+- 本地 `assets/Studio/Lento-S03/r04/`，外包约 672 × 1,029 × 992 mm，未受压座面中部高 437 mm。实木摇椅尺度参考 [Fredericia](https://www.fredericia.com/product/wegner-j16-rocking-chair-16000-16000164250000000)，弯木原理参考 [USDA 木材处理资料](https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr190/chapter_19.pdf#page=4)。原创开放式框架，前腿向上连入逐渐加宽的扶手，两根后柱托住三道弧形横撑。
+- 白蜡木纹沿杆件展开，皮面有独立的粒纹、毛孔和粗糙度。靠背错列 14 个包皮扣，先在皮面向内牵出菱形褶，再按周边最高点设置每个扣帽，只有扣柄进入软垫。四道滚边、靠背 428 针和坐垫 407 针在两种格式回读后都接触对应皮面。靠背和坐垫之间留缝，未检出彼此穿插。
+- 摇弓外半径 1,270 mm。BLEND 与 GLB 各自按几何圆心从 −17° 到 +17° 每隔 0.5° 采样一次。69 个姿态中，左右弧脚最低点均相同，距地面最大绝对偏差小于 0.004 mm，其他零件离地至少 17 mm。仅验证几何接地，不作受力、稳定性或安全测试结论。
+- 9 张 1920 × 1440 检查图覆盖整体、侧后方、扶手、弧脚、靠背、拉扣和缝线。Blender/Cycles 同机位 lento 的 RGB 平均绝对差 0.0052（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lento.py -- r05
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lento-S03 r05 blend 1920 42 lento press flax veneers
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lento-S03 r05 glb 1920 42 lento rock hilt toe tufts
+```
