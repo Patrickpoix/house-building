@@ -473,3 +473,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Jacana-B06 r08 blend 1920 42 jacana crested petaloid spathe scape
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Jacana-B06 r08 glb 1920 42 crested winged stigma nectary channel stigmatic
 ```
+
+## Shoal-S04｜洗水靛蓝落地软座
+
+- 本地 `assets/Studio/Shoal-S04/r03/`，832 × 972.2 × 621 mm。连片座兜绕至底部合拢，两侧按不同拉力收出褶皱，后侧有皮提环。填充软座的结构类别参考 [Zanotta](https://www.zanotta.com/ContentsFiles/2_zanotta_catalogo_Tecnico_2025_SACCO%280%29.pdf#page=1)；为静态造型，未模拟内部颗粒和承重。
+- 织法依据 [CottonWorks](https://cottonworks.com/learning-hub/denim/denim-basics/) 的右斜 3/1：每 89.6 mm 对应 216 根经纱和 164 根纬纱。2048² 自制 PBR 织物，滚边另循弧长展开。提环截面逐点投向后兜再抬升，峰值净空 46.5 mm；两铆钉同时接触皮与布。951 个布面线迹、126 个皮面线迹均与承托面接触。
+- `fabric_cut.unroll` 为普通布片与周期侧片交替做局部刚性展开和自由边界泊松重建。固定外壳 668,160 个三角形，以 UV 到表面的雅可比奇异值比衡量局部形变（1 为等比）。相较弧长加侧投影，按表面积加权的 P95 从 2.736 降至 1.165，大于 1.5 的面积从 34.17% 降至 0.00037%，最差 1.535。两格式回读均无翻面 UV。肩部固定光位近景可见纬线浮点不再挤成竖条。
+- 本地 11 张 1920 × 1440 图。Blender/Cycles 同机位 shoal 平均 RGB 绝对差 0.00486（0–255），两格式均无检出网格自交。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/shoal.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Shoal-S04 r04 blend 1920 42 shoal pocket hemline bias grip floorpad
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Shoal-S04 r04 glb 1920 42 shoal quay gusseted tack twill
+```
