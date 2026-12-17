@@ -315,3 +315,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Kora-T02 r03 blend 1920 42 knot stockinette purl
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Kora-T02 r03 glb 1920 42 knot trefoil jersey grounding
 ```
+
+## Corol-B04｜球心芍药切枝
+
+- 本地 `assets/Studio/Corol-B04/r03/`，高约 350 mm，花冠俯视外包约 115 × 104 mm。花径和四枚萼片参考 [Flora of China](https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200008034)，外护瓣与内层窄瓣的组合参考 [American Peony Society 的 Bomb 花型](https://americanpeonysociety.org/wp-content/uploads/2019/03/Peony-Flower-Anatomy-1-2-3-Hollingsworth1.pdf#page=7)。原创园艺切枝，不指认特定品种。
+- 17 枚护瓣与 93 枚内瓣分层错开，改变弧度、倾角和瓣缘波形。近花轴逐渐收小褶幅，避免挤压瓣尖产生倒折。薄瓣正背共用三角剖分方向，保留实厚；两组复叶各有三片小叶。花瓣、绿叶各用 2K 颜色、法线与粗糙度，主要靠瓣缘高光、纵脉和层间阴影塑形，不模拟透光组织。
+- BLEND 和 GLB 回读各 133 个封闭网格。逐瓣查自交、瓣间相交均未检出，110 枚均接花托。8 张 1920 × 1440 检查图覆盖整枝、花冠两侧、俯视、瓣心与皱边、叶片和萼片。Blender/Cycles 同机位 guard 的 RGB 平均绝对差 0.0308（0–255）。微距仍可见少量折线状瓣缘；底部补光仅用于检查，不含在模型中。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/corol.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Corol-B04 r04 blend 1920 42 bombe guard swirl frill
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Corol-B04 r04 glb 1920 42 guard peony leaflets sepals
+```

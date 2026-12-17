@@ -164,6 +164,13 @@ def main(asset,version,mode,size,samples,*views):
         flip=Matrix.Diagonal((1.,-1.,-1.,1.))
         flip.translation.z=max(row["hi"][2] for row in rows)+.000001
     camera=studio(scene)
+    if family=="Corol-B04":
+        # A low front fill for the calyx and the faces turned away from the key.
+        bpy.ops.object.light_add(type="AREA",location=(-.24,-.46,.081))
+        soft=bpy.context.object
+        soft.data.energy=3.4
+        soft.data.size=.422
+        orient(soft,(.004,-.003,.299))
     if family=="Echo-V01":
         backdrop=bpy.data.materials["Temporary - matte gray"].node_tree.nodes["Principled BSDF"]
         backdrop.inputs["Base Color"].default_value=(.094,.117,.137,1.)
@@ -198,7 +205,7 @@ def main(asset,version,mode,size,samples,*views):
         removable=[(o,o.hide_render) for o in scene.objects if o.name in
                    ("Cut stopper","Plug","Lip gasket","Stopper foot","Grip","Stem seat","Finial bed")]
         assert len(removable)==7
-    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02")
+    neutral=family in ("Orin-U01","Cove-S02","Lyris-B03","Nacre-C01","Arundo-W01","Kora-T02","Corol-B04")
     if neutral:
         mat=bpy.data.materials["Temporary - matte gray"]
         mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
