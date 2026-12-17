@@ -203,3 +203,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Maris-G01 r06 blend 1920 42 casebag ferrule welt
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Maris-G01 r06 glb 1920 42 casebag gusset flap welt
 ```
+
+## Orin-U01｜音乐会型尤克里里
+
+- 本地 `assets/Studio/Orin-U01/r03/`，平放外廓约 601 × 209 × 77 mm。外形比例参考 [Kala KA-15C 规格](https://kalabrand.com/products/ka-15c-satin-mahogany-concert-ukulele-bundle)，品位计算参考 [StewMac](https://www.stewmac.com/fret-calculator/)，镜像对花原理见 [Taylor](https://blog.taylorguitars.com/buyers-resources/variations-in-grain-patterns-guitar-tops)。腰线、琴头、斜镶音孔饰环和叶片嵌花为原创。
+- 面板以中心线镜像木纹，侧板沿弧长展开。音孔为实际贯通的开口，正投射线在中心及距中心 22、25 mm 处命中背板，在 27 mm 处命中面板。四条弦从下端固定点经下弦枕、上弦枕连续缠至各自弦柱；背面有独立弦钮、轴套和防转固定耳。
+- 公称弦长 378 mm。18 品按距上弦枕 `378 × (1 − 2^(−n/12))` 排布。在 BLEND 和 GLB 回导中逐品核对中心，并测量 4 × 18 处弦底与品冠的净距，均为正。第 1、12、18 品分别约 0.66、2.55、3.17 mm。两种格式各 106 个封闭网格，未检出单网格自交，151 对接触构成一个连通组。尺寸检查仅说明模型的几何关系，不代表调音、弦长补偿或声学仿真。
+- 1920 × 1440 复核整琴、俯视方向、音孔、上弦及背面弦钮、十二品、琴桥。背面展示仅在临时摄影环境翻转，不写回原件。相同 Blender/Cycles 摄影环境下，整琴双格式 RGB 平均绝对差为 0.001（0–255）。
+
+从仓库根运行，目标修订号须未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/orin.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orin-U01 r04 blend 1920 42 strings rosette tuning octave
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Orin-U01 r04 glb 1920 42 strings head gear saddle
+```

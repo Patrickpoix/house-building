@@ -11,6 +11,17 @@ from mathutils import Vector
 
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "strings": ((.433,-.841,.816),(-.038,0,.039),57),
+    "soundboard": ((-.122,-.004,.747),(-.132,0,.038),68),
+    "rosette": ((-.164,-.141,.217),(-.111,.000,.064),78),
+    "tuning": ((.311,-.159,.226),(.247,.002,.048),59),
+    "saddle": ((-.306,-.113,.179),(-.185,.001,.067),77),
+    "octave": ((.03,-.123,.131),(.004,-.003,.071),81),
+    "head": ((.001,-.002,1.323),(.001,0,.043),64),
+    "threadpost": ((.265,-.091,.123),(.231,-.016,.063),88),
+    "reversebody": ((-.312,-.632,.772),(-.051,0,.047),52),
+    "gear": ((.263,-.139,.19),(.253,0,.031),68),
+    "heel": ((.145,-.314,.103),(-.013,0,.048),69),
     "casebag": ((.431,-.733,.386),(0,0,.13),61),
     "gusset": ((.504,-.132,.235),(.14,-.007,.114),47),
     "flap": ((.104,-.147,.302),(0,0,.195),77),
@@ -215,7 +226,19 @@ def main(asset,version,mode,size,samples,*views):
         receipt.write_text(json.dumps(rows,indent=1),encoding="utf8")
     if not views:
         return
+    if family=="Orin-U01":
+        from mathutils import Matrix
+        instrument=[(o,o.matrix_world.copy()) for o in scene.objects if o.type=="MESH"]
+        flip=Matrix.Diagonal((1.,-1.,-1.,1.))
+        flip.translation.z=max(row["hi"][2] for row in rows)+.000001
     camera=studio(scene)
+    if family=="Orin-U01":
+        mat=bpy.data.materials["Temporary - matte gray"]
+        mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value=(.122,.14,.145,1)
+        for o in scene.objects:
+            if o.type=="LIGHT" and o.data.energy>25:
+                o.data.energy*=.72
+        scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.73
     if family=="Maris-G01":
         # Bring the key along the grain, away from the top of the sloping panel.
         key=max((o for o in scene.objects if o.type=="LIGHT"),key=lambda o:o.data.energy)
@@ -247,11 +270,15 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if family in ("Lepal-B02","Pinna-H01","Maris-G01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
+        if family in ("Lepal-B02","Pinna-H01","Maris-G01","Orin-U01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()
             cove.rotation_euler.z=atan2(look[1]-pos[1],look[0]-pos[0])
+        if family=="Orin-U01":
+            # Temporary underside view; never change the saved instrument.
+            for ob,source in instrument:
+                ob.matrix_world=flip@source if view in ("reversebody","gear") else source
         camera.location=pos
         camera.data.lens=lens
         orient(camera,look)
