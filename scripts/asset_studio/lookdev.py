@@ -11,6 +11,14 @@ from mathutils import Vector
 
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "phones": ((.322,-.514,.287),(0,0,.105),59),
+    "socketdetail": ((.123,-.095,.011),(.086,-.039,.024),75),
+    "leftcup": ((-.244,-.146,.089),(-.084,-.007,.064),50),
+    "baffle": ((.313,-.089,.123),(.09,.002,.055),51),
+    "driver": ((.191,-.061,.093),(.097,-.007,.057),70),
+    "cushion": ((.027,-.167,.107),(-.061,-.018,.044),73),
+    "slider": ((.195,-.129,.141),(.086,-.008,.121),84),
+    "bow": ((.082,-.271,.309),(.012,0,.193),56),
     "spray": ((.183,-.937,.543),(.043,-.009,.195),55),
     "face": ((-.050,-.224,.335),(.000,-.031,.283),64),
     "labellum": ((-.027,-.138,.284),(-.003,-.042,.277),79),
@@ -223,7 +231,7 @@ def main(asset,version,mode,size,samples,*views):
                 light.energy=energy*(.019 if view=="halo" else .21)
             scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
                 .032 if view=="halo" else .29)
-        if family=="Lepal-B02" or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
+        if family in ("Lepal-B02","Pinna-H01") or view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()

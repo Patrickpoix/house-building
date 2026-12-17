@@ -172,3 +172,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lepal-B02 r06 blend 1920 42 spray face labellum
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Lepal-B02 r06 glb 1920 42 face buds raceme
 ```
+
+## Pinna-H01｜开放式头戴耳机
+
+- 本地 `assets/Studio/Pinna-H01/r04/`，外廓约 198 × 105 × 216 mm。两根扁弧弹片与独立悬吊带，耳罩由侧叉、双耳轴支承。双侧各有一个下斜的插孔；不含连接线、内部驱动单元或声学仿真。双弓、悬带和短绒材料组合的参考见 [Meze 109 Pro](https://mezeaudio.com/pages/109-pro)，并非该产品的复刻或尺寸模型。
+- 插孔布尔切削后，圆柱面孔沿使用径向法线，避免孔内壁牵拉壳体高光。两侧各排 72 根带扭转的渐宽弧肋，由中心镶件过渡至外圈；开孔下有独立织网。耳垫截面内侧收褶、外圈滚边，接触面较平整。短绒和织网各用一套 2048² 颜色、粗糙度和法线贴图，短绒另有掠射光泽。调节件上的 L、R 为独立倒角金属字。
+- BLEND 和 GLB 回导各 61 个封闭网格，未检出单个网格自交，78 对接触组成一组。两侧在半径 12、24、34 mm 处交替投射，每个格式的 864 条射线均按预期命中格栅或背网。插孔中心及偏移 1.55 mm 处命中孔底，偏移 2.45 mm 处命中套环，深差 7.00 mm。1920 × 1440 核对整体、标记、绒垫、插孔和格栅。同一 Blender/Cycles 灯光与相机下整机 RGB 平均绝对差为 0.0058（0–255）；不同实时查看器对光泽及各向异性的支持可能不同。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/pinna.py -- r05
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Pinna-H01 r05 blend 1920 42 phones slider cushion
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Pinna-H01 r05 glb 1920 42 phones socketdetail driver
+```
