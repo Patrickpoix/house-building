@@ -458,3 +458,18 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Scribe-I02 r06 blend 1920 42 scribe keytops dies pica rearcase
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Scribe-I02 r06 glb 1920 42 scribe returnarm rows spools keylegend shaft
 ```
+
+## Jacana-B06｜鹤望兰切枝
+
+- 本地 `assets/Studio/Jacana-B06/r07/`，长宽高约 219.3 × 74.2 × 535.7 mm；一朵开放、一朵仍收在苞内。按 [Kew](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:798194-1/general-information)、[SANBI](https://pza.sanbi.org/strelitzia-reginae) 和 [NSW Flora](https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?lvl=gn&name=Strelitzia&page=nswfl) 区分橙色外萼、两片蓝紫内瓣、短小的第三片内瓣、五枚雄蕊与三条柱头分枝。按 [原亚种描述](https://biodiversityadvisor.sanbi.org/search/detail/54de1cf9-8bd1-46a2-97b9-6af275c1d054) 控制柱头，回读分枝中线约 30.2–31.8 mm。
+- 苞片从包茎斜缝经弯颈展开为舟形。由内壁射线命中位置反推子房基部，避免调整外形后花朵悬空。卷曲萼片按各段横截面轴加厚，避免沿表面法线偏移在尖折处造成自交。蓝紫内瓣形成实际狭槽，花丝及花柱位于其中。结构为静态近景表达，不模拟传粉运动。
+- 花葶、舟形苞、萼片、蓝紫内瓣四组 2048 × 2048 自制 PBR 纹理。两格式回读均为单一接触网络，三片萼各触子房且彼此不交叉，单网格未检出自交。花基部保留各器官的嵌接，不是单体可打印实体。11 张高清图覆盖整体、正反花冠、萼脉、舟形苞与内瓣槽。Blender/Cycles 同机位 crested 平均 RGB 绝对差 0.0010（0–255）。
+
+从仓库根运行，选用空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/jacana.py -- r08
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Jacana-B06 r08 blend 1920 42 jacana crested petaloid spathe scape
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Jacana-B06 r08 glb 1920 42 crested winged stigma nectary channel stigmatic
+```
