@@ -521,3 +521,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dovetail-M02 r05 blend 1920 44 dovetail stereo runout pitch gimbal contactpatch
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Dovetail-M02 r05 glb 1920 44 dovetail pressing retip leads outputs rim
 ```
+
+## Nerita-B07｜捕蝇草与深釉陶杯
+
+- 本地 `assets/Studio/Nerita-B07/r03/`，143.44 × 164.07 × 139.34 mm。六开一合，七枚翼状叶柄、两枚新芽。内侧用两类色素和有独立粗糙度的腺点，外侧沿缘脉展开；叶缘从正反两图之间切出单独的绿色窄带，防止内侧红色被拉到外沿。釉面按车削剖面弧长铺开。
+- 参考 [NC State](https://plants.ces.ncsu.edu/plants/dionaea-muscipula/) 与 [触毛形态研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC11538643/)。每片裂片有三根带收腰基部的触毛，成熟叶杠杆顶端距建模表面分别约 3.12、2.80、3.12 mm，幼叶按捕虫夹长度缩放。腺体密度为视觉设计，未标定微观尺度。
+- 叶柄凹槽与夹瓣尖端在逐点法向加厚时容易翻折，改为高度场和固定瓣面方向偏移。两格式在 Blender 内分别复查：未检出非邻面自交；42 根触毛、214 根边刺各只接触所属夹瓣；闭合夹的 30 根边刺全部跨过中面但不相交。叶柄在土下搭接，植株与陶杯共 289 件，接触图连通。仅为静态模型，无闭合动画。
+- 11 张全景与近景，Cycles 回读同一机位 nerita 的 RGB 平均绝对差 0.00237（0–255）；wing 机位根据七个夹体的投影间隔另选。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/nerita.py -- r04
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nerita-B07 r04 blend 1920 42 nerita frost edgecomb adaxial peat
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Nerita-B07 r04 glb 1920 42 nerita spiral podium hinge folio wing
+```
