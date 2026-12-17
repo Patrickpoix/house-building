@@ -55,3 +55,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Meridian-I01 r04 glb 1920 44 print gauge lock
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Meridian-I01 r04 blend 1920 44 scale bezel contact
 ```
+
+## Arc-S01｜鞍革悬挂躺椅
+
+- 最新本地版：`assets/Studio/Arc-S01/r02/`。外廓约 716 × 741 × 822 mm。两根横杆间的连续皮面与钢制雪橇架独立设计，保持原有阅读椅和沙发不变。按未加载状态成形，非人体承载仿真，不宣称结构安全或适合实物生产。
+- [Fredericia](https://www.fredericia.com/product/the-spanish-chair-2226-222620750501) 用于对照鞍革承托及多层皮面连接；[Cuero](https://www.cuerodesign.com/products/leather-butterfly-chair/) 用于对照金属骨架悬挂及皮革张力。未使用厂商文件、木扶手、交叉蝶形架或既有商品轮廓。
+- 以横杆圆心和 16 mm 半径迭代求中性面切点。按弧长采样，包覆段和自由段相切，中性线全长约 1,008 mm。再作横向收分、坐面下沉和端部受力褶，沿两侧布置双道实体明线。鞍革正面、背面和封边分别着色；2K 粒面底色、粗糙度和法线由同一组皮纹谷线及细孔生成。r02 收敛了正面的镜面高光和涂层反射。
+- 两格式复验：31 个独立网格，四个脚垫接地且连接侧架，两根横杆分别连接两侧，后撑两端相接，12 枚铆钉同时接入皮面及相应横杆，侧架未切入皮面。首轮整图裁脚及低角度地平线已通过调整镜头和临时弧形背景解决。以全椅、侧向、背部、鞍缝和包杆固定处判断，临时摄影棚不写入资产。背光或极浅掠射时，皮面显得比正视角浅；微距可见较规整的粒面分区，不能等同于实物扫描。
+
+从仓库根运行，修订号必须未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/arc.py -- r03
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arc-S01 r03 blend 1920 44 sling fold profile
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arc-S01 r03 glb 1920 44 back stud
+```

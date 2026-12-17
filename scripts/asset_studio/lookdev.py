@@ -11,6 +11,11 @@ from mathutils import Vector
 
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "sling": ((1.21,-1.92,1.18),(0,0,.356),48),
+    "profile": ((2.26,-.06,.728),(0,0,.391),49),
+    "fold": ((.474,-.471,.557),(.302,-.297,.429),75),
+    "back": ((-.98,1.83,.941),(0,0,.381),45),
+    "stud": ((-.418,.588,.680),(-.281,.361,.791),68),
     "gauge": ((.129,-.083,.188), (0,-.006,.010), 57),
     "scale": ((0,-.007,.283),(0,-.007,.010),57),
     "print": ((0,-.0001,.170),(0,0,.015),62),
@@ -141,6 +146,27 @@ def studio(scene):
     return camera
 
 
+def seamless_backdrop():
+    """Temporary curved reflector for low-angle furniture views; no horizon in frame."""
+    from math import cos, sin, pi
+    profile=[(2.55+1.35*sin(k*pi/48),1.35*(1-cos(k*pi/48))) for k in range(25)]
+    profile.append((3.9,5.8))
+    n=81
+    points=[(r*cos((i-40)*pi/90),r*sin((i-40)*pi/90),z)
+            for r,z in profile for i in range(n)]
+    faces=[(j*n+i,(j+1)*n+i,(j+1)*n+i+1,j*n+i+1)
+           for j in range(len(profile)-1) for i in range(n-1)]
+    mesh=bpy.data.meshes.new("Temporary cove")
+    mesh.from_pydata(points,[],faces)
+    mesh.update()
+    for p in mesh.polygons:
+        p.use_smooth=True
+    obj=bpy.data.objects.new("Temporary cove",mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    mesh.materials.append(bpy.data.materials["Temporary - matte gray"])
+    return obj
+
+
 def main(asset,version,mode,size,samples,*views):
     assert mode in ("blend","glb") and asset.isascii() and asset.replace("-","").isalnum()
     assert version.startswith("r") and version[1:].isdigit()
@@ -153,6 +179,7 @@ def main(asset,version,mode,size,samples,*views):
     if not views:
         return
     camera=studio(scene)
+    cove=None
     scene.render.resolution_x=int(size)
     scene.render.resolution_y=int(size)*3//4
     scene.cycles.samples=int(samples)
@@ -161,6 +188,11 @@ def main(asset,version,mode,size,samples,*views):
         if target.exists():
             raise FileExistsError(str(target))
         pos,look,lens=CAMERAS[view]
+        if view in ("sling","profile","back","fold","stud"):
+            from math import atan2
+            if cove is None:
+                cove=seamless_backdrop()
+            cove.rotation_euler.z=atan2(look[1]-pos[1],look[0]-pos[0])
         camera.location=pos
         camera.data.lens=lens
         orient(camera,look)
