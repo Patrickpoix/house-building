@@ -583,3 +583,19 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Largo-S05 r04 blend 1920 41 pleat tucked largo side
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Largo-S05 r04 glb 1920 41 stud largo seating flank
 ```
+
+## Melea-B08｜蛇头贝母切枝
+
+- 本地 `assets/Studio/Melea-B08/r04/`，170.35 × 176.55 × 265.06 mm。以 [Kew](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:535213-1/general-information)、[Tatarenko 等](https://doi.org/10.1111/1365-2745.13886) 和[威斯康星大学实拍](https://hort.extension.wisc.edu/articles/guinea-hen-flower-fritillaria-meleagris/)核对 Fritillaria meleagris 的株姿、方肩钟形和色斑。单枝不含球根或花瓶；五叶、反曲花梗、两轮各三片花被、六枚雄蕊和三岔花柱。非标本扫描。
+- 沿弧长累积肩部曲率；外轮沿法线错开，保留瓣缘微卷。前后表皮共用斑纹的低频形变，分别调色；每片独立内外 UV，内侧蜜腺用凹槽和绿色晕染，花药与花丝按实长分别取样。两种格式的 36 件为同一接触组，花被片各只与花托相交；叶和瓣为有厚度的闭合面。
+- 参照[蜜腺形态研究](https://doi.org/10.1007/s00606-012-0609-5)。从 GLB 内嵌色图沿中线取最连续的绿色区（8 位色值 G/(R+1)>0.92），以成品 UV 换算曲面弧长。六处起点距基部 3.21–3.54 mm，着色长 8.46–9.37 mm，中宽 1.03–1.20 mm。此为模型色区，不把它等同于实测组织。
+- 24 张内嵌贴图。六瓣 GLB 透射 0.159、IOR 1.381。10 张 1920×1440 图，棚拍下补光不写入资产；Cycles 同机位 cloche 的 RGB 平均绝对差 0.00134（0–255）。裁片 2K；极近的 pattern 像素级有柔化，不保证其他查看器透射等效。
+
+从仓库根运行，选空闲修订号：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/melea.py -- r05
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Melea-B08 r05 blend 1920 39 melea cloche style pattern peduncle
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Melea-B08 r05 glb 1920 39 cloche mask rim nectar foliage
+```

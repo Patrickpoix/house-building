@@ -179,6 +179,13 @@ def main(asset,version,mode,size,samples,*views):
                     ob.data.size=.69
                     ob.data.size_y=1.42
                 orient(ob,(.0,.072,.681))
+    if family=="Melea-B08":
+        # Small bounce card under the bell to reveal the six nectar grooves.
+        bpy.ops.object.light_add(type="AREA",location=(.076,-.013,.118))
+        patch=bpy.context.object
+        patch.data.energy=.412
+        patch.data.size=.066
+        orient(patch,(.044,.0,.231))
     if family=="Corol-B04":
         # A low front fill for the calyx and the faces turned away from the key.
         bpy.ops.object.light_add(type="AREA",location=(-.24,-.46,.081))
