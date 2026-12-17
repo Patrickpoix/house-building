@@ -71,3 +71,35 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arc-S01 r03 blend 1920 44 sling fold profile
 & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- Arc-S01 r03 glb 1920 44 back stud
 ```
+
+## Tide-L01｜折纸手提灯
+
+- 最新本地版：`assets/Studio/Tide-L01/r01/`。外廓约 182 × 182 × 299 mm。关灯版 `Tide-L01` 及开灯版 `Tide-L01-on` 均有 BLEND 和 GLB。便携状态使用内置电池和底部两枚充电座触点，不挂固定电缆，不含充电座或市电部件。
+- [LE KLINT 26](https://www.leklint.com/products/le-klint-26) 用于研究纸褶和柔和光色。自行设计带微扭的鼓腹轮廓、橄榄金属底盖及拱形提梁。44 道褶，按未倒圆前的 6.841 mm 等宽折面反求峰谷位置，再用局部二次曲线收圆；纸厚 0.44 mm。纤维、纸浆和收口明暗均程序生成。形态研究，不是可直接裁纸生产的折线展开图。
+- 4 份文件各 17 个封闭网格，纸面无自交，同格式开关灯顶点位置最大差为零。上下扣圈、内柱、提梁、触点及旋钮复核接合。摄影棚另加于本地复验过程，未打包相机、场地或摄影灯。
+- 可见亮度为纸面辐射近似，非实测透射率。开灯 GLB 带 [KHR_materials_emissive_strength](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_materials_emissive_strength/README.md)：纸面 1.48，内柱 2.10；不含独立点光源。纸罩自身发亮和地面被间接照亮是两项不同效果。后者取决于查看器的间接光支持，不能以 Cycles 回导结果承诺实时查看器也有光晕。
+
+- 1920 × 1440 复核：两格式各两档整体；BLEND 另有 `blend-pleat-1920.png` 和 `blend-socket-1920.png`，GLB 回导另有 `glb-on-pleat-1920.png`。纸纤维在关灯掠光下最显眼，开灯时对比变低，仍能读出褶面转折。不是纸浆透光的物理仿真。
+
+### 固定机位暗光对照
+
+同一摄影棚、曝光、1040 × 780、34 采样，在输出图像上取平均编码亮度（0–255，RGB 权重 0.2126 / 0.7152 / 0.0722），不是光照度或光通量。像素方框以左上为原点，右下不含。
+
+| 区域 | BLEND 关 → 开 | GLB 回导关 → 开 |
+| --- | ---: | ---: |
+| 纸面 (465,331)–(575,453) | 20.87 → 169.84 | 21.63 → 167.52 |
+| 近地 (654,515)–(736,581) | 17.04 → 46.44 | 17.19 → 43.66 |
+| 远地 (862,560)–(945,632) | 27.57 → 36.43 | 27.59 → 35.79 |
+
+从仓库根运行，修订号须未占用：
+
+```powershell
+$b = '.tools/blender-5.2.3-windows-x64/blender.exe'
+& $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/tide.py -- r02
+foreach ($state in @('Tide-L01','Tide-L01-on')) {
+    foreach ($format in @('blend','glb')) {
+        & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- $state r02 $format 1040 34 halo
+        & $b -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- $state r02 $format 1920 40 lantern
+    }
+}
+```

@@ -11,6 +11,10 @@ from mathutils import Vector
 
 ROOT = Path.cwd() if (Path.cwd()/"scripts"/"texture_a019_study.py").is_file() else Path(__file__).resolve().parents[2]
 CAMERAS = {
+    "lantern": ((.286,-.672,.367),(0,0,.146),52),
+    "pleat": ((.247,-.056,.17),(.088,.001,.113),72),
+    "socket": ((.189,-.157,.363),(.043,-.005,.212),74),
+    "halo": ((.325,-.838,.604),(0,0,.117),51),
     "sling": ((1.21,-1.92,1.18),(0,0,.356),48),
     "profile": ((2.26,-.06,.728),(0,0,.391),49),
     "fold": ((.474,-.471,.557),(.302,-.297,.429),75),
@@ -170,25 +174,34 @@ def seamless_backdrop():
 def main(asset,version,mode,size,samples,*views):
     assert mode in ("blend","glb") and asset.isascii() and asset.replace("-","").isalnum()
     assert version.startswith("r") and version[1:].isdigit()
-    out=ROOT/"assets"/"Studio"/asset/version
+    family=asset.removesuffix("-on")
+    label=mode+("-on" if family!=asset else "")
+    out=ROOT/"assets"/"Studio"/family/version
     scene=load(out,asset,mode)
     rows=audit(scene,mode)
-    receipt=out/("audit-"+mode+".json")
+    receipt=out/("audit-"+label+".json")
     if not receipt.exists():
         receipt.write_text(json.dumps(rows,indent=1),encoding="utf8")
     if not views:
         return
     camera=studio(scene)
+    fill=[(obj.data,obj.data.energy) for obj in scene.objects if obj.type=="LIGHT"]
     cove=None
     scene.render.resolution_x=int(size)
     scene.render.resolution_y=int(size)*3//4
     scene.cycles.samples=int(samples)
     for view in views:
-        target=out/f"{mode}-{view}-{size}.png"
+        target=out/f"{label}-{view}-{size}.png"
         if target.exists():
             raise FileExistsError(str(target))
         pos,look,lens=CAMERAS[view]
-        if view in ("sling","profile","back","fold","stud"):
+        if family=="Tide-L01":
+            # Matched studio light and exposure in both states; only the asset changes.
+            for light,energy in fill:
+                light.energy=energy*(.019 if view=="halo" else .21)
+            scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=(
+                .032 if view=="halo" else .29)
+        if view in ("sling","profile","back","fold","stud","lantern","halo","pleat","socket"):
             from math import atan2
             if cove is None:
                 cove=seamless_backdrop()
