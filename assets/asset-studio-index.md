@@ -1620,3 +1620,53 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - r01。暖烟铁浅拱、烟铜内边、实际编织面、双弧支脚和底垫。整体、原分辨率实线近景和炉龛示意验收；炉龛不进资产，无火。
 - 实际 BLEND 重开和 GLB 回读通过；276 条几何纱线成真实网目，不以透明纹理替代。仅造型，无防火或安全等级。
 - 配方 `scripts/asset_studio/h039_ember_veil_hearth_screen.py`，模型和四图留在笔记本。
+
+## H131｜菠萝旋切成环取芯器
+- r01。暖银双径刀、烟铜双 D 接头和暖胡桃横把。整体、双径与连续果肉出环示意均通过，水果只摄影。
+- 实际 BLEND 重开和 GLB 回读通过；约 11 mm 实螺距、贯通内芯和卸柄后滑出果环的裸轴净空。区别苹果去芯及蔬菜旋切丝。
+- 配方 `scripts/asset_studio/h131_pineapple_ring_extractor.py`，模型与三图本机保存。
+
+## H227｜双凹槽调妆板和双头刮棒
+- r01。暖象牙釉、实际拇指孔、双浅盲池和双头刮棒支座。全景加第二轮有色膏在真实凹池中，圆形池沿可辨；膏是临时摄影。
+- 实际 BLEND 重开和 GLB 回读通过，6 闭合体；真孔、两种不同深度盲池和可取放的刮棒通过。与眼影盒不同，正式资产不附膏。
+- 配方 `scripts/asset_studio/h227_cosmetic_mixing_palette.py`、`scripts/asset_studio/h227_cosmetic_mixing_palette_review_raked.py`、`scripts/asset_studio/h227_cosmetic_mixing_palette_review_filled_wells.py`；模型和图保留本机。
+
+## H432｜阔弧托枕式桌面耳机架
+- r01。油润樱桃木细弧、燕麦底和蜂蜜色曲面垫。空架、托枕特写和真实耳机位置均通过；耳机摄影道具不导出。
+- 实际 BLEND 重开和 GLB 回读通过，11 个闭合体；止滚唇、软垫配合、耳杯离台几何均通过。仅造型，不声明承重。
+- 配方 `scripts/asset_studio/h432_desktop_headphone_stand.py`，模型和三图留本机。
+
+## H040｜弧托通风柴薪架
+- r01。焦褐弧形挑空托带、烟铜边和两枚铸拱脚，整体、弧带细节、临时装柴图通过。柴薪不随资产。
+- 实际 BLEND 重开及 GLB 回读通过：26 个闭合体、空心纵梁、四条弯托和三处通风间距。仅造型，无实际承载/防火声明。
+- 配方 `scripts/asset_studio/h040_cinder_cradle_firewood_rack.py`，模型与三图保留本机。
+
+## H132｜分级孔香草脱叶片
+- r01。暖拉丝钢、小巧橄榄木掌垫及实际挂眼。整体和迷迭香穿孔近景通过，植物仅摄影。
+- 实际 BLEND 重开及 GLB 回读通过，七个不同直径的真实工作孔与独立挂眼，数百通孔探针通过。作为一件功能品类计数，不按尺寸拆开。
+- 配方 `scripts/asset_studio/h132_graduated_herb_stripper.py`，模型和两图本机保存。
+
+## H332｜可拆锥齿洗发按摩刷
+- r01。燕麦壳、雾绿手拱、陶泥双高度圆钝齿区，整体、齿区和 GLB 取下卡匣的图均清楚。
+- 实际 BLEND 重开与 GLB 回读通过，7 个闭合体，21 个圆钝齿，六个无交叉拆卸位置。与家务刷、干刷和普通梳用途独立。
+- 配方 `scripts/asset_studio/h332_scalp_shampoo_massager.py`，模型和三图留本机。
+
+## H041｜陶舟接灰盘带斜孔香插
+- r01。浅橄榄池釉与烟铜球座，整体、真实孔口特写、未点燃线香的示意已通过。线香不导出。
+- 实际 BLEND 重开和 GLB 回读通过，五个闭合体，33° 真实盲孔、独立口圈及接灰几何。仅造型，无消防、安全或燃烧性能声明。
+- 配方 `scripts/asset_studio/h041_tidepool_incense_tray.py`，模型及三图留本机。
+
+## H433｜桌面 USB 多端口数据集线器
+- r01。暖樱桃木掌盖、鼠尾草灰壳和细微琥珀提示点。整件、不同端口特写和真实插头使用见证通过；线缆不随资产。
+- 实际 BLEND 重开及 GLB 回读通过，21 闭合部件，前向两 A 两 C、后方 C 主机口，实体绝缘舌和插入间隙通过检查。仅造型。
+- 配方 `scripts/asset_studio/h433_usb_data_hub.py`，模型和三图留本机。
+
+## H434｜单口便携固态盘
+- r01。暖陶偏斜防滑筋、暖铜氧化色边、隐藏单 C 口和真实挂耳。整体、接线和内部层件示意均通过；腕绳和线为道具。
+- 实际 BLEND 重开与 GLB 回读通过，13 闭合件，36 个挂耳孔探针和 18 个接口探针。功能不同于 H433 扩展端口和 H435 读卡。
+- 配方 `scripts/asset_studio/h434_portable_ssd.py`，模型和三图留本机。
+
+## H042｜蜂蜜玻璃无火藤条扩香器
+- r01。暖蜂蜜压制玻璃、暖铜可拆环、金色液面与暖木藤条。整体、颈口、补液拆件和微孔端部视图清楚。
+- 实际 BLEND 重开及 GLB 回读通过，11 个闭合网格，独立液面、真开口环、每根藤条七个连续微孔；不作真实香味或扩散性能声明。
+- 配方 `scripts/asset_studio/h042_lantern_reed_diffuser.py`，模型与四图保留本机。
