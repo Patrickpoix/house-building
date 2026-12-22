@@ -970,3 +970,53 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - BLEND 与 GLB 实盘复开均见实心压毡核与 4,740 根实体卷纤维；50 个根点均嵌入，保留三张 2K 材质图。
 - 第三组中性曝光的整体、掠光毡面近景与深亚麻 GLB 双球均通过。两球是展示实例，只记一品类；原曝光较浅的图未覆盖。
 - 脚本：`scripts/asset_studio/h305_wool_dryer_ball.py`、`scripts/asset_studio/h305_felt_review.py`、`scripts/asset_studio/h305_felt_neutral.py`；成品留本地 `assets/Studio/H305/r01`。
+
+## H307｜燕麦色便携衣物去球器（r01）
+- 本地双格式复查 15 件、198 个真穿孔、594 条孔射线、132 处转子净空测点，最小护罩间隙 3.321 mm。
+- 暖浅壳、鼠尾草键、独立烟琥珀储杯；整体、孔罩特写与 GLB 拆洗图均通过。非实际机器的性能或安全验证。
+- 脚本：`scripts/asset_studio/h307_fabric_shaver.py`；成品留本地 `assets/Studio/H307/r01`。
+
+## H007｜浅榉木自行车前轮地泊座（r01）
+- 本地 BLEND/GLB 各过实盘；用 676×42 mm 参考轮型验证两侧净空各 4.2 mm，4 个脚撑与 7 mm 坡唇。
+- 木导向板与橡胶衬，整体、导向近景及滚入负载示意图清楚；车轮仅展示，不入资产，未做实际承载试验。
+- 脚本：`scripts/asset_studio/h007_bike_floor_stand.py`；成品留本地 `assets/Studio/H007/r01`。
+
+## H106｜暖珊瑚釉烹饪勺沥汁碟（r02）
+- 实盘 Blender 与 GLB 均通过，4,723 个成对厚度采样最薄 3.15 mm，估计收滴 17.69 mL、离最低口 2.22 mm；原薄壁 r01 未覆盖。
+- 勺碗与勺柄分别落座、尾端架离地 11.60 mm；整体和胡桃勺使用图通过，展示勺不进成品。
+- 脚本：`scripts/asset_studio/h106_spoon_drip_rest.py`；成品留本地 `assets/Studio/H106/r02`。
+
+## H406｜暖铜色双环回形针（r01）
+- BLEND 和 GLB 实盘单闭壳，线径 0.916 mm；形态键的 0.42 mm 夹纸见证测试 20 个近接点，保留 0.018–0.019 mm 净空。
+- 整体、弯端特写与夹纸使用图均清楚；道具不进成品，也未做实际夹力试验。
+- 脚本：`scripts/asset_studio/h406_double_loop_clip.py`；成品留本地 `assets/Studio/H406/r01`。
+
+## H308｜浅鼠尾草手持挂烫机（r01）
+- BLEND/GLB 复开 16 件，蒸汽面 15 真孔、45 条贯通射线，示意水位体积 118.72 mL，底厚 3 mm。
+- 竖直喷头、站立握把与烟茶水胆；整体、孔面特写和 GLB 水胆图均通过，未测试蒸汽、电器或熨烫性能。
+- 脚本：`scripts/asset_studio/h308_garment_steamer.py`；成品留本地 `assets/Studio/H308/r01`。
+
+## H207｜雾绿暖金叶形胸针（r01）
+- 双格式实盘复查九个固体件，96 个铰孔采样、138 个护座采样及 21 条开口射线，护座越过针尖约 0.69 mm。
+- 雾绿浅釉、金属边与叶脉，正面整体与背面铰轴/针扣的单独近照通过。只做数字装配验证。
+- 脚本：`scripts/asset_studio/h207_leaf_brooch.py`；成品留本地 `assets/Studio/H207/r01`。
+
+## H405｜雾绿椭圆窗双卷轴修正带（r01）
+- 双格式 15 闭合件，带宽实测 5 mm，69 条外滚轮射线对应 0.0556–0.0564 mm 净空，8 档前帽滑出位置。
+- 燕麦浅壳与雾绿窗盖；整体、施贴头以及抬盖可见卷轴的服务图均通过。模型文件不改，审计射线修正后复验。
+- 脚本：`scripts/asset_studio/h405_correction_tape.py`；成品留本地 `assets/Studio/H405/r01`。
+
+## H107｜双釉钟形脚蛋糕台（r01）
+- 双格式闭壳且无坏面；224 mm 承托区平面波动 0.1855 mm，台面最薄 7.447 mm，40 mm 偏心投影余量 24.462 mm。
+- 燕麦辐棱钟脚、雾绿台面，整体、底座特写和盛放蛋糕三张实图通过；蛋糕不入成品。
+- 脚本：`scripts/asset_studio/h107_cake_pedestal.py`；成品留本地 `assets/Studio/H107/r01`。
+
+## H208｜燕麦釉面活动横棒袖扣（r01）
+- 一对算一类，双格式每件六个实体；120 条铰孔射线、91 档转动，横棒离面板最小 0.811 mm，竖向适配参考扣洞。
+- 暖金柔方与燕麦釉配合；整体与竖棒开启的细节图通过，照片动作不改原资产。
+- 脚本：`scripts/asset_studio/h208_cufflinks.py`；成品留本地 `assets/Studio/H208/r01`。
+
+## H008｜暖橄榄带实体表盘落地打气筒（r01）
+- 双格式实盘检查 4 脚、杆套净空 1.02 mm、筒内半径 17.8 mm、开启夹嘴直径 8.24 mm、51 道表刻度和两端软管连接。
+- 木横握、暖橄榄筒与夹嘴可辨，整体、仪表及软管细图通过；不声称实测胎压或密封。
+- 脚本：`scripts/asset_studio/h008_bike_floor_pump.py`；成品留本地 `assets/Studio/H008/r01`。
