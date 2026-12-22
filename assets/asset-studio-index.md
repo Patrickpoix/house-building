@@ -1420,3 +1420,53 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - r01。暖陶粉双翼贴合形体，翻底有实际三角空腔、内衬和浅筋；模拟台面只用于图像。
 - 实际 BLEND 重开及 GLB 回读通过，10 个闭合体，五处角位净空通过。仅造型，不保证人身、儿童安全或黏附性能。
 - 配方 `scripts/asset_studio/h028_frove_table_corner_cushion.py`，模型与内外两图保留本机。
+
+## H423｜拇指套环式压页器
+- r01。暖胡桃木双翼和苔绿软内圈；正视、内圈近照及双翼贴住书页的使用图通过，书页仅摄影道具。
+- BLEND 重开和 GLB 回读通过，四个闭合件、240 个真实内孔截面与双翼纸面接触点检查通过。
+- 配方 `scripts/asset_studio/h423_thumb_reading_ring.py`，模型与三图留本机。
+
+## H225｜手持锥形散粉刷
+- r01。亮胡桃油木细柄和香槟空芯金属套；整体斜放与刷头纹理近景通过。
+- 实际 BLEND 重开和 GLB 回读通过，2,920 个真实闭合毛束、镶入均匀；区别 H219 洗刷垫与 H220 粉扑。仅造型和几何验证。
+- 配方 `scripts/asset_studio/h225_tapered_makeup_brush.py`，模型及渲染均存本机。
+
+## H029｜家具墙系织带
+- r01。浅燕麦织带、两端低调金属座与开槽中扣。主图、扣具细节和墙与家具之间示意通过。
+- 实际双格式复开通过，32 个闭合网格；25 mm 织带、独立套环和销轴可编辑。仅造型，无实物安装或防倾倒性能声明。
+- 配方 `scripts/asset_studio/h029_nettle_furniture_anti_tip_strap.py`，成品与图留本机。
+
+## H224｜滑盖式六格眼影盘
+- r01。暖浅陶底与可移透明滑盖；移盖后可实见六块暖中性色，原图与补拍均保留。非 H223 单盘镜盖。
+- 两格式实际复开通过，18 个闭合件、双真 C 形导槽与 81 滑动姿态，滑盖 40 mm 行程。
+- 配方 `scripts/asset_studio/h224_eyeshadow_palette.py`、`scripts/asset_studio/h224_eyeshadow_palette_review_uncovered.py`；模型和图留本机。
+
+## H223｜带镜翻盖粉饼盒
+- r01。暖陶椭圆壳、内嵌镜、粉芯与独立压粉盘；留白宽图完整、镜面有低调反光梯度，结合原特写与合盖图。
+- BLEND 重开和 GLB 回读通过，原件不重建；实际网格 560 个铰轴截面样点通过，新验收消除原三角共享边取样误判。
+- 配方 `scripts/asset_studio/h223_pressed_powder_compact.py`、`scripts/asset_studio/h223_pressed_powder_compact_review_wide.py`；模型与图片保留本机。
+
+## H324｜单轴牙膏卷管器
+- r01。暖砂底、苔绿双支座、香槟卷轴与蜜木旋钮，空机、穿槽近景和原 A213 软管示意见图。
+- BLEND 与 GLB 回读通过，实盘卷轴穿槽、径向和轴向间隙通过；与 H316 双辊绞水机构不同。原软管不改、不导出。
+- 配方 `scripts/asset_studio/h324_toothpaste_single_mandrel_winder.py`，模型及三图保留本机。
+
+## H030｜可开盖双槽地面过线桥
+- r01。暖砂坡面、陶土铰接盖；整体、真槽和翻盖全开照均可读。示意线不导出。
+- BLEND 重开与 GLB 回读通过，27 个闭合体、两条实际贯通槽、四条落地条和 78° 开盖空间；无电气、通行或承载声明。
+- 配方 `scripts/asset_studio/h030_hearthpath_dual_channel_floor_cover.py`，模型与图留本机。
+
+## H424｜倒挂晾干式毛笔架
+- r01。暖白蜡木拱梁、五枚铜钩和青釉滴盘。空架、挂钩近景和五笔悬挂示意均通过；毛笔仅用于摄影。
+- 实际 BLEND 重开及 GLB 回读通过，14 个闭合件；钩位节距 44 mm，可拆盘，最长见证笔距盘底约 50.2 mm。
+- 配方 `scripts/asset_studio/h424_calligraphy_brush_hanger.py`，模型和三图留本机。
+
+## H124｜手摇离心甩干沙拉篮
+- r01。浅叶绿开孔转篮、透明集水盆与燕麦盖、珊瑚曲柄。闭盖主图、开盖与独立传动实拍通过。
+- BLEND 重开及 GLB 回读通过。108 个真实开孔，约 3.21 L 转篮，九种角度实际净空；GLB 保留透明材质参数。仅几何核验。
+- 配方 `scripts/asset_studio/h124_salad_spinner.py`，模型和三图留本机。
+
+## H422｜A4 薄型通电描图灯板
+- r01。雾绿壳、暖砂边、薄四层结构和玻璃面；暗棚补图可见发光工作面与纸上线稿，原图全部保留。
+- 实际双格式复开通过。312.4×221.4 mm 完整工作面、折脚、侧电源口和边尺可辨；仅几何，不声明电气或亮度规格。
+- 配方 `scripts/asset_studio/h422_tracing_light_pad.py`；模型、原图和补拍本机保存。
