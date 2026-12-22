@@ -1220,3 +1220,53 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - 两格式实盘 70 独立网格，双 120 mm 前轮与 96 mm 后轮，折叠后舵柱高约 157.88 mm；踏面九点和后罩两位置复查。
 - 整体、收折、轮组近景通过；r01 和 r02 保留，不作真实制动、承载或儿童安全承诺。
 - 脚本：`scripts/asset_studio/h014_reedline_kick_scooter.py`；成品留本地 `assets/Studio/H014/r03`。
+
+## H017｜暖钛外装双节折臂闭门器（r01）
+- 两格式复开 31 个独立网格，0°、22°、43°、57° 四姿态的三处销轴关系通过。
+- 原首图低反差，暗色门框的额外安装与开启实图清楚；模型与旧图保留，无真实速度、防火或承载认证。
+- 脚本：`scripts/asset_studio/h017_sere_scissor_arm_closer.py`、`scripts/asset_studio/h017_h018_alt_photo.py`；成品留本地 `assets/Studio/H017/r01`。
+
+## H018｜暖黄铜水滴环叩门器（r01）
+- 两格式复查真贯通销和独立承击块；闭合接触面差约 0.02 mm，展示抬起后分离 73.44 mm。
+- 暖金环与墨棕底座，暗木门板补拍整体与抬环近景通过；未实际测试冲击、声或安防。
+- 脚本：`scripts/asset_studio/h018_river_stone_ring_knocker.py`、`scripts/asset_studio/h017_h018_alt_photo.py`；成品留本地 `assets/Studio/H018/r01`。
+
+## H116｜暖珊瑚摆臂桌面拉可雷特融炉（r01）
+- 本地双格式实盘 0–90° 每 10° 无刚体干涉；托架落座零差，枢轴径隙 0.450–0.454 mm，接盘 4.9 mm 深。
+- 暖暗舞台补拍整体与出餐姿态，托盘、斜奶酪和转臂清楚；示意奶酪不进成品，不含电气/温控。
+- 脚本：`scripts/asset_studio/h116_raclette_melter.py`、`scripts/asset_studio/h116_presentation_sienna.py`；成品留本地 `assets/Studio/H116/r01`。
+
+## H217｜雾苔青陶拱形耳饰展示屏（r01）
+- 双格式实盘六个闭合件、30 个真孔，每孔 32 位核验；面板最薄 6.70 mm、木槽两侧净空约 0.880–0.906 mm。
+- 松烟木脚、软木座及陶拱，暗色整体和裸孔细节清楚；临时耳饰不进入模型。
+- 脚本：`scripts/asset_studio/h217_earring_screen.py`；成品留本地 `assets/Studio/H217/r01`。
+
+## H216｜肉桂皮绒衬旅行首饰卷（r01）
+- 双格式 19 个可编辑件，6 真穿孔、口袋最窄约 8.42 mm，三个临时戒围数模检查。整块背片和扣舌分别核验高度。
+- 低曝光可可背景的耳饰/戒圈使用图与缝口细节通过；原图和模型不改，道具不导出。
+- 脚本：`scripts/asset_studio/h216_jewellery_roll.py`、`scripts/asset_studio/h216_jewellery_roll_review_cocoa.py`；成品留本地 `assets/Studio/H216/r01`。
+
+## H019｜香槟色双套筒带遮片门镜（r01）
+- 实盘两格式验证四片独立光学几何、内遮片 109° 展示、两种透射材质；镜轴、遮片与夹筒均能编辑。
+- 主图、轴端和门板安装内侧图通过；门板仅作照片。不声称实际视场/认证或隐私性能。
+- 脚本：`scripts/asset_studio/h019_loam_optical_door_viewer.py`；成品留本地 `assets/Studio/H019/r01`。
+
+## H416｜森林绿黄铜花纹干式压花器（r01）
+- 两格式实盘三姿态共 990 个模面样点；40 mm 互补图模，杆行程 7.922 mm、闭合纸隙 0.218 mm。
+- 暖绿喉体、栗棕把和实黄铜互补模，整体与近景均通过；不声明实际压花力、纸张适配或制造能力。
+- 脚本：`scripts/asset_studio/h416_dry_embossing_press.py`；成品留本地 `assets/Studio/H416/r01`。
+
+## H317｜暖燕麦灰绿双风道烘鞋座（r01）
+- 真实两格式 47 个闭合件、两中空风道、16 个开放侧窗，原 A166 拖鞋内 18 个位置测得最小几何净隙 1.018 mm 且零穿模。
+- 整体、孔窗近景与 GLB 真鞋临时装入图均通过；原 A166 未改、不打包，也不承诺实际风量或温度。
+- 脚本：`scripts/asset_studio/h317_twin_duct_shoe_dryer.py`；成品留本地 `assets/Studio/H317/r01`。
+
+## H117｜丁香浅暖亚麻折叠餐巾（r01）
+- 真实两格式单连续 430 mm 方料，49 条四层探针，最小层间气隙 1.717 mm，920 段实体针脚，不是平面贴图。
+- 折层整体与织边近景均通过；只作静态折叠造型，不是布料物理测试。
+- 脚本：`scripts/asset_studio/h117_folded_linen_napkin.py`；成品留本地 `assets/Studio/H117/r01`。
+
+## H318｜茶透筒外置洗衣排水纤维过滤器（r01）
+- 双格式实盘 13 个闭合零件、3,344 个实际滤孔、176 个连接肋，10 条口轴和 56 处弯管内半径验证；可拆篮 16 处落座样点。
+- 浅绿盖、茶透滤罐、黄铜真中空弯口；整机、细节、GLB 拆篮三图均通过。仅造型，不代表流量或过滤效能。
+- 脚本：`scripts/asset_studio/h318_washer_drain_fiber_filter.py`；成品留本地 `assets/Studio/H318/r01`。
