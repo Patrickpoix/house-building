@@ -920,3 +920,53 @@ $b = '.tools/blender-5.2.3-windows-x64/blender.exe'
 - 实际 BLEND、GLB 均复查 43 个闭合零件、3 个立柱接面、4 个排水孔；5 条投信线、9 条取信线通畅。
 - 暖陶土下折滴檐、独立雨槽盖与下翻门，整体、细节与开启三图通过。r01 终止由审计量程不足引起，未覆盖。
 - 脚本：`scripts/asset_studio/h003_mailbox.py`；成品留本地 `assets/Studio/H003/r02`。
+
+## H103｜浅青白釉双槽筷枕（r01）
+- 实盘 BLEND、GLB 各复开，封闭且无坏面；两个槽各采 5,733 射线，参考筷尖离桌 13.64 / 13.83 mm，12 个底面探针无间隙。
+- 原图浅底轮廓不足；另留栗色台与临时胡桃筷的整体、使用两图，两个鞍槽和支撑清晰，模型与原图保留。
+- 脚本：`scripts/asset_studio/h103_chopstick_rest.py`、`scripts/asset_studio/h103_presentation_clay.py`；成品留本地 `assets/Studio/H103/r01`。
+
+## H204｜浅暖金椭链横棒扣项链（r01）
+- 本地 BLEND 与 GLB 各复开，70 个闭环与 69 对几何互扣；展开中心长 407.55 mm，横棒 13×1.72 mm，扣眼真实贯穿。
+- 追加暖梅色背景整体及搭扣近景，链全轮廓和开启扣两端可辨；原浅底渲染保留。
+- 脚本：`scripts/asset_studio/h204_necklace.py`、`scripts/asset_studio/h204_necklace_review_plum.py`；成品留本地 `assets/Studio/H204/r01`。
+
+## H105｜双色釉立式纸餐巾架（r01）
+- 实盘双格式封闭无坏面；28 个接地、35 个槽底及 42 条抽取射线，22 mm 厚纸叠最小侧净空 6.221 mm。
+- 暖陶前挡和奶油釉后托，空架与插纸两张图均通过；纸叠不入模型。
+- 脚本：`scripts/asset_studio/h105_upright_napkin_holder.py`；成品留本地 `assets/Studio/H105/r01`。
+
+## H306｜燕麦色热泵干衣机（r01）
+- 101 部件双格式复开；180 个后板孔与桥位、4 个前口探针、36 个开门姿态，门缘前廓留 38 mm。
+- 灰玻璃门、金属内桶、抽水盒及绒屑维护口，整体、开门、GLB 维护三图通过；不宣称实际干衣性能。
+- 脚本：`scripts/asset_studio/h306_heat_pump_dryer.py`；成品留本地 `assets/Studio/H306/r01`。
+
+## H404｜三支装低反光握区黑板粉笔（r02）
+- 三支共计一类，实盘 BLEND 和 GLB 中各为 63 mm，均接地、网格关闭、零坏面、零交叠。
+- 瓷白、浅赭、淡鼠尾草握区和粉笔断面，黑板使用线仅作临时展示；整体及近景清晰。
+- 脚本：`scripts/asset_studio/h404_blackboard_chalk.py`；成品留本地 `assets/Studio/H404/r02`，原失败修订保留。
+
+## H005｜榉木肩托雨衣滴挂架（r02）
+- 双格式实盘查验 15 个闭合件、4 个胶脚、4 条肩托通气路径、9 个接水落点，托盘坡差 15.222 mm。
+- 浅榉肩托、燕麦色弯架、鼠尾草接水盒；整体、肩托近景和抽盘三个视角均已看图通过。
+- 脚本：`scripts/asset_studio/h005_raincoat_valet.py`；成品留本地 `assets/Studio/H005/r02`，原失败修订保留。
+
+## H006｜波齿带抽盘的鞋底刮泥器（r01）
+- 双格式实盘均通过 12 个榫座、30 处齿峰及 15 条落泥线；托盘竖向净空 10.2 mm。
+- 暖铸侧架与浅橄榄集泥盘；整体、刮棱近景、抽盘三图通过。与脱靴器及单纯鞋盘用途区分。
+- 脚本：`scripts/asset_studio/h006_shoe_mud_scraper.py`；成品留本地 `assets/Studio/H006/r01`。
+
+## H206｜暖金微扭开口手镯（r01）
+- 双格式单闭壳、零开边与坏面；实际开口 31.50 mm，25 条开口射线、504 个内圈采样、178 个椭圆截面拟合姿势。
+- 梅棕暗台整体、圆头与抛边近照均通过。非真人试戴结论。
+- 脚本：`scripts/asset_studio/h206_open_cuff.py`；成品留本地 `assets/Studio/H206/r01`。
+
+## H205｜暖金鹅卵石耳钉与可拆蝶堵（r01）
+- 双格式每枚四闭合件；每枚 113 条穿孔线、616 条针与套筒线，实测针径 0.802 mm、通孔 0.896 mm、卡槽 0.690 mm。
+- 暖缎面鹅卵石、抛面耳针与蝶堵整体及拆卸近景均通过。一对算一类；不作弹性或佩戴实测承诺。
+- 脚本：`scripts/asset_studio/h205_pebble_studs.py`；成品留本地 `assets/Studio/H205/r01`。
+
+## H305｜暖浅色压毡羊毛烘干球（r01）
+- BLEND 与 GLB 实盘复开均见实心压毡核与 4,740 根实体卷纤维；50 个根点均嵌入，保留三张 2K 材质图。
+- 第三组中性曝光的整体、掠光毡面近景与深亚麻 GLB 双球均通过。两球是展示实例，只记一品类；原曝光较浅的图未覆盖。
+- 脚本：`scripts/asset_studio/h305_wool_dryer_ball.py`、`scripts/asset_studio/h305_felt_review.py`、`scripts/asset_studio/h305_felt_neutral.py`；成品留本地 `assets/Studio/H305/r01`。
