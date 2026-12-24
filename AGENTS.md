@@ -4,6 +4,29 @@
 
 **Blender版本基准**：正式新建/检查工作优先使用官方 **5.2.3 LTS**；Windows便携版目标路径为 `.tools/blender-5.2.3-windows-x64/blender.exe`，Linux云端须安装同版本的Linux x64版。保留旧5.0.1供回退，不覆盖历史`.blend`或已验证资产；升版后先做打开工程、脚本、PBR及Cycles/去噪的兼容性检查。下载和环境说明见README.md及scripts/README.md。
 
+## 项目地图
+
+仓库里有两条线，先分清任务属于哪条。独立资产线不引用整屋工程；整屋线从 `assets/` 调用成品。
+
+| | 独立资产（现行，见 [DOT_TASK.md](DOT_TASK.md)） | 整屋装配（暂停） |
+|---|---|---|
+| 脚本 | `scripts/asset_studio/`，一件一个文件 | `scripts/` 根下的 `build_*`、`check_*`、`render_*` |
+| 成品 | `assets/Studio/<编号>/rNN/`，只在主目录、不进 Git | `house*.blend`、`stages/`、`assets/A*`、`renders/` |
+| 登记 | [asset-studio-index.md](assets/asset-studio-index.md) 写结果，[catalog-500.md](assets/catalog-500.md) 改状态 | `REPORT.md`、`tripo/WORK_LOG.md` |
+| 接着做 | DOT_TASK.md 指向的进度文件，看最后一段 | `HANDOFF.md` |
+
+独立资产的做法：
+
+- 脚本和登记在 DOT_TASK.md 写明的文本副本里改和提交，不在主目录提交。
+- H 编号的较新脚本自带 `build`、`audit`、`render` 入口，参数看文件末尾的 `main()`。
+- 其余资产用 `lookdev.py` 重开文件、检查并出图：`blender -b --factory-startup -t 4 --python-exit-code 8 -P scripts/asset_studio/lookdev.py -- <编号> rNN blend|glb 2048 64 <视角…>`。不写视角只做检查，视角定义在 `studio_views.py`。
+- `camera_finish.py`、`lookdev.py`、`hide.py` 等被上百个脚本引用，不少单件脚本也被后来的复用。改任何一个前先搜 `scripts/asset_studio/` 里谁引用它。
+- 显卡 8 GB，一次只跑一个渲染。
+
+`HANDOFF.md`、`REPORT.md`、`scripts/README.md` 很长，按编号搜索，不通读。
+
+增删模块或改变存放位置时，在同一次提交里改这张地图；与代码不一致时以代码为准，并顺手改正。
+
 ## 成品目标
 设计并完整制作约100㎡原创、超写实住宅，覆盖玄关、起居、餐厨、卧室、卫浴、家政与收纳。完成墙、地、顶、门窗、固定装修、家具家电、软装、生活物件、材质、照明与整屋镜头。参考视频用于资产覆盖和建模精细度对照，整体设计自主完成。**住宅风格由你自主决定：把它当作自己真正喜欢、愿意长期居住的家来设计，充分发挥审美与创造力，同时兼顾舒适、实用、空间协调和真实可居住性。**
 上阶段参考视频覆盖与类别清单作为历史记录。逐件复核截至 A296 的 207 款正式资产，维持现有品类。用户允许为实质性当代设计改动建立新的独立款。新款另用编号和 BLEND、GLB，已存在的款式、颜色和文件保留。约 100㎡ 住宅仍是最终验收场景。
@@ -63,4 +86,4 @@
 ## 实际交付
 持续形成完整house.blend、assets/正式模型与PBR贴图、references/、scripts/、renders/整屋及各主要房间渲染、至少5件随机正式资产近景，并在REPORT.md逐项记录验收事实。改动按实际结果在tripo/WORK_LOG.md留下简短可接手记录。
 
-新会话先读HANDOFF.md，再按需读取goal.md、平面方案.md、REPORT.md、assets/资产质量基准.md及Tripo成本矩阵与对应质量资料。
+新会话先看上面的项目地图；做整屋装配时读HANDOFF.md，再按需读取goal.md、平面方案.md、REPORT.md、assets/资产质量基准.md及Tripo成本矩阵与对应质量资料。
